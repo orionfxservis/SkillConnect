@@ -744,6 +744,7 @@ const state = {
   accountsSelectedMonth: toMonthKey(Date.now()),
   accountsTab: 'SUMMARY', // SUMMARY | INCOME | EXPENSES | HEADS
   accountsHeadFilter: 'ALL',
+  editingExpenseHeadId: null,
 
   data: loadLocalData(),
   liveCollections: {
@@ -2357,86 +2358,6 @@ function renderAdminOverview(root) {
         <span class="kpi-sub">${activeBanners.filter((b) => b.placement === 'HOME').length} Home &bull; ${activeBanners.filter((b) => b.placement === 'CATEGORY').length} Category Active</span>
       </div>
     </div>
-
-    <div class="admin-card-grid">
-      <div class="admin-card">
-        <div class="info-card-top">
-          <strong>Pending New Accounts (${pendingAccounts.length})</strong>
-          <button type="button" class="btn btn-outline btn-sm" data-jump-section="accounts">Open All</button>
-        </div>
-        ${
-          pendingAccounts.length
-            ? pendingAccounts
-                .slice(0, 4)
-                .map(
-                  (t) => `
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #f1f5f9;">
-                    <div>
-                      <div style="font-weight:700;font-size:13px;">${esc(t.fullName)}</div>
-                      <div style="font-size:11.5px;color:#64748b;">${esc(categoryMeta(t.categoryId).name)} &bull; ${esc(t.workingArea)}</div>
-                    </div>
-                    <div class="table-actions">
-                      <button type="button" class="btn btn-outline btn-sm" data-inspect-tech="${esc(t.userId || t.id)}">Inspect</button>
-                      <button type="button" class="btn btn-success btn-sm" data-quick-approve-tech="${esc(t.userId || t.id)}">Approve</button>
-                    </div>
-                  </div>`
-                )
-                .join('')
-            : '<p style="font-size:12.5px;color:#64748b;margin:4px 0;">All new Skill Person applications are reviewed.</p>'
-        }
-      </div>
-
-      <div class="admin-card">
-        <div class="info-card-top">
-          <strong>After Renew Old — Approve Queue (${renewalQueue.length})</strong>
-          <button type="button" class="btn btn-outline btn-sm" data-jump-section="renewals">Manage Renewals</button>
-        </div>
-        ${
-          renewalQueue.length
-            ? renewalQueue
-                .slice(0, 4)
-                .map(
-                  (s) => `
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #f1f5f9;">
-                    <div>
-                      <div style="font-weight:700;font-size:13px;">${esc(s.providerName)}</div>
-                      <div style="font-size:11.5px;color:#64748b;">
-                        <span class="badge ${statusBadgeClass(s.renewalStatus)}">${esc(s.renewalStatus)}</span>
-                        &bull; ${fmtRs(s.lastPaymentAmount || 499)}
-                      </div>
-                    </div>
-                    <button type="button" class="btn btn-success btn-sm" data-quick-approve-renewal="${esc(s.userId || s.id)}">Approve Renewal</button>
-                  </div>`
-                )
-                .join('')
-            : '<p style="font-size:12.5px;color:#64748b;margin:4px 0;">No pending or expired renewals.</p>'
-        }
-      </div>
-
-      <div class="admin-card">
-        <div class="info-card-top">
-          <strong>Pending Skill Person Payments (${pendingPayments.length})</strong>
-          <button type="button" class="btn btn-outline btn-sm" data-jump-section="payments">All Payments</button>
-        </div>
-        ${
-          pendingPayments.length
-            ? pendingPayments
-                .slice(0, 4)
-                .map(
-                  (p) => `
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #f1f5f9;">
-                    <div>
-                      <div style="font-weight:700;font-size:13px;">${esc(p.providerName)} &bull; ${fmtRs(p.amountPkr)}</div>
-                      <div style="font-size:11.5px;color:#64748b;">${esc(p.paymentMethod)} (${esc(p.transactionRef)})</div>
-                    </div>
-                    <button type="button" class="btn btn-success btn-sm" data-approve-payment="${esc(p.paymentId || p.id)}">Approve</button>
-                  </div>`
-                )
-                .join('')
-            : '<p style="font-size:12.5px;color:#64748b;margin:4px 0;">All payments verified.</p>'
-        }
-      </div>
-    </div>
   `;
 
   bindAdminCommonActions(root);
@@ -3221,6 +3142,11 @@ function renderAdminAccountsLedger(root) {
   const periodLabel = activeMonthKey ? fmtMonthLabel(activeMonthKey) : 'All Months';
   const profitClass = activeStats.profit >= 0 ? 'profit-positive' : 'profit-negative';
 
+  const headMap = new Map(heads.map((h) => [h.headId || h.id, h]));
+  const editingHead = state.editingExpenseHeadId
+    ? heads.find((h) => (h.headId || h.id) === state.editingExpenseHeadId) || null
+    : null;
+
   const headTotals = heads.map((h) => {
     const rows = activeStats.expRows.filter((e) => e.headId === (h.headId || h.id));
     const total = rows.reduce((acc, e) => acc + (Number(e.amountPkr) || 0), 0);
@@ -3444,7 +3370,7 @@ function renderAdminAccountsLedger(root) {
                           (ex) => `
                           <tr>
                             <td>${fmtDate(ex.expenseDate || ex.createdAt)}</td>
-                            <td><span class="badge badge-gray">${esc(ex.headName || 'Misc')}</span></td>
+                            <td><span class="badge badge-gray">${esc(headMap.get(ex.headId)?.name || ex.headName || 'Misc')}</span></td>
                             <td>
                               <strong>${esc(ex.title)}</strong>
                               ${ex.notes ? `<div style="font-size:11.5px;color:#64748b;">${esc(ex.notes)}</div>` : ''}
@@ -3467,30 +3393,78 @@ function renderAdminAccountsLedger(root) {
           </div>
         `
         : `
-          <div class="expense-head-chip-list">
-            ${
-              headTotals.length
-                ? headTotals
-                    .map(
-                      ({ head, count, total }) => `
-                      <div class="expense-head-card">
-                        <div class="info-card-top">
-                          <strong style="font-size:13.5px;">${esc(head.name)}</strong>
-                          <span class="badge ${head.active !== false ? 'badge-green' : 'badge-gray'}">${head.active !== false ? 'Active' : 'Archived'}</span>
-                        </div>
-                        <div style="font-size:12px;color:#64748b;">${esc(head.description || 'Operational expense head')}</div>
-                        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
-                          <span style="font-size:12px;font-weight:700;color:#be123c;">${fmtRs(total)} (${count})</span>
-                          <div class="table-actions">
-                            <button type="button" class="btn btn-outline btn-sm" data-edit-head="${esc(head.headId || head.id)}">Edit</button>
-                            <button type="button" class="btn btn-danger btn-sm" data-del-head="${esc(head.headId || head.id)}">Delete</button>
-                          </div>
-                        </div>
-                      </div>`
-                    )
-                    .join('')
-                : '<p style="font-size:12.5px;color:#64748b;">No expense heads added yet.</p>'
-            }
+          <form id="inlineExpenseHeadForm" class="expense-head-editor-card">
+            <div class="info-card-top">
+              <strong style="font-size:13.5px;">${editingHead ? `Edit Expense Head — ${esc(editingHead.name)}` : 'Add Expense Head'}</strong>
+              ${
+                editingHead
+                  ? `<label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#475569;">
+                       <input type="checkbox" id="inlineHeadActiveInput" ${editingHead.active !== false ? 'checked' : ''} />
+                       Active
+                     </label>`
+                  : '<span style="font-size:11.5px;color:#64748b;">Enter Head name &amp; description below</span>'
+              }
+            </div>
+            <div class="expense-head-editor-grid">
+              <label class="field-label">
+                Head
+                <input type="text" id="inlineHeadNameInput" class="field-input" required maxlength="60" placeholder="e.g., Office Rent, Ads, Salaries" value="${esc(editingHead?.name || '')}" />
+              </label>
+              <label class="field-label">
+                Description
+                <input type="text" id="inlineHeadDescInput" class="field-input" maxlength="180" placeholder="Short description for this expense head" value="${esc(editingHead?.description || '')}" />
+              </label>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <button type="submit" class="btn btn-primary">${editingHead ? 'Save Changes' : '+ Add Head'}</button>
+                ${
+                  editingHead
+                    ? '<button type="button" class="btn btn-outline" id="cancelInlineEditHeadBtn">Cancel</button>'
+                    : ''
+                }
+              </div>
+            </div>
+          </form>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Head</th>
+                  <th>Description</th>
+                  <th>Expenses (${esc(periodLabel)})</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${
+                  headTotals.length
+                    ? headTotals
+                        .map(
+                          ({ head, count, total }) => `
+                          <tr>
+                            <td><strong>${esc(head.name)}</strong></td>
+                            <td style="color:#475569;font-size:12.5px;">${esc(head.description || '—')}</td>
+                            <td>
+                              <strong style="color:#be123c;">${fmtRs(total)}</strong>
+                              <span style="font-size:11.5px;color:#64748b;">(${count})</span>
+                            </td>
+                            <td>
+                              <span class="badge ${head.active !== false ? 'badge-green' : 'badge-gray'}">${head.active !== false ? 'Active' : 'Archived'}</span>
+                            </td>
+                            <td>
+                              <div class="table-actions">
+                                <button type="button" class="btn btn-outline btn-sm" data-edit-head="${esc(head.headId || head.id)}">Edit</button>
+                                <button type="button" class="btn btn-danger btn-sm" data-del-head="${esc(head.headId || head.id)}">Delete</button>
+                              </div>
+                            </td>
+                          </tr>`
+                        )
+                        .join('')
+                    : '<tr><td colspan="5" style="text-align:center;color:#64748b;">No expense heads added yet. Use the Head &amp; Description form above to add one.</td></tr>'
+                }
+              </tbody>
+            </table>
           </div>
         `
     }
@@ -3520,6 +3494,7 @@ function renderAdminAccountsLedger(root) {
   root.querySelectorAll('[data-acc-tab]').forEach((btn) =>
     btn.addEventListener('click', () => {
       state.accountsTab = btn.dataset.accTab;
+      if (state.accountsTab !== 'HEADS') state.editingExpenseHeadId = null;
       renderAdminPane();
     })
   );
@@ -3539,6 +3514,45 @@ function renderAdminAccountsLedger(root) {
     renderAdminPane();
   });
 
+  document.getElementById('cancelInlineEditHeadBtn')?.addEventListener('click', () => {
+    state.editingExpenseHeadId = null;
+    renderAdminPane();
+  });
+
+  document.getElementById('inlineExpenseHeadForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = document.getElementById('inlineHeadNameInput')?.value.trim() || '';
+    const description = document.getElementById('inlineHeadDescInput')?.value.trim() || '';
+    const activeCheckbox = document.getElementById('inlineHeadActiveInput');
+    const active = activeCheckbox ? activeCheckbox.checked : true;
+    if (name.length < 2) return showToast('Enter a valid Expense Head name (min 2 chars)');
+
+    const headObj = {
+      headId: editingHead?.headId || editingHead?.id || `head_${Date.now()}`,
+      name,
+      description,
+      active
+    };
+
+    try {
+      if (state.isLiveAdmin) {
+        await saveExpenseHeadWeb(headObj);
+      } else {
+        const list = state.data.expenseHeads || [];
+        const idx = list.findIndex((x) => (x.headId || x.id) === headObj.headId);
+        if (idx >= 0) list[idx] = { ...list[idx], ...headObj };
+        else list.push(headObj);
+        state.data.expenseHeads = list;
+        persistLocal();
+      }
+      state.editingExpenseHeadId = null;
+      showToast(editingHead ? 'Expense Head updated' : 'Expense Head added');
+      renderAll();
+    } catch (err) {
+      showToast(err?.message || 'Failed to save Expense Head');
+    }
+  });
+
   root.querySelectorAll('[data-edit-expense]').forEach((btn) =>
     btn.addEventListener('click', () => {
       const item = expenses.find((x) => (x.expenseId || x.id) === btn.dataset.editExpense);
@@ -3549,35 +3563,49 @@ function renderAdminAccountsLedger(root) {
   root.querySelectorAll('[data-del-expense]').forEach((btn) =>
     btn.addEventListener('click', async () => {
       const id = btn.dataset.delExpense;
-      if (state.isLiveAdmin) {
-        await deleteExpenseWeb(id);
-      } else {
-        state.data.expenses = (state.data.expenses || []).filter((x) => (x.expenseId || x.id) !== id);
-        persistLocal();
-        renderAll();
+      try {
+        if (state.isLiveAdmin) {
+          await deleteExpenseWeb(id);
+        } else {
+          state.data.expenses = (state.data.expenses || []).filter((x) => (x.expenseId || x.id) !== id);
+          persistLocal();
+          renderAll();
+        }
+        showToast('Expense removed');
+      } catch (err) {
+        showToast(err?.message || 'Failed to remove Expense');
       }
-      showToast('Expense removed');
     })
   );
 
   root.querySelectorAll('[data-edit-head]').forEach((btn) =>
     btn.addEventListener('click', () => {
-      const h = heads.find((x) => (x.headId || x.id) === btn.dataset.editHead);
-      if (h) openExpenseHeadModal(h);
+      const id = btn.dataset.editHead;
+      const h = heads.find((x) => (x.headId || x.id) === id);
+      if (!h) return;
+      state.editingExpenseHeadId = h.headId || h.id;
+      renderAdminPane();
+      setTimeout(() => document.getElementById('inlineHeadNameInput')?.focus(), 0);
     })
   );
 
   root.querySelectorAll('[data-del-head]').forEach((btn) =>
     btn.addEventListener('click', async () => {
       const id = btn.dataset.delHead;
-      if (state.isLiveAdmin) {
-        await deleteExpenseHeadWeb(id);
-      } else {
-        state.data.expenseHeads = (state.data.expenseHeads || []).filter((x) => (x.headId || x.id) !== id);
-        persistLocal();
+      try {
+        if (state.isLiveAdmin) {
+          await deleteExpenseHeadWeb(id);
+        } else {
+          state.data.expenseHeads = (state.data.expenseHeads || []).filter((x) => (x.headId || x.id) !== id);
+          persistLocal();
+        }
+        if (state.editingExpenseHeadId === id) state.editingExpenseHeadId = null;
+        if (state.accountsHeadFilter === id) state.accountsHeadFilter = 'ALL';
         renderAll();
+        showToast('Expense Head deleted');
+      } catch (err) {
+        showToast(err?.message || 'Failed to delete Expense Head');
       }
-      showToast('Expense Head deleted');
     })
   );
 

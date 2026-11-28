@@ -2928,4 +2928,25 @@ select {
 .profit-positive { color: #047857 !important; }
 .profit-negative { color: #be123c !important; }
 
+.expense-head-editor-card {
+  background: #ffffff;
+  border: 1px solid var(--sc-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
 
+.expense-head-editor-grid {
+  display: grid;
+  grid-template-columns: minmax(170px, 1fr) minmax(220px, 1.5fr) auto;
+  gap: 10px;
+  align-items: end;
+}
+
+@media (max-width: 820px) {
+  .expense-head-editor-grid {
+    grid-template-columns: 1fr;
+  }
+}
