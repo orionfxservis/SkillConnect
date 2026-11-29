@@ -612,35 +612,37 @@ private fun NewSupportConversationSheet(
           Spacer(Modifier.width(4.dp))
           Text("PDF", maxLines = 1)
         }
-        OutlinedButton(
-          onClick = {
-            if (recorderState.isRecording) {
-              audioHelper.stopRecording()
-            } else {
-              val granted =
-                ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
-                  PackageManager.PERMISSION_GRANTED
-              if (granted) {
-                errorMsg = null
-                attachedBytes = null
-                attachedType = null
-                audioHelper.startRecording()
+        if (ENABLE_SUPPORT_VOICE_RECORDING) {
+          OutlinedButton(
+            onClick = {
+              if (recorderState.isRecording) {
+                audioHelper.stopRecording()
               } else {
-                recordAudioPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                val granted =
+                  ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
+                    PackageManager.PERMISSION_GRANTED
+                if (granted) {
+                  errorMsg = null
+                  attachedBytes = null
+                  attachedType = null
+                  audioHelper.startRecording()
+                } else {
+                  recordAudioPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                }
               }
-            }
-          },
-          shape = RoundedCornerShape(12.dp),
-          modifier = Modifier.weight(1f).height(44.dp),
-        ) {
-          Icon(
-            if (recorderState.isRecording) Icons.Rounded.Stop else Icons.Rounded.Mic,
-            contentDescription = null,
-            modifier = Modifier.size(17.dp),
-            tint = if (recorderState.isRecording) MaterialTheme.colorScheme.error else DeepTeal,
-          )
-          Spacer(Modifier.width(4.dp))
-          Text(if (recorderState.isRecording) "${recorderState.recordingSeconds}s" else "Voice", maxLines = 1)
+            },
+            shape = RoundedCornerShape(12.dp),
+            modifier = Modifier.weight(1f).height(44.dp),
+          ) {
+            Icon(
+              if (recorderState.isRecording) Icons.Rounded.Stop else Icons.Rounded.Mic,
+              contentDescription = null,
+              modifier = Modifier.size(17.dp),
+              tint = if (recorderState.isRecording) MaterialTheme.colorScheme.error else DeepTeal,
+            )
+            Spacer(Modifier.width(4.dp))
+            Text(if (recorderState.isRecording) "${recorderState.recordingSeconds}s" else "Voice", maxLines = 1)
+          }
         }
       }
 
@@ -673,7 +675,7 @@ private fun NewSupportConversationSheet(
             }
           }
         }
-      } else if (recorderState.recordedFilePath != null) {
+      } else if (ENABLE_SUPPORT_VOICE_RECORDING && recorderState.recordedFilePath != null) {
         Surface(
           shape = RoundedCornerShape(12.dp),
           color = EmeraldContainer.copy(alpha = 0.6f),

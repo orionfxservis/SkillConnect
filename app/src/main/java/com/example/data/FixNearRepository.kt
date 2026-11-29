@@ -19,6 +19,7 @@ import com.example.model.VerificationStatus
 import com.google.firebase.Firebase
 import com.google.firebase.FirebaseException
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseAuthRecentLoginRequiredException
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.PhoneAuthCredential
 import com.google.firebase.auth.PhoneAuthOptions
@@ -72,42 +73,88 @@ class FixNearRepository(
     throw error
   }
 
-  // --- User Profile ---
+  // --- User Profile & Terms Consent ---
 
-  suspend fun ensureUserProfile(user: FirebaseUser): Result<Unit> {
+  suspend fun ensureUserProfile(
+    user: FirebaseUser,
+    acceptedTermsVersion: String? = null,
+  ): Result<Unit> {
     val path = "users/${user.uid}"
     return try {
       val docRef = db.collection("users").document(user.uid)
       val existing = docRef.get().await()
+      val cleanAcceptedVersion = acceptedTermsVersion?.trim()?.take(40).orEmpty()
       if (!existing.exists()) {
         val safeName =
           (user.displayName?.trim()?.takeIf { it.isNotEmpty() }
               ?: user.email?.substringBefore("@")?.takeIf { it.isNotEmpty() }
               ?: "FixNear User")
             .take(60)
-        val payload =
-          mapOf(
-            "userId" to user.uid,
-            "displayName" to safeName,
-            "email" to (user.email ?: "").take(120),
-            "phoneNumber" to (user.phoneNumber ?: "").take(25),
-            "defaultArea" to "",
-            "latitude" to 0.0,
-            "longitude" to 0.0,
-            "role" to "CUSTOMER",
-            "enrolledTechnician" to false,
-            "suspended" to false,
-            "savedTechnicianIds" to emptyList<String>(),
-            "createdAt" to FieldValue.serverTimestamp(),
-            "updatedAt" to FieldValue.serverTimestamp(),
-          )
+        val payload = buildMap<String, Any> {
+          put("userId", user.uid)
+          put("displayName", safeName)
+          put("email", (user.email ?: "").take(120))
+          put("phoneNumber", (user.phoneNumber ?: "").take(25))
+          put("defaultArea", "")
+          put("latitude", 0.0)
+          put("longitude", 0.0)
+          put("role", "CUSTOMER")
+          put("enrolledTechnician", false)
+          put("suspended", false)
+          put("savedTechnicianIds", emptyList<String>())
+          if (cleanAcceptedVersion.isNotEmpty()) {
+            put("termsAcceptedVersion", cleanAcceptedVersion)
+            put("termsAcceptedAt", FieldValue.serverTimestamp())
+          }
+          put("createdAt", FieldValue.serverTimestamp())
+          put("updatedAt", FieldValue.serverTimestamp())
+        }
         docRef.set(payload).await()
+      } else if (
+        cleanAcceptedVersion.isNotEmpty() &&
+          existing.getString("termsAcceptedVersion") != cleanAcceptedVersion
+      ) {
+        docRef
+          .update(
+            mapOf(
+              "termsAcceptedVersion" to cleanAcceptedVersion,
+              "termsAcceptedAt" to FieldValue.serverTimestamp(),
+              "updatedAt" to FieldValue.serverTimestamp(),
+            )
+          )
+          .await()
       }
       Result.success(Unit)
     } catch (e: CancellationException) {
       throw e
     } catch (e: Exception) {
       handleFirestoreError(e, OperationType.WRITE, path)
+      Result.failure(e)
+    }
+  }
+
+  suspend fun acceptTermsAndConditions(version: String): Result<Unit> {
+    val uid = auth.currentUser?.uid ?: "unauthenticated"
+    val path = "users/$uid"
+    return try {
+      val verifiedUid = requireUserId()
+      val cleanVersion = version.trim().take(40)
+      require(cleanVersion.isNotEmpty()) { "Invalid Terms version." }
+      db.collection("users")
+        .document(verifiedUid)
+        .update(
+          mapOf(
+            "termsAcceptedVersion" to cleanVersion,
+            "termsAcceptedAt" to FieldValue.serverTimestamp(),
+            "updatedAt" to FieldValue.serverTimestamp(),
+          )
+        )
+        .await()
+      Result.success(Unit)
+    } catch (e: CancellationException) {
+      throw e
+    } catch (e: Exception) {
+      handleFirestoreError(e, OperationType.UPDATE, path)
       Result.failure(e)
     }
   }
@@ -538,13 +585,20 @@ class FixNearRepository(
         batch.set(techRef, createPayload)
         batch.update(
           userRef,
-          mapOf(
-            "role" to "PROVIDER",
-            "enrolledTechnician" to true,
-            "phoneNumber" to cleanPhone,
-            "defaultArea" to if (cleanCity.isNotBlank()) "$cleanArea, $cleanCity" else cleanArea,
-            "updatedAt" to FieldValue.serverTimestamp(),
-          ),
+          buildMap<String, Any> {
+            put("role", "PROVIDER")
+            put("enrolledTechnician", true)
+            put("phoneNumber", cleanPhone)
+            put(
+              "defaultArea",
+              if (cleanCity.isNotBlank()) "$cleanArea, $cleanCity" else cleanArea,
+            )
+            if (input.termsAccepted) {
+              put("termsAcceptedVersion", TermsConsentTracker.CURRENT_TERMS_VERSION)
+              put("termsAcceptedAt", FieldValue.serverTimestamp())
+            }
+            put("updatedAt", FieldValue.serverTimestamp())
+          },
         )
       } else {
         batch.update(
@@ -587,6 +641,16 @@ class FixNearRepository(
             "updatedAt" to FieldValue.serverTimestamp(),
           ),
         )
+        if (input.termsAccepted) {
+          batch.update(
+            userRef,
+            mapOf(
+              "termsAcceptedVersion" to TermsConsentTracker.CURRENT_TERMS_VERSION,
+              "termsAcceptedAt" to FieldValue.serverTimestamp(),
+              "updatedAt" to FieldValue.serverTimestamp(),
+            ),
+          )
+        }
       }
 
       if (hasAnyVerificationDoc) {
@@ -1297,5 +1361,58 @@ class FixNearRepository(
       handleFirestoreError(e, OperationType.UPDATE, path)
       Result.failure(e)
     }
+  }
+
+  suspend fun deleteMyAccount(): Result<Unit> {
+    val currentUser =
+      auth.currentUser
+        ?: return Result.failure(IllegalStateException("Please sign in first to delete your account."))
+    val uid = currentUser.uid
+    return try {
+      runCatching {
+        val tokenDocs = db.collection("users").document(uid).collection("fcm_tokens").get().await()
+        tokenDocs.documents.forEach { doc ->
+          runCatching { doc.reference.delete().await() }
+        }
+      }
+      runCatching { db.collection("provider_verifications").document(uid).delete().await() }
+      runCatching { db.collection("technicians").document(uid).delete().await() }
+      runCatching { db.collection("users").document(uid).delete().await() }
+      currentUser.delete().await()
+      Result.success(Unit)
+    } catch (e: CancellationException) {
+      throw e
+    } catch (e: FirebaseAuthRecentLoginRequiredException) {
+      Result.failure(
+        IllegalStateException(
+          "For your security, please Sign Out and Sign In with Google again before permanently deleting your account — or submit a deletion request via Help & Support."
+        )
+      )
+    } catch (e: Exception) {
+      Result.failure(e)
+    }
+  }
+}
+
+object TermsConsentTracker {
+  const val CURRENT_TERMS_VERSION = "2026-11-29"
+
+  @Volatile
+  private var pendingAcceptedVersion: String? = null
+
+  fun recordPreSignupAcceptance(version: String = CURRENT_TERMS_VERSION) {
+    pendingAcceptedVersion = version
+  }
+
+  fun consumePendingVersion(): String? {
+    val value = pendingAcceptedVersion
+    pendingAcceptedVersion = null
+    return value
+  }
+
+  fun peekPendingVersion(): String? = pendingAcceptedVersion
+
+  fun clearPendingVersion() {
+    pendingAcceptedVersion = null
   }
 }

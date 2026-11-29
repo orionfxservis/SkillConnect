@@ -88,6 +88,7 @@ import com.example.data.LocationHelper
 import com.example.data.SubscriptionPreferencesStore
 import com.example.data.SupportMessagingService
 import com.example.data.SupportRepository
+import com.example.data.TermsConsentTracker
 import com.example.model.UiState
 import com.example.ui.FixNearViewModel
 import com.example.ui.screens.BookingDetailAndChatScreen
@@ -101,6 +102,7 @@ import com.example.ui.screens.ProfileScreen
 import com.example.ui.screens.SuperAdminScreen
 import com.example.ui.screens.SupportScreen
 import com.example.ui.screens.TechnicianDetailScreen
+import com.example.ui.screens.TermsUpdateAcceptanceDialog
 import com.example.ui.screens.attemptAutoSignIn
 import com.example.ui.screens.onGoogleSignInClicked
 import com.example.ui.screens.signOutUser
@@ -320,6 +322,7 @@ private fun MainFixNearShell(
   val searchQuery by viewModel.searchQuery.collectAsStateWithLifecycle()
   val actionMessage by viewModel.actionMessage.collectAsStateWithLifecycle()
   val isBusy by viewModel.isBusy.collectAsStateWithLifecycle()
+  val isSyncingTermsConsent by viewModel.isSyncingTermsConsent.collectAsStateWithLifecycle()
   val isLiveBroadcastActive by viewModel.isLiveBroadcastActive.collectAsStateWithLifecycle()
   val phoneOtpVerificationId by viewModel.phoneOtpVerificationId.collectAsStateWithLifecycle()
   val phoneOtpStatusMessage by viewModel.phoneOtpStatusMessage.collectAsStateWithLifecycle()
@@ -847,6 +850,11 @@ private fun MainFixNearShell(
               },
               onOpenSupport = { navController.navigate(AppRoutes.SUPPORT) },
               supportUnreadCount = totalSupportUnreadCount,
+              onDeleteAccount = {
+                viewModel.deleteCurrentAccount {
+                  signOutUser(credentialManager = credentialManager, scope = scope)
+                }
+              },
               onSignOut = {
                 viewModel.setLiveBroadcastActive(false)
                 signOutUser(credentialManager = credentialManager, scope = scope)
@@ -988,6 +996,26 @@ private fun MainFixNearShell(
           }
         }
       }
+    }
+
+    if (
+      firebaseUser != null &&
+        userProfile != null &&
+        !isSyncingTermsConsent &&
+        userProfile.termsAcceptedVersion != TermsConsentTracker.CURRENT_TERMS_VERSION
+    ) {
+      TermsUpdateAcceptanceDialog(
+        currentVersion = TermsConsentTracker.CURRENT_TERMS_VERSION,
+        previouslyAcceptedVersion = userProfile.termsAcceptedVersion,
+        isBusy = isBusy,
+        onAcceptTerms = {
+          viewModel.acceptCurrentTerms(TermsConsentTracker.CURRENT_TERMS_VERSION)
+        },
+        onSignOut = {
+          viewModel.setLiveBroadcastActive(false)
+          signOutUser(credentialManager = credentialManager, scope = scope)
+        },
+      )
     }
   }
 }

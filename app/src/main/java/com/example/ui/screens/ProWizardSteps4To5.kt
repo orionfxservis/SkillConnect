@@ -55,7 +55,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import com.example.data.ImageEncodingHelper
 import com.example.model.ServiceCategory
@@ -497,6 +499,8 @@ fun ProWizardStep5Documents(
   onPickCertificate: () -> Unit,
   onCaptureCertificate: () -> Unit,
 ) {
+  var activeWizardLegalDoc by remember { mutableStateOf<SettingsDocumentType?>(null) }
+
   Surface(
     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
     shape = RoundedCornerShape(14.dp),
@@ -624,6 +628,35 @@ fun ProWizardStep5Documents(
   }
 
   Row(
+    modifier = Modifier.fillMaxWidth().padding(start = 48.dp),
+    horizontalArrangement = Arrangement.spacedBy(16.dp),
+    verticalAlignment = Alignment.CenterVertically,
+  ) {
+    Text(
+      text = "Read Terms & Conditions",
+      style = MaterialTheme.typography.labelMedium,
+      fontWeight = FontWeight.SemiBold,
+      color = MaterialTheme.colorScheme.primary,
+      textDecoration = TextDecoration.Underline,
+      modifier =
+        Modifier.clickable { activeWizardLegalDoc = SettingsDocumentType.TERMS_CONDITIONS }
+          .padding(vertical = 4.dp)
+          .testTag("enroll_read_terms_link"),
+    )
+    Text(
+      text = "Privacy Policy",
+      style = MaterialTheme.typography.labelMedium,
+      fontWeight = FontWeight.SemiBold,
+      color = MaterialTheme.colorScheme.primary,
+      textDecoration = TextDecoration.Underline,
+      modifier =
+        Modifier.clickable { activeWizardLegalDoc = SettingsDocumentType.PRIVACY_POLICY }
+          .padding(vertical = 4.dp)
+          .testTag("enroll_read_privacy_link"),
+    )
+  }
+
+  Row(
     modifier = Modifier.fillMaxWidth().clickable { state.verificationConsent = !state.verificationConsent },
     verticalAlignment = Alignment.CenterVertically,
   ) {
@@ -636,6 +669,19 @@ fun ProWizardStep5Documents(
       text = "I consent to identity & document review by Super Admin for Verified badge approval *",
       style = MaterialTheme.typography.bodySmall,
       modifier = Modifier.weight(1f),
+    )
+  }
+
+  activeWizardLegalDoc?.let { docType ->
+    SettingsDocumentSheet(
+      documentType = docType,
+      isSignedIn = true,
+      accountRoleLabel = "Service Provider",
+      userEmail = userProfile?.email.orEmpty(),
+      termsAcceptedVersion = userProfile?.termsAcceptedVersion.orEmpty(),
+      termsAcceptedAtMillis = userProfile?.termsAcceptedAt?.toDate()?.time,
+      onSwitchDocument = { activeWizardLegalDoc = it },
+      onDismiss = { activeWizardLegalDoc = null },
     )
   }
 }

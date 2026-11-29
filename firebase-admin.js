@@ -582,18 +582,48 @@ export async function uploadSupportAttachmentWeb({ conversationId, ownerUid, blo
     .split(';')[0]
     .trim()
     .toLowerCase();
-  const fileRef = storageRef(storage, path);
   const uploaderUid = auth.currentUser?.uid || ownerUid || '';
-  await uploadBytes(fileRef, blobOrFile, {
+  const metadata = {
     contentType: cleanMime,
     customMetadata: {
       ownerUid: String(ownerUid || ''),
       conversationId: String(conversationId || ''),
       uploadedBy: String(uploaderUid)
     }
-  });
-  const downloadUrl = await getDownloadURL(fileRef);
-  return { downloadUrl, storagePath: path, cleanMime };
+  };
+
+  async function tryUpload(targetStorage) {
+    const fileRef = storageRef(targetStorage, path);
+    await uploadBytes(fileRef, blobOrFile, metadata);
+    return getDownloadURL(fileRef);
+  }
+
+  try {
+    const downloadUrl = await tryUpload(storage);
+    return { downloadUrl, storagePath: path, cleanMime };
+  } catch (err) {
+    const code = String(err?.code || '');
+    const msg = String(err?.message || '');
+    if (code === 'storage/object-not-found' || code === 'storage/bucket-not-found' || msg.includes('404')) {
+      try {
+        const fallbackStorage = getStorage(app, `gs://${FIREBASE_CONFIG.projectId}.appspot.com`);
+        const downloadUrl = await tryUpload(fallbackStorage);
+        return { downloadUrl, storagePath: path, cleanMime };
+      } catch (fallbackErr) {
+        const fCode = String(fallbackErr?.code || '');
+        if (fCode === 'storage/unauthorized' || String(fallbackErr?.message || '').includes('403')) {
+          throw new Error('Storage permission denied: publish storage.rules in Firebase Console -> Storage -> Rules.');
+        }
+        throw new Error(
+          `Firebase Storage is not initialized for project ${FIREBASE_CONFIG.projectId}. Enable Storage in Firebase Console -> Storage -> Get started and publish storage.rules.`
+        );
+      }
+    }
+    if (code === 'storage/unauthorized' || msg.includes('403')) {
+      throw new Error('Storage permission denied: publish storage.rules in Firebase Console -> Storage -> Rules.');
+    }
+    throw err;
+  }
 }
 
 function summarizeSupportPreview(messageType, text) {

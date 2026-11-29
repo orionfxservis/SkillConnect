@@ -379,6 +379,8 @@ data class UserProfile(
   val enrolledTechnician: Boolean = false,
   val suspended: Boolean = false,
   val savedTechnicianIds: List<String> = emptyList(),
+  val termsAcceptedVersion: String = "",
+  val termsAcceptedAt: Timestamp? = null,
   @ServerTimestamp val createdAt: Timestamp? = null,
   @ServerTimestamp val updatedAt: Timestamp? = null,
 )

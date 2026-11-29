@@ -19,6 +19,7 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.FirebaseFirestoreException
 import com.google.firebase.firestore.snapshots
 import com.google.firebase.storage.FirebaseStorage
+import com.google.firebase.storage.StorageException
 import com.google.firebase.storage.StorageMetadata
 import java.util.UUID
 import kotlin.coroutines.cancellation.CancellationException
@@ -185,20 +186,60 @@ class SupportRepository(
           .setCustomMetadata("uploadedBy", uploaderUid)
           .build()
 
-      val ref = storage.reference.child(storagePath)
-      ref.putBytes(bytes, metadata).await()
-      val downloadUrl = ref.downloadUrl.await().toString()
+      suspend fun uploadToBucket(targetStorage: FirebaseStorage): String {
+        val ref = targetStorage.reference.child(storagePath)
+        ref.putBytes(bytes, metadata).await()
+        return ref.downloadUrl.await().toString()
+      }
+
+      val downloadUrl =
+        try {
+          uploadToBucket(storage)
+        } catch (primaryErr: StorageException) {
+          val isNotFound =
+            primaryErr.errorCode == StorageException.ERROR_OBJECT_NOT_FOUND ||
+              primaryErr.errorCode == StorageException.ERROR_BUCKET_NOT_FOUND ||
+              primaryErr.httpResultCode == 404
+          val projectId = storage.app.options.projectId
+          val currentBucket = storage.reference.bucket
+          if (isNotFound && !projectId.isNullOrBlank() && currentBucket != "$projectId.appspot.com") {
+            val fallbackStorage = FirebaseStorage.getInstance(storage.app, "gs://$projectId.appspot.com")
+            uploadToBucket(fallbackStorage)
+          } else {
+            throw primaryErr
+          }
+        }
       Result.success(downloadUrl to storagePath)
     } catch (e: CancellationException) {
       throw e
     } catch (e: Exception) {
       Log.e(TAG, "Support attachment upload failed", e)
+      val storageEx =
+        generateSequence<Throwable>(e) { it.cause }
+          .filterIsInstance<StorageException>()
+          .firstOrNull()
       val raw = e.localizedMessage.orEmpty()
       val friendly =
-        if (raw.contains("403") || raw.contains("not authorized", ignoreCase = true) || raw.contains("permission", ignoreCase = true)) {
-          IllegalStateException("Storage permission error: publish storage.rules in Firebase Console -> Storage.")
-        } else if (raw.contains("404") || raw.contains("not exist", ignoreCase = true) || raw.contains("bucket", ignoreCase = true)) {
-          IllegalStateException("Firebase Storage is not initialized in Firebase Console for this project.")
+        if (
+          storageEx?.errorCode == StorageException.ERROR_NOT_AUTHORIZED ||
+            storageEx?.httpResultCode == 403 ||
+            raw.contains("403") ||
+            raw.contains("not authorized", ignoreCase = true) ||
+            raw.contains("permission", ignoreCase = true)
+        ) {
+          IllegalStateException("Storage permission denied: publish storage.rules in Firebase Console -> Storage -> Rules.")
+        } else if (
+          storageEx?.errorCode == StorageException.ERROR_OBJECT_NOT_FOUND ||
+            storageEx?.errorCode == StorageException.ERROR_BUCKET_NOT_FOUND ||
+            storageEx?.errorCode == StorageException.ERROR_PROJECT_NOT_FOUND ||
+            storageEx?.httpResultCode == 404 ||
+            raw.contains("404") ||
+            raw.contains("not exist", ignoreCase = true) ||
+            raw.contains("bucket", ignoreCase = true)
+        ) {
+          IllegalStateException(
+            "Firebase Storage is not initialized for project gen-lang-client-0658779700. Enable Storage in Firebase Console -> Storage -> Get started and publish storage.rules."
+          )
         } else {
           e
         }

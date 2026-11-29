@@ -29,6 +29,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -62,6 +63,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.EmailAuthResult
 import com.example.data.EmailAuthService
+import com.example.data.TermsConsentTracker
 import com.example.data.VerificationSendResult
 import com.example.model.ServiceCategories
 import com.example.model.ServiceCategory
@@ -106,6 +108,8 @@ fun GuestAuthStepperCard(
   var isSubmitting by remember { mutableStateOf(false) }
   var statusMessage by remember { mutableStateOf<String?>(null) }
   var isErrorBanner by remember { mutableStateOf(false) }
+  var acceptedTermsOnSignUp by remember { mutableStateOf(false) }
+  var activeLegalDoc by remember { mutableStateOf<SettingsDocumentType?>(null) }
 
   val selectedCategory =
     remember(selectedCategoryId, allCategories) {
@@ -542,7 +546,14 @@ fun GuestAuthStepperCard(
                     isErrorBanner = true
                     return@Button
                   }
+                  if (!acceptedTermsOnSignUp) {
+                    statusMessage =
+                      "Please accept SkillConnect Terms & Conditions before creating your account."
+                    isErrorBanner = true
+                    return@Button
+                  }
                   resetMessages()
+                  TermsConsentTracker.recordPreSignupAcceptance()
                   isSubmitting = true
                   scope.launch {
                     when (
@@ -559,6 +570,7 @@ fun GuestAuthStepperCard(
                         isErrorBanner = false
                       }
                       is EmailAuthResult.Error -> {
+                        TermsConsentTracker.clearPendingVersion()
                         statusMessage = result.message
                         isErrorBanner = true
                       }
@@ -731,6 +743,71 @@ fun GuestAuthStepperCard(
         }
       }
 
+      if (isSignUpMode) {
+        Surface(
+          shape = RoundedCornerShape(14.dp),
+          color = EmeraldContainer.copy(alpha = 0.35f),
+          border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+          modifier = Modifier.fillMaxWidth(),
+        ) {
+          Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+          ) {
+            Row(
+              modifier =
+                Modifier.fillMaxWidth()
+                  .clickable {
+                    acceptedTermsOnSignUp = !acceptedTermsOnSignUp
+                    resetMessages()
+                  },
+              verticalAlignment = Alignment.CenterVertically,
+            ) {
+              Checkbox(
+                checked = acceptedTermsOnSignUp,
+                onCheckedChange = {
+                  acceptedTermsOnSignUp = it
+                  resetMessages()
+                },
+                modifier = Modifier.testTag("auth_signup_terms_checkbox"),
+              )
+              Text(
+                text =
+                  "I have read and accept the SkillConnect Terms & Conditions and Privacy Policy *",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.weight(1f),
+              )
+            }
+            Row(
+              modifier = Modifier.fillMaxWidth().padding(start = 12.dp),
+              horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+              Text(
+                text = "Read Terms & Conditions",
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = themeGreen,
+                modifier =
+                  Modifier.clickable { activeLegalDoc = SettingsDocumentType.TERMS_CONDITIONS }
+                    .padding(vertical = 4.dp)
+                    .testTag("auth_read_terms_link"),
+              )
+              Text(
+                text = "Privacy Policy",
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = themeGreen,
+                modifier =
+                  Modifier.clickable { activeLegalDoc = SettingsDocumentType.PRIVACY_POLICY }
+                    .padding(vertical = 4.dp)
+                    .testTag("auth_read_privacy_link"),
+              )
+            }
+          }
+        }
+      }
+
       Row(
         modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -752,7 +829,18 @@ fun GuestAuthStepperCard(
       }
 
       OutlinedButton(
-        onClick = onSignInWithGoogle,
+        onClick = {
+          if (isSignUpMode && !acceptedTermsOnSignUp) {
+            statusMessage =
+              "Please accept SkillConnect Terms & Conditions before creating your account."
+            isErrorBanner = true
+            return@OutlinedButton
+          }
+          if (isSignUpMode && acceptedTermsOnSignUp) {
+            TermsConsentTracker.recordPreSignupAcceptance()
+          }
+          onSignInWithGoogle()
+        },
         enabled = !isSubmitting,
         shape = RoundedCornerShape(14.dp),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
@@ -772,6 +860,15 @@ fun GuestAuthStepperCard(
         )
       }
     }
+  }
+
+  activeLegalDoc?.let { docType ->
+    SettingsDocumentSheet(
+      documentType = docType,
+      isSignedIn = false,
+      onSwitchDocument = { activeLegalDoc = it },
+      onDismiss = { activeLegalDoc = null },
+    )
   }
 }
 

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -29,17 +30,23 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
-import androidx.compose.material.icons.automirrored.rounded.HelpOutline
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.Logout
 import androidx.compose.material.icons.rounded.AdminPanelSettings
+import androidx.compose.material.icons.rounded.Assignment
 import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.Build
 import androidx.compose.material.icons.rounded.CalendarMonth
+import androidx.compose.material.icons.rounded.Description
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.MyLocation
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.PersonOutline
+import androidx.compose.material.icons.rounded.PersonRemove
 import androidx.compose.material.icons.rounded.ReportProblem
 import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.SupportAgent
+import androidx.compose.material.icons.rounded.VerifiedUser
 import androidx.compose.material.icons.rounded.WorkspacePremium
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -67,6 +74,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.data.ImageEncodingHelper
 import com.example.model.ProviderSubscriptionStatus
 import com.example.model.ServiceCategories
@@ -110,14 +118,25 @@ fun ProfileScreen(
   onOpenSuperAdmin: () -> Unit,
   onOpenSupport: () -> Unit = {},
   supportUnreadCount: Int = 0,
+  onDeleteAccount: () -> Unit = {},
   onSignOut: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
   var showSavedSheet by remember { mutableStateOf(false) }
   var showSettingsSheet by remember { mutableStateOf(false) }
+  var activeDocumentSheet by remember { mutableStateOf<SettingsDocumentType?>(null) }
   val scope = rememberCoroutineScope()
   val authCardBringIntoView = remember { BringIntoViewRequester() }
   val profile = (userProfileState as? UiState.Success)?.data
+
+  val isEnrolledProvider = myTechnicianProfile != null || profile?.enrolledTechnician == true
+  val roleLabel =
+    when {
+      !isSignedIn -> "Customer"
+      isAdmin -> "Super Admin"
+      isEnrolledProvider -> "Service Provider"
+      else -> "Customer"
+    }
 
   Box(modifier = modifier.fillMaxSize()) {
     if (isSignedIn && userProfileState is UiState.Loading) {
@@ -131,15 +150,6 @@ fun ProfileScreen(
       ErrorCard(message = userProfileState.message, modifier = Modifier.padding(16.dp))
       return@Box
     }
-
-    val isEnrolledProvider = myTechnicianProfile != null || profile?.enrolledTechnician == true
-    val roleLabel =
-      when {
-        !isSignedIn -> "Customer"
-        isAdmin -> "Super Admin"
-        isEnrolledProvider -> "Service Provider"
-        else -> "Customer"
-      }
 
     BoxWithConstraints(
       modifier = Modifier.fillMaxSize(),
@@ -322,27 +332,123 @@ fun ProfileScreen(
         }
       }
 
+      val preferredAreaLabel =
+        if (isSignedIn) profile?.defaultArea?.ifBlank { guestArea } ?: guestArea else guestArea
       Card(
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
       ) {
         Column(modifier = Modifier.fillMaxWidth()) {
+          Row(
+            modifier =
+              Modifier.fillMaxWidth()
+                .padding(start = 16.dp, end = 12.dp, top = 12.dp, bottom = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+          ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+              Icon(
+                imageVector = Icons.Rounded.Settings,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(20.dp),
+              )
+              Spacer(modifier = Modifier.width(8.dp))
+              Text(
+                text = "Settings",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+              )
+            }
+
+            Box(
+              modifier =
+                Modifier.defaultMinSize(minHeight = 48.dp)
+                  .clip(RoundedCornerShape(50))
+                  .clickable { showSettingsSheet = true }
+                  .testTag("menu_settings"),
+              contentAlignment = Alignment.Center,
+            ) {
+              Surface(
+                shape = RoundedCornerShape(50),
+                color = EmeraldContainer.copy(alpha = 0.7f),
+              ) {
+                Row(
+                  verticalAlignment = Alignment.CenterVertically,
+                  modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                ) {
+                  Icon(
+                    imageVector = Icons.Rounded.MyLocation,
+                    contentDescription = "Area and GPS Settings",
+                    tint = OnEmeraldContainer,
+                    modifier = Modifier.size(14.dp),
+                  )
+                  Spacer(modifier = Modifier.width(4.dp))
+                  Text(
+                    text = preferredAreaLabel,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = OnEmeraldContainer,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                  )
+                }
+              }
+            }
+          }
+
+          SettingsSectionLabel(text = "LEGAL & PRIVACY")
           AccountMenuRow(
-            icon = Icons.Rounded.Settings,
-            title = "Settings",
-            subtitle = "Preferred area (${if (isSignedIn) profile?.defaultArea?.ifBlank { guestArea } ?: guestArea else guestArea}) & GPS permissions",
-            onClick = { showSettingsSheet = true },
-            modifier = Modifier.testTag("menu_settings"),
+            icon = Icons.Rounded.VerifiedUser,
+            title = "Privacy Policy",
+            subtitle = "How SkillConnect collects and protects your information",
+            onClick = { activeDocumentSheet = SettingsDocumentType.PRIVACY_POLICY },
+            modifier = Modifier.testTag("menu_privacy_policy"),
           )
           HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
           AccountMenuRow(
-            icon = Icons.AutoMirrored.Rounded.HelpOutline,
+            icon = Icons.Rounded.Description,
+            title = "Terms & Conditions",
+            subtitle = "Rules for using SkillConnect",
+            onClick = { activeDocumentSheet = SettingsDocumentType.TERMS_CONDITIONS },
+            modifier = Modifier.testTag("menu_terms_conditions"),
+          )
+          HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+          AccountMenuRow(
+            icon = Icons.Rounded.Assignment,
+            title = "Terms of Service",
+            subtitle = "Service bookings and platform responsibilities",
+            onClick = { activeDocumentSheet = SettingsDocumentType.TERMS_SERVICE },
+            modifier = Modifier.testTag("menu_terms_service"),
+          )
+
+          HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+          SettingsSectionLabel(text = "SUPPORT & INFORMATION")
+          AccountMenuRow(
+            icon = Icons.Rounded.SupportAgent,
             title = "Help & Support",
-            subtitle = "Send us a message, voice note, screenshot or PDF",
+            subtitle = "Send a message, screenshot or PDF",
             badgeCount = supportUnreadCount,
             onClick = onOpenSupport,
             modifier = Modifier.testTag("menu_help_support"),
+          )
+          HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+          AccountMenuRow(
+            icon = Icons.Rounded.PersonRemove,
+            title = "Delete Account",
+            subtitle = "Request permanent account deletion",
+            isDestructive = true,
+            onClick = { activeDocumentSheet = SettingsDocumentType.DELETE_ACCOUNT },
+            modifier = Modifier.testTag("menu_delete_account"),
+          )
+          HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+          AccountMenuRow(
+            icon = Icons.Rounded.Info,
+            title = "About SkillConnect",
+            subtitle = "Application information and developer details",
+            onClick = { activeDocumentSheet = SettingsDocumentType.ABOUT },
+            modifier = Modifier.testTag("menu_about_skillconnect"),
           )
         }
       }
@@ -396,6 +502,23 @@ fun ProfileScreen(
       },
       onRequestLocation = onRequestLocation,
       onDismiss = { showSettingsSheet = false },
+    )
+  }
+
+  activeDocumentSheet?.let { docType ->
+    SettingsDocumentSheet(
+      documentType = docType,
+      isSignedIn = isSignedIn,
+      accountRoleLabel = roleLabel,
+      isEnrolledProvider = isEnrolledProvider,
+      userEmail = profile?.email.orEmpty(),
+      termsAcceptedVersion = profile?.termsAcceptedVersion.orEmpty(),
+      termsAcceptedAtMillis = profile?.termsAcceptedAt?.toDate()?.time,
+      isBusy = isBusy,
+      onSwitchDocument = { activeDocumentSheet = it },
+      onOpenSupport = onOpenSupport,
+      onConfirmDeleteAccount = onDeleteAccount,
+      onDismiss = { activeDocumentSheet = null },
     )
   }
 }
@@ -661,30 +784,50 @@ private fun FiledReportsCard(myComplaints: List<ServiceComplaint>) {
 }
 
 @Composable
+private fun SettingsSectionLabel(text: String) {
+  Text(
+    text = text,
+    style = MaterialTheme.typography.labelSmall,
+    fontWeight = FontWeight.SemiBold,
+    letterSpacing = 0.6.sp,
+    color = MaterialTheme.colorScheme.onSurfaceVariant,
+    modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 4.dp),
+  )
+}
+
+@Composable
 private fun AccountMenuRow(
   icon: ImageVector,
   title: String,
   subtitle: String,
   badgeCount: Int = 0,
+  isDestructive: Boolean = false,
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
   Row(
     modifier =
-      modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 9.dp),
+      modifier
+        .fillMaxWidth()
+        .defaultMinSize(minHeight = 48.dp)
+        .clickable(onClick = onClick)
+        .padding(horizontal = 14.dp, vertical = 10.dp),
     verticalAlignment = Alignment.CenterVertically,
   ) {
     Box(
       modifier =
         Modifier.size(34.dp)
           .clip(CircleShape)
-          .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)),
+          .background(
+            if (isDestructive) MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.45f)
+            else MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
+          ),
       contentAlignment = Alignment.Center,
     ) {
       Icon(
         imageVector = icon,
         contentDescription = null,
-        tint = MaterialTheme.colorScheme.primary,
+        tint = if (isDestructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
         modifier = Modifier.size(18.dp),
       )
     }

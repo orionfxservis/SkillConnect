@@ -8,6 +8,7 @@ import com.example.data.FixNearRepository
 import com.example.data.LocationHelper
 import com.example.data.SubscriptionPreferencesStore
 import com.example.data.SupportRepository
+import com.example.data.TermsConsentTracker
 import com.example.model.BookingStatus
 import com.example.model.ChatMessage
 import com.example.model.ComplaintStatus
@@ -171,10 +172,24 @@ class FixNearViewModel(
   private val _proRenewalAtMillis =
     MutableStateFlow(subscriptionStore?.loadProRenewalMillis(currentUserId))
 
+  private val _isSyncingTermsConsent = MutableStateFlow(false)
+  val isSyncingTermsConsent: StateFlow<Boolean> = _isSyncingTermsConsent.asStateFlow()
+
   init {
     if (firebaseUser != null) {
+      val preAcceptedVersion = TermsConsentTracker.consumePendingVersion()
+      if (preAcceptedVersion != null) {
+        _isSyncingTermsConsent.value = true
+      }
       viewModelScope.launch {
-        repository.ensureUserProfile(firebaseUser)
+        try {
+          repository.ensureUserProfile(
+            user = firebaseUser,
+            acceptedTermsVersion = preAcceptedVersion,
+          )
+        } finally {
+          _isSyncingTermsConsent.value = false
+        }
       }
       viewModelScope.launch {
         runCatching {
@@ -960,6 +975,43 @@ class FixNearViewModel(
         }
         .onFailure {
           _actionMessage.value = it.localizedMessage ?: "Failed to submit report"
+        }
+    }
+  }
+
+  fun acceptCurrentTerms(
+    version: String = TermsConsentTracker.CURRENT_TERMS_VERSION,
+    onSuccess: () -> Unit = {},
+  ) {
+    viewModelScope.launch {
+      _isBusy.value = true
+      val result = repository.acceptTermsAndConditions(version)
+      _isBusy.value = false
+      result
+        .onSuccess {
+          TermsConsentTracker.clearPendingVersion()
+          _actionMessage.value = "Terms & Conditions (v$version) accepted."
+          onSuccess()
+        }
+        .onFailure {
+          _actionMessage.value = it.localizedMessage ?: "Failed to save Terms acceptance."
+        }
+    }
+  }
+
+  fun deleteCurrentAccount(onDeleted: () -> Unit) {
+    viewModelScope.launch {
+      _isBusy.value = true
+      val result = repository.deleteMyAccount()
+      _isBusy.value = false
+      result
+        .onSuccess {
+          setLiveBroadcastActive(false)
+          _actionMessage.value = "Your SkillConnect account has been deleted."
+          onDeleted()
+        }
+        .onFailure {
+          _actionMessage.value = it.localizedMessage ?: "Unable to delete account right now."
         }
     }
   }

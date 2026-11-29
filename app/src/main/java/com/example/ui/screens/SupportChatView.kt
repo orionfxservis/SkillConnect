@@ -106,6 +106,8 @@ import java.util.Locale
 
 private val UserChatBubbleBg = Color(0xFFDCFCE7)
 
+internal const val ENABLE_SUPPORT_VOICE_RECORDING = false
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SupportChatView(
@@ -365,8 +367,8 @@ fun SupportChatView(
       }
     }
 
-    // Voice Recording or Recorded Draft Preview Bar
-    if (recorderState.isRecording || recorderState.recordedFilePath != null) {
+    // Voice Recording or Recorded Draft Preview Bar (hidden while ENABLE_SUPPORT_VOICE_RECORDING = false)
+    if (ENABLE_SUPPORT_VOICE_RECORDING && (recorderState.isRecording || recorderState.recordedFilePath != null)) {
       VoiceRecorderBar(
         isRecording = recorderState.isRecording,
         recordingSeconds = recorderState.recordingSeconds,
@@ -449,29 +451,31 @@ fun SupportChatView(
         }
       }
 
-      IconButton(
-        onClick = {
-          if (recorderState.isRecording) {
-            audioHelper.stopRecording()
-          } else {
-            val granted =
-              ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
-                PackageManager.PERMISSION_GRANTED
-            if (granted) {
-              validationError = null
-              audioHelper.startRecording()
+      if (ENABLE_SUPPORT_VOICE_RECORDING) {
+        IconButton(
+          onClick = {
+            if (recorderState.isRecording) {
+              audioHelper.stopRecording()
             } else {
-              recordAudioPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+              val granted =
+                ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
+                  PackageManager.PERMISSION_GRANTED
+              if (granted) {
+                validationError = null
+                audioHelper.startRecording()
+              } else {
+                recordAudioPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+              }
             }
-          }
-        },
-        modifier = Modifier.size(44.dp).testTag("support_mic_button"),
-      ) {
-        Icon(
-          imageVector = if (recorderState.isRecording) Icons.Rounded.Stop else Icons.Rounded.Mic,
-          contentDescription = if (recorderState.isRecording) "Stop recording" else "Record voice message",
-          tint = if (recorderState.isRecording) MaterialTheme.colorScheme.error else DeepTeal,
-        )
+          },
+          modifier = Modifier.size(44.dp).testTag("support_mic_button"),
+        ) {
+          Icon(
+            imageVector = if (recorderState.isRecording) Icons.Rounded.Stop else Icons.Rounded.Mic,
+            contentDescription = if (recorderState.isRecording) "Stop recording" else "Record voice message",
+            tint = if (recorderState.isRecording) MaterialTheme.colorScheme.error else DeepTeal,
+          )
+        }
       }
 
       IconButton(

@@ -65,6 +65,8 @@ service cloud.firestore {
              data.enrolledTechnician is bool &&
              data.suspended is bool &&
              (!('savedTechnicianIds' in data) || (data.savedTechnicianIds is list && data.savedTechnicianIds.size() <= 50)) &&
+             (!('termsAcceptedVersion' in data) || (data.termsAcceptedVersion is string && data.termsAcceptedVersion.size() <= 40)) &&
+             (!('termsAcceptedAt' in data) || isValidTimestamp(data.termsAcceptedAt)) &&
              isValidTimestamp(data.createdAt) &&
              isValidTimestamp(data.updatedAt);
     }
@@ -331,7 +333,8 @@ service cloud.firestore {
                        incoming().keys().hasOnly([
                          'userId', 'displayName', 'email', 'phoneNumber', 'defaultArea',
                          'latitude', 'longitude', 'role', 'enrolledTechnician', 'suspended',
-                         'savedTechnicianIds', 'createdAt', 'updatedAt'
+                         'savedTechnicianIds', 'termsAcceptedVersion', 'termsAcceptedAt',
+                         'createdAt', 'updatedAt'
                        ]) &&
                        isValidUserProfile(incoming());
 
@@ -347,7 +350,8 @@ service cloud.firestore {
                            incoming().diff(existing()).affectedKeys().hasOnly([
                              'displayName', 'email', 'phoneNumber', 'defaultArea',
                              'latitude', 'longitude', 'role', 'enrolledTechnician',
-                             'savedTechnicianIds', 'updatedAt'
+                             'savedTechnicianIds', 'termsAcceptedVersion', 'termsAcceptedAt',
+                             'updatedAt'
                            ])
                          ) ||
                          (

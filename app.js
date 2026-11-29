@@ -4169,7 +4169,10 @@ function clearWebVoiceDraft() {
   };
 }
 
+const ENABLE_SUPPORT_VOICE_RECORDING = false;
+
 function renderVoiceBarHtml(targetKey) {
+  if (!ENABLE_SUPPORT_VOICE_RECORDING) return '';
   const rec = state.supportRecorder;
   if (rec.target !== targetKey || (!rec.isRecording && !rec.blob)) return '';
   if (rec.isRecording) {
@@ -4310,7 +4313,7 @@ function renderAdminSupportInbox(root) {
                  <input type="file" id="adminSupportFileInput" accept="image/jpeg,image/png,image/webp,application/pdf" class="hidden" />
                  <button type="button" class="support-icon-btn" id="adminSupportAttachBtn" title="Attach image or PDF">&#128206;</button>
                  <input type="text" id="adminSupportReplyInput" class="support-pill-input" placeholder="Reply as SkillConnect Support Team..." autocomplete="off" />
-                 <button type="button" class="support-icon-btn ${state.supportRecorder.target === 'admin_reply' && state.supportRecorder.isRecording ? 'recording' : ''}" id="adminSupportMicBtn" title="Record voice reply">&#127908;</button>
+                 ${ENABLE_SUPPORT_VOICE_RECORDING ? `<button type="button" class="support-icon-btn ${state.supportRecorder.target === 'admin_reply' && state.supportRecorder.isRecording ? 'recording' : ''}" id="adminSupportMicBtn" title="Record voice reply">&#127908;</button>` : ''}
                  <button type="submit" class="btn btn-primary btn-sm">Send</button>
                </form>`
             : `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;color:#64748b;text-align:center;">
@@ -4979,10 +4982,54 @@ function renderMobileProfile() {
         </div>
         <span style="color:#64748b;font-weight:700;">&rsaquo;</span>
       </button>
+    </div>
+
+    <div class="profile-menu-list">
+      <div class="settings-card-header">
+        <span class="profile-menu-icon" style="width:24px;height:24px;">&#9881;</span>
+        <span>Settings</span>
+      </div>
+
+      <div class="settings-section-label">LEGAL &amp; PRIVACY</div>
+      <button type="button" class="profile-menu-item" data-legal-doc="privacy">
+        <div class="profile-menu-left">
+          <span class="profile-menu-icon" aria-hidden="true">&#128737;</span>
+          <div>
+            <strong style="font-size:12.5px;display:block;">Privacy Policy</strong>
+            <span style="font-size:11px;color:#64748b;">How SkillConnect collects and protects your information</span>
+          </div>
+        </div>
+        <span style="color:#64748b;font-weight:700;">&rsaquo;</span>
+      </button>
+      <button type="button" class="profile-menu-item" data-legal-doc="terms_conditions">
+        <div class="profile-menu-left">
+          <span class="profile-menu-icon" aria-hidden="true">&#128196;</span>
+          <div>
+            <strong style="font-size:12.5px;display:block;">Terms &amp; Conditions</strong>
+            <span style="font-size:11px;color:#64748b;">Rules for using SkillConnect</span>
+          </div>
+        </div>
+        <span style="color:#64748b;font-weight:700;">&rsaquo;</span>
+      </button>
+      <button type="button" class="profile-menu-item" data-legal-doc="terms_service">
+        <div class="profile-menu-left">
+          <span class="profile-menu-icon" aria-hidden="true">&#128203;</span>
+          <div>
+            <strong style="font-size:12.5px;display:block;">Terms of Service</strong>
+            <span style="font-size:11px;color:#64748b;">Service bookings and platform responsibilities</span>
+          </div>
+        </div>
+        <span style="color:#64748b;font-weight:700;">&rsaquo;</span>
+      </button>
+
+      <div class="settings-section-label">SUPPORT &amp; INFORMATION</div>
       <button type="button" class="profile-menu-item" id="profileOpenSupportMenu">
-        <div>
-          <strong style="font-size:12.5px;display:block;">Help &amp; Support</strong>
-          <span style="font-size:11px;color:#64748b;">Send message, voice note, screenshot or PDF</span>
+        <div class="profile-menu-left">
+          <span class="profile-menu-icon" aria-hidden="true">&#127911;</span>
+          <div>
+            <strong style="font-size:12.5px;display:block;">Help &amp; Support</strong>
+            <span style="font-size:11px;color:#64748b;">Send a message, screenshot or PDF</span>
+          </div>
         </div>
         <div style="display:flex;align-items:center;gap:6px;">
           ${(() => {
@@ -4991,6 +5038,26 @@ function renderMobileProfile() {
           })()}
           <span style="color:#64748b;font-weight:700;">&rsaquo;</span>
         </div>
+      </button>
+      <button type="button" class="profile-menu-item" data-legal-doc="delete_account">
+        <div class="profile-menu-left">
+          <span class="profile-menu-icon profile-menu-icon-danger" aria-hidden="true">&#128100;</span>
+          <div>
+            <strong style="font-size:12.5px;display:block;">Delete Account</strong>
+            <span style="font-size:11px;color:#64748b;">Request permanent account deletion</span>
+          </div>
+        </div>
+        <span style="color:#64748b;font-weight:700;">&rsaquo;</span>
+      </button>
+      <button type="button" class="profile-menu-item" data-legal-doc="about">
+        <div class="profile-menu-left">
+          <span class="profile-menu-icon" aria-hidden="true">&#8505;</span>
+          <div>
+            <strong style="font-size:12.5px;display:block;">About SkillConnect</strong>
+            <span style="font-size:11px;color:#64748b;">Application information and developer details</span>
+          </div>
+        </div>
+        <span style="color:#64748b;font-weight:700;">&rsaquo;</span>
       </button>
     </div>
 
@@ -5014,6 +5081,9 @@ function renderMobileProfile() {
   document.getElementById('openMySubscriptionBtn')?.addEventListener('click', () => navigateMobile('subscription'));
   document.getElementById('profileOpenBookingsMenu')?.addEventListener('click', () => navigateMobile('bookings'));
   document.getElementById('profileOpenSupportMenu')?.addEventListener('click', () => navigateMobile('support'));
+  document.querySelectorAll('[data-legal-doc]').forEach((btn) => {
+    btn.addEventListener('click', () => openMobileLegalDocSheet(btn.getAttribute('data-legal-doc')));
+  });
   document.getElementById('simBookingIncBtn')?.addEventListener('click', () => {
     state.mobileMonthlyBookingsUsed = PRO_PLAN_ENABLED
       ? (state.mobileMonthlyBookingsUsed + 1) % 6
@@ -5190,7 +5260,7 @@ function renderMobileSupport() {
           <input type="file" id="mobileChatFileInput" accept="image/jpeg,image/png,image/webp,application/pdf" class="hidden" />
           <button type="button" class="support-icon-btn" id="mobileChatAttachBtn" title="Attach image or PDF">&#128206;</button>
           <input type="text" id="mobileChatTextInput" class="support-pill-input" placeholder="Type your message..." autocomplete="off" />
-          <button type="button" class="support-icon-btn ${state.supportRecorder.target === 'mobile_chat' && state.supportRecorder.isRecording ? 'recording' : ''}" id="mobileChatMicBtn" title="Record voice">&#127908;</button>
+          ${ENABLE_SUPPORT_VOICE_RECORDING ? `<button type="button" class="support-icon-btn ${state.supportRecorder.target === 'mobile_chat' && state.supportRecorder.isRecording ? 'recording' : ''}" id="mobileChatMicBtn" title="Record voice">&#127908;</button>` : ''}
           <button type="submit" class="support-icon-btn" title="Send">&#10148;</button>
         </form>
       </div>
@@ -5391,9 +5461,9 @@ function renderMobileSupport() {
         <div style="display:flex;gap:6px;margin-top:4px;">
           <input type="file" id="newSupportFileInput" accept="image/jpeg,image/png,image/webp,application/pdf" class="hidden" />
           <button type="button" class="btn btn-outline btn-sm" id="newSupportAttachBtn" style="flex:1;">Attach Image / PDF</button>
-          <button type="button" class="btn btn-outline btn-sm" id="newSupportMicBtn" style="flex:1;">
+          ${ENABLE_SUPPORT_VOICE_RECORDING ? `<button type="button" class="btn btn-outline btn-sm" id="newSupportMicBtn" style="flex:1;">
             ${state.supportRecorder.target === 'mobile_new' && state.supportRecorder.isRecording ? 'Stop Voice' : 'Record Voice'}
-          </button>
+          </button>` : ''}
         </div>
 
         ${
@@ -5648,6 +5718,442 @@ function openMobileSheet(html) {
 
 function closeMobileSheet() {
   document.getElementById('modalBackdrop').classList.add('hidden');
+}
+
+const SKILLCONNECT_LEGAL_DOCS = {
+  privacy: {
+    title: 'Privacy Policy',
+    updated: 'Effective Date: 29 November 2026',
+    hostedUrl: 'privacy-policy.html',
+    hostedLabel: 'Open Hosted Privacy Policy',
+    banner:
+      'SkillConnect is developed and operated by Orion Fx / Orion Fx Services. By using SkillConnect, you acknowledge that you have read this Privacy Policy.',
+    sections: [
+      {
+        heading: '1. Introduction',
+        paragraphs: [
+          'SkillConnect is a service-discovery and booking platform that connects customers with independent service providers and professionals, including technicians, skilled workers, and Advocates.'
+        ],
+        bullets: [
+          'Customers using the SkillConnect mobile application.',
+          'Technicians and service providers registering on SkillConnect.',
+          'Advocates and legal professionals using the platform.',
+          'Authorized administrators accessing the SkillConnect Admin Console.',
+          'Visitors interacting with our website or support services, where applicable.'
+        ]
+      },
+      {
+        heading: '2. Information We Collect',
+        paragraphs: [
+          '2.1 Personal & Account Information: Full name, mobile phone number, email address, profile photo, Firebase UID, account role (Customer, Service Provider, or Advocate), creation date, and status.',
+          '2.2 Service Provider Profiles: Professional name, categories, skills, experience, qualifications, descriptions, charges, working hours, service location/area, contact details, and photos (approved details may appear publicly).',
+          '2.3 Advocate & Legal Professionals: Bar Council enrolment number, Province and Bar Association, practice areas, experience, office address, consultation availability/charges, and certificates for admin verification.',
+          '2.4 Identity & Verification Documents: CNIC number, CNIC front/back photos, certificates, licences, and admin verification remarks (restricted to authorized personnel, not public).',
+          '2.5 Location Information: Approximate location, precise GPS coordinates, provider service location, enabled location sharing updates, and booking location. Your exact private residential location is not intended to be publicly displayed.',
+          '2.6 Bookings & Service Info: Participant UIDs, booking details, category, instructions, date/time, service area, status, chat, completion/cancellation info, and customer reviews.',
+          '2.7 Payments & Subscriptions: Payment amount, transaction reference, date, status, subscription plan, and billing history where applicable.',
+          '2.8 Messages, Support Requests & Attachments: Text messages, voice notes, images/screenshots, PDFs, support history, booking chat, complaints, and timestamps.',
+          '2.9 Device & Technical Info: Device/OS, app version, Firebase Cloud Messaging token, basic diagnostics, security/auth info, and troubleshooting logs.'
+        ]
+      },
+      {
+        heading: '3. How We Use Your Information',
+        bullets: [
+          'Creating, authenticating, and securing user accounts.',
+          'Connecting customers with relevant providers and supporting location-based discovery.',
+          'Managing bookings, communication, reviews, complaints, and customer support.',
+          'Verifying technician, provider, and Advocate credentials.',
+          'Processing subscriptions/payments where applicable and sending service notifications.',
+          'Detecting fraud/misuse, maintaining platform security, meeting legal obligations, and keeping administrative/financial records.'
+        ]
+      },
+      {
+        heading: '4. How Information Is Shared',
+        paragraphs: [
+          'SkillConnect does not intend to sell users’ personal information to third parties. Information may be shared in these limited cases:'
+        ],
+        bullets: [
+          '4.1 With Customers & Service Providers: Approved public profiles and necessary booking details shared between booking participants.',
+          '4.2 With Authorized Administrators: Role-restricted access to manage accounts, verifications, bookings, complaints, support, and payments.',
+          '4.3 With Technology Providers: Google Firebase services (Authentication, Cloud Firestore, Storage, Cloud Messaging, Cloud Functions).',
+          '4.4 Legal & Security Reasons: Compliance with law, user protection, fraud investigation, and enforcing platform policies.'
+        ]
+      },
+      {
+        heading: '5. Public Profiles vs. Private Information',
+        bullets: [
+          'Publicly visible: Professional name, photo, approved categories, skills, experience, public description, ratings/reviews, approximate area, and availability.',
+          'Private: CNIC number & photos, verification documents, auth credentials, confidential support chats, admin remarks, and payment records.'
+        ]
+      },
+      {
+        heading: '6. Location Permissions & User Control',
+        paragraphs: [
+          'You can allow, deny, or change location permissions anytime in Android settings, and stop optional provider location sharing using in-app controls.'
+        ]
+      },
+      {
+        heading: '7. Data Security',
+        paragraphs: [
+          'We apply Firebase Authentication, Firestore and Storage security rules, role-based admin controls, restricted verification access, server-side validation, and HTTPS encryption. No online system guarantees absolute security.'
+        ]
+      },
+      {
+        heading: '8. Data Retention',
+        paragraphs: [
+          'We retain personal information only as long as reasonably necessary to operate accounts, bookings, disputes, verification, security, and legal or financial obligations.'
+        ]
+      },
+      {
+        heading: '9. Account Deletion & Data Removal',
+        paragraphs: [
+          'You may request account deletion via the Delete Account option or Help & Support. Uninstalling the app does not delete your account. Certain pending bookings, dispute, fraud, or financial/legal records may be retained briefly where required.'
+        ]
+      },
+      {
+        heading: '10. User Rights & Choices',
+        paragraphs: [
+          'Subject to applicable laws, you may request access, correction, profile updates, permission changes, or account deletion using the contact details below.'
+        ]
+      },
+      {
+        heading: '11. Children’s Privacy',
+        paragraphs: [
+          'SkillConnect is intended only for legally eligible individuals and does not knowingly collect children’s data in violation of applicable laws.'
+        ]
+      },
+      {
+        heading: '12. Third-Party Websites & Services',
+        paragraphs: [
+          'We are not responsible for external third-party websites or payment services not operated by SkillConnect.'
+        ]
+      },
+      {
+        heading: '13. Independent Service Providers & Advocates',
+        paragraphs: [
+          'Technicians, service providers, and Advocates operate independently. SkillConnect does not provide legal advice or act as a law firm.'
+        ]
+      },
+      {
+        heading: '14. Changes to This Privacy Policy',
+        paragraphs: [
+          'Updates will be published with a revised effective date and notified where required.'
+        ]
+      },
+      {
+        heading: '15. Contact & Privacy Requests',
+        bullets: [
+          'Platform: SkillConnect',
+          'Developer / Operator: Orion Fx / Orion Fx Services',
+          'Email: orionfxservis@gmail.com',
+          'Website: https://orionfxservis.github.io/SkillConnect/',
+          'Support: SkillConnect Help & Support section'
+        ]
+      }
+    ],
+    footer: 'End of Privacy Policy • © 2026 SkillConnect – Orion Fx. All rights reserved.'
+  },
+  terms_conditions: {
+    title: 'Terms & Conditions',
+    updated: 'Effective Date: 29 November 2026',
+    hostedUrl: 'terms-and-conditions.html',
+    hostedLabel: 'Open Hosted Terms & Conditions',
+    banner:
+      'These Terms & Conditions govern access to and use of SkillConnect, operated by Orion Fx / Orion Fx Services.',
+    sections: [
+      {
+        heading: '1. Introduction and Acceptance',
+        paragraphs: [
+          'SkillConnect connects customers with independent technicians, service providers, skilled workers, and legal professionals, including Advocates. By registering or using any feature, you agree to comply with these Terms & Conditions.'
+        ]
+      },
+      {
+        heading: '2. Definitions',
+        bullets: [
+          'SkillConnect / Platform: The SkillConnect mobile app and associated services.',
+          'Operator / We / Us: Orion Fx / Orion Fx Services.',
+          'User, Customer, Service Provider, Advocate, Administrator, Booking: Roles and service requests defined on the platform.'
+        ]
+      },
+      {
+        heading: '3. Eligibility and Account Registration',
+        bullets: [
+          'Provide accurate, complete, and updated contact information, keep credentials secure, use only your own account, and provide verification documents when required.',
+          'Do not impersonate others, create multiple accounts to bypass limits, use false information, or engage in unlawful activity.'
+        ]
+      },
+      {
+        heading: '4. User Account Types (4.1 Customers, 4.2 Providers, 4.3 Advocates)',
+        bullets: [
+          '4.1 Customers: Browse categories, search nearby providers, submit genuine bookings, review, and contact Support respectfully.',
+          '4.2 Service Providers: Provide genuine qualifications, accurate charges/availability, and professional work; never claim false credentials.',
+          '4.3 Advocates: Provide accurate Bar Council enrolment details, practise within lawful authority, maintain confidentiality, and avoid misleading claims about legal outcomes.'
+        ]
+      },
+      {
+        heading: '5. Provider Verification and Approval',
+        bullets: [
+          'Verification may review identity/CNIC, certificates, Bar Council enrolment, and licences (statuses: Pending, Under Review, Approved, Rejected).',
+          'Submission does not guarantee approval; only authorized admins approve/reject; verified badges reflect completed checks and do not guarantee future performance.'
+        ]
+      },
+      {
+        heading: '6. Service Categories and Provider Profiles',
+        paragraphs: [
+          'Covers Electricians, Mechanics, Plumbers, Carpenters, Painters, CCTV, Solar, AC, IT, Mobile Repair, Generator, Lift, Civil Engineers, Architects, Network Technicians, Construction, General Labour, Advocates, and future categories. SkillConnect may hide or remove misleading profiles.'
+        ]
+      },
+      {
+        heading: '7. Booking Rules',
+        paragraphs: [
+          'Bookings flow from category/provider selection and request submission through provider confirmation, completion, or cancellation. A request is not automatically accepted until confirmed by the provider.'
+        ]
+      },
+      {
+        heading: '8. Cancellation and Disputes',
+        bullets: [
+          'Communicate promptly when rescheduling or cancelling; never submit false complaints, fake bookings, or misleading evidence.',
+          'SkillConnect may review records and take platform action, without guaranteeing every dispute outcome.'
+        ]
+      },
+      {
+        heading: '9. Service Charges and Payments',
+        bullets: [
+          'Confirm final prices, scope, materials, and transport with your provider before work starts.',
+          'Platform plans/fees must be paid through supported methods; direct service fees agreed with independent providers are separate.'
+        ]
+      },
+      {
+        heading: '10. Free and Paid Account Plans',
+        bullets: [
+          'New accounts may receive Free plan limits; paid plans activate after verified payment.',
+          'SkillConnect may revise plan limits/pricing with notice; users must not bypass plan restrictions.'
+        ]
+      },
+      {
+        heading: '11. Location and GPS Sharing',
+        paragraphs: [
+          'Location permissions support nearby search, distance calculation, and provider availability. Never use location data to stalk, harass, or monitor anyone.'
+        ]
+      },
+      {
+        heading: '12. Reviews and Ratings',
+        paragraphs: [
+          'Reviews must be honest, lawful, free of spam or private data disclosure, and never purchased or manipulated.'
+        ]
+      },
+      {
+        heading: '13. User Conduct and Prohibited Activities',
+        paragraphs: [
+          'Prohibits fraud, forged documents, harassment, illegal content, unauthorized access, security interference, spam, review/payment manipulation, misrepresentation, and unauthorized data scraping.'
+        ]
+      },
+      {
+        heading: '14. Independent Service Providers and Professional Responsibility',
+        paragraphs: [
+          'Technicians, providers, and Advocates are independent professionals (not Orion Fx employees/agents) responsible for their work quality, safety, licences, pricing, and compliance.'
+        ]
+      },
+      {
+        heading: '15. Legal Services and Advocate Disclaimer',
+        paragraphs: [
+          'SkillConnect is not a law firm, provides no legal advice, does not represent users in court, and creates no Advocate-client relationship by registration alone. Verify Bar Council status independently.'
+        ]
+      },
+      {
+        heading: '16. Privacy and Personal Information',
+        paragraphs: [
+          'Personal data is governed by the SkillConnect Privacy Policy. Users must not misuse or disclose another user’s personal data without lawful authority.'
+        ]
+      },
+      {
+        heading: '17. Account Suspension and Termination',
+        paragraphs: [
+          'SkillConnect may restrict, suspend, or terminate accounts for Terms violations, false credentials, fraud, abuse, or security/legal risks.'
+        ]
+      },
+      {
+        heading: '18. Platform Availability and Changes',
+        paragraphs: [
+          'Uninterrupted operation is not guaranteed due to maintenance, outages, updates, or events beyond reasonable control; features may evolve over time.'
+        ]
+      },
+      {
+        heading: '19. Intellectual Property',
+        paragraphs: [
+          'SkillConnect name, logo, UI, software, and branding belong to their respective rights holders; reverse engineering, unauthorized copying, or modified redistribution is prohibited.'
+        ]
+      },
+      {
+        heading: '20. Limitation of Platform Responsibility',
+        paragraphs: [
+          'SkillConnect provides a discovery/booking platform and does not guarantee third-party service outcomes, subject to non-excludable rights under applicable law.'
+        ]
+      },
+      {
+        heading: '21. Indemnity',
+        paragraphs: [
+          'To the extent permitted by law, users may be responsible for losses arising from unlawful conduct, fraud, IP infringement, or material breaches of these Terms.'
+        ]
+      },
+      {
+        heading: '22. Changes to These Terms',
+        paragraphs: [
+          'SkillConnect may update these Terms with a revised effective date and appropriate notice for material changes.'
+        ]
+      },
+      {
+        heading: '23. Governing Law and Disputes',
+        paragraphs: [
+          'Intended to operate under the applicable laws of Pakistan; please raise disputes first via SkillConnect Help & Support.'
+        ]
+      },
+      {
+        heading: '24. Contact Information',
+        bullets: [
+          'Platform: SkillConnect',
+          'Developer / Operator: Orion Fx / Orion Fx Services',
+          'Email: orionfxservis@gmail.com',
+          'Website: https://orionfxservis.github.io/SkillConnect/',
+          'Support: SkillConnect → Help & Support'
+        ]
+      }
+    ],
+    footer: 'End of Terms & Conditions • © 2026 SkillConnect – Orion Fx. All rights reserved.'
+  },
+  terms_service: {
+    title: 'Terms of Service',
+    updated: 'Last updated: 29 November 2026',
+    banner:
+      'Bookings, cancellations, service providers, Advocates, payments, and service responsibilities.',
+    sections: [
+      {
+        heading: '1. Bookings & Cancellations',
+        bullets: [
+          'Booking requests are confirmed once accepted by the selected provider or Advocate.',
+          'Keep booking statuses updated and notify the other party promptly when rescheduling or cancelling.'
+        ]
+      },
+      {
+        heading: '2. Service Providers & Advocates',
+        bullets: [
+          'Technicians and service providers are independent professionals responsible for their on-site work, safety, and pricing.',
+          'Advocates provide independent legal consultations and remain responsible for Bar Council compliance; SkillConnect is not a law firm.'
+        ]
+      },
+      {
+        heading: '3. Payments & Service Responsibilities',
+        bullets: [
+          'Displayed visit or consultation charges are estimates unless agreed otherwise prior to work.',
+          'Provider subscription or renewal payments are verified by authorized administrators.',
+          'Disputes and booking issues can be reported via Help & Support for admin review.'
+        ]
+      }
+    ],
+    footer: '© 2026 SkillConnect – Orion Fx. All rights reserved.'
+  },
+  delete_account: {
+    title: 'Delete Account',
+    updated: 'Account Controls',
+    danger: true,
+    banner:
+      'Deleting your SkillConnect account is permanent. Uninstalling the app or signing out does not delete your account.',
+    sections: [
+      {
+        heading: 'What Gets Deleted',
+        bullets: [
+          'Your SkillConnect user profile, notification tokens, and saved technician preferences.',
+          'Your service provider or Advocate public listing and verification record (if enrolled).',
+          'Your Google Sign-In session link to SkillConnect.'
+        ]
+      },
+      {
+        heading: 'What May Be Retained Briefly',
+        paragraphs: [
+          'Pending bookings, dispute records, safety complaints, or financial records may be retained briefly only as required for dispute resolution or legal compliance.'
+        ]
+      }
+    ]
+  },
+  about: {
+    title: 'About SkillConnect',
+    updated: 'Version 1.0',
+    hostedUrl: 'https://orionfxservis.github.io/SkillConnect/',
+    hostedLabel: 'Open Official Website',
+    banner:
+      'SkillConnect helps neighborhoods quickly find, verify, and book trusted local technicians and Advocates with transparent profiles and live availability.',
+    sections: [
+      {
+        heading: 'Application & Developer Details',
+        bullets: [
+          'Application: SkillConnect (Android & Web Admin Console)',
+          'App Version: 1.0',
+          'Developer: Orion Fx / Orion Fx Services',
+          'Website: https://orionfxservis.github.io/SkillConnect/',
+          'Support Email: orionfxservis@gmail.com'
+        ]
+      }
+    ],
+    footer: '© 2026 SkillConnect – Orion Fx. All rights reserved.'
+  }
+};
+
+function openMobileLegalDocSheet(docKey) {
+  const doc = SKILLCONNECT_LEGAL_DOCS[docKey];
+  if (!doc) return;
+  const sectionsHtml = doc.sections
+    .map((sec) => {
+      const paras = (sec.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join('');
+      const bullets = (sec.bullets || []).length
+        ? `<ul>${sec.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>`
+        : '';
+      return `<div class="legal-doc-section"><h4>${esc(sec.heading)}</h4>${paras}${bullets}</div>`;
+    })
+    .join('');
+
+  const hostedLinkHtml = doc.hostedUrl
+    ? `<a href="${esc(doc.hostedUrl)}" target="_blank" rel="noopener" class="outline-full-btn" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin-bottom:10px;">${esc(doc.hostedLabel || 'Open Hosted Version')}</a>`
+    : '';
+
+  const crossLinkHtml =
+    docKey === 'privacy'
+      ? `<button type="button" class="outline-full-btn" id="legalDocOpenTermsBtn" style="margin-bottom:10px;">Read Terms &amp; Conditions</button>`
+      : '';
+
+  const deleteActionHtml =
+    docKey === 'delete_account'
+      ? `<button type="button" class="primary-full-btn" id="legalDocOpenSupportBtn" style="margin-top:8px;">Request Deletion via Support</button>`
+      : '';
+
+  const footerHtml = doc.footer
+    ? `<p style="font-size:11px;color:#64748b;text-align:center;margin:10px 0 2px;">${esc(doc.footer)}</p>`
+    : '';
+
+  openMobileSheet(`
+    <div class="modal-header">
+      <div>
+        <h3 style="margin:0;">${esc(doc.title)}</h3>
+        <span style="font-size:11px;color:#64748b;">${esc(doc.updated)}</span>
+      </div>
+      <button type="button" class="modal-close-btn" id="closeMobileSheetBtn">&times;</button>
+    </div>
+    <div style="max-height:380px;overflow-y:auto;padding-right:2px;">
+      <div class="legal-doc-banner ${doc.danger ? 'danger' : ''}">${esc(doc.banner)}</div>
+      ${hostedLinkHtml}
+      ${crossLinkHtml}
+      ${sectionsHtml}
+      ${deleteActionHtml}
+      ${footerHtml}
+    </div>
+  `);
+  document.getElementById('closeMobileSheetBtn')?.addEventListener('click', closeMobileSheet);
+  document.getElementById('legalDocOpenTermsBtn')?.addEventListener('click', () => {
+    openMobileLegalDocSheet('terms_conditions');
+  });
+  document.getElementById('legalDocOpenSupportBtn')?.addEventListener('click', () => {
+    closeMobileSheet();
+    navigateMobile('support');
+  });
 }
 
 function openMobileTechDetailSheet(techId) {
