@@ -892,7 +892,18 @@ private fun MainFixNearShell(
                 onInspectVerificationDoc = viewModel::inspectVerificationDocAdmin,
                 onReviewTechnician = viewModel::reviewTechnicianAdmin,
                 onSeedDefaultCategories = viewModel::seedDefaultCategoriesAdmin,
-                onSaveCategory = viewModel::saveCategoryAdmin,
+                onSaveCategory = { catId, name, sub, iconKey, subs, active, sortOrder, iconData ->
+                  viewModel.saveCategoryAdmin(
+                    categoryId = catId,
+                    name = name,
+                    subtitle = sub,
+                    iconKey = iconKey,
+                    subcategories = subs,
+                    active = active,
+                    sortOrder = sortOrder,
+                    iconData = iconData,
+                  )
+                },
                 onUpdateUser = viewModel::updateUserAdmin,
                 onResolveComplaint = viewModel::resolveComplaintAdmin,
                 supportConversationsState = adminSupportConversationsState,

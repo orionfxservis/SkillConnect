@@ -128,6 +128,7 @@ fun SuperAdminScreen(
     subcategories: List<String>,
     active: Boolean,
     sortOrder: Long,
+    iconData: String,
   ) -> Unit,
   onUpdateUser: (userId: String, suspended: Boolean, role: String) -> Unit,
   onResolveComplaint: (complaintId: String, status: ComplaintStatus, resolution: String) -> Unit,
@@ -356,7 +357,7 @@ private fun AdminSectionWorkspace(
   onInspectVerificationDoc: (String?) -> Unit,
   onReviewTechnician: (String, VerificationStatus, Boolean, String, Boolean) -> Unit,
   onSeedDefaultCategories: () -> Unit,
-  onSaveCategory: (String, String, String, String, List<String>, Boolean, Long) -> Unit,
+  onSaveCategory: (String, String, String, String, List<String>, Boolean, Long, String) -> Unit,
   onUpdateUser: (String, Boolean, String) -> Unit,
   onResolveComplaint: (String, ComplaintStatus, String) -> Unit,
   supportConversationsState: UiState<List<SupportConversation>>,
@@ -710,7 +711,7 @@ private fun AdminCategoriesPane(
   mergedCategories: List<ServiceCategory>,
   isBusy: Boolean,
   onSeedDefaultCategories: () -> Unit,
-  onSaveCategory: (String, String, String, String, List<String>, Boolean, Long) -> Unit,
+  onSaveCategory: (String, String, String, String, List<String>, Boolean, Long, String) -> Unit,
 ) {
   var editingCategory by remember { mutableStateOf<ServiceCategory?>(null) }
   var showAddDialog by remember { mutableStateOf(false) }
@@ -760,7 +761,11 @@ private fun AdminCategoriesPane(
             verticalAlignment = Alignment.CenterVertically,
           ) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
-              Icon(cat.icon, contentDescription = null, tint = cat.tint)
+              ServiceCategoryIcon(
+                category = cat,
+                tint = cat.tint,
+                modifier = Modifier.size(28.dp),
+              )
               Spacer(Modifier.width(10.dp))
               Column {
                 Text(cat.name, style = MaterialTheme.typography.titleMedium)
@@ -871,6 +876,7 @@ private fun AdminCategoriesPane(
               subs,
               active,
               (existing?.sortOrder ?: (mergedCategories.size + 1)).toLong(),
+              existing?.iconData.orEmpty(),
             )
             showAddDialog = false
             editingCategory = null

@@ -490,6 +490,7 @@ export async function saveCategoryEntity(cat) {
     name: String(cat.name || '').slice(0, 50),
     subtitle: String(cat.subtitle || '').slice(0, 140),
     iconKey: String(cat.iconKey || categoryId).slice(0, 40),
+    iconData: String(cat.iconData || '').slice(0, 200000),
     subcategories: Array.isArray(cat.subcategories) ? cat.subcategories.slice(0, 25) : [],
     active: Boolean(cat.active),
     sortOrder: Math.max(0, Math.min(1000, Number(cat.sortOrder) || 1)),

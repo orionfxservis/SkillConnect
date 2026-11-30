@@ -196,11 +196,10 @@ fun CategoryCandidatesScreen(
                   .background(Color.White.copy(alpha = 0.16f)),
               contentAlignment = Alignment.Center,
             ) {
-              Icon(
-                imageVector = category.icon,
-                contentDescription = null,
+              ServiceCategoryIcon(
+                category = category,
                 tint = Color.White,
-                modifier = Modifier.size(20.dp),
+                modifier = Modifier.size(22.dp),
               )
             }
             Spacer(modifier = Modifier.width(10.dp))

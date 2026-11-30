@@ -992,6 +992,7 @@ function categoryMeta(categoryId) {
       id: categoryId,
       name: categoryId || 'Service',
       icon: '🔧',
+      iconData: '',
       bg: '#dcfce7',
       subcategories: []
     }
@@ -1053,6 +1054,123 @@ function compressImageFileToDataUrl(file, maxWidth = 880, maxChars = 155000) {
         resolve(out);
       };
       img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderCategoryIconInnerHtml(cat) {
+  const raw = String(cat?.iconData || '').trim();
+  if (raw.startsWith('data:image/') || raw.startsWith('https://') || raw.startsWith('http://')) {
+    return `<img src="${esc(raw)}" alt="${esc(cat?.name || 'Service icon')}" class="sc-cat-uploaded-icon" />`;
+  }
+  return esc(cat?.icon || '🔧');
+}
+
+function sanitizeSvgToSquareDataUrl(svgText) {
+  const parser = new DOMParser();
+  const parsed = parser.parseFromString(String(svgText || ''), 'image/svg+xml');
+  const parseError = parsed.querySelector('parsererror');
+  const svgEl = parsed.documentElement;
+  if (parseError || !svgEl || svgEl.tagName.toLowerCase() !== 'svg') {
+    throw new Error('Invalid SVG file. Please upload a valid .svg vector.');
+  }
+  svgEl.querySelectorAll('script, foreignObject, iframe, object, embed').forEach((node) => node.remove());
+  svgEl.querySelectorAll('*').forEach((el) => {
+    Array.from(el.attributes).forEach((attr) => {
+      const attrName = attr.name.toLowerCase();
+      const attrVal = String(attr.value || '').trim().toLowerCase();
+      if (attrName.startsWith('on') || attrVal.startsWith('javascript:')) {
+        el.removeAttribute(attr.name);
+      }
+    });
+  });
+
+  if (!svgEl.getAttribute('viewBox')) {
+    const rawW = parseFloat(svgEl.getAttribute('width') || '');
+    const rawH = parseFloat(svgEl.getAttribute('height') || '');
+    const vbW = Number.isFinite(rawW) && rawW > 0 ? rawW : 24;
+    const vbH = Number.isFinite(rawH) && rawH > 0 ? rawH : 24;
+    svgEl.setAttribute('viewBox', `0 0 ${vbW} ${vbH}`);
+  }
+  svgEl.setAttribute('width', '100%');
+  svgEl.setAttribute('height', '100%');
+  svgEl.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+  if (!svgEl.getAttribute('xmlns')) {
+    svgEl.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+  }
+
+  const cleanSvg = new XMLSerializer().serializeToString(svgEl);
+  const encoded = btoa(unescape(encodeURIComponent(cleanSvg)));
+  const dataUrl = `data:image/svg+xml;base64,${encoded}`;
+  if (dataUrl.length > 195000) {
+    throw new Error('SVG icon exceeds 195 KB limit. Please simplify the vector paths.');
+  }
+  return {
+    dataUrl,
+    formatLabel: 'SVG Vector (Preferred) • Transparent 1:1'
+  };
+}
+
+async function processCategoryIconFileToDataUrl(file) {
+  if (!file) throw new Error('No icon file selected');
+  const lowerName = String(file.name || '').toLowerCase();
+  const mime = String(file.type || '').toLowerCase();
+  const isSvg = mime === 'image/svg+xml' || lowerName.endsWith('.svg');
+
+  if (isSvg) {
+    const text = await file.text();
+    return sanitizeSvgToSquareDataUrl(text);
+  }
+
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Failed to read icon file'));
+    reader.onload = () => {
+      const rawResult = String(reader.result || '');
+      if (rawResult.startsWith('data:image/svg+xml')) {
+        try {
+          const b64 = rawResult.split('base64,')[1];
+          const svgText = b64 ? decodeURIComponent(escape(atob(b64))) : decodeURIComponent(rawResult.split(',')[1] || '');
+          return resolve(sanitizeSvgToSquareDataUrl(svgText));
+        } catch (err) {
+          return reject(err);
+        }
+      }
+
+      const img = new Image();
+      img.onerror = () => reject(new Error('Unsupported icon format. Try SVG, PNG, WebP, or JPG.'));
+      img.onload = () => {
+        const srcW = img.naturalWidth || img.width || 256;
+        const srcH = img.naturalHeight || img.height || 256;
+        const candidates = [
+          { size: 256, mimeOut: 'image/png', quality: undefined, label: 'PNG • 256×256 Transparent 1:1' },
+          { size: 192, mimeOut: 'image/png', quality: undefined, label: 'PNG • 192×192 Transparent 1:1' },
+          { size: 128, mimeOut: 'image/png', quality: undefined, label: 'PNG • 128×128 Transparent 1:1' },
+          { size: 192, mimeOut: 'image/webp', quality: 0.9, label: 'WebP • 192×192 Transparent 1:1' }
+        ];
+
+        for (const c of candidates) {
+          const canvas = document.createElement('canvas');
+          canvas.width = c.size;
+          canvas.height = c.size;
+          const ctx = canvas.getContext('2d');
+          ctx.clearRect(0, 0, c.size, c.size);
+          const scale = Math.min(c.size / srcW, c.size / srcH);
+          const drawW = Math.max(1, Math.round(srcW * scale));
+          const drawH = Math.max(1, Math.round(srcH * scale));
+          const offsetX = Math.round((c.size - drawW) / 2);
+          const offsetY = Math.round((c.size - drawH) / 2);
+          ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+
+          const out = c.quality !== undefined ? canvas.toDataURL(c.mimeOut, c.quality) : canvas.toDataURL(c.mimeOut);
+          if (out.length <= 195000) {
+            return resolve({ dataUrl: out, formatLabel: c.label });
+          }
+        }
+        reject(new Error('Icon file is too detailed to fit under 195 KB. Use SVG or a simpler PNG icon.'));
+      };
+      img.src = rawResult;
     };
     reader.readAsDataURL(file);
   });
@@ -1120,6 +1238,7 @@ function startPublicListeners() {
           ...d,
           id: d.categoryId || d.id,
           icon: categoryMeta(d.categoryId || d.id).icon,
+          iconData: d.iconData || '',
           bg: categoryMeta(d.categoryId || d.id).bg
         }));
       }
@@ -1161,6 +1280,7 @@ function startAdminListeners() {
           ...d,
           id: d.categoryId || d.id,
           icon: categoryMeta(d.categoryId || d.id).icon,
+          iconData: d.iconData || '',
           bg: categoryMeta(d.categoryId || d.id).bg
         }));
       }
@@ -2170,10 +2290,18 @@ function openCategoryEditorModal(cat = null) {
     name: '',
     subtitle: '',
     iconKey: '',
+    iconData: '',
     subcategories: [],
     active: true,
     sortOrder: getCategories().length + 1
   };
+  let currentIconData = String(c.iconData || '');
+  let currentIconFormatNote = currentIconData
+    ? currentIconData.startsWith('data:image/svg+xml')
+      ? 'SVG Vector • Transparent 1:1'
+      : 'Uploaded Icon • Transparent 1:1'
+    : 'Default category icon active (upload SVG or PNG to customize)';
+
   openAdminModal(`
     <div class="modal-header">
       <h3>${cat ? `Edit Category: ${esc(c.name)}` : 'Add Service Category'}</h3>
@@ -2198,6 +2326,25 @@ function openCategoryEditorModal(cat = null) {
         Subcategories (comma separated)
         <input type="text" id="catSubsInput" class="field-input" value="${esc((c.subcategories || []).join(', '))}" />
       </label>
+
+      <div class="field-label">
+        <span>Service Icon (SVG preferred, PNG &amp; all formats)</span>
+        <div class="cat-icon-upload-row" id="catIconDropZone">
+          <div class="cat-icon-preview-box" id="catIconPreviewBox" title="Click or drop 1:1 icon (SVG / PNG / all image formats)"></div>
+          <div class="cat-icon-upload-meta">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <label for="catIconUploadInput" class="btn btn-outline btn-sm" style="cursor:pointer;">Upload Icon</label>
+              <input type="file" id="catIconUploadInput" accept=".svg,image/svg+xml,image/png,image/webp,image/jpeg,image/gif,image/x-icon,image/bmp,image/*" class="hidden" />
+              <button type="button" class="btn btn-outline btn-sm ${currentIconData ? '' : 'hidden'}" id="catIconClearBtn">Remove Icon</button>
+            </div>
+            <div id="catIconStatusText" style="font-size:11.5px;color:#0f766e;font-weight:600;">${esc(currentIconFormatNote)}</div>
+            <div class="cat-icon-spec-note">
+              Format: <strong>SVG (preferred)</strong> or PNG / all formats &bull; Background: <strong>Transparent</strong> &bull; Style: Simple, modern, flat vector &bull; Shape: <strong>Square, 1:1</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="form-grid-2">
         <label class="field-label">
           Sort Order
@@ -2214,6 +2361,70 @@ function openCategoryEditorModal(cat = null) {
       </div>
     </form>
   `);
+
+  const syncIconPreview = () => {
+    const box = document.getElementById('catIconPreviewBox');
+    const clearBtn = document.getElementById('catIconClearBtn');
+    const statusEl = document.getElementById('catIconStatusText');
+    if (box) {
+      if (currentIconData) {
+        box.innerHTML = `<img src="${esc(currentIconData)}" alt="Service Icon Preview" class="cat-icon-preview-img" />`;
+      } else {
+        box.innerHTML = `<span style="font-size:26px;line-height:1;">${esc(c.icon || '🔧')}</span>`;
+      }
+    }
+    if (clearBtn) {
+      clearBtn.classList.toggle('hidden', !currentIconData);
+    }
+    if (statusEl) {
+      statusEl.textContent = currentIconFormatNote;
+      statusEl.style.color = currentIconData ? '#0f766e' : '#64748b';
+    }
+  };
+
+  const handleIconFile = async (file) => {
+    if (!file) return;
+    try {
+      const processed = await processCategoryIconFileToDataUrl(file);
+      currentIconData = processed.dataUrl;
+      currentIconFormatNote = `${file.name} • ${processed.formatLabel}`;
+      syncIconPreview();
+      showToast('Service icon ready (1:1 transparent)');
+    } catch (err) {
+      showToast(err?.message || 'Could not process service icon');
+    }
+  };
+
+  syncIconPreview();
+
+  const fileInput = document.getElementById('catIconUploadInput');
+  const previewBox = document.getElementById('catIconPreviewBox');
+  const dropZone = document.getElementById('catIconDropZone');
+
+  previewBox?.addEventListener('click', () => fileInput?.click());
+  fileInput?.addEventListener('change', async (e) => {
+    await handleIconFile(e.target.files?.[0]);
+    e.target.value = '';
+  });
+
+  dropZone?.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropZone.classList.add('drag-over');
+  });
+  dropZone?.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+  dropZone?.addEventListener('drop', async (e) => {
+    e.preventDefault();
+    dropZone.classList.remove('drag-over');
+    const dropped = e.dataTransfer?.files?.[0];
+    if (dropped) await handleIconFile(dropped);
+  });
+
+  document.getElementById('catIconClearBtn')?.addEventListener('click', () => {
+    currentIconData = '';
+    currentIconFormatNote = 'Default category icon active (upload SVG or PNG to customize)';
+    syncIconPreview();
+  });
+
   document.getElementById('closeAdminModalBtn')?.addEventListener('click', closeAdminModal);
   document.getElementById('cancelCatModalBtn')?.addEventListener('click', closeAdminModal);
   document.getElementById('catForm')?.addEventListener('submit', async (e) => {
@@ -2230,6 +2441,7 @@ function openCategoryEditorModal(cat = null) {
       name: document.getElementById('catNameInput').value.trim(),
       subtitle: document.getElementById('catSubInput').value.trim(),
       iconKey: id,
+      iconData: currentIconData,
       subcategories: subs,
       active: document.getElementById('catActiveInput').checked,
       sortOrder: Number(document.getElementById('catSortInput').value) || 1
@@ -3823,7 +4035,7 @@ function renderAdminCategories(root) {
           <div class="admin-card">
             <div class="info-card-top">
               <div style="display:flex;align-items:center;gap:10px;">
-                <div class="sc-cat-icon-circle" style="background:${esc(c.bg || '#dcfce7')};">${esc(c.icon || '🔧')}</div>
+                <div class="sc-cat-icon-circle" style="background:${c.iconData ? 'transparent' : esc(c.bg || '#dcfce7')};${c.iconData ? 'border:1px solid #e2e8f0;' : ''}">${renderCategoryIconInnerHtml(c)}</div>
                 <div>
                   <strong style="font-size:14px;">${esc(c.name)}</strong>
                   <div style="font-size:11.5px;color:#64748b;">Group #${c.sortOrder || 1} &bull; ${(c.subcategories || []).length} subcategories</div>
@@ -4784,7 +4996,7 @@ function renderMobileHome() {
     .map(
       (c) => `
       <button type="button" class="sc-cat-tile" data-cat-id="${esc(c.id)}">
-        <span class="sc-cat-icon-circle" style="background:${esc(c.bg || '#dcfce7')};">${esc(c.icon || '🔧')}</span>
+        <span class="sc-cat-icon-circle" style="background:${c.iconData ? 'transparent' : esc(c.bg || '#dcfce7')};">${renderCategoryIconInnerHtml(c)}</span>
         <span class="sc-cat-meta">
           <span class="sc-cat-label">${esc(c.name)}</span>
           <span class="sc-cat-subcount">${(c.subcategories || []).length} services</span>
@@ -4809,7 +5021,7 @@ function renderMobileCategoryPage() {
   const cat = categoryMeta(state.selectedCategoryId);
   const subchips = cat.subcategories || [];
 
-  document.getElementById('categoryPageIconBadge').textContent = cat.icon || '🔧';
+  document.getElementById('categoryPageIconBadge').innerHTML = renderCategoryIconInnerHtml(cat);
   document.getElementById('categoriesPageTitle').textContent = cat.name;
 
   const q = state.categorySearch.trim().toLowerCase();

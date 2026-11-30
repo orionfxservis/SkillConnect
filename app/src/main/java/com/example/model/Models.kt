@@ -28,6 +28,7 @@ data class ServiceCategory(
   val active: Boolean = true,
   val sortOrder: Int = 0,
   val containerBg: Color = Color(0xFFDCFCE7),
+  val iconData: String = "",
 )
 
 @Keep
@@ -38,6 +39,7 @@ data class ServiceCategoryEntity(
   val name: String = "",
   val subtitle: String = "",
   val iconKey: String = "build",
+  val iconData: String = "",
   val subcategories: List<String> = emptyList(),
   val active: Boolean = true,
   val sortOrder: Long = 0L,
@@ -346,6 +348,7 @@ object ServiceCategories {
           active = entity.active,
           sortOrder = if (entity.sortOrder > 0L) entity.sortOrder.toInt() else (base?.sortOrder ?: 99),
           containerBg = base?.containerBg ?: bgForId(rawId),
+          iconData = entity.iconData,
         )
     }
 

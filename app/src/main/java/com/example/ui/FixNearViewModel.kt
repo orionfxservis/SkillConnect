@@ -1044,6 +1044,7 @@ class FixNearViewModel(
     subcategories: List<String>,
     active: Boolean,
     sortOrder: Long,
+    iconData: String = "",
     onSuccess: () -> Unit = {},
   ) {
     if (!isAdmin) return
@@ -1058,6 +1059,7 @@ class FixNearViewModel(
           subcategories = subcategories,
           active = active,
           sortOrder = sortOrder,
+          iconData = iconData,
         )
       _isBusy.value = false
       result

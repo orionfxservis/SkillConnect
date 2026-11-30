@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import android.content.Intent
 import android.net.Uri
+import android.util.Base64
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -97,8 +98,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
+import coil.decode.SvgDecoder
+import coil.request.ImageRequest
 import com.example.R
 import com.example.data.ImageEncodingHelper
+import java.net.URLDecoder
 import com.example.data.LocationHelper
 import com.example.model.BookingStatus
 import com.example.model.Coordinates
@@ -948,12 +953,70 @@ private fun HeroPromoSlide(
 }
 
 @Composable
+internal fun ServiceCategoryIcon(
+  category: ServiceCategory,
+  modifier: Modifier = Modifier,
+  tint: Color = category.tint,
+) {
+  val context = LocalContext.current
+  val payload =
+    remember(category.iconData) {
+      val raw = category.iconData.trim()
+      when {
+        raw.isEmpty() -> null
+        raw.startsWith("https://") || raw.startsWith("http://") -> raw
+        raw.startsWith("<svg", ignoreCase = true) -> raw.toByteArray(Charsets.UTF_8)
+        raw.startsWith("data:image/", ignoreCase = true) &&
+          raw.contains(";base64,", ignoreCase = true) -> {
+          val b64 = raw.substringAfter(";base64,")
+          runCatching { Base64.decode(b64, Base64.DEFAULT) }
+            .getOrNull()
+            ?.takeIf { it.isNotEmpty() }
+        }
+        raw.startsWith("data:image/svg+xml", ignoreCase = true) && raw.contains(",") -> {
+          val encoded = raw.substringAfter(",")
+          val decoded = runCatching { URLDecoder.decode(encoded, "UTF-8") }.getOrDefault(encoded)
+          decoded.toByteArray(Charsets.UTF_8)
+        }
+        else -> null
+      }
+    }
+  var decodeFailed by remember(category.iconData) { mutableStateOf(false) }
+
+  if (payload != null && !decodeFailed) {
+    val request =
+      remember(payload, context) {
+        ImageRequest.Builder(context)
+          .data(payload)
+          .decoderFactory(SvgDecoder.Factory())
+          .crossfade(false)
+          .build()
+      }
+    AsyncImage(
+      model = request,
+      contentDescription = category.name,
+      contentScale = ContentScale.Fit,
+      onError = { decodeFailed = true },
+      modifier = modifier,
+    )
+  } else {
+    Icon(
+      imageVector = category.icon,
+      contentDescription = category.name,
+      tint = tint,
+      modifier = modifier,
+    )
+  }
+}
+
+@Composable
 private fun CategoryTile(
   category: ServiceCategory,
   selected: Boolean,
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
+  val hasCustomIcon = category.iconData.isNotBlank()
   Surface(
     shape = RoundedCornerShape(14.dp),
     color = if (selected) EmeraldContainer else Color.White,
@@ -976,14 +1039,13 @@ private fun CategoryTile(
         modifier =
           Modifier.size(38.dp)
             .clip(RoundedCornerShape(10.dp))
-            .background(category.containerBg),
+            .background(if (hasCustomIcon) Color.Transparent else category.containerBg),
         contentAlignment = Alignment.Center,
       ) {
-        Icon(
-          imageVector = category.icon,
-          contentDescription = category.name,
+        ServiceCategoryIcon(
+          category = category,
           tint = category.tint,
-          modifier = Modifier.size(21.dp),
+          modifier = Modifier.size(if (hasCustomIcon) 32.dp else 21.dp),
         )
       }
       Column(
@@ -1072,11 +1134,10 @@ fun TechnicianDirectoryCard(
                 .background(category.tint.copy(alpha = 0.14f)),
             contentAlignment = Alignment.Center,
           ) {
-            Icon(
-              imageVector = category.icon,
-              contentDescription = category.name,
+            ServiceCategoryIcon(
+              category = category,
               tint = category.tint,
-              modifier = Modifier.size(30.dp),
+              modifier = Modifier.size(32.dp),
             )
           }
         }

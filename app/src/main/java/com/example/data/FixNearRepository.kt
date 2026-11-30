@@ -296,6 +296,7 @@ class FixNearRepository(
     subcategories: List<String>,
     active: Boolean,
     sortOrder: Long,
+    iconData: String = "",
   ): Result<Unit> {
     val cleanId =
       categoryId.trim().lowercase().replace(Regex("[^a-z0-9_\\-]"), "_").trim('_').take(50)
@@ -305,6 +306,7 @@ class FixNearRepository(
       val cleanName = name.trim()
       val cleanSubtitle = subtitle.trim().take(140)
       val cleanIconKey = iconKey.trim().ifEmpty { cleanId }.take(40)
+      val cleanIconData = iconData.trim().take(200_000)
       val cleanSubs =
         subcategories.map { it.trim().take(50) }.filter { it.isNotEmpty() }.distinct().take(25)
 
@@ -321,6 +323,7 @@ class FixNearRepository(
               "name" to cleanName,
               "subtitle" to cleanSubtitle,
               "iconKey" to cleanIconKey,
+              "iconData" to cleanIconData,
               "subcategories" to cleanSubs,
               "active" to active,
               "sortOrder" to sortOrder.coerceIn(0L, 1000L),
@@ -336,6 +339,7 @@ class FixNearRepository(
               "name" to cleanName,
               "subtitle" to cleanSubtitle,
               "iconKey" to cleanIconKey,
+              "iconData" to cleanIconData,
               "subcategories" to cleanSubs,
               "active" to active,
               "sortOrder" to sortOrder.coerceIn(0L, 1000L),

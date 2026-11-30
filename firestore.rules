@@ -76,6 +76,7 @@ service cloud.firestore {
              data.name is string && data.name.size() >= 2 && data.name.size() <= 50 &&
              data.subtitle is string && data.subtitle.size() <= 140 &&
              data.iconKey is string && data.iconKey.size() >= 1 && data.iconKey.size() <= 40 &&
+             (!('iconData' in data) || (data.iconData is string && data.iconData.size() <= 200000)) &&
              data.subcategories is list && data.subcategories.size() <= 25 &&
              (data.subcategories.size() == 0 || (data.subcategories[0] is string && data.subcategories[0].size() <= 50)) &&
              data.active is bool &&
@@ -390,7 +391,7 @@ service cloud.firestore {
                          'subcategories', 'active', 'sortOrder', 'createdAt', 'updatedAt'
                        ]) &&
                        incoming().keys().hasOnly([
-                         'categoryId', 'name', 'subtitle', 'iconKey',
+                         'categoryId', 'name', 'subtitle', 'iconKey', 'iconData',
                          'subcategories', 'active', 'sortOrder', 'createdAt', 'updatedAt'
                        ]) &&
                        isValidCategoryEntity(incoming());
@@ -401,7 +402,7 @@ service cloud.firestore {
                        incoming().categoryId == existing().categoryId &&
                        incoming().createdAt == existing().createdAt &&
                        incoming().diff(existing()).affectedKeys().hasOnly([
-                         'name', 'subtitle', 'iconKey', 'subcategories', 'active', 'sortOrder', 'updatedAt'
+                         'name', 'subtitle', 'iconKey', 'iconData', 'subcategories', 'active', 'sortOrder', 'updatedAt'
                        ]);
 
       allow delete: if isAdmin() && isValidId(categoryId);

@@ -3040,3 +3040,72 @@ select {
     grid-template-columns: 1fr;
   }
 }
+
+.sc-cat-uploaded-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  display: block;
+}
+
+.cat-appbar-icon .sc-cat-uploaded-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.cat-icon-upload-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.cat-icon-upload-row.drag-over {
+  border-color: #0f766e;
+  background: #f0fdf4;
+}
+
+.cat-icon-preview-box {
+  width: 68px;
+  height: 68px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  background-image: repeating-conic-gradient(#f1f5f9 0% 25%, #ffffff 0% 50%);
+  background-size: 12px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  padding: 6px;
+}
+
+.cat-icon-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.cat-icon-upload-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cat-icon-spec-note {
+  font-size: 11px;
+  line-height: 1.35;
+  color: #475569;
+  font-weight: 400;
+}
+
