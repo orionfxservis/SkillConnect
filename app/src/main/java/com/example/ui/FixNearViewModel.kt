@@ -14,6 +14,7 @@ import com.example.model.ChatMessage
 import com.example.model.ComplaintStatus
 import com.example.model.Coordinates
 import com.example.model.PendingSupportMessage
+import com.example.model.PromoBannerEntity
 import com.example.model.ProviderSubscriptionStatus
 import com.example.model.ProviderVerificationDoc
 import com.example.model.ServiceBooking
@@ -175,8 +176,14 @@ class FixNearViewModel(
   private val _isSyncingTermsConsent = MutableStateFlow(false)
   val isSyncingTermsConsent: StateFlow<Boolean> = _isSyncingTermsConsent.asStateFlow()
 
+  private val _hasRegisteredAccount =
+    MutableStateFlow(isSignedIn || (subscriptionStore?.hasRegisteredAccount() == true))
+  val hasRegisteredAccount: StateFlow<Boolean> = _hasRegisteredAccount.asStateFlow()
+
   init {
     if (firebaseUser != null) {
+      subscriptionStore?.markRegistered()
+      _hasRegisteredAccount.value = true
       val preAcceptedVersion = TermsConsentTracker.consumePendingVersion()
       if (preAcceptedVersion != null) {
         _isSyncingTermsConsent.value = true
@@ -261,6 +268,20 @@ class FixNearViewModel(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000L),
         initialValue = ServiceCategories.defaults,
+      )
+
+  val bannersState: StateFlow<List<PromoBannerEntity>> =
+    repository
+      .observeActiveBanners()
+      .catch { error ->
+        if (error is CancellationException) throw error
+        Log.w(TAG, "Falling back to default banners", error)
+        emit(emptyList())
+      }
+      .stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000L),
+        initialValue = emptyList(),
       )
 
   private data class DirectoryFilters(
@@ -1007,6 +1028,8 @@ class FixNearViewModel(
       result
         .onSuccess {
           setLiveBroadcastActive(false)
+          subscriptionStore?.clearRegistered()
+          _hasRegisteredAccount.value = false
           _actionMessage.value = "Your SkillConnect account has been deleted."
           onDeleted()
         }

@@ -620,3 +620,23 @@ data class TechnicianRegistrationInput(
   val latitude: Double = 0.0,
   val longitude: Double = 0.0,
 )
+
+@Keep
+@IgnoreExtraProperties
+data class PromoBannerEntity(
+  @DocumentId val id: String = "",
+  val bannerId: String = "",
+  val placement: String = "HOME",
+  val categoryId: String = "all",
+  val eyebrow: String = "",
+  val headline: String = "",
+  val description: String = "",
+  val ctaLabel: String = "Explore Now",
+  val ctaAction: String = "explore_services",
+  val imageData: String = "",
+  val active: Boolean = true,
+  val sortOrder: Long = 0L,
+  @ServerTimestamp val createdAt: Timestamp? = null,
+  @ServerTimestamp val updatedAt: Timestamp? = null,
+)
+

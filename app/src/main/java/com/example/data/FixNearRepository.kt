@@ -6,6 +6,7 @@ import com.example.R
 import com.example.model.BookingStatus
 import com.example.model.ChatMessage
 import com.example.model.ComplaintStatus
+import com.example.model.PromoBannerEntity
 import com.example.model.ProviderVerificationDoc
 import com.example.model.ServiceBooking
 import com.example.model.ServiceCategories
@@ -265,6 +266,28 @@ class FixNearRepository(
               DocumentSnapshot.ServerTimestampBehavior.ESTIMATE,
             )
             .sortedWith(compareBy<ServiceCategoryEntity> { it.sortOrder }.thenBy { it.name })
+        }
+        .logFirestoreErrors(OperationType.LIST, path, uid)
+    )
+  }
+
+  fun observeActiveBanners(): Flow<List<PromoBannerEntity>> = flow {
+    val uid = auth.currentUser?.uid ?: "guest"
+    val path = "banners"
+    emitAll(
+      db.collection(path)
+        .whereEqualTo("active", true)
+        .snapshots()
+        .map { snapshot ->
+          snapshot
+            .toObjects(
+              PromoBannerEntity::class.java,
+              DocumentSnapshot.ServerTimestampBehavior.ESTIMATE,
+            )
+            .sortedWith(
+              compareBy<PromoBannerEntity> { it.sortOrder }
+                .thenBy { it.bannerId.ifBlank { it.id } }
+            )
         }
         .logFirestoreErrors(OperationType.LIST, path, uid)
     )

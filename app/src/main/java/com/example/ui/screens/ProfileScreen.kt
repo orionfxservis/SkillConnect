@@ -59,11 +59,13 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -120,6 +122,8 @@ fun ProfileScreen(
   supportUnreadCount: Int = 0,
   onDeleteAccount: () -> Unit = {},
   onSignOut: () -> Unit,
+  authPromptNonce: Int = 0,
+  preferLoginTab: Boolean = false,
   modifier: Modifier = Modifier,
 ) {
   var showSavedSheet by remember { mutableStateOf(false) }
@@ -128,6 +132,13 @@ fun ProfileScreen(
   val scope = rememberCoroutineScope()
   val authCardBringIntoView = remember { BringIntoViewRequester() }
   val profile = (userProfileState as? UiState.Success)?.data
+
+  LaunchedEffect(authPromptNonce, isSignedIn) {
+    if (authPromptNonce > 0 && !isSignedIn) {
+      delay(120L)
+      authCardBringIntoView.bringIntoView()
+    }
+  }
 
   val isEnrolledProvider = myTechnicianProfile != null || profile?.enrolledTechnician == true
   val roleLabel =
@@ -303,6 +314,8 @@ fun ProfileScreen(
           GuestAuthStepperCard(
             categories = categories,
             onSignInWithGoogle = onSignInWithGoogle,
+            authPromptNonce = authPromptNonce,
+            preferLoginTab = preferLoginTab,
           )
         }
       }

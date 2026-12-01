@@ -29,11 +29,22 @@ class SubscriptionPreferencesStore(context: Context) {
     editor.apply()
   }
 
+  fun hasRegisteredAccount(): Boolean = prefs.getBoolean(KEY_HAS_REGISTERED, false)
+
+  fun markRegistered() {
+    prefs.edit().putBoolean(KEY_HAS_REGISTERED, true).apply()
+  }
+
+  fun clearRegistered() {
+    prefs.edit().putBoolean(KEY_HAS_REGISTERED, false).apply()
+  }
+
   private fun tierKey(userId: String) = "sub_tier_$userId"
 
   private fun renewalKey(userId: String) = "sub_renewal_$userId"
 
   companion object {
     private const val PREFS_NAME = "skillconnect_subscription_prefs"
+    private const val KEY_HAS_REGISTERED = "has_registered_account"
   }
 }

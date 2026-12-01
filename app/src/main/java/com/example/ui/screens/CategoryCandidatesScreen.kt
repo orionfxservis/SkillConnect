@@ -77,6 +77,7 @@ import kotlinx.coroutines.launch
 import com.example.data.ImageEncodingHelper
 import com.example.data.LocationHelper
 import com.example.model.Coordinates
+import com.example.model.PromoBannerEntity
 import com.example.model.ServiceCategories
 import com.example.model.ServiceCategory
 import com.example.model.SubscriptionFeatureFlags
@@ -104,12 +105,15 @@ fun CategoryCandidatesScreen(
   onExploreServices: () -> Unit = onBack,
   onOpenMap: () -> Unit = {},
   onOpenSubscription: () -> Unit = {},
+  banners: List<PromoBannerEntity> = emptyList(),
   modifier: Modifier = Modifier,
 ) {
   val context = LocalContext.current
   val scope = rememberCoroutineScope()
   val listState = rememberLazyListState()
   val category = remember(categoryId, categories) { ServiceCategories.byId(categoryId, categories) }
+  val promoSlides =
+    remember(category.id, banners) { CategoryPromoSlides.forCategory(category.id, banners) }
   var localQuery by remember(categoryId) { mutableStateOf("") }
   var selectedSub by remember(categoryId) { mutableStateOf<String?>(null) }
 
@@ -446,9 +450,10 @@ fun CategoryCandidatesScreen(
           }
         }
 
-        // Banner Carousel + Five Dots pinned at bottom matching the main page
+        // Banner Carousel + Dots pinned at bottom matching the main page
         CategoryPromoBannerCarousel(
           onSlideAction = handlePromoSlideAction,
+          slides = promoSlides,
           modifier = Modifier.padding(top = 4.dp, bottom = 8.dp),
         )
       }

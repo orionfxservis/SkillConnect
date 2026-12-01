@@ -41,6 +41,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
@@ -77,6 +78,8 @@ import kotlinx.coroutines.launch
 fun GuestAuthStepperCard(
   categories: List<ServiceCategory> = ServiceCategories.defaults,
   onSignInWithGoogle: () -> Unit = {},
+  authPromptNonce: Int = 0,
+  preferLoginTab: Boolean = false,
 ) {
   val themeGreen = MaterialTheme.colorScheme.primary
   val pillTrackColor = MaterialTheme.colorScheme.surfaceVariant
@@ -89,7 +92,7 @@ fun GuestAuthStepperCard(
   val scope = rememberCoroutineScope()
   val allCategories = remember(categories) { categories.ifEmpty { ServiceCategories.defaults } }
 
-  var isSignUpMode by remember { mutableStateOf(true) }
+  var isSignUpMode by remember { mutableStateOf(!preferLoginTab) }
   var activeStep by remember { mutableIntStateOf(0) }
   var selectedCategoryId by remember(allCategories) {
     mutableStateOf(allCategories.firstOrNull()?.id ?: "home_technical")
@@ -119,6 +122,13 @@ fun GuestAuthStepperCard(
   fun resetMessages() {
     statusMessage = null
     isErrorBanner = false
+  }
+
+  LaunchedEffect(authPromptNonce, preferLoginTab) {
+    if (authPromptNonce > 0) {
+      isSignUpMode = !preferLoginTab
+      resetMessages()
+    }
   }
 
   fun sendCodeForCurrentRole() {

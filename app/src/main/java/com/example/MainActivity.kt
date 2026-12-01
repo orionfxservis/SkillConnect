@@ -56,6 +56,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -300,6 +301,7 @@ private fun MainFixNearShell(
   val myTechnicianState by viewModel.myTechnicianState.collectAsStateWithLifecycle()
   val myVerificationDocState by viewModel.myVerificationDocState.collectAsStateWithLifecycle()
   val categories by viewModel.categoriesState.collectAsStateWithLifecycle()
+  val banners by viewModel.bannersState.collectAsStateWithLifecycle()
   val techniciansState by viewModel.techniciansState.collectAsStateWithLifecycle()
   val allTechniciansNearToFarState by
     viewModel.allTechniciansSortedByDistanceState.collectAsStateWithLifecycle()
@@ -323,7 +325,10 @@ private fun MainFixNearShell(
   val actionMessage by viewModel.actionMessage.collectAsStateWithLifecycle()
   val isBusy by viewModel.isBusy.collectAsStateWithLifecycle()
   val isSyncingTermsConsent by viewModel.isSyncingTermsConsent.collectAsStateWithLifecycle()
+  val hasRegisteredAccount by viewModel.hasRegisteredAccount.collectAsStateWithLifecycle()
   val isLiveBroadcastActive by viewModel.isLiveBroadcastActive.collectAsStateWithLifecycle()
+  var authPromptNonce by remember { mutableIntStateOf(0) }
+  var preferLoginTab by remember { mutableStateOf(false) }
   val phoneOtpVerificationId by viewModel.phoneOtpVerificationId.collectAsStateWithLifecycle()
   val phoneOtpStatusMessage by viewModel.phoneOtpStatusMessage.collectAsStateWithLifecycle()
   val phoneVerifiedSession by viewModel.phoneVerifiedSession.collectAsStateWithLifecycle()
@@ -693,10 +698,20 @@ private fun MainFixNearShell(
                 viewModel.inspectBooking(bookingId)
                 navController.navigate(AppRoutes.bookingDetail(bookingId))
               },
+              onOpenSubscription = { navController.navigate(AppRoutes.SUBSCRIPTION) },
+              banners = banners,
               registeredSkillPersonsCount =
                 (allTechniciansNearToFarState as? UiState.Success)?.data?.size
                   ?: (techniciansState as? UiState.Success)?.data?.size
                   ?: 0,
+              isSignedIn = viewModel.isSignedIn,
+              isRegistered = hasRegisteredAccount || viewModel.isSignedIn || userProfile != null,
+              onOpenAuthAction = {
+                val registered = hasRegisteredAccount || viewModel.isSignedIn || userProfile != null
+                preferLoginTab = registered
+                authPromptNonce++
+                navigateTopLevel(AppRoutes.PROFILE)
+              },
             )
           }
 
@@ -720,6 +735,7 @@ private fun MainFixNearShell(
               onExploreServices = { navigateTopLevel(AppRoutes.DISCOVER) },
               onOpenMap = { navigateTopLevel(AppRoutes.MAP) },
               onOpenSubscription = { navController.navigate(AppRoutes.SUBSCRIPTION) },
+              banners = banners,
             )
           }
 
@@ -859,6 +875,8 @@ private fun MainFixNearShell(
                 viewModel.setLiveBroadcastActive(false)
                 signOutUser(credentialManager = credentialManager, scope = scope)
               },
+              authPromptNonce = authPromptNonce,
+              preferLoginTab = preferLoginTab,
             )
           }
 

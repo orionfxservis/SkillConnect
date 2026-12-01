@@ -8,6 +8,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -70,10 +71,13 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -107,13 +111,16 @@ import java.net.URLDecoder
 import com.example.data.LocationHelper
 import com.example.model.BookingStatus
 import com.example.model.Coordinates
+import com.example.model.PromoBannerEntity
 import com.example.model.ServiceBooking
 import com.example.model.ServiceCategories
 import com.example.model.ServiceCategory
+import com.example.model.SubscriptionFeatureFlags
 import com.example.model.TechnicianProfile
 import com.example.model.UiState
 import com.example.model.UserProfile
 import com.example.ui.TechnicianWithDistance
+import com.example.ui.theme.AuthLoginBlue
 import com.example.ui.theme.BrandMint
 import com.example.ui.theme.CategoryTileBg
 import com.example.ui.theme.CategoryTileBorder
@@ -125,6 +132,7 @@ import com.example.ui.theme.LightBackground
 import com.example.ui.theme.OnEmeraldContainer
 import com.example.ui.theme.greenThemeTextFieldColors
 import com.example.ui.theme.StarGold
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private val HeaderCurveShape =
@@ -165,7 +173,12 @@ fun DiscoverScreen(
   onOpenMap: () -> Unit,
   onOpenProHub: () -> Unit,
   onOpenBooking: (String) -> Unit,
+  onOpenSubscription: () -> Unit = {},
+  banners: List<PromoBannerEntity> = emptyList(),
   registeredSkillPersonsCount: Int = 0,
+  isSignedIn: Boolean = false,
+  isRegistered: Boolean = false,
+  onOpenAuthAction: () -> Unit = {},
   modifier: Modifier = Modifier,
 ) {
   val context = LocalContext.current
@@ -184,7 +197,96 @@ fun DiscoverScreen(
       categories.sortedWith(compareBy<ServiceCategory> { it.sortOrder }.thenBy { it.name })
     }
 
-  val pagerState = rememberPagerState(pageCount = { 3 })
+  val defaultHomeSlides =
+    remember(isEnrolled, orderedCategories) {
+      val firstCategoryId = orderedCategories.firstOrNull()?.id ?: "home_technical"
+      listOf(
+        HeroBannerSlideUi(
+          eyebrow = "",
+          title = "Skilled Help.\nJust a Tap Away!",
+          subtitle = "Find verified professionals\nnear your location",
+          ctaLabel = "Explore Now",
+          drawableRes = R.drawable.img_hero_technician,
+          ctaAction = "cat:$firstCategoryId",
+        ),
+        HeroBannerSlideUi(
+          eyebrow = "",
+          title = if (isEnrolled) "Manage Your\nPro Dispatch!" else "Are You a\nSkilled Pro?",
+          subtitle =
+            if (isEnrolled) "Share live GPS & accept\nnearby client requests"
+            else "Enroll free & grow your\nlocal service bookings",
+          ctaLabel = if (isEnrolled) "Open Pro Hub" else "Join Pro Hub",
+          drawableRes = R.drawable.img_hero_technician,
+          ctaAction = "prohub",
+        ),
+        HeroBannerSlideUi(
+          eyebrow = "",
+          title = "Live GPS\nDispatch Radar",
+          subtitle = "Track available pros near you\nwith zero payment gates",
+          ctaLabel = "Open Map",
+          drawableRes = R.drawable.img_hero_dispatch,
+          ctaAction = "map",
+        ),
+      )
+    }
+
+  val homeSlides =
+    remember(banners, defaultHomeSlides) {
+      val remoteHome =
+        banners
+          .filter { it.active && it.placement.equals("HOME", ignoreCase = true) }
+          .sortedWith(compareBy<PromoBannerEntity> { it.sortOrder }.thenBy { it.bannerId.ifBlank { it.id } })
+      if (remoteHome.isEmpty()) {
+        defaultHomeSlides
+      } else {
+        remoteHome.mapIndexed { idx, entity ->
+          val fallback = defaultHomeSlides[idx % defaultHomeSlides.size]
+          HeroBannerSlideUi(
+            eyebrow = entity.eyebrow.trim(),
+            title = entity.headline.ifBlank { fallback.title },
+            subtitle = entity.description.ifBlank { fallback.subtitle },
+            ctaLabel = entity.ctaLabel.ifBlank { fallback.ctaLabel },
+            drawableRes = resolvePromoDrawableRes(entity.imageData, fallback.drawableRes),
+            imageData = entity.imageData,
+            ctaAction = entity.ctaAction.ifBlank { fallback.ctaAction },
+          )
+        }
+      }
+    }
+
+  val pagerState = rememberPagerState(pageCount = { homeSlides.size })
+  val isBannerDragged by pagerState.interactionSource.collectIsDraggedAsState()
+  val currentBannerDragged by rememberUpdatedState(isBannerDragged)
+  var lastBannerInteractionMs by remember { mutableLongStateOf(System.currentTimeMillis()) }
+
+  LaunchedEffect(homeSlides.size) {
+    if (homeSlides.isNotEmpty() && pagerState.currentPage >= homeSlides.size) {
+      pagerState.scrollToPage(0)
+    }
+  }
+
+  LaunchedEffect(isBannerDragged) {
+    if (isBannerDragged) {
+      lastBannerInteractionMs = System.currentTimeMillis()
+    }
+  }
+
+  LaunchedEffect(pagerState, homeSlides.size, searchQuery.isBlank()) {
+    if (homeSlides.size <= 1 || searchQuery.isNotBlank()) return@LaunchedEffect
+    while (true) {
+      delay(400L)
+      val now = System.currentTimeMillis()
+      if (currentBannerDragged || pagerState.isScrollInProgress) {
+        lastBannerInteractionMs = now
+        continue
+      }
+      if (now - lastBannerInteractionMs >= 4000L) {
+        val nextPage = (pagerState.currentPage + 1) % homeSlides.size
+        pagerState.animateScrollToPage(nextPage)
+        lastBannerInteractionMs = System.currentTimeMillis()
+      }
+    }
+  }
 
   Box(modifier = modifier.fillMaxSize().background(LightBackground)) {
     Column(
@@ -199,11 +301,14 @@ fun DiscoverScreen(
             },
         hasGps = userCoordinates != null,
         notificationCount = activeBookings.size,
+        isSignedIn = isSignedIn,
+        isRegistered = isRegistered,
         searchQuery = searchQuery,
         onSearchQueryChange = onSearchQueryChange,
         onOpenLocationPicker = { showLocationDialog = true },
         onRequestLocation = onRequestLocation,
         onOpenNotifications = { showNotificationsSheet = true },
+        onOpenAuthAction = onOpenAuthAction,
       )
 
       if (searchQuery.isNotBlank()) {
@@ -396,38 +501,32 @@ fun DiscoverScreen(
             state = pagerState,
             contentPadding = PaddingValues(horizontal = 16.dp),
             pageSpacing = 12.dp,
-            modifier = Modifier.fillMaxWidth(),
+            userScrollEnabled = homeSlides.size > 1,
+            modifier = Modifier.fillMaxWidth().height(148.dp).testTag("home_promo_pager"),
           ) { page ->
-            when (page) {
-              0 ->
-                HeroPromoSlide(
-                  title = "Skilled Help.\nJust a Tap Away!",
-                  subtitle = "Find verified professionals\nnear your location",
-                  ctaLabel = "Explore Now",
-                  drawableRes = R.drawable.img_hero_technician,
-                  onCtaClick = {
-                    onOpenCategory(orderedCategories.firstOrNull()?.id ?: "home_technical")
-                  },
-                )
-              1 ->
-                HeroPromoSlide(
-                  title = if (isEnrolled) "Manage Your\nPro Dispatch!" else "Are You a\nSkilled Pro?",
-                  subtitle =
-                    if (isEnrolled) "Share live GPS & accept\nnearby client requests"
-                    else "Enroll free & grow your\nlocal service bookings",
-                  ctaLabel = if (isEnrolled) "Open Pro Hub" else "Join Pro Hub",
-                  drawableRes = R.drawable.img_hero_technician,
-                  onCtaClick = onOpenProHub,
-                )
-              else ->
-                HeroPromoSlide(
-                  title = "Live GPS\nDispatch Radar",
-                  subtitle = "Track available pros near you\nwith zero payment gates",
-                  ctaLabel = "Open Map",
-                  drawableRes = R.drawable.img_hero_dispatch,
-                  onCtaClick = onOpenMap,
-                )
-            }
+            val slide = homeSlides[page]
+            HeroPromoSlide(
+              eyebrow = slide.eyebrow,
+              title = slide.title,
+              subtitle = slide.subtitle,
+              ctaLabel = slide.ctaLabel,
+              drawableRes = slide.drawableRes,
+              imageData = slide.imageData,
+              onCtaClick = {
+                lastBannerInteractionMs = System.currentTimeMillis()
+                val action = slide.ctaAction.trim().lowercase()
+                when {
+                  action == "map" -> onOpenMap()
+                  action == "prohub" -> onOpenProHub()
+                  action == "subscription" ->
+                    if (SubscriptionFeatureFlags.PRO_PLAN_ENABLED) onOpenSubscription()
+                    else onOpenCategory(orderedCategories.firstOrNull()?.id ?: "home_technical")
+                  action.startsWith("cat:") ->
+                    onOpenCategory(action.removePrefix("cat:").ifBlank { "home_technical" })
+                  else -> onOpenCategory(orderedCategories.firstOrNull()?.id ?: "home_technical")
+                }
+              },
+            )
           }
 
           Spacer(modifier = Modifier.height(6.dp))
@@ -438,7 +537,7 @@ fun DiscoverScreen(
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
           ) {
-            repeat(3) { index ->
+            repeat(homeSlides.size) { index ->
               val selected = pagerState.currentPage == index
               Box(
                 modifier =
@@ -449,8 +548,10 @@ fun DiscoverScreen(
                       if (selected) DeepTeal else MaterialTheme.colorScheme.outline
                     )
                     .clickable {
+                      lastBannerInteractionMs = System.currentTimeMillis()
                       scope.launch { pagerState.animateScrollToPage(index) }
                     }
+                    .testTag("home_promo_dot_${index + 1}")
               )
             }
           }
@@ -580,11 +681,14 @@ private fun CurvedBrandHeader(
   areaLabel: String,
   hasGps: Boolean,
   notificationCount: Int,
+  isSignedIn: Boolean,
+  isRegistered: Boolean,
   searchQuery: String,
   onSearchQueryChange: (String) -> Unit,
   onOpenLocationPicker: () -> Unit,
   onRequestLocation: () -> Unit,
   onOpenNotifications: () -> Unit,
+  onOpenAuthAction: () -> Unit,
 ) {
   Box(
     modifier =
@@ -632,10 +736,10 @@ private fun CurvedBrandHeader(
       modifier =
         Modifier.fillMaxWidth()
           .statusBarsPadding()
-          .padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 20.dp),
+          .padding(start = 14.dp, end = 12.dp, top = 6.dp, bottom = 20.dp),
       verticalArrangement = Arrangement.spacedBy(9.dp),
     ) {
-      // Brand Row (Logo on left + SkillConnect name) + Notification Bell
+      // Brand Row (Logo on left + SkillConnect name) + Register Now / Login Pill + Notification Bell
       Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -645,9 +749,9 @@ private fun CurvedBrandHeader(
           verticalAlignment = Alignment.CenterVertically,
           modifier = Modifier.weight(1f),
         ) {
-          SkillConnectLogoMark(modifier = Modifier.size(50.dp))
-          Spacer(modifier = Modifier.width(12.dp))
-          Column {
+          SkillConnectLogoMark(modifier = Modifier.size(44.dp))
+          Spacer(modifier = Modifier.width(8.dp))
+          Column(modifier = Modifier.weight(1f, fill = false)) {
             Text(
               text =
                 buildAnnotatedString {
@@ -658,36 +762,89 @@ private fun CurvedBrandHeader(
                     append("Connect")
                   }
                 },
-              fontSize = 25.sp,
-              lineHeight = 28.sp,
+              fontSize = 21.sp,
+              lineHeight = 24.sp,
+              maxLines = 1,
+              overflow = TextOverflow.Ellipsis,
             )
             Text(
               text = "Find • Hire • Get It Done",
-              style = MaterialTheme.typography.bodySmall,
+              fontSize = 11.sp,
+              lineHeight = 14.sp,
               color = Color.White.copy(alpha = 0.9f),
+              maxLines = 1,
+              overflow = TextOverflow.Ellipsis,
             )
           }
         }
 
-        IconButton(
-          onClick = onOpenNotifications,
-          modifier = Modifier.size(48.dp).testTag("notifications_button"),
+        Spacer(modifier = Modifier.width(6.dp))
+
+        Row(
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-          BadgedBox(
-            badge = {
-              if (notificationCount > 0) {
-                Badge(containerColor = Color(0xFFEF4444), contentColor = Color.White) {
-                  Text(notificationCount.toString())
+          val (authLabel, authBg, authBorder) =
+            when {
+              isSignedIn ->
+                Triple(
+                  "Connected",
+                  AuthLoginBlue,
+                  Color(0xFF93C5FD).copy(alpha = 0.8f),
+                )
+              isRegistered ->
+                Triple(
+                  "Login",
+                  Color(0xFF27B75E),
+                  BrandMint.copy(alpha = 0.65f),
+                )
+              else ->
+                Triple(
+                  "Register Now",
+                  Color(0xFFDC2626),
+                  Color(0xFFFCA5A5).copy(alpha = 0.75f),
+                )
+            }
+
+          Surface(
+            onClick = onOpenAuthAction,
+            shape = RoundedCornerShape(50),
+            color = authBg,
+            border = BorderStroke(width = 1.dp, color = authBorder),
+            shadowElevation = 2.dp,
+            modifier = Modifier.testTag("header_auth_action_button"),
+          ) {
+            Text(
+              text = authLabel,
+              color = Color.White,
+              fontSize = 12.sp,
+              fontWeight = FontWeight.Bold,
+              maxLines = 1,
+              softWrap = false,
+              modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+            )
+          }
+
+          IconButton(
+            onClick = onOpenNotifications,
+            modifier = Modifier.size(48.dp).testTag("notifications_button"),
+          ) {
+            BadgedBox(
+              badge = {
+                if (notificationCount > 0) {
+                  Badge(containerColor = Color(0xFFEF4444), contentColor = Color.White) {
+                    Text(notificationCount.toString())
+                  }
                 }
               }
+            ) {
+              Icon(
+                imageVector = Icons.Outlined.Notifications,
+                contentDescription = "Notifications",
+                tint = Color.White,
+                modifier = Modifier.size(26.dp),
+              )
             }
-          ) {
-            Icon(
-              imageVector = Icons.Outlined.Notifications,
-              contentDescription = "Notifications",
-              tint = Color.White,
-              modifier = Modifier.size(27.dp),
-            )
           }
         }
       }
@@ -831,6 +988,16 @@ private fun SkillConnectLogoMark(modifier: Modifier = Modifier) {
   }
 }
 
+private data class HeroBannerSlideUi(
+  val eyebrow: String,
+  val title: String,
+  val subtitle: String,
+  val ctaLabel: String,
+  val drawableRes: Int,
+  val imageData: String = "",
+  val ctaAction: String,
+)
+
 @Composable
 private fun HeroPromoSlide(
   title: String,
@@ -838,6 +1005,8 @@ private fun HeroPromoSlide(
   ctaLabel: String,
   drawableRes: Int,
   onCtaClick: () -> Unit,
+  eyebrow: String = "",
+  imageData: String = "",
 ) {
   Card(
     shape = RoundedCornerShape(18.dp),
@@ -889,11 +1058,10 @@ private fun HeroPromoSlide(
         }
       }
 
-      Image(
-        painter = painterResource(id = drawableRes),
-        contentDescription = null,
-        contentScale = ContentScale.Crop,
-        alignment = Alignment.TopCenter,
+      PromoBannerArtwork(
+        imageData = imageData,
+        fallbackRes = drawableRes,
+        contentDescription = title,
         modifier =
           Modifier.fillMaxHeight()
             .width(158.dp)
@@ -902,23 +1070,38 @@ private fun HeroPromoSlide(
       )
 
       Column(
-        modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp),
+        modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.SpaceBetween,
       ) {
         Column(modifier = Modifier.fillMaxWidth(0.58f)) {
+          if (eyebrow.isNotBlank()) {
+            Text(
+              text = eyebrow,
+              fontSize = 10.sp,
+              fontWeight = FontWeight.Bold,
+              color = StarGold,
+              maxLines = 1,
+              overflow = TextOverflow.Ellipsis,
+            )
+            Spacer(modifier = Modifier.height(1.dp))
+          }
           Text(
             text = title,
-            fontSize = 18.sp,
+            fontSize = if (eyebrow.isNotBlank()) 15.5.sp else 17.5.sp,
             fontWeight = FontWeight.Bold,
             color = Color.White,
-            lineHeight = 21.sp,
+            lineHeight = if (eyebrow.isNotBlank()) 18.5.sp else 20.5.sp,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
           )
-          Spacer(modifier = Modifier.height(4.dp))
+          Spacer(modifier = Modifier.height(3.dp))
           Text(
             text = subtitle,
-            fontSize = 11.5.sp,
+            fontSize = 11.sp,
             color = Color.White.copy(alpha = 0.92f),
-            lineHeight = 15.sp,
+            lineHeight = 14.sp,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
           )
         }
 
