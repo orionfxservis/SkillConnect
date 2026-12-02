@@ -39,6 +39,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material.icons.rounded.Close
@@ -185,6 +186,7 @@ fun DiscoverScreen(
   val scope = rememberCoroutineScope()
   var showLocationDialog by remember { mutableStateOf(false) }
   var showNotificationsSheet by remember { mutableStateOf(false) }
+  var showIntroGuideDialog by remember { mutableStateOf(false) }
 
   val isEnrolled = (myTechnicianState as? UiState.Success)?.data != null
   val activeBookings =
@@ -399,6 +401,74 @@ fun DiscoverScreen(
         Column(
           modifier = Modifier.fillMaxWidth().weight(1f).padding(top = 8.dp, bottom = 4.dp),
         ) {
+          // Prominent Bilingual Introductory Guide Button (English & Urdu)
+          Surface(
+            onClick = { showIntroGuideDialog = true },
+            shape = RoundedCornerShape(14.dp),
+            color = Color(0xFFFFFBEB),
+            border = BorderStroke(1.dp, Color(0xFFF59E0B).copy(alpha = 0.55f)),
+            shadowElevation = 1.dp,
+            modifier =
+              Modifier.fillMaxWidth()
+                .padding(horizontal = 16.dp)
+                .testTag("introductory_guide_button"),
+          ) {
+            Row(
+              modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+              horizontalArrangement = Arrangement.SpaceBetween,
+              verticalAlignment = Alignment.CenterVertically,
+            ) {
+              Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.weight(1f),
+              ) {
+                Icon(
+                  imageVector = Icons.AutoMirrored.Rounded.MenuBook,
+                  contentDescription = "Introductory Guide",
+                  tint = Color(0xFFB45309),
+                  modifier = Modifier.size(18.dp),
+                )
+                Text(
+                  text = "Introductory Guide • تعارفی رہنما",
+                  style = MaterialTheme.typography.labelLarge,
+                  fontWeight = FontWeight.Bold,
+                  color = Color(0xFF78350F),
+                  maxLines = 1,
+                  overflow = TextOverflow.Ellipsis,
+                )
+              }
+              Spacer(modifier = Modifier.width(8.dp))
+              Surface(
+                shape = RoundedCornerShape(50),
+                color = DeepTeal,
+              ) {
+                Row(
+                  modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                  verticalAlignment = Alignment.CenterVertically,
+                  horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                  Text(
+                    text = "Read • پڑھیں",
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White,
+                    maxLines = 1,
+                    softWrap = false,
+                  )
+                  Icon(
+                    imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                    contentDescription = null,
+                    tint = Color.White,
+                    modifier = Modifier.size(13.dp),
+                  )
+                }
+              }
+            }
+          }
+
+          Spacer(modifier = Modifier.height(6.dp))
+
           Surface(
             shape = RoundedCornerShape(14.dp),
             color = EmeraldContainer,
@@ -673,6 +743,11 @@ fun DiscoverScreen(
         }
       }
     }
+  }
+
+  // Bilingual Introductory Guide Dialog (English & Urdu)
+  if (showIntroGuideDialog) {
+    IntroductoryGuideDialog(onDismiss = { showIntroGuideDialog = false })
   }
 }
 
