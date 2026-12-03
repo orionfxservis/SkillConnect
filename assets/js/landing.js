@@ -26,6 +26,7 @@ const APK_RELATIVE_PATH = 'assets/Android_APK/SkillConnect.apk';
 const LIVE_PUBLIC_APK_URL = 'https://orionfxservis.github.io/SkillConnect/assets/Android_APK/SkillConnect.apk';
 const DIRECT_RELEASE_APK_URL =
   'https://github.com/orionfxservis/SkillConnect/releases/latest/download/SkillConnect.apk';
+const GITHUB_RELEASES_API = 'https://api.github.com/repos/orionfxservis/SkillConnect/releases?per_page=8';
 const SUPPORT_EMAIL = 'orionfxservis@gmail.com';
 const FIRESTORE_DATABASE_ID = 'ai-studio-android-fixnear-1e2833ef-438f-432a-bea1-b8878edb9181';
 
@@ -943,8 +944,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Resolve whether assets/Android_APK/SkillConnect.apk exists (pushed via Git <=100MB)
-  // or fall back to GitHub Releases direct binary download (/releases/latest/download/SkillConnect.apk, up to 2GB)
+  // Resolve live APK URL:
+  // 1) assets/Android_APK/SkillConnect.apk (if pushed via Git / GitHub Desktop)
+  // 2) Any .apk asset attached to GitHub Releases (supports latest releases AND pre-releases, any filename)
+  // 3) Graceful toast notice if no APK has been uploaded yet (prevents 404 navigation)
   const qrBox = document.getElementById('downloadQrBox');
   const host = String(window.location.hostname || '').toLowerCase();
   const isLocalOrFile =
@@ -955,43 +958,89 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let resolvedApkHref = DIRECT_RELEASE_APK_URL;
   let resolvedQrUrl = DIRECT_RELEASE_APK_URL;
-  let apkSourceChecked = false;
+  let apkStatus = 'checking'; // 'checking' | 'found' | 'missing' | 'unknown'
 
-  const updateApkTargets = (hasLocalApk) => {
-    resolvedApkHref = hasLocalApk ? APK_RELATIVE_PATH : DIRECT_RELEASE_APK_URL;
-    resolvedQrUrl = hasLocalApk ? folderQrUrl : DIRECT_RELEASE_APK_URL;
+  const updateApkTargets = (hrefUrl, qrUrl, status = 'found') => {
+    resolvedApkHref = hrefUrl;
+    resolvedQrUrl = qrUrl;
+    apkStatus = status;
     document.querySelectorAll('.apk-direct-download').forEach((btn) => {
-      btn.setAttribute('href', resolvedApkHref);
+      btn.setAttribute('href', hrefUrl || '#download');
       btn.setAttribute('download', 'SkillConnect.apk');
     });
-    if (qrBox) {
-      qrBox.innerHTML = renderQrSvg(resolvedQrUrl, '#0C343A');
+    if (qrBox && qrUrl) {
+      qrBox.innerHTML = renderQrSvg(qrUrl, '#0C343A');
     }
   };
 
-  // Render immediate fallback QR code right away, then upgrade if assets/Android_APK/SkillConnect.apk exists
-  updateApkTargets(false);
+  // Show immediate QR code while verifying live APK source
+  if (qrBox) {
+    qrBox.innerHTML = renderQrSvg(DIRECT_RELEASE_APK_URL, '#0C343A');
+  }
 
-  const checkLocalApkAvailability = async () => {
+  const pickBestApkAsset = (releases) => {
+    if (!Array.isArray(releases)) return null;
+    const published = releases.filter((r) => r && !r.draft && Array.isArray(r.assets));
+    for (const rel of published) {
+      const apks = rel.assets.filter((a) =>
+        String(a?.name || '')
+          .toLowerCase()
+          .endsWith('.apk')
+      );
+      if (apks.length) {
+        const preferred = apks.find((a) => a.name.toLowerCase() === 'skillconnect.apk');
+        return preferred || apks[0];
+      }
+    }
+    return null;
+  };
+
+  const resolveApkSourcePromise = (async () => {
     try {
-      const res = await fetch(APK_RELATIVE_PATH, { method: 'HEAD', cache: 'no-store' });
-      const contentType = String(res.headers.get('content-type') || '').toLowerCase();
-      const exists = Boolean(res.ok && !contentType.includes('text/html'));
-      apkSourceChecked = true;
-      updateApkTargets(exists);
-      return exists;
+      const headRes = await fetch(APK_RELATIVE_PATH, { method: 'HEAD', cache: 'no-store' });
+      const ct = String(headRes.headers.get('content-type') || '').toLowerCase();
+      if (headRes.ok && !ct.includes('text/html')) {
+        updateApkTargets(APK_RELATIVE_PATH, folderQrUrl, 'found');
+        return;
+      }
     } catch (_) {
-      apkSourceChecked = true;
-      return false;
+      // Ignore HEAD failures (e.g. file://) and check GitHub Releases API next
     }
-  };
-  checkLocalApkAvailability();
 
-  // Direct APK download on button click (triggers immediate download without opening GitHub repo or folder view)
-  const triggerDirectApkDownload = async () => {
-    if (!apkSourceChecked) {
-      await checkLocalApkAvailability();
+    try {
+      const apiRes = await fetch(GITHUB_RELEASES_API, {
+        headers: { Accept: 'application/vnd.github+json' },
+        cache: 'no-store'
+      });
+      if (apiRes.ok) {
+        const releases = await apiRes.json();
+        const apkAsset = pickBestApkAsset(releases);
+        if (apkAsset?.browser_download_url) {
+          updateApkTargets(apkAsset.browser_download_url, apkAsset.browser_download_url, 'found');
+          return;
+        }
+        // GitHub API returned 200 with zero .apk releases attached yet
+        updateApkTargets(DIRECT_RELEASE_APK_URL, DIRECT_RELEASE_APK_URL, 'missing');
+        return;
+      }
+      if (apiRes.status === 404) {
+        updateApkTargets(DIRECT_RELEASE_APK_URL, DIRECT_RELEASE_APK_URL, 'missing');
+        return;
+      }
+    } catch (_) {
+      // Offline / blocked API fallback
     }
+
+    updateApkTargets(DIRECT_RELEASE_APK_URL, DIRECT_RELEASE_APK_URL, 'unknown');
+  })();
+
+  const triggerDirectApkDownload = async () => {
+    await resolveApkSourcePromise;
+    if (apkStatus === 'missing') {
+      showToast(t('toast.apkMissing'));
+      return;
+    }
+
     showToast(t('toast.downloadingApk'));
     const link = document.createElement('a');
     link.href = resolvedApkHref;

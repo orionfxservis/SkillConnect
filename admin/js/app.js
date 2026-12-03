@@ -7245,8 +7245,34 @@ initFirebaseAuth();
       APK_RELEASE_URL = LOCAL_FOLDER_APK_URL;
       const hdrBtn = document.getElementById('adminHeaderApkBtn');
       if (hdrBtn) hdrBtn.setAttribute('href', LOCAL_FOLDER_APK_URL);
+      return;
     }
-  } catch (_) {
-    // Keep direct GitHub Releases binary fallback URL
-  }
+  } catch (_) {}
+
+  try {
+    const apiRes = await fetch(
+      'https://api.github.com/repos/orionfxservis/SkillConnect/releases?per_page=8',
+      { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' }
+    );
+    if (apiRes.ok) {
+      const releases = await apiRes.json();
+      const published = Array.isArray(releases) ? releases.filter((r) => r && !r.draft) : [];
+      for (const rel of published) {
+        const apks = (rel.assets || []).filter((a) =>
+          String(a?.name || '')
+            .toLowerCase()
+            .endsWith('.apk')
+        );
+        if (apks.length) {
+          const best = apks.find((a) => a.name.toLowerCase() === 'skillconnect.apk') || apks[0];
+          if (best?.browser_download_url) {
+            APK_RELEASE_URL = best.browser_download_url;
+            const hdrBtn = document.getElementById('adminHeaderApkBtn');
+            if (hdrBtn) hdrBtn.setAttribute('href', best.browser_download_url);
+            break;
+          }
+        }
+      }
+    }
+  } catch (_) {}
 })();

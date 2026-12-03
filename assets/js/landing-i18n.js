@@ -310,7 +310,7 @@ export const TRANSLATIONS = {
     'toast.openingEmail': 'Opening your email client to contact Orion Fx Support...',
     'toast.langSwitched': 'Switched to English',
     'toast.downloadingApk': 'Starting SkillConnect.apk download...',
-    'toast.apkMissing': 'APK file not uploaded yet. Place your final APK at assets/Android_APK/SkillConnect.apk'
+    'toast.apkMissing': 'No APK uploaded yet. Attach your .apk under GitHub → Releases (publish as Latest Release).'
   },
 
   ur: {
@@ -618,7 +618,7 @@ export const TRANSLATIONS = {
     'toast.openingEmail': 'Orion Fx سپورٹ سے رابطے کے لیے آپ کی ای میل کھل رہی ہے...',
     'toast.langSwitched': 'زبان اردو میں تبدیل ہو گئی',
     'toast.downloadingApk': 'SkillConnect.apk ڈاؤن لوڈ شروع ہو رہی ہے...',
-    'toast.apkMissing': 'APK فائل ابھی اپلوڈ نہیں ہوئی۔ براہ کرم حتمی APK فائل assets/Android_APK/SkillConnect.apk پر محفوظ کریں۔'
+    'toast.apkMissing': 'ابھی کوئی APK اپلوڈ نہیں ہوئی۔ GitHub میں Releases کے تحت اپنی .apk فائل اپلوڈ اور پبلش کریں۔'
   }
 };
 
