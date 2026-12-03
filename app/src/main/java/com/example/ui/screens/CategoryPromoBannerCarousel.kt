@@ -1,7 +1,6 @@
 package com.example.ui.screens
 
 import androidx.annotation.DrawableRes
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -48,7 +47,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -387,34 +385,10 @@ private fun CategoryPromoSlideCard(
         Modifier.fillMaxSize()
           .background(
             Brush.horizontalGradient(
-              colors = listOf(Color(0xFF0C343A), Color(0xFF144E54), Color(0xFF1A625B))
+              colors = listOf(Color(0xFF0C343A), Color(0xFF144E54))
             )
           )
     ) {
-      // Same sweeping emerald ribbon behind the right-curved graphic as homepage HeroPromoSlide
-      Canvas(modifier = Modifier.matchParentSize()) {
-        val ribbon =
-          Path().apply {
-            moveTo(size.width * 0.50f, size.height)
-            quadraticTo(
-              size.width * 0.56f,
-              size.height * 0.32f,
-              size.width * 0.72f,
-              0f,
-            )
-            lineTo(size.width, 0f)
-            lineTo(size.width, size.height)
-            close()
-          }
-        drawPath(
-          path = ribbon,
-          brush =
-            Brush.verticalGradient(
-              colors = listOf(Color(0xFF2AC466), Color(0xFF20A554))
-            ),
-        )
-      }
-
       val rightArcShape = remember {
         GenericShape { size, _ ->
           moveTo(size.width * 0.22f, 0f)

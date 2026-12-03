@@ -721,23 +721,12 @@ select {
   height: 122px;
   border-radius: 14px;
   overflow: hidden;
-  background: linear-gradient(90deg, #0c343a 0%, #144e54 55%, #1a625b 100%);
+  background: linear-gradient(90deg, #0c343a 0%, #144e54 100%);
   color: #ffffff;
   padding: 12px 14px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-}
-
-.banner-mini-preview::before {
-  content: '';
-  position: absolute;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  width: 48%;
-  background: linear-gradient(180deg, #2ac466 0%, #20a554 100%);
-  clip-path: polygon(35% 0, 100% 0, 100% 100%, 0% 100%);
 }
 
 .banner-mini-img {
@@ -1378,24 +1367,13 @@ select {
   height: 142px;
   border-radius: 18px;
   overflow: hidden;
-  background: linear-gradient(90deg, #0c343a 0%, #144e54 55%, #1a625b 100%);
+  background: linear-gradient(90deg, #0c343a 0%, #144e54 100%);
   box-shadow: 0 4px 14px rgba(12, 52, 58, 0.22);
   padding: 12px 14px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   touch-action: pan-y;
-}
-
-.sc-promo-card::before {
-  content: '';
-  position: absolute;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  width: 50%;
-  background: linear-gradient(180deg, #2ac466 0%, #20a554 100%);
-  clip-path: polygon(36% 0, 100% 0, 100% 100%, 0% 100%);
 }
 
 .sc-promo-img {

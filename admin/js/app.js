@@ -45,6 +45,26 @@ import {
 const STORAGE_KEY = 'skillconnect_web_admin_v3';
 const APK_RELEASE_URL = 'https://github.com/orionfxservis/SkillConnect/releases/tag/preview-apk';
 const PRO_PLAN_ENABLED = false;
+
+function resolveAdminAssetUrl(rawPath) {
+  const val = String(rawPath || '').trim();
+  if (!val) return '';
+  if (
+    val.startsWith('http://') ||
+    val.startsWith('https://') ||
+    val.startsWith('data:') ||
+    val.startsWith('blob:') ||
+    val.startsWith('../') ||
+    val.startsWith('/')
+  ) {
+    return val;
+  }
+  if (val.startsWith('assets/')) {
+    return '../' + val;
+  }
+  return val;
+}
+
 const SUPPORT_CATEGORIES = [
   'Booking Problem',
   'Profile or Account Issue',
@@ -1902,7 +1922,7 @@ function openBannerEditorModal(existingBanner = null) {
     </div>
 
     <div class="banner-mini-preview" id="modalBannerLivePreview">
-      <img src="${esc(currentImg)}" alt="Banner Preview" class="banner-mini-img" id="modalBannerImgTag"/>
+      <img src="${esc(resolveAdminAssetUrl(currentImg))}" alt="Banner Preview" class="banner-mini-img" id="modalBannerImgTag"/>
       <div class="banner-mini-text">
         <div class="banner-mini-eyebrow" id="modalPrevEyebrow">${esc(b.eyebrow)}</div>
         <div class="banner-mini-title" id="modalPrevHeadline">${esc(b.headline || 'Your Banner Headline')}</div>
@@ -1973,7 +1993,7 @@ function openBannerEditorModal(existingBanner = null) {
         <div class="preset-thumb-row" id="bannerPresetsRow">
           ${BANNER_PRESET_IMAGES.map(
             (p) => `<button type="button" class="preset-thumb-btn ${currentImg === p.path ? 'active' : ''}" data-preset="${esc(p.path)}" title="${esc(p.label)}">
-                      <img src="${esc(p.path)}" alt="${esc(p.label)}"/>
+                      <img src="${esc(resolveAdminAssetUrl(p.path))}" alt="${esc(p.label)}"/>
                     </button>`
           ).join('')}
         </div>
@@ -1995,7 +2015,7 @@ function openBannerEditorModal(existingBanner = null) {
     document.getElementById('modalPrevHeadline').textContent = document.getElementById('bHeadline').value || 'Your Banner Headline';
     document.getElementById('modalPrevDesc').textContent = document.getElementById('bDescription').value || '';
     document.getElementById('modalPrevCta').textContent = `${document.getElementById('bCtaLabel').value || 'Explore'} →`;
-    document.getElementById('modalBannerImgTag').src = currentImg;
+    document.getElementById('modalBannerImgTag').src = resolveAdminAssetUrl(currentImg);
   };
 
   syncPreview();
@@ -3008,7 +3028,7 @@ function renderAdminBanners(root) {
                     </div>
 
                     <div class="banner-mini-preview">
-                      ${b.imageData ? `<img src="${esc(b.imageData)}" alt="${esc(b.headline)}" class="banner-mini-img" />` : ''}
+                      ${b.imageData ? `<img src="${esc(resolveAdminAssetUrl(b.imageData))}" alt="${esc(b.headline)}" class="banner-mini-img" />` : ''}
                       <div class="banner-mini-text">
                         <div class="banner-mini-eyebrow">${esc(b.eyebrow)}</div>
                         <div class="banner-mini-title">${esc(b.headline)}</div>
@@ -4800,7 +4820,7 @@ function renderBannerCarousel(cardEl, dotsEl, slides, indexKey) {
   const slide = slides[idx];
 
   cardEl.innerHTML = `
-    ${slide.imageData ? `<img src="${esc(slide.imageData)}" alt="${esc(slide.headline)}" class="sc-promo-img" />` : ''}
+    ${slide.imageData ? `<img src="${esc(resolveAdminAssetUrl(slide.imageData))}" alt="${esc(slide.headline)}" class="sc-promo-img" />` : ''}
     <div class="sc-promo-text">
       <div class="sc-promo-eyebrow">${esc(slide.eyebrow || 'SkillConnect')}</div>
       <h3 class="sc-promo-headline">${esc(slide.headline)}</h3>
@@ -4876,11 +4896,11 @@ function renderMobileBottomNav() {
     0
   );
   const items = [
-    { id: 'home', label: 'Home', icon: 'assets/icons/nav-home.svg', badge: 0 },
-    { id: 'map', label: 'Map', icon: 'assets/icons/nav-map.svg', badge: 0 },
-    { id: 'bookings', label: 'Bookings', icon: 'assets/icons/nav-bookings.svg', badge: 0 },
-    { id: 'support', label: 'Support', icon: 'assets/icons/nav-support.svg', badge: supportUnread },
-    { id: 'profile', label: 'Profile', icon: 'assets/icons/nav-profile.svg', badge: 0 }
+    { id: 'home', label: 'Home', icon: '../assets/icons/nav-home.svg', badge: 0 },
+    { id: 'map', label: 'Map', icon: '../assets/icons/nav-map.svg', badge: 0 },
+    { id: 'bookings', label: 'Bookings', icon: '../assets/icons/nav-bookings.svg', badge: 0 },
+    { id: 'support', label: 'Support', icon: '../assets/icons/nav-support.svg', badge: supportUnread },
+    { id: 'profile', label: 'Profile', icon: '../assets/icons/nav-profile.svg', badge: 0 }
   ];
   const activeTab =
     state.mobileView === 'categories'
@@ -4910,7 +4930,7 @@ function renderMobileBottomNav() {
 function buildMobileTechCardHtml(t) {
   const dist = haversineKm(state.mobileLocation.lat, state.mobileLocation.lng, t.latitude, t.longitude);
   const cat = categoryMeta(t.categoryId);
-  const avatar = t.profilePhotoData || 'assets/images/mobile/img_pro_ali_raza.jpg';
+  const avatar = resolveAdminAssetUrl(t.profilePhotoData || 'assets/images/mobile/img_pro_ali_raza.jpg');
   return `
     <article class="sc-pro-card" data-open-tech="${esc(t.userId || t.id)}">
       <div class="sc-pro-top">
@@ -4918,17 +4938,17 @@ function buildMobileTechCardHtml(t) {
         <div class="sc-pro-info">
           <div class="sc-pro-name-row">
             <h3 class="sc-pro-name">${esc(t.fullName)}</h3>
-            ${t.verifiedBadge ? '<img src="assets/icons/verified.svg" alt="Verified" class="sc-verified-icon" />' : ''}
+            ${t.verifiedBadge ? '<img src="../assets/icons/verified.svg" alt="Verified" class="sc-verified-icon" />' : ''}
           </div>
           <p class="sc-pro-meta">${esc(cat.name)} &bull; ${esc(t.workingArea)}</p>
           <div class="sc-pro-rating-row">
-            <img src="assets/icons/star.svg" alt="" class="sc-star-icon" />
+            <img src="../assets/icons/star.svg" alt="" class="sc-star-icon" />
             <strong>${Number(t.averageRating || 4.8).toFixed(1)}</strong>
             <span style="color:#64748b;">(${t.reviewCount || 12} reviews)</span>
           </div>
         </div>
         <div class="sc-pro-status-col">
-          <span class="sc-distance-pill"><img src="assets/icons/pin-green.svg" alt="" />${dist} km</span>
+          <span class="sc-distance-pill"><img src="../assets/icons/pin-green.svg" alt="" />${dist} km</span>
           <span class="sc-availability-badge">${t.availableNow ? 'Available' : 'Busy'}</span>
         </div>
       </div>
@@ -4939,7 +4959,7 @@ function buildMobileTechCardHtml(t) {
         </div>
         <div class="sc-card-actions">
           <a href="tel:${esc(String(t.contactPhone || '').replace(/\s+/g, ''))}" class="sc-btn-call" data-stop-card="1">
-            <img src="assets/icons/phone-green.svg" alt="" />Call
+            <img src="../assets/icons/phone-green.svg" alt="" />Call
           </a>
           <button type="button" class="sc-btn-book" data-book-tech="${esc(t.userId || t.id)}" data-stop-card="1">Book Now</button>
         </div>
@@ -5936,7 +5956,7 @@ const SKILLCONNECT_LEGAL_DOCS = {
   privacy: {
     title: 'Privacy Policy',
     updated: 'Effective Date: 29 November 2026',
-    hostedUrl: 'privacy-policy.html',
+    hostedUrl: '../privacy-policy.html',
     hostedLabel: 'Open Hosted Privacy Policy',
     banner:
       'SkillConnect is developed and operated by Orion Fx / Orion Fx Services. By using SkillConnect, you acknowledge that you have read this Privacy Policy.',
@@ -6068,7 +6088,7 @@ const SKILLCONNECT_LEGAL_DOCS = {
   terms_conditions: {
     title: 'Terms & Conditions',
     updated: 'Effective Date: 29 November 2026',
-    hostedUrl: 'terms-and-conditions.html',
+    hostedUrl: '../terms-and-conditions.html',
     hostedLabel: 'Open Hosted Terms & Conditions',
     banner:
       'These Terms & Conditions govern access to and use of SkillConnect, operated by Orion Fx / Orion Fx Services.',

@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SkillConnect Admin &amp; Mobile App Portal</title>
+  <title>SkillConnect – Find • Hire • Get It Done | Orion Fx</title>
+  <meta
+    name="description"
+    content="SkillConnect connects customers with verified technicians, skilled workers, printing & advertising specialists, and independent Advocates across Pakistan."
+  />
   <link rel="icon" type="image/png" href="assets/images/mobile/skillconnect_logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,405 +15,862 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="assets/css/landing.css" />
 </head>
 <body>
-  <div class="portal-shell">
-    <!-- ==================== TOP BAR (LAPTOP ADMIN + MOBILE PREVIEW CONTROLS) ==================== -->
-    <header class="portal-topbar">
-      <div class="topbar-brand">
+  <!-- ==================== STICKY PUBLIC NAVIGATION ==================== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand-link" aria-label="SkillConnect Home">
         <img
           src="assets/images/mobile/skillconnect_logo.png"
-          alt="SkillConnect"
-          class="topbar-logo"
+          alt="SkillConnect Logo"
+          class="brand-logo"
         />
         <div>
-          <div class="topbar-title-row">
-            <span class="topbar-title">SkillConnect</span>
-            <span class="topbar-pill">Laptop Admin Console</span>
+          <div class="brand-name"><span>Skill</span><span>Connect</span></div>
+          <span class="brand-tag">Find &bull; Hire &bull; Get It Done</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#services">Services</a>
+        <a href="#professionals">For Professionals</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#advertise">Advertise</a>
+        <a href="#download">Download</a>
+        <a href="#about">About</a>
+        <a href="#faqs">FAQs</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="admin/" class="btn btn-outline btn-sm">Admin Console</a>
+        <a href="#download" class="btn btn-primary btn-sm">Download App</a>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggleBtn"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          &#9776;
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-drawer" id="mobileNavDrawer" aria-label="Mobile Navigation">
+      <a href="#services">Explore 10 Service Groups</a>
+      <a href="#professionals">For Skilled Professionals</a>
+      <a href="#how-it-works">How SkillConnect Works</a>
+      <a href="#advertise">Business Advertising</a>
+      <a href="#download">Download the App</a>
+      <a href="#about">About Us</a>
+      <a href="#faqs">FAQs</a>
+      <a href="#contact">Contact &amp; Legal</a>
+      <a href="admin/">Laptop Admin Console &rarr;</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-brand-chip">
+            <img src="assets/images/mobile/skillconnect_logo.png" alt="" />
+            <span>SkillConnect Android &amp; Cloud Platform &bull; By Orion Fx</span>
           </div>
-          <p class="topbar-sub">
-            Approve new &amp; renewed accounts, manage Home &amp; Category banners, and verify Skill Person payments
+
+          <span class="hero-tagline">Find &bull; Hire &bull; Get It Done</span>
+          <h1>
+            Trusted Local Pros &amp; <span class="accent">Verified Experts</span> Near You.
+          </h1>
+          <p class="hero-lead">
+            Discover nearby electricians, plumbers, solar installers, IT &amp; CCTV technicians, mechanics, printing presses, tutors, and independent Advocates—all organized by city, live GPS distance, and transparent visit rates.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#download" class="btn btn-bright">Download the App</a>
+            <a href="#how-it-works" class="btn btn-outline">Get Started</a>
+            <a href="#professionals" class="btn btn-outline">Join as a Skilled Pro</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat-card">
+              <strong>10</strong>
+              <span>Main Service Groups</span>
+            </div>
+            <div class="hero-stat-card">
+              <strong id="heroProsStatValue">Verified</strong>
+              <span>Listed Skill Persons</span>
+            </div>
+            <div class="hero-stat-card">
+              <strong>Live GPS</strong>
+              <span>Near-to-Far Radar</span>
+            </div>
+            <div class="hero-stat-card">
+              <strong>4-Stage</strong>
+              <span>Admin Verification</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Attractive Interactive Mobile App Preview -->
+        <div class="hero-preview-col">
+          <div class="preview-tabs" role="tablist" aria-label="Interactive App Screen Preview">
+            <button type="button" class="preview-tab-btn active" data-preview-screen="home">Home Screen</button>
+            <button type="button" class="preview-tab-btn" data-preview-screen="categories">10 Groups</button>
+            <button type="button" class="preview-tab-btn" data-preview-screen="map">Radar Map</button>
+            <button type="button" class="preview-tab-btn" data-preview-screen="bookings">Bookings</button>
+          </div>
+
+          <div class="phone-frame" aria-label="SkillConnect Android App Interactive Preview">
+            <div class="phone-screen">
+              <div class="phone-app-header">
+                <div class="phone-brand-row">
+                  <div class="phone-brand-left">
+                    <img src="assets/images/mobile/skillconnect_logo.png" alt="SkillConnect" />
+                    <div>
+                      <div class="phone-brand-title">SkillConnect</div>
+                      <div class="phone-brand-sub">Karachi, Sindh &bull; Live GPS</div>
+                    </div>
+                  </div>
+                  <span class="phone-status-pill">Connected</span>
+                </div>
+                <div class="phone-search-mock">
+                  <img src="assets/icons/search.svg" alt="" />
+                  <span>Search electrician, solar, advocate, area...</span>
+                </div>
+              </div>
+
+              <div class="phone-body">
+                <!-- Screen 1: Home Discovery -->
+                <div class="phone-screen-view active" id="phoneView-home">
+                  <div class="phone-pro-count-bar">
+                    <span>Registered Skill Persons</span>
+                    <span class="count" id="phoneLiveProsCount">Verified Pros</span>
+                  </div>
+
+                  <div class="phone-cat-mini-grid">
+                    <div class="phone-cat-tile">
+                      <div class="phone-cat-icon" style="background:#fef3c7;">🛠️</div>
+                      <div><strong>Home &amp; Tech</strong><small>9 trades</small></div>
+                    </div>
+                    <div class="phone-cat-tile">
+                      <div class="phone-cat-icon" style="background:#fef9c3;">☀️</div>
+                      <div><strong>Solar &amp; UPS</strong><small>5 trades</small></div>
+                    </div>
+                    <div class="phone-cat-tile">
+                      <div class="phone-cat-icon" style="background:#fce7f3;">🖨️</div>
+                      <div><strong>Printing &amp; Ads</strong><small>9 services</small></div>
+                    </div>
+                    <div class="phone-cat-tile">
+                      <div class="phone-cat-icon" style="background:#e2e8f0;">⚖️</div>
+                      <div><strong>Legal Advocates</strong><small>8 practice areas</small></div>
+                    </div>
+                  </div>
+
+                  <!-- Dark Green Left + Right Artwork Promo Banner Carousel -->
+                  <div class="promo-banner-card" id="heroPhoneBannerCard"></div>
+                  <div class="phone-dots" id="heroPhoneDots"></div>
+                </div>
+
+                <!-- Screen 2: All Service Groups -->
+                <div class="phone-screen-view" id="phoneView-categories">
+                  <div class="phone-pro-count-bar">
+                    <span>All Service Categories</span>
+                    <span class="count">10 Groups</span>
+                  </div>
+                  <div class="phone-cat-mini-grid">
+                    <div class="phone-cat-tile"><div class="phone-cat-icon" style="background:#fef3c7;">🛠️</div><div><strong>Technical</strong><small>Electrician &amp; AC</small></div></div>
+                    <div class="phone-cat-tile"><div class="phone-cat-icon" style="background:#ede9fe;">💻</div><div><strong>IT &amp; CCTV</strong><small>Network &amp; Repair</small></div></div>
+                    <div class="phone-cat-tile"><div class="phone-cat-icon" style="background:#fee2e2;">🧱</div><div><strong>Construction</strong><small>Civil &amp; Architect</small></div></div>
+                    <div class="phone-cat-tile"><div class="phone-cat-icon" style="background:#fae8ff;">📚</div><div><strong>Education</strong><small>Home &amp; Online</small></div></div>
+                    <div class="phone-cat-tile"><div class="phone-cat-icon" style="background:#dcfce7;">🌿</div><div><strong>Gardening</strong><small>Lawn &amp; Plants</small></div></div>
+                    <div class="phone-cat-tile"><div class="phone-cat-icon" style="background:#e0f2fe;">💧</div><div><strong>Local Shops</strong><small>Water &amp; RO Tech</small></div></div>
+                    <div class="phone-cat-tile"><div class="phone-cat-icon" style="background:#ffedd5;">🚗</div><div><strong>Automotive</strong><small>Car &amp; Bike</small></div></div>
+                    <div class="phone-cat-tile"><div class="phone-cat-icon" style="background:#e2e8f0;">⚖️</div><div><strong>Advocates</strong><small>Legal Experts</small></div></div>
+                  </div>
+                </div>
+
+                <!-- Screen 3: Radar Map -->
+                <div class="phone-screen-view" id="phoneView-map">
+                  <div class="phone-map-box">
+                    <div class="phone-radar-ring" aria-hidden="true"></div>
+                    <div class="phone-pin-badge">
+                      <strong>Live Radar Discovery</strong>
+                      <div style="color:#475569;">Scanning verified providers near your GPS location</div>
+                    </div>
+                    <div class="phone-pin-badge" style="border-color:#bbf7d0;">
+                      <strong>Ali Raza &bull; Verified Electrician</strong>
+                      <div style="color:#027245;font-weight:700;">1.4 km away &bull; Available Now &bull; Rs. 500 visit</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Screen 4: Bookings -->
+                <div class="phone-screen-view" id="phoneView-bookings">
+                  <div class="phone-pro-count-bar">
+                    <span>Booking Lifecycle</span>
+                    <span class="count">Live Status</span>
+                  </div>
+                  <div class="phone-pin-badge">
+                    <strong>1. Requested / Pending</strong>
+                    <div style="color:#475569;">Sent directly to your chosen provider</div>
+                  </div>
+                  <div class="phone-pin-badge">
+                    <strong>2. Accepted &amp; On the Way</strong>
+                    <div style="color:#027245;font-weight:700;">Real-time progress updates &amp; booking chat</div>
+                  </div>
+                  <div class="phone-pin-badge">
+                    <strong>3. Completed &amp; Reviewed</strong>
+                    <div style="color:#475569;">Rate quality honestly to guide other customers</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="phone-bottom-nav" aria-hidden="true">
+                <div class="phone-nav-tab active"><img src="assets/icons/nav-home.svg" alt="" /><span>Home</span></div>
+                <div class="phone-nav-tab"><img src="assets/icons/nav-map.svg" alt="" /><span>Map</span></div>
+                <div class="phone-nav-tab"><img src="assets/icons/nav-bookings.svg" alt="" /><span>Bookings</span></div>
+                <div class="phone-nav-tab"><img src="assets/icons/nav-support.svg" alt="" /><span>Support</span></div>
+                <div class="phone-nav-tab"><img src="assets/icons/nav-profile.svg" alt="" /><span>Profile</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. EXPLORE SERVICES (10 MAIN GROUPS) ==================== -->
+    <section class="section section-muted" id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow-pill">Explore Services</span>
+          <h2>10 Main Service Groups Built for Every Need</h2>
+          <p>
+            From emergency home repairs, solar installations, and automotive diagnostics to panaflex printing and legal consultations with independent Advocates—tap any group to explore specialties.
+          </p>
+        </div>
+
+        <div class="services-toolbar">
+          <div class="services-search-wrap">
+            <img src="assets/icons/search.svg" alt="" />
+            <input
+              type="search"
+              id="serviceSearchInput"
+              placeholder="Filter services (e.g., Electrician, Solar, Panaflex, Advocate)..."
+              aria-label="Filter service groups"
+            />
+          </div>
+          <div class="sync-pill" id="firebaseSyncBadge">
+            <span class="sync-dot"></span> Connecting to Shared Firebase...
+          </div>
+        </div>
+
+        <div class="services-grid" id="servicesGrid">
+          <!-- Populated dynamically with all 10 service groups by assets/js/landing.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. FOR SKILLED PROFESSIONALS ==================== -->
+    <section class="section" id="professionals">
+      <div class="container pro-layout">
+        <div class="pro-highlight-panel">
+          <span class="eyebrow-pill">For Technicians, Trades &amp; Advocates</span>
+          <h3>Showcase Your Craft. Get Discovered Nearby.</h3>
+          <p>
+            Whether you are an independent technician, workshop owner, home tutor, printing designer, or Bar Council Advocate, SkillConnect gives you a verified public profile customers can trust.
+          </p>
+
+          <ul class="pro-feature-list">
+            <li>
+              <span class="pro-feature-check">&#10003;</span>
+              <span><strong>Verified Provider Badge:</strong> Stand out after Admin review of your CNIC, trade certificates, or Bar Council enrolment.</span>
+            </li>
+            <li>
+              <span class="pro-feature-check">&#10003;</span>
+              <span><strong>You Control Availability &amp; Rates:</strong> Set visit, hourly, or consultation charges, working hours, and live Available / Busy status.</span>
+            </li>
+            <li>
+              <span class="pro-feature-check">&#10003;</span>
+              <span><strong>Direct Booking Management:</strong> Accept or decline requests, update live job status, and build real customer reviews.</span>
+            </li>
+            <li>
+              <span class="pro-feature-check">&#10003;</span>
+              <span><strong>Dedicated Advocate Profiles:</strong> Highlight practice areas, Bar Association credentials, chamber address, and consultation slots.</span>
+            </li>
+          </ul>
+
+          <div class="pro-launch-banner">
+            <strong>Launch Benefit for Providers</strong>
+            New accounts start on the Free Plan automatically, with provider registration planned free during SkillConnect&rsquo;s initial 6-month launch period.
+          </div>
+        </div>
+
+        <div class="pro-steps-grid">
+          <article class="pro-step-card">
+            <div class="step-num-badge">01</div>
+            <h3>Register &amp; Verify OTP</h3>
+            <p>
+              Sign up with your email verification code, set a strong password, and verify your active mobile number with SMS OTP so customers can reach you reliably.
+            </p>
+          </article>
+
+          <article class="pro-step-card">
+            <div class="step-num-badge">02</div>
+            <h3>Create Your Pro Profile</h3>
+            <p>
+              Select your service group and specialties, list your years of experience, service area, working days, transparent visit charges, and profile photo.
+            </p>
+          </article>
+
+          <article class="pro-step-card">
+            <div class="step-num-badge">03</div>
+            <h3>Private Verification</h3>
+            <p>
+              Submit identity (CNIC) and trade certificates—or Bar Council documents for Advocates—confidentially for authorized Admin review. Sensitive IDs stay private.
+            </p>
+          </article>
+
+          <article class="pro-step-card">
+            <div class="step-num-badge">04</div>
+            <h3>Receive &amp; Complete Bookings</h3>
+            <p>
+              Appear in near-to-far searches and the live Radar Map when Available. Accept bookings, track progress, and earn verified 5-star reviews.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. HOW SKILLCONNECT WORKS ==================== -->
+    <section class="section section-muted" id="how-it-works">
+      <div class="container">
+        <div class="section-head centered">
+          <span class="eyebrow-pill">Simple 4-Step Flow</span>
+          <h2>How SkillConnect Works</h2>
+          <p>
+            Designed so customers find help in seconds and skilled professionals manage every request cleanly from one app.
+          </p>
+        </div>
+
+        <div class="role-switch-wrap">
+          <div class="role-switch" role="tablist" aria-label="How It Works Perspective">
+            <button type="button" class="role-switch-btn active" data-how-role="customer">For Customers</button>
+            <button type="button" class="role-switch-btn" data-how-role="provider">For Service Providers</button>
+          </div>
+        </div>
+
+        <div class="steps-4-grid" id="howStepsGrid">
+          <!-- Populated dynamically by assets/js/landing.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. BUSINESS ADVERTISING ==================== -->
+    <section class="section section-dark" id="advertise">
+      <div class="container advertise-grid">
+        <div>
+          <span class="eyebrow-pill">Business Advertising</span>
+          <h2 style="margin:14px 0 12px;font-size:clamp(26px,3.2vw,38px);font-weight:800;line-height:1.18;">
+            Promote Your Shop or Service Business Inside SkillConnect
+          </h2>
+          <p style="margin:0;font-size:15.5px;color:rgba(255,255,255,0.86);">
+            Reach local homeowners, vehicle owners, builders, and businesses right when they are searching for trusted help. Feature your brand on SkillConnect&rsquo;s auto-scrolling Home and Category promotional banners.
+          </p>
+
+          <div class="advertise-points">
+            <div class="advertise-point">
+              <span style="font-size:20px;">&#128226;</span>
+              <div>
+                <strong>Main Page &amp; Category Banner Placements</strong>
+                <span>Run spotlight banners across the Home Screen or inside targeted service groups like Home &amp; Technical, Solar, Automotive, or Printing.</span>
+              </div>
+            </div>
+            <div class="advertise-point">
+              <span style="font-size:20px;">&#127919;</span>
+              <div>
+                <strong>Direct One-Tap Action Buttons</strong>
+                <span>Every banner includes a clear call-to-action button that takes customers straight to your target category, service page, or listing.</span>
+              </div>
+            </div>
+            <div class="advertise-point">
+              <span style="font-size:20px;">&#9889;</span>
+              <div>
+                <strong>Synced Live via Firebase</strong>
+                <span>Approved campaigns appear automatically in the Android mobile app without waiting for an app update.</span>
+              </div>
+            </div>
+          </div>
+
+          <a
+            href="mailto:orionfxservis@gmail.com?subject=SkillConnect%20Business%20Banner%20Advertising"
+            class="btn btn-bright"
+          >
+            Advertise Your Business &rarr;
+          </a>
+        </div>
+
+        <div class="ad-showcase-stack">
+          <div id="adShowcaseContainer">
+            <!-- Rendered with dark green left + right artwork banner style -->
+          </div>
+          <p class="ad-showcase-note">
+            Live banner layout preview: dark teal-green copy panel on the left, clean business graphic on the right.
           </p>
         </div>
       </div>
+    </section>
 
-      <div class="topbar-actions">
-        <div class="sync-status-pill" id="firebaseStatusPill">
-          <span class="sync-dot offline" id="firebaseStatusDot"></span>
-          <span id="firebaseStatusText">Preview Mode (Sign in to sync Firestore)</span>
+    <!-- ==================== 6. DOWNLOAD THE APP & SCREENSHOTS ==================== -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow-pill">Get SkillConnect for Android</span>
+          <h2>Download the App &amp; Preview Core Screens</h2>
+          <p>
+            Install SkillConnect on your Android smartphone to discover nearby experts, compare ratings, or launch your own professional profile.
+          </p>
         </div>
 
-        <button type="button" id="adminGoogleSignInBtn" class="btn btn-primary">
-          Google Admin Sign-In
-        </button>
-        <button type="button" id="adminEmailSignInBtn" class="btn btn-soft">
-          Admin Email Login
-        </button>
-        <button type="button" id="adminSignOutBtn" class="btn btn-outline hidden">
-          Sign Out
-        </button>
+        <div class="download-hero-box">
+          <div>
+            <span class="eyebrow-pill">SkillConnect v1.0 &bull; Android 7.0+</span>
+            <h3 style="margin:12px 0 8px;font-size:26px;font-weight:800;">Ready to Find, Hire &amp; Get It Done?</h3>
+            <p style="margin:0;color:#475569;font-size:15px;">
+              Download the latest official release directly or scan the QR code with your Android camera. Powered by Google Firebase for fast real-time bookings, notifications, and verified profiles.
+            </p>
 
-        <button type="button" id="toggleMobileShowcaseBtn" class="btn btn-soft">
-          Hide Mobile App
-        </button>
+            <div class="download-buttons">
+              <a
+                href="https://github.com/orionfxservis/SkillConnect/releases/tag/preview-apk"
+                target="_blank"
+                rel="noopener"
+                class="store-badge-btn"
+              >
+                <span style="font-size:24px;" aria-hidden="true">&#9654;</span>
+                <div>
+                  <small>Google Play / Android Release</small>
+                  <strong>Get SkillConnect App</strong>
+                </div>
+              </a>
 
-        <a
-          href="https://github.com/orionfxservis/SkillConnect/releases/tag/preview-apk"
-          target="_blank"
-          rel="noopener"
-          class="btn btn-dark"
-        >
-          Android APK
-        </a>
-      </div>
-    </header>
-
-    <!-- Optional Firebase Auth Domain / Non-Admin Notice Banner -->
-    <div id="portalNoticeBanner" class="portal-notice hidden" role="status"></div>
-
-    <!-- Mobile / Tablet Viewport Switcher -->
-    <div class="mobile-mode-switcher" id="mobileModeSwitcher">
-      <button type="button" class="mode-switch-btn active" data-portal-mode="admin">
-        Admin Console
-      </button>
-      <button type="button" class="mode-switch-btn" data-portal-mode="mobile">
-        Current Mobile App
-      </button>
-    </div>
-
-    <!-- ==================== MAIN SPLIT WORKSPACE ==================== -->
-    <div class="portal-workspace" id="portalWorkspace">
-      <!-- LEFT / PRIMARY: LAPTOP ADMIN CONSOLE -->
-      <section class="admin-console-shell" id="adminConsoleShell" aria-label="SkillConnect Laptop Admin Console">
-        <aside class="admin-sidebar" aria-label="Admin Sections">
-          <div class="admin-sidebar-section-label">Operations</div>
-          <button type="button" class="admin-nav-btn active" data-admin-section="overview">
-            <span class="nav-icon">&#9635;</span>
-            <span class="nav-text">Dashboard</span>
-          </button>
-          <button type="button" class="admin-nav-btn" data-admin-section="accounts">
-            <span class="nav-icon">&#10003;</span>
-            <span class="nav-text">New Accounts</span>
-            <span class="nav-badge hidden" id="badgePendingAccounts">0</span>
-          </button>
-          <button type="button" class="admin-nav-btn" data-admin-section="renewals">
-            <span class="nav-icon">&#8635;</span>
-            <span class="nav-text">Renewals (Old)</span>
-            <span class="nav-badge amber hidden" id="badgePendingRenewals">0</span>
-          </button>
-          <button type="button" class="admin-nav-btn" data-admin-section="banners">
-            <span class="nav-icon">&#9634;</span>
-            <span class="nav-text">Banners</span>
-          </button>
-          <button type="button" class="admin-nav-btn" data-admin-section="payments">
-            <span class="nav-icon">&#8360;</span>
-            <span class="nav-text">Payments</span>
-            <span class="nav-badge hidden" id="badgePendingPayments">0</span>
-          </button>
-          <button type="button" class="admin-nav-btn" data-admin-section="accounts_ledger">
-            <span class="nav-icon">&#128202;</span>
-            <span class="nav-text">Accounts</span>
-          </button>
-
-          <div class="admin-sidebar-section-label" style="margin-top:12px;">Directory</div>
-          <button type="button" class="admin-nav-btn" data-admin-section="categories">
-            <span class="nav-icon">&#9783;</span>
-            <span class="nav-text">Categories</span>
-          </button>
-          <button type="button" class="admin-nav-btn" data-admin-section="operations">
-            <span class="nav-icon">&#9881;</span>
-            <span class="nav-text">Bookings &amp; Reports</span>
-            <span class="nav-badge amber hidden" id="badgeOpenComplaints">0</span>
-          </button>
-          <button type="button" class="admin-nav-btn" data-admin-section="support_inbox">
-            <span class="nav-icon">&#128172;</span>
-            <span class="nav-text">Support Inbox</span>
-            <span class="nav-badge hidden" id="badgeSupportUnread">0</span>
-          </button>
-
-          <div class="admin-sidebar-footer">
-            <div class="admin-meta-card">
-              <div class="admin-meta-title">Super Admin Account</div>
-              <div class="admin-meta-sub" id="adminAccountSummary">admin-skillconnect@orionfx.net</div>
+              <a
+                href="https://github.com/orionfxservis/SkillConnect/releases/tag/preview-apk"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-primary"
+              >
+                Download Android APK
+              </a>
             </div>
-            <button type="button" id="resetPreviewDataBtn" class="btn btn-outline btn-sm" style="width:100%;">
-              Reset Local Demo Cache
+            <p style="margin:0;font-size:12.5px;color:#64748b;">
+              Note: Installing or uninstalling the app does not automatically delete your SkillConnect account. Manage account deletion anytime under Settings or our web deletion guide.
+            </p>
+          </div>
+
+          <div class="qr-card">
+            <div class="qr-box" id="downloadQrBox" aria-label="QR Code to download SkillConnect"></div>
+            <strong>Scan QR Code</strong>
+            <span>Download SkillConnect APK</span>
+          </div>
+        </div>
+
+        <div class="screenshots-grid">
+          <article class="shot-card">
+            <div class="shot-mockup">
+              <div class="shot-mockup-bar">
+                <span>Home Discovery</span>
+                <span>10 Groups</span>
+              </div>
+              <div class="shot-mockup-body">
+                <div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:7px;">
+                  <strong>City &amp; GPS Location</strong>
+                  <div style="color:#64748b;">Search professionals or open Introductory Guide (EN / اردو)</div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                  <div style="background:#fef3c7;padding:7px;border-radius:8px;font-weight:700;">🛠️ Technical</div>
+                  <div style="background:#fef9c3;padding:7px;border-radius:8px;font-weight:700;">☀️ Solar</div>
+                  <div style="background:#fce7f3;padding:7px;border-radius:8px;font-weight:700;">🖨️ Printing</div>
+                  <div style="background:#e2e8f0;padding:7px;border-radius:8px;font-weight:700;">⚖️ Advocates</div>
+                </div>
+                <div style="margin-top:auto;background:#0c343a;color:#fff;padding:7px 9px;border-radius:8px;font-weight:700;">
+                  Promo Banner Slider &bull; Auto-Scroll
+                </div>
+              </div>
+            </div>
+            <h3>1. Home &amp; 10 Service Groups</h3>
+            <p>Browse all 10 service categories, switch cities, check live registered pros, and view spotlight banners.</p>
+          </article>
+
+          <article class="shot-card">
+            <div class="shot-mockup">
+              <div class="shot-mockup-bar">
+                <span>Nearby Radar Map</span>
+                <span>Live GPS</span>
+              </div>
+              <div class="shot-mockup-body" style="background:linear-gradient(135deg,#e0f2fe,#dcfce7);">
+                <div style="background:#fff;border-radius:8px;padding:7px;border:1px solid #bae6fd;">
+                  <strong>Near-to-Far Sorting</strong>
+                  <div style="color:#027245;font-weight:700;">Distance in km &bull; Live Available status</div>
+                </div>
+                <div style="margin-top:auto;background:#fff;border-radius:8px;padding:8px;border:1px solid #bbf7d0;">
+                  <strong>Verified Badge &amp; Ratings</strong>
+                  <div style="color:#475569;">Tap Call or Book Now directly from the map card</div>
+                </div>
+              </div>
+            </div>
+            <h3>2. Live GPS Radar &amp; Filtering</h3>
+            <p>Spot nearby technicians and suppliers on the radar map sorted from closest to farthest.</p>
+          </article>
+
+          <article class="shot-card">
+            <div class="shot-mockup">
+              <div class="shot-mockup-bar">
+                <span>Pro &amp; Advocate Hub</span>
+                <span>Verified</span>
+              </div>
+              <div class="shot-mockup-body">
+                <div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:7px;">
+                  <strong>Professional Credentials</strong>
+                  <div style="color:#64748b;">Skills, visit fees, hours &amp; Bar Council details</div>
+                </div>
+                <div style="background:#ecfdf5;border:1px solid #bbf7d0;border-radius:8px;padding:7px;color:#01603a;font-weight:700;">
+                  Status: Approved &bull; Verified Badge Active
+                </div>
+                <div style="margin-top:auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:7px;">
+                  <strong>Availability Toggle</strong>
+                  <div style="color:#64748b;">Switch Available / Busy in one tap</div>
+                </div>
+              </div>
+            </div>
+            <h3>3. Provider &amp; Advocate Profiles</h3>
+            <p>Dedicated verification workflows for skilled trades and legal Advocates with clear credentials.</p>
+          </article>
+
+          <article class="shot-card">
+            <div class="shot-mockup">
+              <div class="shot-mockup-bar">
+                <span>Bookings &amp; Support</span>
+                <span>Real-Time</span>
+              </div>
+              <div class="shot-mockup-body">
+                <div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:7px;">
+                  <strong>Live Job Timeline</strong>
+                  <div style="color:#027245;font-weight:700;">Pending &rarr; Accepted &rarr; On the Way &rarr; Completed</div>
+                </div>
+                <div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:7px;">
+                  <strong>In-App Help &amp; Support</strong>
+                  <div style="color:#64748b;">Send text, voice notes, screenshots &amp; PDFs</div>
+                </div>
+                <div style="margin-top:auto;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:7px;color:#b91c1c;font-weight:700;">
+                  Full Privacy, Terms &amp; Delete Account Controls
+                </div>
+              </div>
+            </div>
+            <h3>4. Bookings, Support &amp; Controls</h3>
+            <p>Track bookings step-by-step, message Support with attachments, and manage account privacy.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. ABOUT US & ECOSYSTEM ==================== -->
+    <section class="section section-muted" id="about">
+      <div class="container about-grid">
+        <div class="about-card">
+          <span class="eyebrow-pill">About Us</span>
+          <h2 style="margin:12px 0 10px;font-size:28px;font-weight:800;">Built by Orion Fx for Everyday Trust</h2>
+          <p style="margin:0 0 12px;color:#475569;font-size:15px;">
+            <strong>SkillConnect</strong> is developed and operated by <strong>Orion Fx / Orion Fx Services</strong> to bridge the gap between households, local businesses, skilled professionals, and independent Advocates across Pakistan.
+          </p>
+          <p style="margin:0;color:#475569;font-size:14.5px;">
+            SkillConnect acts purely as a discovery and booking technology platform. Technicians, service providers, printing specialists, and Advocates operate as independent professionals responsible for their own qualifications, pricing, and services. SkillConnect does not provide legal advice or act as a law firm.
+          </p>
+
+          <div class="about-meta-grid">
+            <div class="about-meta-item">
+              <small>Application</small>
+              <strong>SkillConnect (v1.0)</strong>
+            </div>
+            <div class="about-meta-item">
+              <small>Developer / Operator</small>
+              <strong>Orion Fx / Orion Fx Services</strong>
+            </div>
+            <div class="about-meta-item">
+              <small>Support Contact</small>
+              <strong>orionfxservis@gmail.com</strong>
+            </div>
+            <div class="about-meta-item">
+              <small>GitHub Repository</small>
+              <strong>github.com/orionfxservis/SkillConnect</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="architecture-card">
+          <span class="eyebrow-pill">Unified Cloud Architecture</span>
+          <h3 style="margin:12px 0 6px;font-size:20px;font-weight:800;">How the Platform Works Together</h3>
+          <p style="margin:0;color:#475569;font-size:13.5px;">
+            Public website, Android application, and Laptop Admin Console share one secure Google Firebase backend.
+          </p>
+
+          <div class="arch-diagram">
+            <div class="arch-box green">
+              <strong>SkillConnect Landing Page</strong>
+              <span>GitHub Pages &bull; orionfxservis.github.io/SkillConnect/</span>
+            </div>
+            <div class="arch-arrow">&uarr;&darr; Shared Firebase Backend</div>
+            <div class="arch-box blue">
+              <strong>Existing Firebase Project</strong>
+              <span>Authentication &bull; Cloud Firestore &bull; Storage &bull; Messaging</span>
+            </div>
+            <div class="arch-split">
+              <div class="arch-mini">
+                <strong>Laptop Admin Console</strong>
+                <span>Admin-only access (<code>/admin/</code>)</span>
+              </div>
+              <div class="arch-mini">
+                <strong>Android Mobile App</strong>
+                <span>Customer, Provider &amp; Advocate access</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. FAQS ==================== -->
+    <section class="section" id="faqs">
+      <div class="container">
+        <div class="section-head centered">
+          <span class="eyebrow-pill">Frequently Asked Questions</span>
+          <h2>Common Questions Answered</h2>
+          <p>Quick answers for customers, skilled professionals, Advocates, and local advertisers.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-trigger">
+              <span>How does SkillConnect verify technicians, service providers, and Advocates?</span>
+              <span class="faq-chevron">+</span>
             </button>
+            <div class="faq-answer">
+              Providers register with verified email and mobile OTP, then submit identity (CNIC) and trade certificates—or Provincial Bar Council enrolment details for Advocates—inside the private verification workflow. Only authorized administrators approve verification and grant the Verified Badge.
+            </div>
           </div>
-        </aside>
 
-        <main class="admin-main-pane" id="adminMainPane">
-          <!-- Rendered dynamically by app.js -->
-        </main>
-      </section>
-
-      <!-- RIGHT: CURRENT MOBILE APP LIVE SHOWCASE -->
-      <aside class="mobile-showcase-pane" id="mobileShowcasePane" aria-label="Current SkillConnect Mobile App Preview">
-        <div class="showcase-header">
-          <div class="showcase-title-row">
-            <h3>Current Mobile App</h3>
-            <span class="showcase-chip">Live UI</span>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger">
+              <span>Are technicians and Advocates employees of SkillConnect or Orion Fx?</span>
+              <span class="faq-chevron">+</span>
+            </button>
+            <div class="faq-answer">
+              No. Technicians, service providers, and Advocates listed on SkillConnect are independent professionals. SkillConnect provides the discovery and booking platform and does not itself provide legal advice or act as a law firm.
+            </div>
           </div>
-          <p>Live interactive preview synced with your banners, categories &amp; approvals</p>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger">
+              <span>What does it cost for skilled professionals to join SkillConnect?</span>
+              <span class="faq-chevron">+</span>
+            </button>
+            <div class="faq-answer">
+              New accounts receive the Free Account plan automatically. During SkillConnect&rsquo;s initial 6-month launch period, registration for service providers is planned to remain free, with any future paid options announced clearly inside the app.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger">
+              <span>How can local businesses advertise on SkillConnect banners?</span>
+              <span class="faq-chevron">+</span>
+            </button>
+            <div class="faq-answer">
+              Local shops, service centers, printing presses, and suppliers can request Home Screen or Category Page promotional banners by contacting Orion Fx Services at orionfxservis@gmail.com. Approved banners sync directly to the Android app.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger">
+              <span>Can I switch from a Customer account to a Service Provider profile?</span>
+              <span class="faq-chevron">+</span>
+            </button>
+            <div class="faq-answer">
+              Yes. Inside the Android app, open Profile &rarr; Pro Hub (Register as Skilled Person), complete your category, experience, area, and verification details, and submit your profile for Admin review.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger">
+              <span>Does uninstalling the Android app delete my SkillConnect account?</span>
+              <span class="faq-chevron">+</span>
+            </button>
+            <div class="faq-answer">
+              No. Uninstalling the app or signing out does not delete your stored account or profile. Use Settings &rarr; Delete Account inside the app or follow our web Account Deletion page for permanent removal.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. CONTACT, LEGAL & DELETE ACCOUNT ==================== -->
+    <section class="section section-muted" id="contact">
+      <div class="container">
+        <div class="section-head centered">
+          <span class="eyebrow-pill">Support, Policies &amp; Account Controls</span>
+          <h2>Contact, Legal Policies &amp; Delete Account</h2>
+          <p>
+            Transparent privacy standards, clear platform terms, direct support from Orion Fx, and full control over your account data.
+          </p>
         </div>
 
-        <div class="phone-device-frame">
-          <div class="phone-speaker" aria-hidden="true"></div>
-          <div class="mobile-screen" id="mobileScreen">
-            <!-- ==================== MOBILE VIEW: HOME (DISCOVER) ==================== -->
-            <section class="view-screen view-active" id="view-home" aria-label="SkillConnect Mobile Home">
-              <header class="sc-header">
-                <div class="sc-header-wave" aria-hidden="true"></div>
-                <div class="sc-header-inner">
-                  <!-- Logo on Left + SkillConnect + Notification Bell -->
-                  <div class="sc-brand-row">
-                    <a href="#home" class="sc-brand-link" id="brandLogoTrigger" aria-label="SkillConnect Home">
-                      <img
-                        src="assets/images/mobile/skillconnect_logo.png"
-                        alt="SkillConnect logo"
-                        class="sc-logo-img"
-                      />
-                      <div class="sc-brand-text">
-                        <h1 class="sc-title">
-                          <span class="sc-title-primary">Skill</span><span class="sc-title-accent">Connect</span>
-                        </h1>
-                        <p class="sc-subtitle">Find Skilled Professionals Near You</p>
-                      </div>
-                    </a>
+        <div class="trust-grid">
+          <!-- Contact Card -->
+          <article class="trust-card">
+            <h3>Contact Orion Fx Support</h3>
+            <p>
+              Questions about SkillConnect, provider verification, bookings, or business banner advertising? Reach our team anytime.
+            </p>
+            <ul>
+              <li><strong>Developer:</strong> Orion Fx / Orion Fx Services</li>
+              <li><strong>Email:</strong> <a href="mailto:orionfxservis@gmail.com">orionfxservis@gmail.com</a></li>
+              <li><strong>In-App:</strong> Support tab (Text, Voice, Image &amp; PDF)</li>
+            </ul>
 
-                    <button type="button" class="sc-bell-btn" id="notificationBtn" aria-label="Notifications">
-                      <img src="assets/icons/bell.svg" alt="Notifications" class="sc-bell-icon" />
-                      <span class="sc-bell-badge" id="notificationBadge">3</span>
-                    </button>
-                  </div>
-
-                  <!-- Location Selector + GPS -->
-                  <div class="sc-location-row">
-                    <button type="button" class="sc-location-pill" id="locationBtn">
-                      <img src="assets/icons/pin-green.svg" alt="" class="sc-pin-sm" />
-                      <span id="locationText">Karachi, Sindh</span>
-                      <svg class="sc-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                        <path d="M5.5 7.5L10 12L14.5 7.5" stroke="#1F2937" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
-                    </button>
-                    <button type="button" class="sc-gps-btn" id="gpsBtn" title="Use GPS">
-                      <img src="assets/icons/gps.svg" alt="GPS" class="sc-gps-icon" />
-                    </button>
-                  </div>
-
-                  <!-- Search Bar -->
-                  <form class="sc-search-form" id="searchForm" role="search">
-                    <img src="assets/icons/search.svg" alt="" class="sc-search-icon" />
-                    <input
-                      type="search"
-                      id="searchInput"
-                      class="sc-search-input"
-                      placeholder="Search electricians, plumbers, area..."
-                      autocomplete="off"
-                    />
-                    <button type="button" id="clearSearchBtn" class="sc-clear-search hidden">&times;</button>
-                  </form>
-                </div>
-              </header>
-
-              <!-- Home Body: Popular Categories First, Main Banner at Bottom -->
-              <div class="sc-home-body" id="scHomeBody">
-                <div id="homeSearchResultsWrap" class="hidden" style="padding:10px 14px;">
-                  <div class="sc-section-header" style="margin-bottom:8px;">
-                    <h2 class="sc-section-title">Matching Professionals</h2>
-                    <button type="button" id="resetSearchInlineBtn" class="sc-view-all-btn">Clear</button>
-                  </div>
-                  <div class="sc-professionals-list" id="homeSearchResultsList"></div>
-                </div>
-
-                <div id="homeDefaultBody" class="home-default-stack">
-                  <div class="sc-registered-pros-wrap">
-                    <div class="sc-registered-pros-badge" id="registeredProsBadgeWrap">
-                      <span class="sc-registered-pros-label">
-                        <img src="assets/icons/verified.svg" alt="" class="sc-registered-pros-icon" />
-                        <span>Registered Skill Persons</span>
-                      </span>
-                      <span class="sc-registered-pros-count" id="registeredProsCount">0</span>
-                    </div>
-                  </div>
-
-                  <section class="sc-categories-section">
-                    <div class="sc-section-header">
-                      <h2 class="sc-section-title">Service Categories</h2>
-                      <span style="font-size:11px;font-weight:700;color:#027245;">8 Groups</span>
-                    </div>
-                    <div class="sc-categories-grid" id="categoriesCarousel">
-                      <!-- Rendered dynamically: 8 Main Service Groups -->
-                    </div>
-                  </section>
-
-                  <!-- Main Page Banner Carousel at Bottom of Home -->
-                  <section class="sc-banner-section sc-bottom-banner-wrap" aria-label="Main Page Promotional Banner">
-                    <div class="sc-promo-card" id="homeBannerCard">
-                      <!-- Rendered dynamically from Admin HOME banners -->
-                    </div>
-                    <div class="sc-banner-dots" id="homeBannerDots"></div>
-                  </section>
-                </div>
+            <form class="contact-form" id="landingContactForm">
+              <input type="text" id="cName" placeholder="Your Name" required />
+              <select id="cTopic" aria-label="Inquiry topic">
+                <option value="General Support">General Support</option>
+                <option value="Business Banner Advertising">Business Banner Advertising</option>
+                <option value="Provider / Advocate Verification">Provider / Advocate Verification</option>
+                <option value="Account Deletion Request">Account Deletion Request</option>
+              </select>
+              <textarea id="cMessage" rows="2" placeholder="How can we help?" required></textarea>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary btn-sm" style="flex:1;">Send Email</button>
+                <button type="button" id="copySupportEmailBtn" class="btn btn-outline btn-sm">Copy Email</button>
               </div>
-            </section>
+            </form>
+          </article>
 
-            <!-- ==================== MOBILE VIEW: CATEGORY PAGE ==================== -->
-            <section class="view-screen" id="view-categories" aria-label="Category Professionals">
-              <div class="cat-top-appbar">
-                <button type="button" class="cat-back-btn" id="categoryBackBtn" aria-label="Back to Home">&#8592;</button>
-                <div class="cat-appbar-icon" id="categoryPageIconBadge">&#9889;</div>
-                <div class="cat-appbar-text">
-                  <h2 id="categoriesPageTitle">Electrician</h2>
-                  <p id="categoriesPageSubtitle">0 candidate(s) &bull; Near to Far</p>
-                </div>
-                <button type="button" class="cat-gps-top-btn" id="categoryGpsTopBtn" title="Sync GPS">&#8982;</button>
-              </div>
+          <!-- Privacy Policy & Terms Card -->
+          <article class="trust-card" id="legal">
+            <h3>Privacy Policy &amp; Terms</h3>
+            <p>
+              Read our complete hosted legal documents covering data collection, GPS permissions, CNIC/document security, customer &amp; provider obligations, bookings, and Advocate disclaimers.
+            </p>
+            <ul>
+              <li><strong>Effective Date:</strong> 29 November 2026</li>
+              <li>Covers Android App &amp; Web Admin Console</li>
+              <li>Plain-language explanations of public profiles vs. private verification records</li>
+            </ul>
 
-              <div class="cat-filter-bar">
-                <input
-                  type="search"
-                  id="categorySearchInput"
-                  class="cat-search-field"
-                  placeholder="Search by name, phone or area..."
-                />
-                <div class="cat-gps-pill-row">
-                  <span class="cat-gps-chip">&#10148; Near to Far (Live GPS)</span>
-                </div>
-                <div class="cat-subchips-row" id="categorySubchipsRow"></div>
-              </div>
+            <div class="trust-actions">
+              <a href="privacy-policy.html" class="btn btn-primary btn-sm">Read Privacy Policy</a>
+              <a href="terms-and-conditions.html" class="btn btn-outline btn-sm">Terms &amp; Conditions</a>
+            </div>
+          </article>
 
-              <div class="cat-list-scroll" id="categoryProfessionalsList">
-                <!-- Category professionals rendered here -->
-              </div>
+          <!-- Delete Account Card -->
+          <article class="trust-card danger-accent" id="delete-account">
+            <h3>Delete Account Information</h3>
+            <p>
+              Deleting the SkillConnect app or signing out does <strong>not</strong> delete your account. You can permanently delete your account using either method:
+            </p>
+            <ul>
+              <li><strong>In-App:</strong> Open <em>Profile &rarr; Settings &rarr; Delete Account</em> and confirm deletion.</li>
+              <li><strong>Outside App:</strong> Submit a request from your registered email to <code>orionfxservis@gmail.com</code> or use our hosted deletion guide.</li>
+              <li><strong>What&rsquo;s Removed:</strong> Profile, notification tokens, provider listing, verification records, and sign-in link (subject to brief legal/dispute retention).</li>
+            </ul>
 
-              <!-- Category Promotional Banner Carousel + 5 Dots pinned at bottom (no text line under dots) -->
-              <section class="sc-banner-section sc-bottom-banner-wrap" aria-label="Category Promotional Banner">
-                <div class="sc-promo-card" id="categoryBannerCard">
-                  <!-- Rendered dynamically from Admin CATEGORY banners -->
-                </div>
-                <div class="sc-banner-dots" id="categoryBannerDots"></div>
-              </section>
-            </section>
-
-            <!-- ==================== MOBILE VIEW: MAP ==================== -->
-            <section class="view-screen" id="view-map" aria-label="Nearby Map">
-              <div class="subpage-header">
-                <button type="button" class="subpage-back-btn" data-mobile-nav="home">&#8592;</button>
-                <div>
-                  <h2 class="subpage-title">Nearby Radar Map</h2>
-                  <p class="subpage-subtitle" id="mapLocationSubtitle">Centered around Karachi, Sindh</p>
-                </div>
-                <button type="button" class="subpage-action-pill" id="mapGpsSyncBtn">Sync GPS</button>
-              </div>
-              <div class="subpage-body">
-                <div class="map-canvas" id="interactiveMapCanvas">
-                  <div class="map-grid-lines"></div>
-                  <div class="map-pulse-ring"></div>
-                  <div class="map-user-pin"><span>You</span></div>
-                  <div id="mapPinsContainer"></div>
-                </div>
-                <div id="mapSelectedCardContainer" style="margin-top:10px;"></div>
-              </div>
-            </section>
-
-            <!-- ==================== MOBILE VIEW: BOOKINGS ==================== -->
-            <section class="view-screen" id="view-bookings" aria-label="Bookings">
-              <div class="subpage-header">
-                <button type="button" class="subpage-back-btn" data-mobile-nav="home">&#8592;</button>
-                <div>
-                  <h2 class="subpage-title">Bookings</h2>
-                  <p class="subpage-subtitle">Confirmed bookings &amp; monthly plan usage</p>
-                </div>
-              </div>
-              <div class="subpage-body" id="bookingsHistoryContainer"></div>
-            </section>
-
-            <!-- ==================== MOBILE VIEW: SUPPORT ==================== -->
-            <section class="view-screen" id="view-support" aria-label="Help &amp; Support">
-              <div class="subpage-header">
-                <button type="button" class="subpage-back-btn" id="supportBackNavBtn">&#8592;</button>
-                <div>
-                  <h2 class="subpage-title" id="supportPageTitle">Help &amp; Support</h2>
-                  <p class="subpage-subtitle" id="supportPageSubtitle">Direct in-app support messages</p>
-                </div>
-              </div>
-              <div class="subpage-body" id="mobileSupportBody"></div>
-            </section>
-
-            <!-- ==================== MOBILE VIEW: PROFILE ==================== -->
-            <section class="view-screen" id="view-profile" aria-label="Profile">
-              <div class="subpage-header">
-                <button type="button" class="subpage-back-btn" data-mobile-nav="home">&#8592;</button>
-                <div>
-                  <h2 class="subpage-title">Profile &amp; Account</h2>
-                  <p class="subpage-subtitle">Manage account &amp; SkillConnect plan</p>
-                </div>
-              </div>
-              <div class="subpage-body" id="mobileProfileBody">
-                <!-- Rendered dynamically with Welcome to SkillConnect Free/Pro Plan Banner -->
-              </div>
-            </section>
-
-            <!-- ==================== MOBILE VIEW: MY SUBSCRIPTION ==================== -->
-            <section class="view-screen" id="view-subscription" aria-label="My Subscription">
-              <div class="subpage-header">
-                <button type="button" class="subpage-back-btn" data-mobile-nav="profile">&#8592;</button>
-                <div>
-                  <h2 class="subpage-title">My Subscription</h2>
-                  <p class="subpage-subtitle">SkillConnect – Service Booking Plans</p>
-                </div>
-              </div>
-              <div class="subpage-body" id="mobileSubscriptionBody"></div>
-            </section>
-
-            <!-- ==================== MOBILE VIEW: PRO HUB ==================== -->
-            <section class="view-screen" id="view-prohub" aria-label="Pro Hub">
-              <div class="subpage-header">
-                <button type="button" class="subpage-back-btn" data-mobile-nav="home">&#8592;</button>
-                <div>
-                  <h2 class="subpage-title">Pro Hub</h2>
-                  <p class="subpage-subtitle">Skill Person registration &amp; renewal status</p>
-                </div>
-              </div>
-              <div class="subpage-body" id="mobileProHubBody"></div>
-            </section>
-
-            <!-- ==================== MOBILE VIEW: NOTIFICATIONS ==================== -->
-            <section class="view-screen" id="view-notifications" aria-label="Notifications">
-              <div class="subpage-header">
-                <button type="button" class="subpage-back-btn" data-mobile-nav="home">&#8592;</button>
-                <div>
-                  <h2 class="subpage-title">Notifications</h2>
-                  <p class="subpage-subtitle">Live approvals, bookings &amp; renewal alerts</p>
-                </div>
-              </div>
-              <div class="subpage-body" id="notificationsListContainer"></div>
-            </section>
-
-            <!-- ==================== MOBILE BOTTOM NAV ==================== -->
-            <nav class="sc-bottom-nav" id="bottomNav" aria-label="Mobile Navigation">
-              <!-- Rendered dynamically -->
-            </nav>
-          </div>
-
-          <!-- Mobile In-Frame Modal -->
-          <div class="sc-modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true">
-            <div class="sc-modal-sheet" id="modalContent"></div>
-          </div>
-
-          <div class="sc-toast hidden" id="scToast" role="status"></div>
+            <div class="trust-actions">
+              <a href="delete-account.html" class="btn btn-danger-outline btn-sm">Account Deletion Guide</a>
+              <a
+                href="mailto:orionfxservis@gmail.com?subject=SkillConnect%20Account%20Deletion%20Request"
+                class="btn btn-outline btn-sm"
+              >
+                Request via Email
+              </a>
+            </div>
+          </article>
         </div>
-      </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-link" style="margin-bottom:12px;">
+            <img
+              src="assets/images/mobile/skillconnect_logo.png"
+              alt="SkillConnect"
+              class="brand-logo"
+            />
+            <div>
+              <div class="brand-name" style="color:#fff;">
+                <span style="color:#fff;">Skill</span><span style="color:#86efac;">Connect</span>
+              </div>
+              <span class="brand-tag" style="color:rgba(255,255,255,0.7);">Find &bull; Hire &bull; Get It Done</span>
+            </div>
+          </div>
+          <p style="margin:0;font-size:13.5px;color:rgba(255,255,255,0.75);max-width:340px;">
+            Connecting customers with verified local technicians, skilled tradespeople, printing services, and independent Advocates. Developed by Orion Fx / Orion Fx Services.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="#services">10 Service Groups</a></li>
+            <li><a href="#professionals">For Skilled Professionals</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#advertise">Business Advertising</a></li>
+            <li><a href="#download">Download Android App</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company &amp; Help</h4>
+          <ul>
+            <li><a href="#about">About SkillConnect</a></li>
+            <li><a href="#faqs">FAQs</a></li>
+            <li><a href="#contact">Contact Support</a></li>
+            <li><a href="admin/">Laptop Admin Console</a></li>
+            <li><a href="https://github.com/orionfxservis/SkillConnect" target="_blank" rel="noopener">GitHub Repository</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal &amp; Privacy</h4>
+          <ul>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+            <li><a href="delete-account.html">Delete Account</a></li>
+            <li><a href="mailto:orionfxservis@gmail.com">orionfxservis@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 SkillConnect &ndash; Orion Fx / Orion Fx Services. All rights reserved.</span>
+        <span>Website: https://orionfxservis.github.io/SkillConnect/</span>
+      </div>
     </div>
+  </footer>
+
+  <!-- Service Group Subcategories Modal -->
+  <div class="modal-backdrop hidden" id="serviceModalBackdrop" role="dialog" aria-modal="true" aria-label="Service Group Details">
+    <div class="modal-card" id="serviceModalBody"></div>
   </div>
 
-  <!-- Admin Global Modal (Inspect Account CNIC, Add/Edit Banner, Record Payment, Review Renewal) -->
-  <div class="admin-modal-backdrop hidden" id="adminModalBackdrop" role="dialog" aria-modal="true">
-    <div class="admin-modal-card" id="adminModalCard"></div>
-  </div>
+  <div class="toast hidden" id="landingToast" role="status"></div>
 
-  <script type="module" src="app.js"></script>
+  <script type="module" src="assets/js/landing.js"></script>
 </body>
 </html>

@@ -1093,34 +1093,10 @@ private fun HeroPromoSlide(
         Modifier.fillMaxSize()
           .background(
             Brush.horizontalGradient(
-              colors = listOf(Color(0xFF0C343A), Color(0xFF144E54), Color(0xFF1A625B))
+              colors = listOf(Color(0xFF0C343A), Color(0xFF144E54))
             )
           )
     ) {
-      // Sweeping vibrant emerald ribbon behind the portrait edge
-      Canvas(modifier = Modifier.matchParentSize()) {
-        val ribbon =
-          Path().apply {
-            moveTo(size.width * 0.50f, size.height)
-            quadraticTo(
-              size.width * 0.56f,
-              size.height * 0.32f,
-              size.width * 0.72f,
-              0f,
-            )
-            lineTo(size.width, 0f)
-            lineTo(size.width, size.height)
-            close()
-          }
-        drawPath(
-          path = ribbon,
-          brush =
-            Brush.verticalGradient(
-              colors = listOf(Color(0xFF2AC466), Color(0xFF20A554))
-            ),
-        )
-      }
-
       // Bright un-dimmed Technician Portrait clipped cleanly on right curve
       val rightArcShape = remember {
         GenericShape { size, _ ->

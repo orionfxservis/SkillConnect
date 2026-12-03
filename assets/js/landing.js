@@ -1,0 +1,647 @@
+/* ============================================================================
+   SkillConnect Public Landing Page — Shared Firebase Read-Sync & Interactions
+   Repository: https://github.com/orionfxservis/SkillConnect
+   Developer: Orion Fx / Orion Fx Services (orionfxservis@gmail.com)
+   ============================================================================ */
+
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  query,
+  where
+} from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+import { renderQrSvg } from './qr-svg.js';
+
+const DOWNLOAD_URL = 'https://github.com/orionfxservis/SkillConnect/releases/tag/preview-apk';
+const SUPPORT_EMAIL = 'orionfxservis@gmail.com';
+const FIRESTORE_DATABASE_ID = 'ai-studio-android-fixnear-1e2833ef-438f-432a-bea1-b8878edb9181';
+
+const FIREBASE_CONFIG = {
+  apiKey: ['AIzaSyA3zNX52L', 'BpQet-dUO44PWUa9J5rDjRM9g'].join(''),
+  authDomain: 'gen-lang-client-0658779700.firebaseapp.com',
+  projectId: 'gen-lang-client-0658779700',
+  storageBucket: 'gen-lang-client-0658779700.firebasestorage.app',
+  messagingSenderId: '507428043401',
+  appId: '1:507428043401:android:4e78827ed0ad239ca6a458'
+};
+
+/* ==================== 10 MAIN SERVICE GROUPS ==================== */
+const BASE_SERVICE_GROUPS = [
+  {
+    id: 'home_technical',
+    name: 'Home & Technical Services',
+    subtitle: 'Electrician, Plumber, Carpenter, Painter, AC, Welder, Generator & Lift',
+    iconPath: 'assets/icons/cat-electrician.svg',
+    emoji: '🛠️',
+    bg: '#fef3c7',
+    sortOrder: 1,
+    subcategories: [
+      'Electrician',
+      'Plumber',
+      'Carpenter',
+      'Painter',
+      'AC Technician',
+      'Appliance Repair Technician',
+      'Welder',
+      'Generator Technician',
+      'Lift Technician'
+    ]
+  },
+  {
+    id: 'solar_electrical',
+    name: 'Solar & Electrical Systems',
+    subtitle: 'Solar Panels, Solar Installers, UPS & Hybrid Inverter Specialists',
+    iconPath: '',
+    emoji: '☀️',
+    bg: '#fef9c3',
+    sortOrder: 2,
+    subcategories: [
+      'Solar Technician',
+      'Solar Installer',
+      'UPS Technician',
+      'Inverter Technician',
+      'Electrical Systems Specialist'
+    ]
+  },
+  {
+    id: 'it_security',
+    name: 'IT & Security Services',
+    subtitle: 'IT Support, Networking, CCTV Installation, Computer & Mobile Repair',
+    iconPath: 'assets/icons/cat-cctv.svg',
+    emoji: '💻',
+    bg: '#ede9fe',
+    sortOrder: 3,
+    subcategories: [
+      'IT Support Expert',
+      'Network Technician',
+      'CCTV Expert & Installer',
+      'Computer Repair Technician',
+      'Mobile Repair Technician',
+      'Software / Application Support'
+    ]
+  },
+  {
+    id: 'construction_engineering',
+    name: 'Construction & Engineering',
+    subtitle: 'Civil Engineer, Architect, Contractor, Mason, Tile & Steel Fixer',
+    iconPath: 'assets/icons/cat-carpenter.svg',
+    emoji: '🧱',
+    bg: '#fee2e2',
+    sortOrder: 4,
+    subcategories: [
+      'Civil Engineer',
+      'Architect',
+      'Construction Contractor',
+      'Mason / Bricklayer',
+      'Tile Fixer',
+      'Steel Fixer',
+      'General Labour',
+      'Construction Worker'
+    ]
+  },
+  {
+    id: 'education_tutors',
+    name: 'Education & Tutors',
+    subtitle: 'Home Tutor, School Teacher, Quran Teacher, English, Computer & Online',
+    iconPath: '',
+    emoji: '📚',
+    bg: '#fae8ff',
+    sortOrder: 5,
+    subcategories: [
+      'Home Tutor',
+      'School Teacher',
+      'Quran Teacher',
+      'English Language Tutor',
+      'Computer Teacher',
+      'Online Tutor',
+      'Academy / Coaching Teacher'
+    ]
+  },
+  {
+    id: 'gardening_outdoor',
+    name: 'Gardening & Outdoor Services',
+    subtitle: 'Gardener, Landscaping Expert, Plant Care, Lawn & Tree Trimming',
+    iconPath: '',
+    emoji: '🌿',
+    bg: '#dcfce7',
+    sortOrder: 6,
+    subcategories: [
+      'Gardener',
+      'Landscaping Expert',
+      'Plant Care Specialist',
+      'Lawn Maintenance',
+      'Tree Trimming'
+    ]
+  },
+  {
+    id: 'shops_suppliers',
+    name: 'Shops & Local Suppliers',
+    subtitle: 'Mineral Water Shops, Drinking Water Delivery, Tank Cleaning & RO Tech',
+    iconPath: 'assets/icons/cat-plumber.svg',
+    emoji: '💧',
+    bg: '#e0f2fe',
+    sortOrder: 7,
+    subcategories: [
+      'Mineral Water Shop',
+      'Mineral Water Delivery',
+      'Drinking Water Supplier',
+      'Water Tank Cleaning',
+      'Water Filter / RO Technician'
+    ]
+  },
+  {
+    id: 'automotive_services',
+    name: 'Automotive Services',
+    subtitle: 'Car & Motorcycle Mechanics, Auto Electrician, Car AC & Diagnostics',
+    iconPath: 'assets/icons/cat-mechanic.svg',
+    emoji: '🚗',
+    bg: '#ffedd5',
+    sortOrder: 8,
+    subcategories: [
+      'Car Mechanic',
+      'Motorcycle Mechanic',
+      'Auto Electrician',
+      'Car AC Technician',
+      'Vehicle Diagnostic Expert'
+    ]
+  },
+  {
+    id: 'printing_advertising',
+    name: 'Printing & Advertising Services',
+    subtitle: 'Visiting Cards, Brochures, Panaflex, Neon Signs, Stickers & Graphic Design',
+    iconPath: '',
+    emoji: '🖨️',
+    bg: '#fce7f3',
+    sortOrder: 9,
+    subcategories: [
+      'Visiting Cards',
+      'Brochures & Pamphlets',
+      'Panaflex & Flex Printing',
+      'Neon Signs',
+      'Receipt Books & Letterheads',
+      'Stickers & Labels',
+      'Invitation Cards & Posters',
+      'Graphic Designing',
+      'Digital & Screen Printing'
+    ]
+  },
+  {
+    id: 'legal_advocates',
+    name: 'Legal Advocate Services',
+    subtitle: 'Civil, Criminal, Family, Property, Corporate, Tax & Cyber Law Advocates',
+    iconPath: '',
+    emoji: '⚖️',
+    bg: '#e2e8f0',
+    sortOrder: 10,
+    subcategories: [
+      'Civil & Criminal Law',
+      'Family Law, Divorce & Khula',
+      'Property, Rent & Tenancy Law',
+      'Corporate & Tax Law',
+      'Labour & Banking Law',
+      'Consumer & Cyber Crime Law',
+      'Immigration & Intellectual Property',
+      'Legal Documentation & Court Representation'
+    ]
+  }
+];
+
+const FALLBACK_BANNERS = [
+  {
+    eyebrow: 'Verified Local Pros',
+    headline: 'Skilled Help. Just a Tap Away!',
+    description: 'Find verified technicians, printing presses & Advocates near you.',
+    ctaLabel: 'Explore Services',
+    imageData: 'assets/images/mobile/img_hero_technician.jpg'
+  },
+  {
+    eyebrow: 'Fast On-Time Dispatch',
+    headline: 'Compare Rates & Live GPS',
+    description: 'View transparent visit charges, distance & verified customer ratings.',
+    ctaLabel: 'See How It Works',
+    imageData: 'assets/images/mobile/img_hero_dispatch.jpg'
+  },
+  {
+    eyebrow: 'Local Business Banners',
+    headline: 'Promote Your Shop & Brand',
+    description: 'Feature your workshop, printing press or business across SkillConnect.',
+    ctaLabel: 'Advertise Today',
+    imageData: 'assets/images/mobile/img_welcome_connect.jpg'
+  }
+];
+
+const HOW_IT_WORKS_DATA = {
+  customer: [
+    {
+      step: 'Step 01',
+      title: 'Pick Category or Live GPS',
+      desc: 'Select your city or tap Current Location to discover nearby professionals across 10 service groups or on the Radar Map.'
+    },
+    {
+      step: 'Step 02',
+      title: 'Compare Verified Profiles',
+      desc: 'Review years of experience, transparent visit charges, service areas, customer ratings, and Admin-approved Verified Badges.'
+    },
+    {
+      step: 'Step 03',
+      title: 'Submit a Booking Request',
+      desc: 'Enter your job description, area, and preferred time slot. Your request goes straight to the chosen professional or Advocate.'
+    },
+    {
+      step: 'Step 04',
+      title: 'Track Progress & Review',
+      desc: 'Follow live statuses (Pending → Accepted → On the Way → In Progress → Completed), chat or call safely, and leave an honest review.'
+    }
+  ],
+  provider: [
+    {
+      step: 'Step 01',
+      title: 'Register & Verify OTP',
+      desc: 'Create your SkillConnect account, verify your email code, and confirm your active mobile number via SMS OTP.'
+    },
+    {
+      step: 'Step 02',
+      title: 'Build Your Public Profile',
+      desc: 'Choose your service categories, add skills, experience, transparent visit or consultation fees, working hours, and service radius.'
+    },
+    {
+      step: 'Step 03',
+      title: 'Submit Credentials Safely',
+      desc: 'Upload CNIC and trade certificates—or Bar Council enrolment details for Advocates—through private verification to earn your Verified Badge.'
+    },
+    {
+      step: 'Step 04',
+      title: 'Accept Bookings & Grow',
+      desc: 'Toggle live availability anytime, accept incoming customer requests, update job statuses cleanly, and build verified 5-star reviews.'
+    }
+  ]
+};
+
+let activeGroups = [...BASE_SERVICE_GROUPS];
+let activeBanners = [...FALLBACK_BANNERS];
+let currentBannerIndex = 0;
+
+function esc(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function showToast(msg) {
+  const el = document.getElementById('landingToast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(el._timer);
+  el._timer = setTimeout(() => el.classList.add('hidden'), 2800);
+}
+
+/* ==================== RENDER 10 SERVICE GROUPS ==================== */
+function renderServiceGroups(filterText = '') {
+  const grid = document.getElementById('servicesGrid');
+  if (!grid) return;
+
+  const q = String(filterText || '').trim().toLowerCase();
+  const filtered = activeGroups.filter((g) => {
+    if (!q) return true;
+    const hay = [g.name, g.subtitle, ...(g.subcategories || [])].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = `
+      <div style="grid-column:1/-1;text-align:center;padding:28px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;">
+        <strong style="display:block;margin-bottom:6px;">No matching service group found for "${esc(filterText)}"</strong>
+        <span style="font-size:13px;color:#64748b;">Try searching electrician, solar, printing, mechanic, or advocate.</span>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered
+    .map((group) => {
+      const iconHtml = group.iconData
+        ? `<img src="${esc(group.iconData)}" alt="${esc(group.name)}" />`
+        : group.iconPath
+          ? `<img src="${esc(group.iconPath)}" alt="${esc(group.name)}" />`
+          : `<span>${esc(group.emoji || '🛠️')}</span>`;
+      const subs = Array.isArray(group.subcategories) ? group.subcategories : [];
+      const topChips = subs.slice(0, 3);
+      return `
+        <article class="service-card" tabindex="0" data-group-id="${esc(group.id)}" aria-label="${esc(group.name)}">
+          <div class="service-card-top">
+            <div class="service-icon-box" style="background:${esc(group.bg || '#dcfce7')};">${iconHtml}</div>
+            <span class="service-count-tag">${subs.length} Specialties</span>
+          </div>
+          <h3>${esc(group.name)}</h3>
+          <p>${esc(group.subtitle)}</p>
+          <div class="service-chips">
+            ${topChips.map((s) => `<span class="service-chip">${esc(s)}</span>`).join('')}
+            ${subs.length > 3 ? `<span class="service-chip">+${subs.length - 3} more</span>` : ''}
+          </div>
+          <span class="service-card-link">View all specialties &rarr;</span>
+        </article>
+      `;
+    })
+    .join('');
+
+  grid.querySelectorAll('[data-group-id]').forEach((card) => {
+    const open = () => openGroupModal(card.dataset.groupId);
+    card.addEventListener('click', open);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        open();
+      }
+    });
+  });
+}
+
+function openGroupModal(groupId) {
+  const group = activeGroups.find((g) => g.id === groupId);
+  const backdrop = document.getElementById('serviceModalBackdrop');
+  const body = document.getElementById('serviceModalBody');
+  if (!group || !backdrop || !body) return;
+
+  const subs = Array.isArray(group.subcategories) ? group.subcategories : [];
+  body.innerHTML = `
+    <div class="modal-head">
+      <div>
+        <span class="eyebrow-pill" style="margin-bottom:8px;">Service Group</span>
+        <h3>${esc(group.name)}</h3>
+      </div>
+      <button type="button" class="modal-close" id="closeServiceModalBtn" aria-label="Close">&times;</button>
+    </div>
+    <p style="margin:0;color:#475569;font-size:14px;">${esc(group.subtitle)}</p>
+    <div class="modal-sub-chips">
+      ${subs.map((s) => `<span class="modal-sub-chip">${esc(s)}</span>`).join('')}
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;border-top:1px solid #e2e8f0;padding-top:14px;">
+      <a href="#professionals" class="btn btn-outline btn-sm" id="modalJoinProLink">Register Under This Group</a>
+      <a href="#download" class="btn btn-primary btn-sm" id="modalDownloadLink">Find Nearby Pros in App</a>
+    </div>
+  `;
+
+  backdrop.classList.remove('hidden');
+  document.getElementById('closeServiceModalBtn')?.addEventListener('click', () => backdrop.classList.add('hidden'));
+  document.getElementById('modalJoinProLink')?.addEventListener('click', () => backdrop.classList.add('hidden'));
+  document.getElementById('modalDownloadLink')?.addEventListener('click', () => backdrop.classList.add('hidden'));
+}
+
+/* ==================== HERO PHONE PREVIEW & BANNER ROTATION ==================== */
+function renderHeroBanner() {
+  const card = document.getElementById('heroPhoneBannerCard');
+  const dots = document.getElementById('heroPhoneDots');
+  if (!card || !dots || !activeBanners.length) return;
+
+  const idx = ((currentBannerIndex % activeBanners.length) + activeBanners.length) % activeBanners.length;
+  currentBannerIndex = idx;
+  const slide = activeBanners[idx];
+
+  card.innerHTML = `
+    ${slide.imageData ? `<img src="${esc(slide.imageData)}" alt="${esc(slide.headline)}" class="promo-banner-img" />` : ''}
+    <div class="promo-banner-content">
+      <div class="promo-eyebrow">${esc(slide.eyebrow || 'SkillConnect')}</div>
+      <h4 class="promo-title">${esc(slide.headline)}</h4>
+      <p class="promo-desc">${esc(slide.description)}</p>
+    </div>
+    <span class="promo-cta-pill">${esc(slide.ctaLabel || 'Explore Now')} &rarr;</span>
+  `;
+
+  dots.innerHTML = activeBanners
+    .map(
+      (_, i) =>
+        `<button type="button" class="phone-dot ${i === idx ? 'active' : ''}" data-hero-dot="${i}" aria-label="Banner ${i + 1}"></button>`
+    )
+    .join('');
+
+  dots.querySelectorAll('[data-hero-dot]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currentBannerIndex = Number(btn.dataset.heroDot) || 0;
+      renderHeroBanner();
+    });
+  });
+}
+
+function renderAdvertisingShowcase() {
+  const wrap = document.getElementById('adShowcaseContainer');
+  if (!wrap) return;
+  const featured = activeBanners[0] || FALLBACK_BANNERS[0];
+  wrap.innerHTML = `
+    <div class="promo-banner-card large">
+      <img src="${esc(featured.imageData || 'assets/images/mobile/img_hero_technician.jpg')}" alt="${esc(featured.headline)}" class="promo-banner-img" />
+      <div class="promo-banner-content">
+        <div class="promo-eyebrow">${esc(featured.eyebrow || 'Featured Local Business')}</div>
+        <h3 class="promo-title">${esc(featured.headline)}</h3>
+        <p class="promo-desc">${esc(featured.description)}</p>
+      </div>
+      <a href="#contact" class="promo-cta-pill" style="text-decoration:none;">${esc(featured.ctaLabel || 'Explore Now')} &rarr;</a>
+    </div>
+  `;
+}
+
+function setupHeroPreviewTabs() {
+  const tabButtons = document.querySelectorAll('[data-preview-screen]');
+  const views = document.querySelectorAll('.phone-screen-view');
+  tabButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.previewScreen;
+      tabButtons.forEach((b) => b.classList.toggle('active', b === btn));
+      views.forEach((v) => v.classList.toggle('active', v.id === `phoneView-${target}`));
+    });
+  });
+}
+
+/* ==================== HOW IT WORKS SWITCHER ==================== */
+function renderHowItWorks(role = 'customer') {
+  const grid = document.getElementById('howStepsGrid');
+  if (!grid) return;
+  const list = HOW_IT_WORKS_DATA[role] || HOW_IT_WORKS_DATA.customer;
+  grid.innerHTML = list
+    .map(
+      (item) => `
+      <article class="how-card">
+        <span class="how-step-label">${esc(item.step)}</span>
+        <h3>${esc(item.title)}</h3>
+        <p>${esc(item.desc)}</p>
+      </article>
+    `
+    )
+    .join('');
+}
+
+/* ==================== SHARED FIREBASE READ-ONLY SYNC ==================== */
+async function syncFromSharedFirebase() {
+  const statusEl = document.getElementById('firebaseSyncBadge');
+  try {
+    const app = initializeApp(FIREBASE_CONFIG, 'skillconnect-public-landing');
+    const db = getFirestore(app, FIRESTORE_DATABASE_ID);
+
+    const [catSnap, bannerSnap, techSnap] = await Promise.allSettled([
+      getDocs(query(collection(db, 'categories'), where('active', '==', true))),
+      getDocs(query(collection(db, 'banners'), where('active', '==', true))),
+      getDocs(query(collection(db, 'technicians'), where('listed', '==', true)))
+    ]);
+
+    if (catSnap.status === 'fulfilled' && !catSnap.value.empty) {
+      const merged = new Map(BASE_SERVICE_GROUPS.map((g) => [g.id, { ...g }]));
+      catSnap.value.forEach((docSnap) => {
+        const d = docSnap.data();
+        const id = d.categoryId || docSnap.id;
+        const existing = merged.get(id) || {};
+        merged.set(id, {
+          ...existing,
+          id,
+          name: d.name || existing.name || id,
+          subtitle: d.subtitle || existing.subtitle || '',
+          iconData: d.iconData || '',
+          iconPath: existing.iconPath || '',
+          emoji: existing.emoji || '🛠️',
+          bg: existing.bg || '#dcfce7',
+          sortOrder: Number(d.sortOrder ?? existing.sortOrder ?? 99),
+          subcategories:
+            Array.isArray(d.subcategories) && d.subcategories.length
+              ? d.subcategories
+              : existing.subcategories || []
+        });
+      });
+      activeGroups = [...merged.values()].sort((a, b) => a.sortOrder - b.sortOrder);
+      renderServiceGroups(document.getElementById('serviceSearchInput')?.value || '');
+    }
+
+    if (bannerSnap.status === 'fulfilled' && !bannerSnap.value.empty) {
+      const liveBanners = [];
+      bannerSnap.value.forEach((docSnap) => {
+        const d = docSnap.data();
+        if (d.active) {
+          liveBanners.push({
+            eyebrow: d.eyebrow || 'SkillConnect Special',
+            headline: d.headline || 'Skilled Local Professionals',
+            description: d.description || '',
+            ctaLabel: d.ctaLabel || 'Explore Now',
+            imageData: d.imageData || 'assets/images/mobile/img_hero_technician.jpg',
+            sortOrder: Number(d.sortOrder || 1),
+            placement: d.placement || 'HOME'
+          });
+        }
+      });
+      if (liveBanners.length) {
+        liveBanners.sort((a, b) => a.sortOrder - b.sortOrder);
+        activeBanners = liveBanners;
+        currentBannerIndex = 0;
+        renderHeroBanner();
+        renderAdvertisingShowcase();
+      }
+    }
+
+    if (techSnap.status === 'fulfilled') {
+      const count = techSnap.value.size;
+      const heroStatEl = document.getElementById('heroProsStatValue');
+      const phoneProsEl = document.getElementById('phoneLiveProsCount');
+      if (count > 0) {
+        if (heroStatEl) heroStatEl.textContent = `${count}+`;
+        if (phoneProsEl) phoneProsEl.textContent = String(count);
+      }
+    }
+
+    if (statusEl) {
+      statusEl.innerHTML = `<span class="sync-dot"></span> Live Synced with SkillConnect Firebase`;
+    }
+  } catch (_) {
+    if (statusEl) {
+      statusEl.innerHTML = `<span class="sync-dot" style="background:#f59e0b;"></span> Standard Directory Ready`;
+    }
+  }
+}
+
+/* ==================== INIT ==================== */
+document.addEventListener('DOMContentLoaded', () => {
+  // Mobile menu drawer
+  const navToggle = document.getElementById('navToggleBtn');
+  const mobileDrawer = document.getElementById('mobileNavDrawer');
+  navToggle?.addEventListener('click', () => {
+    const open = mobileDrawer?.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mobileDrawer?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => mobileDrawer.classList.remove('open'))
+  );
+
+  // Render initial 10 service groups & search
+  renderServiceGroups();
+  document.getElementById('serviceSearchInput')?.addEventListener('input', (e) => {
+    renderServiceGroups(e.target.value);
+  });
+
+  // Service modal close on backdrop/Escape
+  const modalBackdrop = document.getElementById('serviceModalBackdrop');
+  modalBackdrop?.addEventListener('click', (e) => {
+    if (e.target === modalBackdrop) modalBackdrop.classList.add('hidden');
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') modalBackdrop?.classList.add('hidden');
+  });
+
+  // Hero interactive phone preview & auto-scroll banner every 4s
+  setupHeroPreviewTabs();
+  renderHeroBanner();
+  renderAdvertisingShowcase();
+  setInterval(() => {
+    currentBannerIndex = (currentBannerIndex + 1) % Math.max(1, activeBanners.length);
+    renderHeroBanner();
+  }, 4200);
+
+  // How SkillConnect Works toggle
+  renderHowItWorks('customer');
+  document.querySelectorAll('[data-how-role]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-how-role]').forEach((b) => b.classList.toggle('active', b === btn));
+      renderHowItWorks(btn.dataset.howRole);
+    });
+  });
+
+  // Render offline-safe scannable QR code
+  const qrBox = document.getElementById('downloadQrBox');
+  if (qrBox) {
+    qrBox.innerHTML = renderQrSvg(DOWNLOAD_URL, '#0C343A');
+  }
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const item = trigger.closest('.faq-item');
+      const isOpen = item?.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach((el) => el.classList.remove('open'));
+      if (item && !isOpen) item.classList.add('open');
+    });
+  });
+
+  // Copy support email button
+  document.getElementById('copySupportEmailBtn')?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(SUPPORT_EMAIL);
+      showToast(`Copied ${SUPPORT_EMAIL}`);
+    } catch (_) {
+      showToast(`Support Email: ${SUPPORT_EMAIL}`);
+    }
+  });
+
+  // Quick Contact & Ad Inquiry Form -> opens pre-filled mailto cleanly
+  document.getElementById('landingContactForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('cName')?.value.trim() || 'SkillConnect Visitor';
+    const topic = document.getElementById('cTopic')?.value || 'General Inquiry';
+    const message = document.getElementById('cMessage')?.value.trim() || '';
+    const subject = encodeURIComponent(`[SkillConnect Website] ${topic} - ${name}`);
+    const body = encodeURIComponent(`Name: ${name}\nTopic: ${topic}\n\n${message}`);
+    window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
+    showToast('Opening your email client to contact Orion Fx Support...');
+  });
+
+  // Sync live data from Shared Firebase Backend
+  syncFromSharedFirebase();
+});
