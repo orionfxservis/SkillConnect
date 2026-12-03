@@ -14,8 +14,16 @@ import {
 } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
 import { renderQrSvg } from './qr-svg.js';
 import { BLOG_ARTICLES, normalizeBlogRecord, pickLandingBlogs } from './blogs-data.js';
+import {
+  CATEGORY_TRANSLATIONS_UR,
+  HOW_IT_WORKS_I18N,
+  getSavedLanguage,
+  saveLanguage,
+  translateKey
+} from './landing-i18n.js';
 
-const DOWNLOAD_URL = 'https://github.com/orionfxservis/SkillConnect/releases/tag/preview-apk';
+const APK_RELATIVE_PATH = 'assets/Android_APK/SkillConnect.apk';
+const LIVE_PUBLIC_APK_URL = 'https://orionfxservis.github.io/SkillConnect/assets/Android_APK/SkillConnect.apk';
 const SUPPORT_EMAIL = 'orionfxservis@gmail.com';
 const FIRESTORE_DATABASE_ID = 'ai-studio-android-fixnear-1e2833ef-438f-432a-bea1-b8878edb9181';
 
@@ -286,6 +294,27 @@ const HOW_IT_WORKS_DATA = {
 let activeGroups = [...BASE_SERVICE_GROUPS];
 let activeHomeBanners = [...FALLBACK_HOME_BANNERS];
 let currentBannerIndex = 0;
+let currentLang = getSavedLanguage();
+let currentHowRole = 'customer';
+let firebaseSyncState = 'connecting';
+let liveTechCount = 0;
+let authPillIdx = 0;
+
+function t(key) {
+  return translateKey(currentLang, key);
+}
+
+function getLocalizedGroup(group) {
+  if (currentLang !== 'ur') return group;
+  const canonicalId = canonicalCategoryAlias(group.name, group.id);
+  const tr = CATEGORY_TRANSLATIONS_UR[group.id] || CATEGORY_TRANSLATIONS_UR[canonicalId];
+  if (!tr) return group;
+  return {
+    ...group,
+    displayName: tr.name || group.name,
+    displaySubtitle: tr.subtitle || group.subtitle
+  };
+}
 
 function esc(str) {
   return String(str ?? '')
@@ -305,6 +334,84 @@ function showToast(msg) {
   el._timer = setTimeout(() => el.classList.add('hidden'), 2800);
 }
 
+function updateFirebaseSyncBadge() {
+  const statusEl = document.getElementById('firebaseSyncBadge');
+  if (!statusEl) return;
+  if (firebaseSyncState === 'live') {
+    statusEl.innerHTML = `<span class="sync-dot"></span> ${esc(t('services.syncLive'))}`;
+  } else if (firebaseSyncState === 'ready') {
+    statusEl.innerHTML = `<span class="sync-dot" style="background:#f59e0b;"></span> ${esc(t('services.syncReady'))}`;
+  } else {
+    statusEl.innerHTML = `<span class="sync-dot"></span> ${esc(t('services.syncConnecting'))}`;
+  }
+}
+
+function updatePhoneAuthButton() {
+  const authPillStates = [
+    { key: 'preview.authRegister', cls: 'state-register' },
+    { key: 'preview.authLogin', cls: 'state-login' },
+    { key: 'preview.authConnected', cls: 'state-connected' }
+  ];
+  const authPillBtn = document.getElementById('phoneAuthStateBtn');
+  if (!authPillBtn) return;
+  const active = authPillStates[authPillIdx % authPillStates.length];
+  authPillBtn.textContent = t(active.key);
+  authPillBtn.classList.remove('state-register', 'state-login', 'state-connected');
+  authPillBtn.classList.add(active.cls);
+}
+
+function applyLanguage(lang, announce = false) {
+  currentLang = lang === 'ur' ? 'ur' : 'en';
+  saveLanguage(currentLang);
+
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === 'ur' ? 'rtl' : 'ltr';
+  document.title = t('meta.title');
+
+  document.querySelectorAll('.lang-toggle-btn[data-lang]').forEach((btn) => {
+    const isActive = btn.dataset.lang === currentLang;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+  });
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.dataset.i18n;
+    const val = t(key);
+    if (val) el.textContent = val;
+  });
+
+  document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+    const key = el.dataset.i18nHtml;
+    const val = t(key);
+    if (val) el.innerHTML = val;
+  });
+
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+    const key = el.dataset.i18nPlaceholder;
+    const val = t(key);
+    if (val) el.setAttribute('placeholder', val);
+  });
+
+  if (liveTechCount > 0) {
+    const heroStatEl = document.getElementById('heroProsStatValue');
+    const phoneProsEl = document.getElementById('phoneLiveProsCount');
+    if (heroStatEl) heroStatEl.textContent = `${liveTechCount}+`;
+    if (phoneProsEl) phoneProsEl.textContent = String(liveTechCount);
+  }
+
+  updatePhoneAuthButton();
+  updateFirebaseSyncBadge();
+  renderServiceGroups(document.getElementById('serviceSearchInput')?.value || '');
+  renderHowItWorks(currentHowRole);
+  renderHeroBanner();
+  renderAdvertisingShowcase();
+  renderLandingBlogs();
+
+  if (announce) {
+    showToast(t('toast.langSwitched'));
+  }
+}
+
 /* ==================== RENDER 10 SERVICE GROUPS ==================== */
 function renderServiceGroups(filterText = '') {
   const grid = document.getElementById('servicesGrid');
@@ -313,41 +420,55 @@ function renderServiceGroups(filterText = '') {
   const q = String(filterText || '').trim().toLowerCase();
   const filtered = activeGroups.filter((g) => {
     if (!q) return true;
-    const hay = [g.name, g.subtitle, ...(g.subcategories || [])].join(' ').toLowerCase();
+    const loc = getLocalizedGroup(g);
+    const hay = [
+      g.name,
+      g.subtitle,
+      loc.displayName || '',
+      loc.displaySubtitle || '',
+      ...(g.subcategories || [])
+    ]
+      .join(' ')
+      .toLowerCase();
     return hay.includes(q);
   });
 
   if (!filtered.length) {
     grid.innerHTML = `
       <div style="grid-column:1/-1;text-align:center;padding:28px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;">
-        <strong style="display:block;margin-bottom:6px;">No matching service group found for "${esc(filterText)}"</strong>
-        <span style="font-size:13px;color:#64748b;">Try searching electrician, solar, printing, mechanic, or advocate.</span>
+        <strong style="display:block;margin-bottom:6px;">${esc(t('services.emptyTitle'))} "${esc(filterText)}"</strong>
+        <span style="font-size:13px;color:#64748b;">${esc(t('services.emptyHint'))}</span>
       </div>`;
     return;
   }
 
   grid.innerHTML = filtered
     .map((group) => {
+      const loc = getLocalizedGroup(group);
+      const groupName = loc.displayName || group.name;
+      const groupSubtitle = loc.displaySubtitle || group.subtitle;
       const iconHtml = group.iconData
-        ? `<img src="${esc(group.iconData)}" alt="${esc(group.name)}" />`
+        ? `<img src="${esc(group.iconData)}" alt="${esc(groupName)}" />`
         : group.iconPath
-          ? `<img src="${esc(group.iconPath)}" alt="${esc(group.name)}" />`
+          ? `<img src="${esc(group.iconPath)}" alt="${esc(groupName)}" />`
           : `<span>${esc(group.emoji || '🛠️')}</span>`;
       const subs = Array.isArray(group.subcategories) ? group.subcategories : [];
       const topChips = subs.slice(0, 3);
+      const specLabel =
+        subs.length === 1 ? t('services.specialtiesSingular') : t('services.specialtiesPlural');
       return `
-        <article class="service-card" tabindex="0" data-group-id="${esc(group.id)}" aria-label="${esc(group.name)}">
+        <article class="service-card" tabindex="0" data-group-id="${esc(group.id)}" aria-label="${esc(groupName)}">
           <div class="service-card-top">
             <div class="service-icon-box" style="background:${esc(group.bg || '#dcfce7')};">${iconHtml}</div>
-            <span class="service-count-tag">${subs.length} Specialties</span>
+            <span class="service-count-tag">${subs.length} ${esc(specLabel)}</span>
           </div>
-          <h3>${esc(group.name)}</h3>
-          <p>${esc(group.subtitle)}</p>
+          <h3>${esc(groupName)}</h3>
+          <p>${esc(groupSubtitle)}</p>
           <div class="service-chips">
             ${topChips.map((s) => `<span class="service-chip">${esc(s)}</span>`).join('')}
-            ${subs.length > 3 ? `<span class="service-chip">+${subs.length - 3} more</span>` : ''}
+            ${subs.length > 3 ? `<span class="service-chip">+${subs.length - 3} ${esc(t('services.moreSuffix'))}</span>` : ''}
           </div>
-          <span class="service-card-link">View all specialties &rarr;</span>
+          <span class="service-card-link">${esc(t('services.viewAll'))}</span>
         </article>
       `;
     })
@@ -373,28 +494,34 @@ function renderPhoneCategoryGrids() {
     document.getElementById('phoneAllCatGrid')
   ].filter(Boolean);
 
-  const countText = `${activeGroups.length} ${activeGroups.length === 1 ? 'group' : 'groups'}`;
+  const countText = `${activeGroups.length} ${
+    activeGroups.length === 1 ? t('services.groupSingular') : t('services.groupPlural')
+  }`;
   const homeBadge = document.getElementById('phoneGroupsCountBadge');
   const allBadge = document.getElementById('phoneAllGroupsBadge');
   if (homeBadge) homeBadge.textContent = countText;
-  if (allBadge) allBadge.textContent = `${activeGroups.length} Groups`;
+  if (allBadge) allBadge.textContent = `${activeGroups.length} ${t('services.groupsLabel')}`;
 
   if (!grids.length) return;
 
   const tilesHtml = activeGroups
     .map((group) => {
+      const loc = getLocalizedGroup(group);
+      const groupName = loc.displayName || group.name;
       const iconHtml = group.iconData
-        ? `<img src="${esc(group.iconData)}" alt="${esc(group.name)}" />`
+        ? `<img src="${esc(group.iconData)}" alt="${esc(groupName)}" />`
         : group.iconPath
-          ? `<img src="${esc(group.iconPath)}" alt="${esc(group.name)}" />`
+          ? `<img src="${esc(group.iconPath)}" alt="${esc(groupName)}" />`
           : `<span>${esc(group.emoji || '🛠️')}</span>`;
       const subs = Array.isArray(group.subcategories) ? group.subcategories : [];
+      const specLabel =
+        subs.length === 1 ? t('services.specialtiesSingular') : t('services.specialtiesPlural');
       return `
         <button type="button" class="phone-cat-tile" data-phone-group-id="${esc(group.id)}">
           <div class="phone-cat-icon" style="background:${esc(group.bg || '#dcfce7')};">${iconHtml}</div>
           <div style="min-width:0;">
-            <strong>${esc(group.name)}</strong>
-            <small>${subs.length} ${subs.length === 1 ? 'specialty' : 'specialties'}</small>
+            <strong>${esc(groupName)}</strong>
+            <small>${subs.length} ${esc(specLabel)}</small>
           </div>
         </button>
       `;
@@ -415,22 +542,25 @@ function openGroupModal(groupId) {
   const body = document.getElementById('serviceModalBody');
   if (!group || !backdrop || !body) return;
 
+  const loc = getLocalizedGroup(group);
+  const groupName = loc.displayName || group.name;
+  const groupSubtitle = loc.displaySubtitle || group.subtitle;
   const subs = Array.isArray(group.subcategories) ? group.subcategories : [];
   body.innerHTML = `
     <div class="modal-head">
       <div>
-        <span class="eyebrow-pill" style="margin-bottom:8px;">Service Group</span>
-        <h3>${esc(group.name)}</h3>
+        <span class="eyebrow-pill" style="margin-bottom:8px;">${esc(t('services.modalGroupEyebrow'))}</span>
+        <h3>${esc(groupName)}</h3>
       </div>
       <button type="button" class="modal-close" id="closeServiceModalBtn" aria-label="Close">&times;</button>
     </div>
-    <p style="margin:0;color:#475569;font-size:14px;">${esc(group.subtitle)}</p>
+    <p style="margin:0;color:#475569;font-size:14px;">${esc(groupSubtitle)}</p>
     <div class="modal-sub-chips">
       ${subs.map((s) => `<span class="modal-sub-chip">${esc(s)}</span>`).join('')}
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;border-top:1px solid #e2e8f0;padding-top:14px;">
-      <a href="#professionals" class="btn btn-outline btn-sm" id="modalJoinProLink">Register Under This Group</a>
-      <a href="#download" class="btn btn-primary btn-sm" id="modalDownloadLink">Find Nearby Pros in App</a>
+      <a href="#professionals" class="btn btn-outline btn-sm" id="modalJoinProLink">${esc(t('services.modalRegisterBtn'))}</a>
+      <a href="#download" class="btn btn-primary btn-sm" id="modalDownloadLink">${esc(t('services.modalFindBtn'))}</a>
     </div>
   `;
 
@@ -539,9 +669,11 @@ function setupHeroPreviewTabs() {
 
 /* ==================== HOW IT WORKS SWITCHER ==================== */
 function renderHowItWorks(role = 'customer') {
+  currentHowRole = role === 'provider' ? 'provider' : 'customer';
   const grid = document.getElementById('howStepsGrid');
   if (!grid) return;
-  const list = HOW_IT_WORKS_DATA[role] || HOW_IT_WORKS_DATA.customer;
+  const langMap = HOW_IT_WORKS_I18N[currentLang] || HOW_IT_WORKS_I18N.en;
+  const list = langMap[currentHowRole] || HOW_IT_WORKS_DATA[currentHowRole] || HOW_IT_WORKS_DATA.customer;
   grid.innerHTML = list
     .map(
       (item) => `
@@ -562,6 +694,7 @@ function renderLandingBlogs() {
   const grid = document.getElementById('landingBlogsGrid');
   if (!grid) return;
   const featuredThree = pickLandingBlogs(activeBlogs, 3);
+  const readMoreLabel = t('blogs.readMore');
   grid.innerHTML = featuredThree
     .map(
       (post) => `
@@ -583,7 +716,7 @@ function renderLandingBlogs() {
               href="pages/blogs.html?article=${encodeURIComponent(post.slug || post.id)}"
               class="btn btn-primary btn-sm blog-read-btn"
             >
-              Read Full Article &rarr;
+              ${esc(readMoreLabel)}
             </a>
           </div>
         </div>
@@ -722,6 +855,7 @@ async function syncFromSharedFirebase() {
       const heroStatEl = document.getElementById('heroProsStatValue');
       const phoneProsEl = document.getElementById('phoneLiveProsCount');
       if (count > 0) {
+        liveTechCount = count;
         if (heroStatEl) heroStatEl.textContent = `${count}+`;
         if (phoneProsEl) phoneProsEl.textContent = String(count);
       }
@@ -737,13 +871,11 @@ async function syncFromSharedFirebase() {
       }
     }
 
-    if (statusEl) {
-      statusEl.innerHTML = `<span class="sync-dot"></span> Live Synced with SkillConnect Firebase`;
-    }
+    firebaseSyncState = 'live';
+    updateFirebaseSyncBadge();
   } catch (_) {
-    if (statusEl) {
-      statusEl.innerHTML = `<span class="sync-dot" style="background:#f59e0b;"></span> Standard Directory Ready`;
-    }
+    firebaseSyncState = 'ready';
+    updateFirebaseSyncBadge();
   }
 }
 
@@ -760,9 +892,19 @@ document.addEventListener('DOMContentLoaded', () => {
     a.addEventListener('click', () => mobileDrawer.classList.remove('open'))
   );
 
-  // Render initial 10 service groups & search (updates Explore grid + phone preview grids)
-  renderServiceGroups();
-  renderLandingBlogs();
+  // Dual Language Switcher (English / Urdu)
+  document.querySelectorAll('.lang-toggle-btn[data-lang]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextLang = btn.dataset.lang === 'ur' ? 'ur' : 'en';
+      if (nextLang !== currentLang) {
+        applyLanguage(nextLang, true);
+      }
+    });
+  });
+
+  // Apply saved language & render initial sections
+  applyLanguage(currentLang, false);
+
   document.getElementById('serviceSearchInput')?.addEventListener('input', (e) => {
     renderServiceGroups(e.target.value);
   });
@@ -776,34 +918,22 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape') modalBackdrop?.classList.add('hidden');
   });
 
-  // Hero interactive phone preview: header Auth Pill toggle (Register Now -> Login -> Connected) + Guide
-  const authPillStates = [
-    { label: 'Register Now', cls: 'state-register' },
-    { label: 'Login', cls: 'state-login' },
-    { label: 'Connected', cls: 'state-connected' }
-  ];
-  let authPillIdx = 0;
+  // Hero interactive phone preview: header Auth Pill toggle + Guide
   const authPillBtn = document.getElementById('phoneAuthStateBtn');
   authPillBtn?.addEventListener('click', () => {
-    authPillIdx = (authPillIdx + 1) % authPillStates.length;
-    const next = authPillStates[authPillIdx];
-    authPillBtn.textContent = next.label;
-    authPillBtn.classList.remove('state-register', 'state-login', 'state-connected');
-    authPillBtn.classList.add(next.cls);
+    authPillIdx = (authPillIdx + 1) % 3;
+    updatePhoneAuthButton();
   });
   document.getElementById('phoneIntroGuideBtn')?.addEventListener('click', openIntroGuidePreviewModal);
 
-  // Hero interactive phone preview & auto-scroll HOME-only banner every 4s
+  // Hero interactive phone preview & auto-scroll HOME-only banner every 4.2s
   setupHeroPreviewTabs();
-  renderHeroBanner();
-  renderAdvertisingShowcase();
   setInterval(() => {
     currentBannerIndex = (currentBannerIndex + 1) % Math.max(1, activeHomeBanners.length);
     renderHeroBanner();
   }, 4200);
 
   // How SkillConnect Works toggle
-  renderHowItWorks('customer');
   document.querySelectorAll('[data-how-role]').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('[data-how-role]').forEach((b) => b.classList.toggle('active', b === btn));
@@ -811,11 +941,47 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Render offline-safe scannable QR code
+  // Render offline-safe scannable QR code pointing directly to assets/Android_APK/SkillConnect.apk
   const qrBox = document.getElementById('downloadQrBox');
   if (qrBox) {
-    qrBox.innerHTML = renderQrSvg(DOWNLOAD_URL, '#0C343A');
+    const host = String(window.location.hostname || '').toLowerCase();
+    const isLocalOrFile =
+      window.location.protocol === 'file:' || host === 'localhost' || host === '127.0.0.1';
+    const qrTargetUrl = isLocalOrFile
+      ? LIVE_PUBLIC_APK_URL
+      : new URL(APK_RELATIVE_PATH, window.location.href).href;
+    qrBox.innerHTML = renderQrSvg(qrTargetUrl, '#0C343A');
   }
+
+  // Direct APK download on button click (stays on current page; never opens GitHub or folder view)
+  const triggerDirectApkDownload = async () => {
+    try {
+      const res = await fetch(APK_RELATIVE_PATH, { method: 'HEAD', cache: 'no-store' });
+      const contentType = String(res.headers.get('content-type') || '').toLowerCase();
+      if (!res.ok || contentType.includes('text/html')) {
+        showToast(t('toast.apkMissing'));
+        return;
+      }
+    } catch (_) {
+      // e.g. file:// protocol; fall through and attempt native browser download
+    }
+
+    showToast(t('toast.downloadingApk'));
+    const link = document.createElement('a');
+    link.href = APK_RELATIVE_PATH;
+    link.download = 'SkillConnect.apk';
+    link.style.display = 'none';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  };
+
+  document.querySelectorAll('.apk-direct-download').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      triggerDirectApkDownload();
+    });
+  });
 
   // FAQ accordion
   document.querySelectorAll('.faq-trigger').forEach((trigger) => {
@@ -831,9 +997,9 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('copySupportEmailBtn')?.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(SUPPORT_EMAIL);
-      showToast(`Copied ${SUPPORT_EMAIL}`);
+      showToast(t('toast.copied'));
     } catch (_) {
-      showToast(`Support Email: ${SUPPORT_EMAIL}`);
+      showToast(t('toast.supportEmail'));
     }
   });
 
@@ -846,7 +1012,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const subject = encodeURIComponent(`[SkillConnect Website] ${topic} - ${name}`);
     const body = encodeURIComponent(`Name: ${name}\nTopic: ${topic}\n\n${message}`);
     window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
-    showToast('Opening your email client to contact Orion Fx Support...');
+    showToast(t('toast.openingEmail'));
   });
 
   // Sync live data from Shared Firebase Backend

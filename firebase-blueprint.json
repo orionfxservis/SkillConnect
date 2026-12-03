@@ -350,6 +350,43 @@
         "senderRole", "messageType", "text", "attachmentUrl", "attachmentPath",
         "attachmentName", "attachmentType", "duration", "createdAt"
       ]
+    },
+    "BlogArticle": {
+      "title": "BlogArticle",
+      "description": "Public blog articles and SEO metadata managed in the Laptop Admin Console and rendered on the landing page and /pages/blogs.html.",
+      "type": "object",
+      "properties": {
+        "blogId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "excerpt": { "type": "string" },
+        "imageData": { "type": "string" },
+        "imageAlt": { "type": "string" },
+        "content": { "type": "string" },
+        "highlights": { "type": "array" },
+        "seoTitle": { "type": "string" },
+        "metaDescription": { "type": "string" },
+        "slug": { "type": "string" },
+        "focusKeywords": { "type": "string" },
+        "canonicalUrl": { "type": "string" },
+        "tags": { "type": "array" },
+        "author": { "type": "string" },
+        "date": { "type": "string" },
+        "readTime": { "type": "string" },
+        "status": { "type": "string", "enum": ["PUBLISHED", "DRAFT", "SCHEDULED"] },
+        "featuredOnHome": { "type": "boolean" },
+        "allowIndexing": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "blogId", "title", "category", "excerpt", "imageData", "imageAlt",
+        "content", "highlights", "seoTitle", "metaDescription", "slug",
+        "focusKeywords", "canonicalUrl", "tags", "author", "date",
+        "readTime", "status", "featuredOnHome", "allowIndexing",
+        "sortOrder", "createdAt", "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -404,6 +441,10 @@
     "/support_messages/{messageId}": {
       "schema": { "$ref": "SupportMessage" },
       "description": "Messages belonging to support_conversations."
+    },
+    "/blogs/{blogId}": {
+      "schema": { "$ref": "BlogArticle" },
+      "description": "Public blog articles and SEO metadata managed by Super Admin."
     }
   }
 }

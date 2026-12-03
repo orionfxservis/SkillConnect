@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="assets/css/landing.css" />
@@ -29,25 +29,32 @@
         />
         <div>
           <div class="brand-name"><span>Skill</span><span>Connect</span></div>
-          <span class="brand-tag">Find &bull; Hire &bull; Get It Done</span>
+          <span class="brand-tag" data-i18n="brand.tag">Find &bull; Hire &bull; Get It Done</span>
         </div>
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#services">Services</a>
-        <a href="#professionals">For Professionals</a>
-        <a href="#how-it-works">How It Works</a>
-        <a href="#advertise">Advertise</a>
-        <a href="#download">Download</a>
-        <a href="#blogs">Blog</a>
-        <a href="#about">About</a>
-        <a href="#faqs">FAQs</a>
-        <a href="#contact">Contact</a>
+        <a href="#services" data-i18n="nav.services">Services</a>
+        <a href="#professionals" data-i18n="nav.professionals">For Professionals</a>
+        <a href="#how-it-works" data-i18n="nav.howItWorks">How It Works</a>
+        <a href="#advertise" data-i18n="nav.advertise">Advertise</a>
+        <a href="#download" data-i18n="nav.download">Download</a>
+        <a href="#blogs" data-i18n="nav.blog">Blog</a>
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#faqs" data-i18n="nav.faqs">FAQs</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+        <div class="lang-toggle-group" id="navLangToggle" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-toggle-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-toggle-btn" data-lang="ur" aria-pressed="false">اردو</button>
+        </div>
       </nav>
 
       <div class="nav-actions">
-        <a href="admin/" class="btn btn-outline btn-sm">Admin Console</a>
-        <a href="#download" class="btn btn-primary btn-sm">Download App</a>
+        <div class="lang-toggle-group lang-toggle-mobile" id="mobileHeaderLangToggle" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-toggle-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-toggle-btn" data-lang="ur" aria-pressed="false">اردو</button>
+        </div>
+        <a href="#download" class="btn btn-primary btn-sm" data-i18n="nav.downloadApp">Download App</a>
         <button
           type="button"
           class="nav-toggle"
@@ -61,16 +68,15 @@
     </div>
 
     <nav class="mobile-drawer" id="mobileNavDrawer" aria-label="Mobile Navigation">
-      <a href="#services">Explore 10 Service Groups</a>
-      <a href="#professionals">For Skilled Professionals</a>
-      <a href="#how-it-works">How SkillConnect Works</a>
-      <a href="#advertise">Business Advertising</a>
-      <a href="#download">Download the App</a>
-      <a href="#blogs">Blog &amp; Guides</a>
-      <a href="#about">About Us</a>
-      <a href="#faqs">FAQs</a>
-      <a href="#contact">Contact &amp; Legal</a>
-      <a href="admin/">Laptop Admin Console &rarr;</a>
+      <a href="#services" data-i18n="nav.drawerServices">Explore 10 Service Groups</a>
+      <a href="#professionals" data-i18n="nav.drawerPros">For Skilled Professionals</a>
+      <a href="#how-it-works" data-i18n="nav.drawerHow">How SkillConnect Works</a>
+      <a href="#advertise" data-i18n="nav.drawerAd">Business Advertising</a>
+      <a href="#download" data-i18n="nav.drawerDownload">Download the App</a>
+      <a href="#blogs" data-i18n="nav.drawerBlog">Blog &amp; Guides</a>
+      <a href="#about" data-i18n="nav.drawerAbout">About Us</a>
+      <a href="#faqs" data-i18n="nav.drawerFaqs">FAQs</a>
+      <a href="#contact" data-i18n="nav.drawerContact">Contact &amp; Legal</a>
     </nav>
   </header>
 
@@ -81,39 +87,39 @@
         <div>
           <div class="hero-brand-chip">
             <img src="assets/images/mobile/skillconnect_logo.png" alt="" />
-            <span>SkillConnect Android &amp; Cloud Platform &bull; By Orion Fx</span>
+            <span data-i18n="hero.chip">SkillConnect Android &amp; Cloud Platform &bull; By Orion Fx</span>
           </div>
 
-          <span class="hero-tagline">Find &bull; Hire &bull; Get It Done</span>
-          <h1>
+          <span class="hero-tagline" data-i18n="hero.tagline">Find &bull; Hire &bull; Get It Done</span>
+          <h1 data-i18n-html="hero.titleHtml">
             Trusted Local Pros &amp; <span class="accent">Verified Experts</span> Near You.
           </h1>
-          <p class="hero-lead">
+          <p class="hero-lead" data-i18n="hero.lead">
             Discover nearby electricians, plumbers, solar installers, IT &amp; CCTV technicians, mechanics, printing presses, tutors, and independent Advocates—all organized by city, live GPS distance, and transparent visit rates.
           </p>
 
           <div class="hero-cta-row">
-            <a href="#download" class="btn btn-bright">Download the App</a>
-            <a href="#how-it-works" class="btn btn-outline">Get Started</a>
-            <a href="#professionals" class="btn btn-outline">Join as a Skilled Pro</a>
+            <a href="#download" class="btn btn-bright" data-i18n="hero.ctaDownload">Download the App</a>
+            <a href="#how-it-works" class="btn btn-outline" data-i18n="hero.ctaStart">Get Started</a>
+            <a href="#professionals" class="btn btn-outline" data-i18n="hero.ctaJoinPro">Join as a Skilled Pro</a>
           </div>
 
           <div class="hero-stats">
             <div class="hero-stat-card">
               <strong>10</strong>
-              <span>Main Service Groups</span>
+              <span data-i18n="hero.statGroups">Main Service Groups</span>
             </div>
             <div class="hero-stat-card">
-              <strong id="heroProsStatValue">Verified</strong>
-              <span>Listed Skill Persons</span>
+              <strong id="heroProsStatValue" data-i18n="hero.statProsDefault">Verified</strong>
+              <span data-i18n="hero.statProsLabel">Listed Skill Persons</span>
             </div>
             <div class="hero-stat-card">
-              <strong>Live GPS</strong>
-              <span>Near-to-Far Radar</span>
+              <strong data-i18n="hero.statGpsValue">Live GPS</strong>
+              <span data-i18n="hero.statGpsLabel">Near-to-Far Radar</span>
             </div>
             <div class="hero-stat-card">
-              <strong>4-Stage</strong>
-              <span>Admin Verification</span>
+              <strong data-i18n="hero.statVerifyValue">4-Stage</strong>
+              <span data-i18n="hero.statVerifyLabel">Admin Verification</span>
             </div>
           </div>
         </div>
@@ -121,10 +127,10 @@
         <!-- Attractive Interactive Mobile App Preview -->
         <div class="hero-preview-col">
           <div class="preview-tabs" role="tablist" aria-label="Interactive App Screen Preview">
-            <button type="button" class="preview-tab-btn active" data-preview-screen="home">Home Screen</button>
-            <button type="button" class="preview-tab-btn" data-preview-screen="categories">10 Groups</button>
-            <button type="button" class="preview-tab-btn" data-preview-screen="map">Radar Map</button>
-            <button type="button" class="preview-tab-btn" data-preview-screen="bookings">Bookings</button>
+            <button type="button" class="preview-tab-btn active" data-preview-screen="home" data-i18n="preview.tabHome">Home Screen</button>
+            <button type="button" class="preview-tab-btn" data-preview-screen="categories" data-i18n="preview.tabGroups">10 Groups</button>
+            <button type="button" class="preview-tab-btn" data-preview-screen="map" data-i18n="preview.tabMap">Radar Map</button>
+            <button type="button" class="preview-tab-btn" data-preview-screen="bookings" data-i18n="preview.tabBookings">Bookings</button>
           </div>
 
           <div class="phone-frame" aria-label="SkillConnect Android App Interactive Preview">
@@ -135,7 +141,7 @@
                     <img src="assets/images/mobile/skillconnect_logo.png" alt="SkillConnect" />
                     <div>
                       <div class="phone-brand-title"><span>Skill</span><span>Connect</span></div>
-                      <div class="phone-brand-sub">Find &bull; Hire &bull; Get It Done</div>
+                      <div class="phone-brand-sub" data-i18n="brand.tag">Find &bull; Hire &bull; Get It Done</div>
                     </div>
                   </div>
                   <div class="phone-header-actions">
@@ -157,7 +163,7 @@
                 <div class="phone-location-row">
                   <span class="phone-location-pill">
                     <img src="assets/icons/pin-green.svg" alt="" />
-                    <span>Karachi, Sindh</span>
+                    <span data-i18n="preview.citySample">Karachi, Sindh</span>
                   </span>
                   <span class="phone-gps-pill" title="Current GPS Location">
                     <img src="assets/icons/gps.svg" alt="GPS" />
@@ -166,7 +172,7 @@
 
                 <div class="phone-search-mock">
                   <img src="assets/icons/search.svg" alt="" />
-                  <span>Search electricians, plumbers, area...</span>
+                  <span data-i18n="preview.searchMock">Search electricians, plumbers, area...</span>
                 </div>
               </div>
 
@@ -179,12 +185,12 @@
                   </button>
 
                   <div class="phone-pro-count-bar">
-                    <span><img src="assets/icons/verified.svg" alt="" class="phone-inline-verified" /> Registered Skill Persons</span>
-                    <span class="count" id="phoneLiveProsCount">Verified</span>
+                    <span><img src="assets/icons/verified.svg" alt="" class="phone-inline-verified" /> <span data-i18n="preview.registeredPros">Registered Skill Persons</span></span>
+                    <span class="count" id="phoneLiveProsCount" data-i18n="hero.statProsDefault">Verified</span>
                   </div>
 
                   <div class="phone-cat-section-head">
-                    <strong>Service Categories</strong>
+                    <strong data-i18n="preview.serviceCategories">Service Categories</strong>
                     <span class="phone-groups-pill" id="phoneGroupsCountBadge">10 groups</span>
                   </div>
 
@@ -204,7 +210,7 @@
                 <!-- Screen 2: All Service Groups -->
                 <div class="phone-screen-view" id="phoneView-categories">
                   <div class="phone-pro-count-bar">
-                    <span>All Service Categories</span>
+                    <span data-i18n="preview.allServiceCategories">All Service Categories</span>
                     <span class="count" id="phoneAllGroupsBadge">10 Groups</span>
                   </div>
                   <div class="phone-cat-scroll-area">
@@ -219,12 +225,12 @@
                   <div class="phone-map-box">
                     <div class="phone-radar-ring" aria-hidden="true"></div>
                     <div class="phone-pin-badge">
-                      <strong>Live Radar Discovery</strong>
-                      <div style="color:#475569;">Scanning verified providers near your GPS location</div>
+                      <strong data-i18n="preview.radarTitle">Live Radar Discovery</strong>
+                      <div style="color:#475569;" data-i18n="preview.radarDesc">Scanning verified providers near your GPS location</div>
                     </div>
                     <div class="phone-pin-badge" style="border-color:#bbf7d0;">
-                      <strong>Ali Raza &bull; Verified Electrician</strong>
-                      <div style="color:#027245;font-weight:700;">1.4 km away &bull; Available Now &bull; Rs. 500 visit</div>
+                      <strong data-i18n="preview.radarSampleTitle">Ali Raza &bull; Verified Electrician</strong>
+                      <div style="color:#027245;font-weight:700;" data-i18n="preview.radarSampleDesc">1.4 km away &bull; Available Now &bull; Rs. 500 visit</div>
                     </div>
                   </div>
                 </div>
@@ -232,30 +238,30 @@
                 <!-- Screen 4: Bookings -->
                 <div class="phone-screen-view" id="phoneView-bookings">
                   <div class="phone-pro-count-bar">
-                    <span>Booking Lifecycle</span>
-                    <span class="count">Live Status</span>
+                    <span data-i18n="preview.bookingLifecycle">Booking Lifecycle</span>
+                    <span class="count" data-i18n="preview.bookingLive">Live Status</span>
                   </div>
                   <div class="phone-pin-badge">
-                    <strong>1. Requested / Pending</strong>
-                    <div style="color:#475569;">Sent directly to your chosen provider</div>
+                    <strong data-i18n="preview.bookingStep1Title">1. Requested / Pending</strong>
+                    <div style="color:#475569;" data-i18n="preview.bookingStep1Desc">Sent directly to your chosen provider</div>
                   </div>
                   <div class="phone-pin-badge">
-                    <strong>2. Accepted &amp; On the Way</strong>
-                    <div style="color:#027245;font-weight:700;">Real-time progress updates &amp; booking chat</div>
+                    <strong data-i18n="preview.bookingStep2Title">2. Accepted &amp; On the Way</strong>
+                    <div style="color:#027245;font-weight:700;" data-i18n="preview.bookingStep2Desc">Real-time progress updates &amp; booking chat</div>
                   </div>
                   <div class="phone-pin-badge">
-                    <strong>3. Completed &amp; Reviewed</strong>
-                    <div style="color:#475569;">Rate quality honestly to guide other customers</div>
+                    <strong data-i18n="preview.bookingStep3Title">3. Completed &amp; Reviewed</strong>
+                    <div style="color:#475569;" data-i18n="preview.bookingStep3Desc">Rate quality honestly to guide other customers</div>
                   </div>
                 </div>
               </div>
 
               <div class="phone-bottom-nav" aria-hidden="true">
-                <div class="phone-nav-tab active"><img src="assets/icons/nav-home.svg" alt="" /><span>Home</span></div>
-                <div class="phone-nav-tab"><img src="assets/icons/nav-map.svg" alt="" /><span>Map</span></div>
-                <div class="phone-nav-tab"><img src="assets/icons/nav-bookings.svg" alt="" /><span>Bookings</span></div>
-                <div class="phone-nav-tab"><img src="assets/icons/nav-support.svg" alt="" /><span>Support</span></div>
-                <div class="phone-nav-tab"><img src="assets/icons/nav-profile.svg" alt="" /><span>Profile</span></div>
+                <div class="phone-nav-tab active"><img src="assets/icons/nav-home.svg" alt="" /><span data-i18n="preview.navHome">Home</span></div>
+                <div class="phone-nav-tab"><img src="assets/icons/nav-map.svg" alt="" /><span data-i18n="preview.navMap">Map</span></div>
+                <div class="phone-nav-tab"><img src="assets/icons/nav-bookings.svg" alt="" /><span data-i18n="preview.navBookings">Bookings</span></div>
+                <div class="phone-nav-tab"><img src="assets/icons/nav-support.svg" alt="" /><span data-i18n="preview.navSupport">Support</span></div>
+                <div class="phone-nav-tab"><img src="assets/icons/nav-profile.svg" alt="" /><span data-i18n="preview.navProfile">Profile</span></div>
               </div>
             </div>
           </div>
@@ -267,9 +273,9 @@
     <section class="section section-muted" id="services">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow-pill">Explore Services</span>
-          <h2>Explore Our Growing Service Categories</h2>
-          <p>
+          <span class="eyebrow-pill" data-i18n="services.eyebrow">Explore Services</span>
+          <h2 data-i18n="services.heading">Explore Our Growing Service Categories</h2>
+          <p data-i18n="services.lead">
             From Home Repairs, Electrical &amp; Solar Installations, IT Support &amp; Automotive Services to Printing, Education, Legal Consultations &amp; more &mdash; discover a growing range of services, with new Categories added as your needs evolve. Tap any Category to explore available specialties &amp; professionals.
           </p>
         </div>
@@ -281,11 +287,12 @@
               type="search"
               id="serviceSearchInput"
               placeholder="Filter services (e.g., Electrician, Solar, Panaflex, Advocate)..."
+              data-i18n-placeholder="services.searchPlaceholder"
               aria-label="Filter service groups"
             />
           </div>
           <div class="sync-pill" id="firebaseSyncBadge">
-            <span class="sync-dot"></span> Connecting to Shared Firebase...
+            <span class="sync-dot"></span> <span id="firebaseSyncText" data-i18n="services.syncConnecting">Connecting to Shared Firebase...</span>
           </div>
         </div>
 
@@ -299,66 +306,66 @@
     <section class="section" id="professionals">
       <div class="container pro-layout">
         <div class="pro-highlight-panel">
-          <span class="eyebrow-pill">For Technicians, Trades &amp; Advocates</span>
-          <h3>Showcase Your Craft. Get Discovered Nearby.</h3>
-          <p>
+          <span class="eyebrow-pill" data-i18n="pros.eyebrow">For Technicians, Trades &amp; Advocates</span>
+          <h3 data-i18n="pros.heading">Showcase Your Craft. Get Discovered Nearby.</h3>
+          <p data-i18n="pros.lead">
             Whether you are an independent technician, workshop owner, home tutor, printing designer, or Bar Council Advocate, SkillConnect gives you a verified public profile customers can trust.
           </p>
 
           <ul class="pro-feature-list">
             <li>
               <span class="pro-feature-check">&#10003;</span>
-              <span><strong>Verified Provider Badge:</strong> Stand out after Admin review of your CNIC, trade certificates, or Bar Council enrolment.</span>
+              <span data-i18n-html="pros.feat1Html"><strong>Verified Provider Badge:</strong> Stand out after Admin review of your CNIC, trade certificates, or Bar Council enrolment.</span>
             </li>
             <li>
               <span class="pro-feature-check">&#10003;</span>
-              <span><strong>You Control Availability &amp; Rates:</strong> Set visit, hourly, or consultation charges, working hours, and live Available / Busy status.</span>
+              <span data-i18n-html="pros.feat2Html"><strong>You Control Availability &amp; Rates:</strong> Set visit, hourly, or consultation charges, working hours, and live Available / Busy status.</span>
             </li>
             <li>
               <span class="pro-feature-check">&#10003;</span>
-              <span><strong>Direct Booking Management:</strong> Accept or decline requests, update live job status, and build real customer reviews.</span>
+              <span data-i18n-html="pros.feat3Html"><strong>Direct Booking Management:</strong> Accept or decline requests, update live job status, and build real customer reviews.</span>
             </li>
             <li>
               <span class="pro-feature-check">&#10003;</span>
-              <span><strong>Dedicated Advocate Profiles:</strong> Highlight practice areas, Bar Association credentials, chamber address, and consultation slots.</span>
+              <span data-i18n-html="pros.feat4Html"><strong>Dedicated Advocate Profiles:</strong> Highlight practice areas, Bar Association credentials, chamber address, and consultation slots.</span>
             </li>
           </ul>
 
           <div class="pro-launch-banner">
-            <strong>Launch Benefit for Providers</strong>
-            New accounts start on the Free Plan automatically, with provider registration planned free during SkillConnect&rsquo;s initial 6-month launch period.
+            <strong data-i18n="pros.launchTitle">Launch Benefit for Providers</strong>
+            <span data-i18n="pros.launchDesc">New accounts start on the Free Plan automatically, with provider registration planned free during SkillConnect&rsquo;s initial 6-month launch period.</span>
           </div>
         </div>
 
         <div class="pro-steps-grid">
           <article class="pro-step-card">
             <div class="step-num-badge">01</div>
-            <h3>Register &amp; Verify OTP</h3>
-            <p>
+            <h3 data-i18n="pros.step1Title">Register &amp; Verify OTP</h3>
+            <p data-i18n="pros.step1Desc">
               Sign up with your email verification code, set a strong password, and verify your active mobile number with SMS OTP so customers can reach you reliably.
             </p>
           </article>
 
           <article class="pro-step-card">
             <div class="step-num-badge">02</div>
-            <h3>Create Your Pro Profile</h3>
-            <p>
+            <h3 data-i18n="pros.step2Title">Create Your Pro Profile</h3>
+            <p data-i18n="pros.step2Desc">
               Select your service group and specialties, list your years of experience, service area, working days, transparent visit charges, and profile photo.
             </p>
           </article>
 
           <article class="pro-step-card">
             <div class="step-num-badge">03</div>
-            <h3>Private Verification</h3>
-            <p>
+            <h3 data-i18n="pros.step3Title">Private Verification</h3>
+            <p data-i18n="pros.step3Desc">
               Submit identity (CNIC) and trade certificates—or Bar Council documents for Advocates—confidentially for authorized Admin review. Sensitive IDs stay private.
             </p>
           </article>
 
           <article class="pro-step-card">
             <div class="step-num-badge">04</div>
-            <h3>Receive &amp; Complete Bookings</h3>
-            <p>
+            <h3 data-i18n="pros.step4Title">Receive &amp; Complete Bookings</h3>
+            <p data-i18n="pros.step4Desc">
               Appear in near-to-far searches and the live Radar Map when Available. Accept bookings, track progress, and earn verified 5-star reviews.
             </p>
           </article>
@@ -370,17 +377,17 @@
     <section class="section section-muted" id="how-it-works">
       <div class="container">
         <div class="section-head centered">
-          <span class="eyebrow-pill">Simple 4-Step Flow</span>
-          <h2>How SkillConnect Works</h2>
-          <p>
+          <span class="eyebrow-pill" data-i18n="how.eyebrow">Simple 4-Step Flow</span>
+          <h2 data-i18n="how.heading">How SkillConnect Works</h2>
+          <p data-i18n="how.lead">
             Designed so customers find help in seconds and skilled professionals manage every request cleanly from one app.
           </p>
         </div>
 
         <div class="role-switch-wrap">
           <div class="role-switch" role="tablist" aria-label="How It Works Perspective">
-            <button type="button" class="role-switch-btn active" data-how-role="customer">For Customers</button>
-            <button type="button" class="role-switch-btn" data-how-role="provider">For Service Providers</button>
+            <button type="button" class="role-switch-btn active" data-how-role="customer" data-i18n="how.tabCustomer">For Customers</button>
+            <button type="button" class="role-switch-btn" data-how-role="provider" data-i18n="how.tabProvider">For Service Providers</button>
           </div>
         </div>
 
@@ -394,11 +401,11 @@
     <section class="section section-dark" id="advertise">
       <div class="container advertise-grid">
         <div>
-          <span class="eyebrow-pill">Business Advertising</span>
-          <h2 style="margin:14px 0 12px;font-size:clamp(26px,3.2vw,38px);font-weight:800;line-height:1.18;">
+          <span class="eyebrow-pill" data-i18n="ad.eyebrow">Business Advertising</span>
+          <h2 style="margin:14px 0 12px;font-size:clamp(26px,3.2vw,38px);font-weight:800;line-height:1.18;" data-i18n="ad.heading">
             Promote Your Shop or Service Business Inside SkillConnect
           </h2>
-          <p style="margin:0;font-size:15.5px;color:rgba(255,255,255,0.86);">
+          <p style="margin:0;font-size:15.5px;color:rgba(255,255,255,0.86);" data-i18n="ad.lead">
             Reach local homeowners, vehicle owners, builders, and businesses right when they are searching for trusted help. Feature your brand on SkillConnect&rsquo;s auto-scrolling Home and Category promotional banners.
           </p>
 
@@ -406,22 +413,22 @@
             <div class="advertise-point">
               <span style="font-size:20px;">&#128226;</span>
               <div>
-                <strong>Main Page &amp; Category Banner Placements</strong>
-                <span>Run spotlight banners across the Home Screen or inside targeted service groups like Home &amp; Technical, Solar, Automotive, or Printing.</span>
+                <strong data-i18n="ad.p1Title">Main Page &amp; Category Banner Placements</strong>
+                <span data-i18n="ad.p1Desc">Run spotlight banners across the Home Screen or inside targeted service groups like Home &amp; Technical, Solar, Automotive, or Printing.</span>
               </div>
             </div>
             <div class="advertise-point">
               <span style="font-size:20px;">&#127919;</span>
               <div>
-                <strong>Direct One-Tap Action Buttons</strong>
-                <span>Every banner includes a clear call-to-action button that takes customers straight to your target category, service page, or listing.</span>
+                <strong data-i18n="ad.p2Title">Direct One-Tap Action Buttons</strong>
+                <span data-i18n="ad.p2Desc">Every banner includes a clear call-to-action button that takes customers straight to your target category, service page, or listing.</span>
               </div>
             </div>
             <div class="advertise-point">
               <span style="font-size:20px;">&#9889;</span>
               <div>
-                <strong>Synced Live via Firebase</strong>
-                <span>Approved campaigns appear automatically in the Android mobile app without waiting for an app update.</span>
+                <strong data-i18n="ad.p3Title">Synced Live via Firebase</strong>
+                <span data-i18n="ad.p3Desc">Approved campaigns appear automatically in the Android mobile app without waiting for an app update.</span>
               </div>
             </div>
           </div>
@@ -429,6 +436,7 @@
           <a
             href="mailto:orionfxservis@gmail.com?subject=SkillConnect%20Business%20Banner%20Advertising"
             class="btn btn-bright"
+            data-i18n="ad.cta"
           >
             Advertise Your Business &rarr;
           </a>
@@ -438,7 +446,7 @@
           <div id="adShowcaseContainer">
             <!-- Rendered with dark green left + right artwork banner style -->
           </div>
-          <p class="ad-showcase-note">
+          <p class="ad-showcase-note" data-i18n="ad.note">
             Live banner layout preview: dark teal-green copy panel on the left, clean business graphic on the right.
           </p>
         </div>
@@ -449,53 +457,54 @@
     <section class="section" id="download">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow-pill">Get SkillConnect for Android</span>
-          <h2>Download the App &amp; Preview Core Screens</h2>
-          <p>
+          <span class="eyebrow-pill" data-i18n="download.eyebrow">Get SkillConnect for Android</span>
+          <h2 data-i18n="download.heading">Download the App &amp; Preview Core Screens</h2>
+          <p data-i18n="download.lead">
             Install SkillConnect on your Android smartphone to discover nearby experts, compare ratings, or launch your own professional profile.
           </p>
         </div>
 
         <div class="download-hero-box">
           <div>
-            <span class="eyebrow-pill">SkillConnect v1.0 &bull; Android 7.0+</span>
-            <h3 style="margin:12px 0 8px;font-size:26px;font-weight:800;">Ready to Find, Hire &amp; Get It Done?</h3>
-            <p style="margin:0;color:#475569;font-size:15px;">
+            <span class="eyebrow-pill" data-i18n="download.versionPill">SkillConnect v1.0 &bull; Android 7.0+</span>
+            <h3 style="margin:12px 0 8px;font-size:26px;font-weight:800;" data-i18n="download.boxTitle">Ready to Find, Hire &amp; Get It Done?</h3>
+            <p style="margin:0;color:#475569;font-size:15px;" data-i18n="download.boxDesc">
               Download the latest official release directly or scan the QR code with your Android camera. Powered by Google Firebase for fast real-time bookings, notifications, and verified profiles.
             </p>
 
             <div class="download-buttons">
               <a
-                href="https://github.com/orionfxservis/SkillConnect/releases/tag/preview-apk"
-                target="_blank"
-                rel="noopener"
-                class="store-badge-btn"
+                href="assets/Android_APK/SkillConnect.apk"
+                download="SkillConnect.apk"
+                id="getSkillConnectAppBtn"
+                class="store-badge-btn apk-direct-download"
               >
                 <span style="font-size:24px;" aria-hidden="true">&#9654;</span>
                 <div>
-                  <small>Google Play / Android Release</small>
-                  <strong>Get SkillConnect App</strong>
+                  <small data-i18n="download.playLabel">Google Play / Android Release</small>
+                  <strong data-i18n="download.getApp">Get SkillConnect App</strong>
                 </div>
               </a>
 
               <a
-                href="https://github.com/orionfxservis/SkillConnect/releases/tag/preview-apk"
-                target="_blank"
-                rel="noopener"
-                class="btn btn-primary"
+                href="assets/Android_APK/SkillConnect.apk"
+                download="SkillConnect.apk"
+                id="downloadApkBtn"
+                class="btn btn-primary apk-direct-download"
+                data-i18n="download.apkBtn"
               >
                 Download Android APK
               </a>
             </div>
-            <p style="margin:0;font-size:12.5px;color:#64748b;">
+            <p style="margin:0;font-size:12.5px;color:#64748b;" data-i18n="download.note">
               Note: Installing or uninstalling the app does not automatically delete your SkillConnect account. Manage account deletion anytime under Settings or our web deletion guide.
             </p>
           </div>
 
           <div class="qr-card">
             <div class="qr-box" id="downloadQrBox" aria-label="QR Code to download SkillConnect"></div>
-            <strong>Scan QR Code</strong>
-            <span>Download SkillConnect APK</span>
+            <strong data-i18n="download.qrTitle">Scan QR Code</strong>
+            <span data-i18n="download.qrSub">Download SkillConnect APK</span>
           </div>
         </div>
 
@@ -503,96 +512,96 @@
           <article class="shot-card">
             <div class="shot-mockup">
               <div class="shot-mockup-bar">
-                <span>Home Discovery</span>
-                <span>10 Groups</span>
+                <span data-i18n="shot1.barLeft">Home Discovery</span>
+                <span data-i18n="shot1.barRight">10 Groups</span>
               </div>
               <div class="shot-mockup-body">
                 <div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:7px;">
-                  <strong>City &amp; GPS Location</strong>
-                  <div style="color:#64748b;">Search professionals or open Introductory Guide (EN / اردو)</div>
+                  <strong data-i18n="shot1.m1Title">City &amp; GPS Location</strong>
+                  <div style="color:#64748b;" data-i18n="shot1.m1Desc">Search professionals or open Introductory Guide (EN / اردو)</div>
                 </div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-                  <div style="background:#fef3c7;padding:7px;border-radius:8px;font-weight:700;">🛠️ Technical</div>
-                  <div style="background:#fef9c3;padding:7px;border-radius:8px;font-weight:700;">☀️ Solar</div>
-                  <div style="background:#fce7f3;padding:7px;border-radius:8px;font-weight:700;">🖨️ Printing</div>
-                  <div style="background:#e2e8f0;padding:7px;border-radius:8px;font-weight:700;">⚖️ Advocates</div>
+                  <div style="background:#fef3c7;padding:7px;border-radius:8px;font-weight:700;" data-i18n="shot1.tag1">🛠️ Technical</div>
+                  <div style="background:#fef9c3;padding:7px;border-radius:8px;font-weight:700;" data-i18n="shot1.tag2">☀️ Solar</div>
+                  <div style="background:#fce7f3;padding:7px;border-radius:8px;font-weight:700;" data-i18n="shot1.tag3">🖨️ Printing</div>
+                  <div style="background:#e2e8f0;padding:7px;border-radius:8px;font-weight:700;" data-i18n="shot1.tag4">⚖️ Advocates</div>
                 </div>
-                <div style="margin-top:auto;background:#0c343a;color:#fff;padding:7px 9px;border-radius:8px;font-weight:700;">
+                <div style="margin-top:auto;background:#0c343a;color:#fff;padding:7px 9px;border-radius:8px;font-weight:700;" data-i18n="shot1.slider">
                   Promo Banner Slider &bull; Auto-Scroll
                 </div>
               </div>
             </div>
-            <h3>1. Home &amp; 10 Service Groups</h3>
-            <p>Browse all 10 service categories, switch cities, check live registered pros, and view spotlight banners.</p>
+            <h3 data-i18n="shot1.title">1. Home &amp; 10 Service Groups</h3>
+            <p data-i18n="shot1.desc">Browse all 10 service categories, switch cities, check live registered pros, and view spotlight banners.</p>
           </article>
 
           <article class="shot-card">
             <div class="shot-mockup">
               <div class="shot-mockup-bar">
-                <span>Nearby Radar Map</span>
-                <span>Live GPS</span>
+                <span data-i18n="shot2.barLeft">Nearby Radar Map</span>
+                <span data-i18n="shot2.barRight">Live GPS</span>
               </div>
               <div class="shot-mockup-body" style="background:linear-gradient(135deg,#e0f2fe,#dcfce7);">
                 <div style="background:#fff;border-radius:8px;padding:7px;border:1px solid #bae6fd;">
-                  <strong>Near-to-Far Sorting</strong>
-                  <div style="color:#027245;font-weight:700;">Distance in km &bull; Live Available status</div>
+                  <strong data-i18n="shot2.m1Title">Near-to-Far Sorting</strong>
+                  <div style="color:#027245;font-weight:700;" data-i18n="shot2.m1Desc">Distance in km &bull; Live Available status</div>
                 </div>
                 <div style="margin-top:auto;background:#fff;border-radius:8px;padding:8px;border:1px solid #bbf7d0;">
-                  <strong>Verified Badge &amp; Ratings</strong>
-                  <div style="color:#475569;">Tap Call or Book Now directly from the map card</div>
+                  <strong data-i18n="shot2.m2Title">Verified Badge &amp; Ratings</strong>
+                  <div style="color:#475569;" data-i18n="shot2.m2Desc">Tap Call or Book Now directly from the map card</div>
                 </div>
               </div>
             </div>
-            <h3>2. Live GPS Radar &amp; Filtering</h3>
-            <p>Spot nearby technicians and suppliers on the radar map sorted from closest to farthest.</p>
+            <h3 data-i18n="shot2.title">2. Live GPS Radar &amp; Filtering</h3>
+            <p data-i18n="shot2.desc">Spot nearby technicians and suppliers on the radar map sorted from closest to farthest.</p>
           </article>
 
           <article class="shot-card">
             <div class="shot-mockup">
               <div class="shot-mockup-bar">
-                <span>Pro &amp; Advocate Hub</span>
-                <span>Verified</span>
+                <span data-i18n="shot3.barLeft">Pro &amp; Advocate Hub</span>
+                <span data-i18n="shot3.barRight">Verified</span>
               </div>
               <div class="shot-mockup-body">
                 <div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:7px;">
-                  <strong>Professional Credentials</strong>
-                  <div style="color:#64748b;">Skills, visit fees, hours &amp; Bar Council details</div>
+                  <strong data-i18n="shot3.m1Title">Professional Credentials</strong>
+                  <div style="color:#64748b;" data-i18n="shot3.m1Desc">Skills, visit fees, hours &amp; Bar Council details</div>
                 </div>
-                <div style="background:#ecfdf5;border:1px solid #bbf7d0;border-radius:8px;padding:7px;color:#01603a;font-weight:700;">
+                <div style="background:#ecfdf5;border:1px solid #bbf7d0;border-radius:8px;padding:7px;color:#01603a;font-weight:700;" data-i18n="shot3.m2">
                   Status: Approved &bull; Verified Badge Active
                 </div>
                 <div style="margin-top:auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:7px;">
-                  <strong>Availability Toggle</strong>
-                  <div style="color:#64748b;">Switch Available / Busy in one tap</div>
+                  <strong data-i18n="shot3.m3Title">Availability Toggle</strong>
+                  <div style="color:#64748b;" data-i18n="shot3.m3Desc">Switch Available / Busy in one tap</div>
                 </div>
               </div>
             </div>
-            <h3>3. Provider &amp; Advocate Profiles</h3>
-            <p>Dedicated verification workflows for skilled trades and legal Advocates with clear credentials.</p>
+            <h3 data-i18n="shot3.title">3. Provider &amp; Advocate Profiles</h3>
+            <p data-i18n="shot3.desc">Dedicated verification workflows for skilled trades and legal Advocates with clear credentials.</p>
           </article>
 
           <article class="shot-card">
             <div class="shot-mockup">
               <div class="shot-mockup-bar">
-                <span>Bookings &amp; Support</span>
-                <span>Real-Time</span>
+                <span data-i18n="shot4.barLeft">Bookings &amp; Support</span>
+                <span data-i18n="shot4.barRight">Real-Time</span>
               </div>
               <div class="shot-mockup-body">
                 <div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:7px;">
-                  <strong>Live Job Timeline</strong>
-                  <div style="color:#027245;font-weight:700;">Pending &rarr; Accepted &rarr; On the Way &rarr; Completed</div>
+                  <strong data-i18n="shot4.m1Title">Live Job Timeline</strong>
+                  <div style="color:#027245;font-weight:700;" data-i18n="shot4.m1Desc">Pending &rarr; Accepted &rarr; On the Way &rarr; Completed</div>
                 </div>
                 <div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:7px;">
-                  <strong>In-App Help &amp; Support</strong>
-                  <div style="color:#64748b;">Send text, voice notes, screenshots &amp; PDFs</div>
+                  <strong data-i18n="shot4.m2Title">In-App Help &amp; Support</strong>
+                  <div style="color:#64748b;" data-i18n="shot4.m2Desc">Send text, voice notes, screenshots &amp; PDFs</div>
                 </div>
-                <div style="margin-top:auto;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:7px;color:#b91c1c;font-weight:700;">
+                <div style="margin-top:auto;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:7px;color:#b91c1c;font-weight:700;" data-i18n="shot4.m3">
                   Full Privacy, Terms &amp; Delete Account Controls
                 </div>
               </div>
             </div>
-            <h3>4. Bookings, Support &amp; Controls</h3>
-            <p>Track bookings step-by-step, message Support with attachments, and manage account privacy.</p>
+            <h3 data-i18n="shot4.title">4. Bookings, Support &amp; Controls</h3>
+            <p data-i18n="shot4.desc">Track bookings step-by-step, message Support with attachments, and manage account privacy.</p>
           </article>
         </div>
       </div>
@@ -603,13 +612,13 @@
       <div class="container">
         <div class="blogs-header-row">
           <div class="section-head" style="margin-bottom:0;">
-            <span class="eyebrow-pill">SkillConnect Blog &amp; Guides</span>
-            <h2>Tips, Checklists &amp; Service Insights</h2>
-            <p>
+            <span class="eyebrow-pill" data-i18n="blogs.eyebrow">SkillConnect Blog &amp; Guides</span>
+            <h2 data-i18n="blogs.heading">Tips, Checklists &amp; Service Insights</h2>
+            <p data-i18n="blogs.lead">
               Explore practical guides on solar backup prep, hiring verified technicians safely, growing your trade profile, and choosing an independent Advocate.
             </p>
           </div>
-          <a href="pages/blogs.html" class="btn btn-outline">View All Articles &rarr;</a>
+          <a href="pages/blogs.html" class="btn btn-outline" data-i18n="blogs.viewAll">View All Articles &rarr;</a>
         </div>
 
         <div class="blogs-grid" id="landingBlogsGrid">
@@ -622,31 +631,31 @@
     <section class="section" id="about">
       <div class="container">
         <div class="about-card">
-          <span class="eyebrow-pill">About Us</span>
-          <h2 style="margin:12px 0 10px;font-size:28px;font-weight:800;">Built by Orion Fx for Everyday Trust</h2>
-          <p style="margin:0 0 12px;color:#475569;font-size:15px;">
+          <span class="eyebrow-pill" data-i18n="about.eyebrow">About Us</span>
+          <h2 style="margin:12px 0 10px;font-size:28px;font-weight:800;" data-i18n="about.heading">Built by Orion Fx for Everyday Trust</h2>
+          <p style="margin:0 0 12px;color:#475569;font-size:15px;" data-i18n-html="about.p1Html">
             <strong>SkillConnect</strong> is developed and operated by <strong>Orion Fx / Orion Fx Services</strong> to bridge the gap between households, local businesses, skilled professionals, and independent Advocates across Pakistan.
           </p>
-          <p style="margin:0;color:#475569;font-size:14.5px;">
+          <p style="margin:0;color:#475569;font-size:14.5px;" data-i18n="about.p2">
             SkillConnect acts purely as a discovery and booking technology platform. Technicians, service providers, printing specialists, and Advocates operate as independent professionals responsible for their own qualifications, pricing, and services. SkillConnect does not provide legal advice or act as a law firm.
           </p>
 
           <div class="about-meta-grid">
             <div class="about-meta-item">
-              <small>Application</small>
-              <strong>SkillConnect (v1.0)</strong>
+              <small data-i18n="about.metaApp">Application</small>
+              <strong dir="ltr">SkillConnect (v1.0)</strong>
             </div>
             <div class="about-meta-item">
-              <small>Developer / Operator</small>
-              <strong>Orion Fx / Orion Fx Services</strong>
+              <small data-i18n="about.metaDev">Developer / Operator</small>
+              <strong dir="ltr">Orion Fx / Orion Fx Services</strong>
             </div>
             <div class="about-meta-item">
-              <small>Support Contact</small>
-              <strong>orionfxservis@gmail.com</strong>
+              <small data-i18n="about.metaContact">Support Contact</small>
+              <strong dir="ltr">orionfxservis@gmail.com</strong>
             </div>
             <div class="about-meta-item">
-              <small>GitHub Repository</small>
-              <strong>github.com/orionfxservis/SkillConnect</strong>
+              <small data-i18n="about.metaRepo">GitHub Repository</small>
+              <strong dir="ltr">github.com/orionfxservis/SkillConnect</strong>
             </div>
           </div>
         </div>
@@ -657,68 +666,68 @@
     <section class="section section-muted" id="faqs">
       <div class="container">
         <div class="section-head centered">
-          <span class="eyebrow-pill">Frequently Asked Questions</span>
-          <h2>Common Questions Answered</h2>
-          <p>Quick answers for customers, skilled professionals, Advocates, and local advertisers.</p>
+          <span class="eyebrow-pill" data-i18n="faqs.eyebrow">Frequently Asked Questions</span>
+          <h2 data-i18n="faqs.heading">Common Questions Answered</h2>
+          <p data-i18n="faqs.lead">Quick answers for customers, skilled professionals, Advocates, and local advertisers.</p>
         </div>
 
         <div class="faq-list">
           <div class="faq-item open">
             <button type="button" class="faq-trigger">
-              <span>How does SkillConnect verify technicians, service providers, and Advocates?</span>
+              <span data-i18n="faqs.q1">How does SkillConnect verify technicians, service providers, and Advocates?</span>
               <span class="faq-chevron">+</span>
             </button>
-            <div class="faq-answer">
+            <div class="faq-answer" data-i18n="faqs.a1">
               Providers register with verified email and mobile OTP, then submit identity (CNIC) and trade certificates—or Provincial Bar Council enrolment details for Advocates—inside the private verification workflow. Only authorized administrators approve verification and grant the Verified Badge.
             </div>
           </div>
 
           <div class="faq-item">
             <button type="button" class="faq-trigger">
-              <span>Are technicians and Advocates employees of SkillConnect or Orion Fx?</span>
+              <span data-i18n="faqs.q2">Are technicians and Advocates employees of SkillConnect or Orion Fx?</span>
               <span class="faq-chevron">+</span>
             </button>
-            <div class="faq-answer">
+            <div class="faq-answer" data-i18n="faqs.a2">
               No. Technicians, service providers, and Advocates listed on SkillConnect are independent professionals. SkillConnect provides the discovery and booking platform and does not itself provide legal advice or act as a law firm.
             </div>
           </div>
 
           <div class="faq-item">
             <button type="button" class="faq-trigger">
-              <span>What does it cost for skilled professionals to join SkillConnect?</span>
+              <span data-i18n="faqs.q3">What does it cost for skilled professionals to join SkillConnect?</span>
               <span class="faq-chevron">+</span>
             </button>
-            <div class="faq-answer">
+            <div class="faq-answer" data-i18n="faqs.a3">
               New accounts receive the Free Account plan automatically. During SkillConnect&rsquo;s initial 6-month launch period, registration for service providers is planned to remain free, with any future paid options announced clearly inside the app.
             </div>
           </div>
 
           <div class="faq-item">
             <button type="button" class="faq-trigger">
-              <span>How can local businesses advertise on SkillConnect banners?</span>
+              <span data-i18n="faqs.q4">How can local businesses advertise on SkillConnect banners?</span>
               <span class="faq-chevron">+</span>
             </button>
-            <div class="faq-answer">
+            <div class="faq-answer" data-i18n="faqs.a4">
               Local shops, service centers, printing presses, and suppliers can request Home Screen or Category Page promotional banners by contacting Orion Fx Services at orionfxservis@gmail.com. Approved banners sync directly to the Android app.
             </div>
           </div>
 
           <div class="faq-item">
             <button type="button" class="faq-trigger">
-              <span>Can I switch from a Customer account to a Service Provider profile?</span>
+              <span data-i18n="faqs.q5">Can I switch from a Customer account to a Service Provider profile?</span>
               <span class="faq-chevron">+</span>
             </button>
-            <div class="faq-answer">
+            <div class="faq-answer" data-i18n="faqs.a5">
               Yes. Inside the Android app, open Profile &rarr; Pro Hub (Register as Skilled Person), complete your category, experience, area, and verification details, and submit your profile for Admin review.
             </div>
           </div>
 
           <div class="faq-item">
             <button type="button" class="faq-trigger">
-              <span>Does uninstalling the Android app delete my SkillConnect account?</span>
+              <span data-i18n="faqs.q6">Does uninstalling the Android app delete my SkillConnect account?</span>
               <span class="faq-chevron">+</span>
             </button>
-            <div class="faq-answer">
+            <div class="faq-answer" data-i18n="faqs.a6">
               No. Uninstalling the app or signing out does not delete your stored account or profile. Use Settings &rarr; Delete Account inside the app or follow our web Account Deletion page for permanent removal.
             </div>
           </div>
@@ -730,9 +739,9 @@
     <section class="section" id="contact">
       <div class="container">
         <div class="section-head centered">
-          <span class="eyebrow-pill">Support, Policies &amp; Account Controls</span>
-          <h2>Contact, Legal Policies &amp; Delete Account</h2>
-          <p>
+          <span class="eyebrow-pill" data-i18n="contact.eyebrow">Support, Policies &amp; Account Controls</span>
+          <h2 data-i18n="contact.heading">Contact, Legal Policies &amp; Delete Account</h2>
+          <p data-i18n="contact.lead">
             Transparent privacy standards, clear platform terms, direct support from Orion Fx, and full control over your account data.
           </p>
         </div>
@@ -740,67 +749,68 @@
         <div class="trust-grid">
           <!-- Contact Card -->
           <article class="trust-card">
-            <h3>Contact Orion Fx Support</h3>
-            <p>
+            <h3 data-i18n="contact.cardTitle">Contact Orion Fx Support</h3>
+            <p data-i18n="contact.cardDesc">
               Questions about SkillConnect, provider verification, bookings, or business banner advertising? Reach our team anytime.
             </p>
             <ul>
-              <li><strong>Developer:</strong> Orion Fx / Orion Fx Services</li>
-              <li><strong>Email:</strong> <a href="mailto:orionfxservis@gmail.com">orionfxservis@gmail.com</a></li>
-              <li><strong>In-App:</strong> Support tab (Text, Voice, Image &amp; PDF)</li>
+              <li data-i18n-html="contact.devHtml"><strong>Developer:</strong> Orion Fx / Orion Fx Services</li>
+              <li data-i18n-html="contact.emailHtml"><strong>Email:</strong> <a href="mailto:orionfxservis@gmail.com" dir="ltr">orionfxservis@gmail.com</a></li>
+              <li data-i18n-html="contact.inAppHtml"><strong>In-App:</strong> Support tab (Text, Voice, Image &amp; PDF)</li>
             </ul>
 
             <form class="contact-form" id="landingContactForm">
-              <input type="text" id="cName" placeholder="Your Name" required />
+              <input type="text" id="cName" placeholder="Your Name" data-i18n-placeholder="contact.namePh" required />
               <select id="cTopic" aria-label="Inquiry topic">
-                <option value="General Support">General Support</option>
-                <option value="Business Banner Advertising">Business Banner Advertising</option>
-                <option value="Provider / Advocate Verification">Provider / Advocate Verification</option>
-                <option value="Account Deletion Request">Account Deletion Request</option>
+                <option value="General Support" data-i18n="contact.topic1">General Support</option>
+                <option value="Business Banner Advertising" data-i18n="contact.topic2">Business Banner Advertising</option>
+                <option value="Provider / Advocate Verification" data-i18n="contact.topic3">Provider / Advocate Verification</option>
+                <option value="Account Deletion Request" data-i18n="contact.topic4">Account Deletion Request</option>
               </select>
-              <textarea id="cMessage" rows="2" placeholder="How can we help?" required></textarea>
+              <textarea id="cMessage" rows="2" placeholder="How can we help?" data-i18n-placeholder="contact.msgPh" required></textarea>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="submit" class="btn btn-primary btn-sm" style="flex:1;">Send Email</button>
-                <button type="button" id="copySupportEmailBtn" class="btn btn-outline btn-sm">Copy Email</button>
+                <button type="submit" class="btn btn-primary btn-sm" style="flex:1;" data-i18n="contact.sendBtn">Send Email</button>
+                <button type="button" id="copySupportEmailBtn" class="btn btn-outline btn-sm" data-i18n="contact.copyBtn">Copy Email</button>
               </div>
             </form>
           </article>
 
           <!-- Privacy Policy & Terms Card -->
           <article class="trust-card" id="legal">
-            <h3>Privacy Policy &amp; Terms</h3>
-            <p>
+            <h3 data-i18n="legal.cardTitle">Privacy Policy &amp; Terms</h3>
+            <p data-i18n="legal.cardDesc">
               Read our complete hosted legal documents covering data collection, GPS permissions, CNIC/document security, customer &amp; provider obligations, bookings, and Advocate disclaimers.
             </p>
             <ul>
-              <li><strong>Effective Date:</strong> 29 November 2026</li>
-              <li>Covers Android App &amp; Web Admin Console</li>
-              <li>Plain-language explanations of public profiles vs. private verification records</li>
+              <li data-i18n-html="legal.li1Html"><strong>Effective Date:</strong> 29 November 2026</li>
+              <li data-i18n="legal.li2">Covers Android App &amp; Web Admin Console</li>
+              <li data-i18n="legal.li3">Plain-language explanations of public profiles vs. private verification records</li>
             </ul>
 
             <div class="trust-actions">
-              <a href="privacy-policy.html" class="btn btn-primary btn-sm">Read Privacy Policy</a>
-              <a href="terms-and-conditions.html" class="btn btn-outline btn-sm">Terms &amp; Conditions</a>
+              <a href="privacy-policy.html" class="btn btn-primary btn-sm" data-i18n="legal.privacyBtn">Read Privacy Policy</a>
+              <a href="terms-and-conditions.html" class="btn btn-outline btn-sm" data-i18n="legal.termsBtn">Terms &amp; Conditions</a>
             </div>
           </article>
 
           <!-- Delete Account Card -->
           <article class="trust-card danger-accent" id="delete-account">
-            <h3>Delete Account Information</h3>
-            <p>
+            <h3 data-i18n="delete.cardTitle">Delete Account Information</h3>
+            <p data-i18n-html="delete.cardDescHtml">
               Deleting the SkillConnect app or signing out does <strong>not</strong> delete your account. You can permanently delete your account using either method:
             </p>
             <ul>
-              <li><strong>In-App:</strong> Open <em>Profile &rarr; Settings &rarr; Delete Account</em> and confirm deletion.</li>
-              <li><strong>Outside App:</strong> Submit a request from your registered email to <code>orionfxservis@gmail.com</code> or use our hosted deletion guide.</li>
-              <li><strong>What&rsquo;s Removed:</strong> Profile, notification tokens, provider listing, verification records, and sign-in link (subject to brief legal/dispute retention).</li>
+              <li data-i18n-html="delete.li1Html"><strong>In-App:</strong> Open <em>Profile &rarr; Settings &rarr; Delete Account</em> and confirm deletion.</li>
+              <li data-i18n-html="delete.li2Html"><strong>Outside App:</strong> Submit a request from your registered email to <code dir="ltr">orionfxservis@gmail.com</code> or use our hosted deletion guide.</li>
+              <li data-i18n-html="delete.li3Html"><strong>What&rsquo;s Removed:</strong> Profile, notification tokens, provider listing, verification records, and sign-in link (subject to brief legal/dispute retention).</li>
             </ul>
 
             <div class="trust-actions">
-              <a href="delete-account.html" class="btn btn-danger-outline btn-sm">Account Deletion Guide</a>
+              <a href="delete-account.html" class="btn btn-danger-outline btn-sm" data-i18n="delete.guideBtn">Account Deletion Guide</a>
               <a
                 href="mailto:orionfxservis@gmail.com?subject=SkillConnect%20Account%20Deletion%20Request"
                 class="btn btn-outline btn-sm"
+                data-i18n="delete.emailBtn"
               >
                 Request via Email
               </a>
@@ -826,51 +836,51 @@
               <div class="brand-name" style="color:#fff;">
                 <span style="color:#fff;">Skill</span><span style="color:#86efac;">Connect</span>
               </div>
-              <span class="brand-tag" style="color:rgba(255,255,255,0.7);">Find &bull; Hire &bull; Get It Done</span>
+              <span class="brand-tag" style="color:rgba(255,255,255,0.7);" data-i18n="brand.tag">Find &bull; Hire &bull; Get It Done</span>
             </div>
           </div>
-          <p style="margin:0;font-size:13.5px;color:rgba(255,255,255,0.75);max-width:340px;">
+          <p style="margin:0;font-size:13.5px;color:rgba(255,255,255,0.75);max-width:340px;" data-i18n="footer.desc">
             Connecting customers with verified local technicians, skilled tradespeople, printing services, and independent Advocates. Developed by Orion Fx / Orion Fx Services.
           </p>
         </div>
 
         <div class="footer-col">
-          <h4>Platform</h4>
+          <h4 data-i18n="footer.colPlatform">Platform</h4>
           <ul>
-            <li><a href="#services">10 Service Groups</a></li>
-            <li><a href="#professionals">For Skilled Professionals</a></li>
-            <li><a href="#how-it-works">How It Works</a></li>
-            <li><a href="#advertise">Business Advertising</a></li>
-            <li><a href="#download">Download Android App</a></li>
+            <li><a href="#services" data-i18n="footer.linkGroups">10 Service Groups</a></li>
+            <li><a href="#professionals" data-i18n="footer.linkPros">For Skilled Professionals</a></li>
+            <li><a href="#how-it-works" data-i18n="footer.linkHow">How It Works</a></li>
+            <li><a href="#advertise" data-i18n="footer.linkAdvertise">Business Advertising</a></li>
+            <li><a href="#download" data-i18n="footer.linkDownload">Download Android App</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Company &amp; Help</h4>
+          <h4 data-i18n="footer.colCompany">Company &amp; Help</h4>
           <ul>
-            <li><a href="pages/blogs.html">Blog &amp; Guides</a></li>
-            <li><a href="#about">About SkillConnect</a></li>
-            <li><a href="#faqs">FAQs</a></li>
-            <li><a href="#contact">Contact Support</a></li>
-            <li><a href="admin/">Laptop Admin Console</a></li>
-            <li><a href="https://github.com/orionfxservis/SkillConnect" target="_blank" rel="noopener">GitHub Repository</a></li>
+            <li><a href="pages/blogs.html" data-i18n="footer.linkBlogs">Blog &amp; Guides</a></li>
+            <li><a href="#about" data-i18n="footer.linkAbout">About SkillConnect</a></li>
+            <li><a href="#faqs" data-i18n="footer.linkFaqs">FAQs</a></li>
+            <li><a href="#contact" data-i18n="footer.linkContact">Contact Support</a></li>
+            <li><a href="admin/" data-i18n="footer.linkAdmin">Laptop Admin Console</a></li>
+            <li><a href="https://github.com/orionfxservis/SkillConnect" target="_blank" rel="noopener" data-i18n="footer.linkGithub">GitHub Repository</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Legal &amp; Privacy</h4>
+          <h4 data-i18n="footer.colLegal">Legal &amp; Privacy</h4>
           <ul>
-            <li><a href="privacy-policy.html">Privacy Policy</a></li>
-            <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
-            <li><a href="delete-account.html">Delete Account</a></li>
-            <li><a href="mailto:orionfxservis@gmail.com">orionfxservis@gmail.com</a></li>
+            <li><a href="privacy-policy.html" data-i18n="footer.linkPrivacy">Privacy Policy</a></li>
+            <li><a href="terms-and-conditions.html" data-i18n="footer.linkTerms">Terms &amp; Conditions</a></li>
+            <li><a href="delete-account.html" data-i18n="footer.linkDelete">Delete Account</a></li>
+            <li><a href="mailto:orionfxservis@gmail.com" dir="ltr">orionfxservis@gmail.com</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; 2026 SkillConnect &ndash; Orion Fx / Orion Fx Services. All rights reserved.</span>
-        <span>Website: https://orionfxservis.github.io/SkillConnect/</span>
+        <span data-i18n="footer.copyright">&copy; 2026 SkillConnect &ndash; Orion Fx / Orion Fx Services. All rights reserved.</span>
+        <span><span data-i18n="footer.websiteLabel">Website:</span> <span dir="ltr">https://orionfxservis.github.io/SkillConnect/</span></span>
       </div>
     </div>
   </footer>

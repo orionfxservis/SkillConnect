@@ -53,7 +53,7 @@ import {
 } from '../../assets/js/blogs-data.js';
 
 const STORAGE_KEY = 'skillconnect_web_admin_v3';
-const APK_RELEASE_URL = 'https://github.com/orionfxservis/SkillConnect/releases/tag/preview-apk';
+const APK_RELEASE_URL = '../assets/Android_APK/SkillConnect.apk';
 const PRO_PLAN_ENABLED = false;
 
 function resolveAdminAssetUrl(rawPath) {
@@ -6018,7 +6018,7 @@ function renderMobileProHub() {
       <p style="margin:0;font-size:11.5px;opacity:0.9;">
         New accounts and old Pro renewals submitted from the Android app appear instantly in the Laptop Admin Console for approval.
       </p>
-      <a href="${APK_RELEASE_URL}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="align-self:flex-start;margin-top:4px;">Download Android APK</a>
+      <a href="${APK_RELEASE_URL}" download="SkillConnect.apk" class="btn btn-primary btn-sm" style="align-self:flex-start;margin-top:4px;">Download Android APK</a>
     </div>
 
     ${subs

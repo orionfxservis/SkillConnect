@@ -46,11 +46,15 @@ html {
 
 body {
   margin: 0;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Inter', 'Noto Naskh Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color: var(--sc-slate-900);
   background: var(--sc-white);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+html[lang="ur"] body {
+  line-height: 1.75;
 }
 
 img {
@@ -282,7 +286,7 @@ a {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
 .nav-links a {
@@ -295,6 +299,49 @@ a {
 
 .nav-links a:hover {
   color: var(--sc-emerald-600);
+}
+
+/* Dual Language Toggle Pill (next to Contact menu) */
+.lang-toggle-group {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--sc-slate-100);
+  border: 1px solid var(--sc-slate-200);
+  gap: 2px;
+  flex-shrink: 0;
+  direction: ltr;
+}
+
+.lang-toggle-btn {
+  border: none;
+  background: transparent;
+  color: var(--sc-slate-600);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 5px 10px;
+  min-height: 28px;
+  border-radius: 999px;
+  cursor: pointer;
+  line-height: 1.1;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  white-space: nowrap;
+}
+
+.lang-toggle-btn:hover {
+  color: var(--sc-teal-900);
+}
+
+.lang-toggle-btn.active {
+  background: var(--sc-emerald-600);
+  color: var(--sc-white);
+  box-shadow: 0 2px 6px rgba(2, 114, 69, 0.25);
+}
+
+.lang-toggle-mobile {
+  display: none;
 }
 
 .nav-actions {
@@ -2354,15 +2401,74 @@ a {
   display: none;
 }
 
+/* ==================== RTL (URDU) ADJUSTMENTS ==================== */
+[dir="rtl"] .brand-link,
+[dir="rtl"] .phone-brand-left,
+[dir="rtl"] .phone-location-pill {
+  direction: rtl;
+}
+
+[dir="rtl"] .hero-brand-chip {
+  padding: 6px 8px 6px 14px;
+}
+
+[dir="rtl"] .services-search-wrap img {
+  left: auto;
+  right: 14px;
+}
+
+[dir="rtl"] .services-search-wrap input {
+  padding: 0 42px 0 16px;
+}
+
+[dir="rtl"] .phone-cat-tile,
+[dir="rtl"] .faq-trigger {
+  text-align: right;
+}
+
+[dir="rtl"] .trust-card ul,
+[dir="rtl"] .article-takeaways ul,
+[dir="rtl"] .article-section-block ul {
+  padding-left: 0;
+  padding-right: 18px;
+}
+
+[dir="rtl"] .promo-banner-card {
+  background: linear-gradient(270deg, #0c343a 0%, #144e54 100%);
+}
+
+[dir="rtl"] .promo-banner-img {
+  right: auto;
+  left: 0;
+  clip-path: polygon(0 0, 78% 0, 100% 100%, 0 100%);
+}
+
+[dir="rtl"] .blog-cat-pill {
+  left: auto;
+  right: 10px;
+}
+
+[dir="rtl"] .footer-bottom [dir="ltr"],
+[dir="rtl"] code[dir="ltr"],
+[dir="rtl"] a[dir="ltr"] {
+  unicode-bidi: isolate;
+}
+
 /* ==================== RESPONSIVE BREAKPOINTS ==================== */
-@media (max-width: 1080px) {
+@media (max-width: 1140px) {
   .nav-links {
     display: none;
+  }
+  .lang-toggle-mobile {
+    display: inline-flex;
   }
   .nav-toggle {
     display: inline-grid;
     place-items: center;
   }
+}
+
+@media (max-width: 1080px) {
   .hero-grid,
   .pro-layout,
   .advertise-grid {
@@ -2423,5 +2529,9 @@ a {
   }
   .nav-actions .btn-outline {
     display: none;
+  }
+  .nav-actions .btn-primary {
+    padding: 0 11px;
+    font-size: 12px;
   }
 }
