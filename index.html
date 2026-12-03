@@ -39,6 +39,7 @@
         <a href="#how-it-works">How It Works</a>
         <a href="#advertise">Advertise</a>
         <a href="#download">Download</a>
+        <a href="#blogs">Blog</a>
         <a href="#about">About</a>
         <a href="#faqs">FAQs</a>
         <a href="#contact">Contact</a>
@@ -65,6 +66,7 @@
       <a href="#how-it-works">How SkillConnect Works</a>
       <a href="#advertise">Business Advertising</a>
       <a href="#download">Download the App</a>
+      <a href="#blogs">Blog &amp; Guides</a>
       <a href="#about">About Us</a>
       <a href="#faqs">FAQs</a>
       <a href="#contact">Contact &amp; Legal</a>
@@ -132,65 +134,83 @@
                   <div class="phone-brand-left">
                     <img src="assets/images/mobile/skillconnect_logo.png" alt="SkillConnect" />
                     <div>
-                      <div class="phone-brand-title">SkillConnect</div>
-                      <div class="phone-brand-sub">Karachi, Sindh &bull; Live GPS</div>
+                      <div class="phone-brand-title"><span>Skill</span><span>Connect</span></div>
+                      <div class="phone-brand-sub">Find &bull; Hire &bull; Get It Done</div>
                     </div>
                   </div>
-                  <span class="phone-status-pill">Connected</span>
+                  <div class="phone-header-actions">
+                    <button
+                      type="button"
+                      class="phone-auth-pill state-register"
+                      id="phoneAuthStateBtn"
+                      title="Click to preview Register Now / Login / Connected states"
+                    >
+                      Register Now
+                    </button>
+                    <span class="phone-bell-wrap" aria-hidden="true">
+                      <img src="assets/icons/bell.svg" alt="" />
+                      <span class="phone-bell-dot">3</span>
+                    </span>
+                  </div>
                 </div>
+
+                <div class="phone-location-row">
+                  <span class="phone-location-pill">
+                    <img src="assets/icons/pin-green.svg" alt="" />
+                    <span>Karachi, Sindh</span>
+                  </span>
+                  <span class="phone-gps-pill" title="Current GPS Location">
+                    <img src="assets/icons/gps.svg" alt="GPS" />
+                  </span>
+                </div>
+
                 <div class="phone-search-mock">
                   <img src="assets/icons/search.svg" alt="" />
-                  <span>Search electrician, solar, advocate, area...</span>
+                  <span>Search electricians, plumbers, area...</span>
                 </div>
               </div>
 
               <div class="phone-body">
-                <!-- Screen 1: Home Discovery -->
+                <!-- Screen 1: Home Discovery (Matches Updated Android Main Page) -->
                 <div class="phone-screen-view active" id="phoneView-home">
+                  <button type="button" class="phone-guide-bar" id="phoneIntroGuideBtn">
+                    <span class="phone-guide-text">📖 Introductory Guide &bull; تعارفی رہنما</span>
+                    <span class="phone-guide-pill">Read &bull; پڑھیں &rarr;</span>
+                  </button>
+
                   <div class="phone-pro-count-bar">
-                    <span>Registered Skill Persons</span>
-                    <span class="count" id="phoneLiveProsCount">Verified Pros</span>
+                    <span><img src="assets/icons/verified.svg" alt="" class="phone-inline-verified" /> Registered Skill Persons</span>
+                    <span class="count" id="phoneLiveProsCount">Verified</span>
                   </div>
 
-                  <div class="phone-cat-mini-grid">
-                    <div class="phone-cat-tile">
-                      <div class="phone-cat-icon" style="background:#fef3c7;">🛠️</div>
-                      <div><strong>Home &amp; Tech</strong><small>9 trades</small></div>
-                    </div>
-                    <div class="phone-cat-tile">
-                      <div class="phone-cat-icon" style="background:#fef9c3;">☀️</div>
-                      <div><strong>Solar &amp; UPS</strong><small>5 trades</small></div>
-                    </div>
-                    <div class="phone-cat-tile">
-                      <div class="phone-cat-icon" style="background:#fce7f3;">🖨️</div>
-                      <div><strong>Printing &amp; Ads</strong><small>9 services</small></div>
-                    </div>
-                    <div class="phone-cat-tile">
-                      <div class="phone-cat-icon" style="background:#e2e8f0;">⚖️</div>
-                      <div><strong>Legal Advocates</strong><small>8 practice areas</small></div>
+                  <div class="phone-cat-section-head">
+                    <strong>Service Categories</strong>
+                    <span class="phone-groups-pill" id="phoneGroupsCountBadge">10 groups</span>
+                  </div>
+
+                  <div class="phone-cat-scroll-area">
+                    <div class="phone-cat-mini-grid" id="phoneHomeCatGrid">
+                      <!-- Populated dynamically with all updated categories -->
                     </div>
                   </div>
 
-                  <!-- Dark Green Left + Right Artwork Promo Banner Carousel -->
-                  <div class="promo-banner-card" id="heroPhoneBannerCard"></div>
-                  <div class="phone-dots" id="heroPhoneDots"></div>
+                  <!-- Main Page ONLY Promotional Banner Carousel (Placement = HOME) -->
+                  <div class="phone-banner-dock">
+                    <div class="promo-banner-card" id="heroPhoneBannerCard"></div>
+                    <div class="phone-dots" id="heroPhoneDots"></div>
+                  </div>
                 </div>
 
                 <!-- Screen 2: All Service Groups -->
                 <div class="phone-screen-view" id="phoneView-categories">
                   <div class="phone-pro-count-bar">
                     <span>All Service Categories</span>
-                    <span class="count">10 Groups</span>
+                    <span class="count" id="phoneAllGroupsBadge">10 Groups</span>
                   </div>
-                  <div class="phone-cat-mini-grid">
-                    <div class="phone-cat-tile"><div class="phone-cat-icon" style="background:#fef3c7;">🛠️</div><div><strong>Technical</strong><small>Electrician &amp; AC</small></div></div>
-                    <div class="phone-cat-tile"><div class="phone-cat-icon" style="background:#ede9fe;">💻</div><div><strong>IT &amp; CCTV</strong><small>Network &amp; Repair</small></div></div>
-                    <div class="phone-cat-tile"><div class="phone-cat-icon" style="background:#fee2e2;">🧱</div><div><strong>Construction</strong><small>Civil &amp; Architect</small></div></div>
-                    <div class="phone-cat-tile"><div class="phone-cat-icon" style="background:#fae8ff;">📚</div><div><strong>Education</strong><small>Home &amp; Online</small></div></div>
-                    <div class="phone-cat-tile"><div class="phone-cat-icon" style="background:#dcfce7;">🌿</div><div><strong>Gardening</strong><small>Lawn &amp; Plants</small></div></div>
-                    <div class="phone-cat-tile"><div class="phone-cat-icon" style="background:#e0f2fe;">💧</div><div><strong>Local Shops</strong><small>Water &amp; RO Tech</small></div></div>
-                    <div class="phone-cat-tile"><div class="phone-cat-icon" style="background:#ffedd5;">🚗</div><div><strong>Automotive</strong><small>Car &amp; Bike</small></div></div>
-                    <div class="phone-cat-tile"><div class="phone-cat-icon" style="background:#e2e8f0;">⚖️</div><div><strong>Advocates</strong><small>Legal Experts</small></div></div>
+                  <div class="phone-cat-scroll-area">
+                    <div class="phone-cat-mini-grid" id="phoneAllCatGrid">
+                      <!-- Populated dynamically with all updated categories -->
+                    </div>
                   </div>
                 </div>
 
@@ -248,9 +268,9 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow-pill">Explore Services</span>
-          <h2>10 Main Service Groups Built for Every Need</h2>
+          <h2>Explore Our Growing Service Categories</h2>
           <p>
-            From emergency home repairs, solar installations, and automotive diagnostics to panaflex printing and legal consultations with independent Advocates—tap any group to explore specialties.
+            From Home Repairs, Electrical &amp; Solar Installations, IT Support &amp; Automotive Services to Printing, Education, Legal Consultations &amp; more &mdash; discover a growing range of services, with new Categories added as your needs evolve. Tap any Category to explore available specialties &amp; professionals.
           </p>
         </div>
 
@@ -578,9 +598,29 @@
       </div>
     </section>
 
-    <!-- ==================== 7. ABOUT US & ECOSYSTEM ==================== -->
-    <section class="section section-muted" id="about">
-      <div class="container about-grid">
+    <!-- ==================== 7. BLOGS & GUIDES ==================== -->
+    <section class="section section-muted" id="blogs">
+      <div class="container">
+        <div class="blogs-header-row">
+          <div class="section-head" style="margin-bottom:0;">
+            <span class="eyebrow-pill">SkillConnect Blog &amp; Guides</span>
+            <h2>Tips, Checklists &amp; Service Insights</h2>
+            <p>
+              Explore practical guides on solar backup prep, hiring verified technicians safely, growing your trade profile, and choosing an independent Advocate.
+            </p>
+          </div>
+          <a href="pages/blogs.html" class="btn btn-outline">View All Articles &rarr;</a>
+        </div>
+
+        <div class="blogs-grid" id="landingBlogsGrid">
+          <!-- Populated with 4 blog cards by assets/js/landing.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. ABOUT US ==================== -->
+    <section class="section" id="about">
+      <div class="container">
         <div class="about-card">
           <span class="eyebrow-pill">About Us</span>
           <h2 style="margin:12px 0 10px;font-size:28px;font-weight:800;">Built by Orion Fx for Everyday Trust</h2>
@@ -610,41 +650,11 @@
             </div>
           </div>
         </div>
-
-        <div class="architecture-card">
-          <span class="eyebrow-pill">Unified Cloud Architecture</span>
-          <h3 style="margin:12px 0 6px;font-size:20px;font-weight:800;">How the Platform Works Together</h3>
-          <p style="margin:0;color:#475569;font-size:13.5px;">
-            Public website, Android application, and Laptop Admin Console share one secure Google Firebase backend.
-          </p>
-
-          <div class="arch-diagram">
-            <div class="arch-box green">
-              <strong>SkillConnect Landing Page</strong>
-              <span>GitHub Pages &bull; orionfxservis.github.io/SkillConnect/</span>
-            </div>
-            <div class="arch-arrow">&uarr;&darr; Shared Firebase Backend</div>
-            <div class="arch-box blue">
-              <strong>Existing Firebase Project</strong>
-              <span>Authentication &bull; Cloud Firestore &bull; Storage &bull; Messaging</span>
-            </div>
-            <div class="arch-split">
-              <div class="arch-mini">
-                <strong>Laptop Admin Console</strong>
-                <span>Admin-only access (<code>/admin/</code>)</span>
-              </div>
-              <div class="arch-mini">
-                <strong>Android Mobile App</strong>
-                <span>Customer, Provider &amp; Advocate access</span>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- ==================== 8. FAQS ==================== -->
-    <section class="section" id="faqs">
+    <!-- ==================== 9. FAQS ==================== -->
+    <section class="section section-muted" id="faqs">
       <div class="container">
         <div class="section-head centered">
           <span class="eyebrow-pill">Frequently Asked Questions</span>
@@ -716,8 +726,8 @@
       </div>
     </section>
 
-    <!-- ==================== 9. CONTACT, LEGAL & DELETE ACCOUNT ==================== -->
-    <section class="section section-muted" id="contact">
+    <!-- ==================== 10. CONTACT, LEGAL & DELETE ACCOUNT ==================== -->
+    <section class="section" id="contact">
       <div class="container">
         <div class="section-head centered">
           <span class="eyebrow-pill">Support, Policies &amp; Account Controls</span>
@@ -838,6 +848,7 @@
         <div class="footer-col">
           <h4>Company &amp; Help</h4>
           <ul>
+            <li><a href="pages/blogs.html">Blog &amp; Guides</a></li>
             <li><a href="#about">About SkillConnect</a></li>
             <li><a href="#faqs">FAQs</a></li>
             <li><a href="#contact">Contact Support</a></li>

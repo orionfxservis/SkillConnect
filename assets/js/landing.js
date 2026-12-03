@@ -13,6 +13,7 @@ import {
   where
 } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
 import { renderQrSvg } from './qr-svg.js';
+import { BLOG_ARTICLES } from './blogs-data.js';
 
 const DOWNLOAD_URL = 'https://github.com/orionfxservis/SkillConnect/releases/tag/preview-apk';
 const SUPPORT_EMAIL = 'orionfxservis@gmail.com';
@@ -208,27 +209,30 @@ const BASE_SERVICE_GROUPS = [
   }
 ];
 
-const FALLBACK_BANNERS = [
+const FALLBACK_HOME_BANNERS = [
   {
     eyebrow: 'Verified Local Pros',
     headline: 'Skilled Help. Just a Tap Away!',
-    description: 'Find verified technicians, printing presses & Advocates near you.',
-    ctaLabel: 'Explore Services',
-    imageData: 'assets/images/mobile/img_hero_technician.jpg'
+    description: 'Find verified professionals near your location.',
+    ctaLabel: 'Explore Now',
+    imageData: 'assets/images/mobile/img_hero_technician.jpg',
+    placement: 'HOME'
+  },
+  {
+    eyebrow: 'Are You a Skilled Pro?',
+    headline: 'Grow Your Local Bookings!',
+    description: 'Enroll free & connect with nearby customers.',
+    ctaLabel: 'Join Pro Hub',
+    imageData: 'assets/images/mobile/img_welcome_connect.jpg',
+    placement: 'HOME'
   },
   {
     eyebrow: 'Fast On-Time Dispatch',
     headline: 'Compare Rates & Live GPS',
-    description: 'View transparent visit charges, distance & verified customer ratings.',
-    ctaLabel: 'See How It Works',
-    imageData: 'assets/images/mobile/img_hero_dispatch.jpg'
-  },
-  {
-    eyebrow: 'Local Business Banners',
-    headline: 'Promote Your Shop & Brand',
-    description: 'Feature your workshop, printing press or business across SkillConnect.',
-    ctaLabel: 'Advertise Today',
-    imageData: 'assets/images/mobile/img_welcome_connect.jpg'
+    description: 'Track available pros near you with live distance.',
+    ctaLabel: 'Open Map',
+    imageData: 'assets/images/mobile/img_hero_dispatch.jpg',
+    placement: 'HOME'
   }
 ];
 
@@ -280,7 +284,7 @@ const HOW_IT_WORKS_DATA = {
 };
 
 let activeGroups = [...BASE_SERVICE_GROUPS];
-let activeBanners = [...FALLBACK_BANNERS];
+let activeHomeBanners = [...FALLBACK_HOME_BANNERS];
 let currentBannerIndex = 0;
 
 function esc(str) {
@@ -359,6 +363,50 @@ function renderServiceGroups(filterText = '') {
       }
     });
   });
+
+  renderPhoneCategoryGrids();
+}
+
+function renderPhoneCategoryGrids() {
+  const grids = [
+    document.getElementById('phoneHomeCatGrid'),
+    document.getElementById('phoneAllCatGrid')
+  ].filter(Boolean);
+
+  const countText = `${activeGroups.length} ${activeGroups.length === 1 ? 'group' : 'groups'}`;
+  const homeBadge = document.getElementById('phoneGroupsCountBadge');
+  const allBadge = document.getElementById('phoneAllGroupsBadge');
+  if (homeBadge) homeBadge.textContent = countText;
+  if (allBadge) allBadge.textContent = `${activeGroups.length} Groups`;
+
+  if (!grids.length) return;
+
+  const tilesHtml = activeGroups
+    .map((group) => {
+      const iconHtml = group.iconData
+        ? `<img src="${esc(group.iconData)}" alt="${esc(group.name)}" />`
+        : group.iconPath
+          ? `<img src="${esc(group.iconPath)}" alt="${esc(group.name)}" />`
+          : `<span>${esc(group.emoji || '🛠️')}</span>`;
+      const subs = Array.isArray(group.subcategories) ? group.subcategories : [];
+      return `
+        <button type="button" class="phone-cat-tile" data-phone-group-id="${esc(group.id)}">
+          <div class="phone-cat-icon" style="background:${esc(group.bg || '#dcfce7')};">${iconHtml}</div>
+          <div style="min-width:0;">
+            <strong>${esc(group.name)}</strong>
+            <small>${subs.length} ${subs.length === 1 ? 'specialty' : 'specialties'}</small>
+          </div>
+        </button>
+      `;
+    })
+    .join('');
+
+  grids.forEach((el) => {
+    el.innerHTML = tilesHtml;
+    el.querySelectorAll('[data-phone-group-id]').forEach((tile) => {
+      tile.addEventListener('click', () => openGroupModal(tile.dataset.phoneGroupId));
+    });
+  });
 }
 
 function openGroupModal(groupId) {
@@ -392,27 +440,27 @@ function openGroupModal(groupId) {
   document.getElementById('modalDownloadLink')?.addEventListener('click', () => backdrop.classList.add('hidden'));
 }
 
-/* ==================== HERO PHONE PREVIEW & BANNER ROTATION ==================== */
+/* ==================== HERO PHONE PREVIEW & HOME-ONLY BANNER ROTATION ==================== */
 function renderHeroBanner() {
   const card = document.getElementById('heroPhoneBannerCard');
   const dots = document.getElementById('heroPhoneDots');
-  if (!card || !dots || !activeBanners.length) return;
+  if (!card || !dots || !activeHomeBanners.length) return;
 
-  const idx = ((currentBannerIndex % activeBanners.length) + activeBanners.length) % activeBanners.length;
+  const idx = ((currentBannerIndex % activeHomeBanners.length) + activeHomeBanners.length) % activeHomeBanners.length;
   currentBannerIndex = idx;
-  const slide = activeBanners[idx];
+  const slide = activeHomeBanners[idx];
 
   card.innerHTML = `
     ${slide.imageData ? `<img src="${esc(slide.imageData)}" alt="${esc(slide.headline)}" class="promo-banner-img" />` : ''}
     <div class="promo-banner-content">
-      <div class="promo-eyebrow">${esc(slide.eyebrow || 'SkillConnect')}</div>
+      ${slide.eyebrow ? `<div class="promo-eyebrow">${esc(slide.eyebrow)}</div>` : ''}
       <h4 class="promo-title">${esc(slide.headline)}</h4>
       <p class="promo-desc">${esc(slide.description)}</p>
     </div>
     <span class="promo-cta-pill">${esc(slide.ctaLabel || 'Explore Now')} &rarr;</span>
   `;
 
-  dots.innerHTML = activeBanners
+  dots.innerHTML = activeHomeBanners
     .map(
       (_, i) =>
         `<button type="button" class="phone-dot ${i === idx ? 'active' : ''}" data-hero-dot="${i}" aria-label="Banner ${i + 1}"></button>`
@@ -430,7 +478,7 @@ function renderHeroBanner() {
 function renderAdvertisingShowcase() {
   const wrap = document.getElementById('adShowcaseContainer');
   if (!wrap) return;
-  const featured = activeBanners[0] || FALLBACK_BANNERS[0];
+  const featured = activeHomeBanners[0] || FALLBACK_HOME_BANNERS[0];
   wrap.innerHTML = `
     <div class="promo-banner-card large">
       <img src="${esc(featured.imageData || 'assets/images/mobile/img_hero_technician.jpg')}" alt="${esc(featured.headline)}" class="promo-banner-img" />
@@ -442,6 +490,39 @@ function renderAdvertisingShowcase() {
       <a href="#contact" class="promo-cta-pill" style="text-decoration:none;">${esc(featured.ctaLabel || 'Explore Now')} &rarr;</a>
     </div>
   `;
+}
+
+function openIntroGuidePreviewModal() {
+  const backdrop = document.getElementById('serviceModalBackdrop');
+  const body = document.getElementById('serviceModalBody');
+  if (!backdrop || !body) return;
+  body.innerHTML = `
+    <div class="modal-head">
+      <div>
+        <span class="eyebrow-pill" style="margin-bottom:8px;">Bilingual Guide inside Android App</span>
+        <h3>SkillConnect – Complete Introductory Guide</h3>
+      </div>
+      <button type="button" class="modal-close" id="closeGuideModalBtn" aria-label="Close">&times;</button>
+    </div>
+    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin-bottom:12px;">
+      <strong style="display:block;color:#027245;margin-bottom:4px;">English Edition (27 Sections)</strong>
+      <p style="margin:0;font-size:13.5px;color:#475569;">
+        Step-by-step instructions covering Register Now &amp; OTP verification, all 10 service groups, Advocate credentials, service bookings, live status tracking, Help &amp; Support, Privacy Policy, and Delete Account.
+      </p>
+    </div>
+    <div dir="rtl" style="background:#fffbeb;border:1px solid rgba(245,158,11,0.45);border-radius:14px;padding:14px;margin-bottom:14px;text-align:right;">
+      <strong style="display:block;color:#78350f;margin-bottom:4px;">SkillConnect – مکمل تعارفی رہنما (اردو)</strong>
+      <p style="margin:0;font-size:13.5px;color:#78350f;line-height:1.7;">
+        اس ایپ کا مقصد صارفین اور ہنر مند افراد کے درمیان رابطہ آسان بنانا ہے تاکہ لوگ اپنے علاقے میں قابل اور تصدیق شدہ ماہرین کی خدمات آسانی سے حاصل کر سکیں۔
+      </p>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:10px;">
+      <a href="#download" class="btn btn-primary btn-sm" id="guideDownloadBtn">Open Full Guide in Android App</a>
+    </div>
+  `;
+  backdrop.classList.remove('hidden');
+  document.getElementById('closeGuideModalBtn')?.addEventListener('click', () => backdrop.classList.add('hidden'));
+  document.getElementById('guideDownloadBtn')?.addEventListener('click', () => backdrop.classList.add('hidden'));
 }
 
 function setupHeroPreviewTabs() {
@@ -474,6 +555,59 @@ function renderHowItWorks(role = 'customer') {
     .join('');
 }
 
+/* ==================== BLOGS PREVIEW (4 CARDS ON MAIN PAGE) ==================== */
+function renderLandingBlogs() {
+  const grid = document.getElementById('landingBlogsGrid');
+  if (!grid) return;
+  grid.innerHTML = BLOG_ARTICLES.slice(0, 4)
+    .map(
+      (post) => `
+      <article class="blog-card">
+        <div class="blog-card-thumb">
+          <img src="${esc(post.image)}" alt="${esc(post.title)}" loading="lazy" />
+          <span class="blog-cat-pill">${esc(post.category)}</span>
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-meta-row">
+            <span>${esc(post.date)}</span>
+            <span>&bull;</span>
+            <span>${esc(post.readTime)}</span>
+          </div>
+          <h3>${esc(post.title)}</h3>
+          <p>${esc(post.excerpt)}</p>
+          <div class="blog-card-footer">
+            <a
+              href="pages/blogs.html?article=${encodeURIComponent(post.id)}"
+              class="btn btn-primary btn-sm blog-read-btn"
+            >
+              Read Full Article &rarr;
+            </a>
+          </div>
+        </div>
+      </article>
+    `
+    )
+    .join('');
+}
+
+function normalizeCategoryName(name) {
+  return String(name || '')
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+function canonicalCategoryAlias(name, id) {
+  const n = normalizeCategoryName(name);
+  const rawId = normalizeCategoryName(id);
+  if (n.includes('printing') || rawId.includes('printing')) return 'printing_advertising';
+  if (n.includes('legal') || n.includes('advocate') || rawId.includes('legal') || rawId.includes('advocate')) {
+    return 'legal_advocates';
+  }
+  return n || rawId;
+}
+
 /* ==================== SHARED FIREBASE READ-ONLY SYNC ==================== */
 async function syncFromSharedFirebase() {
   const statusEl = document.getElementById('firebaseSyncBadge');
@@ -488,50 +622,91 @@ async function syncFromSharedFirebase() {
     ]);
 
     if (catSnap.status === 'fulfilled' && !catSnap.value.empty) {
-      const merged = new Map(BASE_SERVICE_GROUPS.map((g) => [g.id, { ...g }]));
+      const merged = new Map(BASE_SERVICE_GROUPS.map((g) => [g.id, { ...g, _fromFirestore: false }]));
       catSnap.value.forEach((docSnap) => {
         const d = docSnap.data();
         const id = d.categoryId || docSnap.id;
-        const existing = merged.get(id) || {};
+        const incomingAlias = canonicalCategoryAlias(d.name, id);
+
+        let matchedKey = merged.has(id) ? id : null;
+        if (!matchedKey) {
+          for (const [k, v] of merged.entries()) {
+            if (
+              normalizeCategoryName(v.name) === normalizeCategoryName(d.name) ||
+              canonicalCategoryAlias(v.name, v.id) === incomingAlias
+            ) {
+              matchedKey = k;
+              break;
+            }
+          }
+        }
+
+        const existing = (matchedKey ? merged.get(matchedKey) : null) || {};
+        if (matchedKey && matchedKey !== id) {
+          merged.delete(matchedKey);
+        }
+
         merged.set(id, {
           ...existing,
           id,
           name: d.name || existing.name || id,
           subtitle: d.subtitle || existing.subtitle || '',
-          iconData: d.iconData || '',
-          iconPath: existing.iconPath || '',
+          iconData: d.iconData || existing.iconData || '',
+          iconPath: d.iconData ? '' : existing.iconPath || '',
           emoji: existing.emoji || '🛠️',
           bg: existing.bg || '#dcfce7',
           sortOrder: Number(d.sortOrder ?? existing.sortOrder ?? 99),
           subcategories:
             Array.isArray(d.subcategories) && d.subcategories.length
               ? d.subcategories
-              : existing.subcategories || []
+              : existing.subcategories || [],
+          _fromFirestore: true
         });
       });
-      activeGroups = [...merged.values()].sort((a, b) => a.sortOrder - b.sortOrder);
+
+      // Final safeguard: collapse any duplicate entries sharing the same normalized name or alias
+      const dedupedByAlias = new Map();
+      for (const group of merged.values()) {
+        const key = canonicalCategoryAlias(group.name, group.id);
+        const prev = dedupedByAlias.get(key);
+        if (!prev) {
+          dedupedByAlias.set(key, group);
+        } else {
+          const score = (g) =>
+            (g._fromFirestore ? 100 : 0) +
+            (g.iconData ? 50 : 0) +
+            (Array.isArray(g.subcategories) ? g.subcategories.length : 0);
+          if (score(group) >= score(prev)) {
+            dedupedByAlias.set(key, group);
+          }
+        }
+      }
+
+      activeGroups = [...dedupedByAlias.values()].sort((a, b) => a.sortOrder - b.sortOrder);
       renderServiceGroups(document.getElementById('serviceSearchInput')?.value || '');
     }
 
     if (bannerSnap.status === 'fulfilled' && !bannerSnap.value.empty) {
-      const liveBanners = [];
+      // STRICT: Mobile main page preview ONLY shows active banners with placement === 'HOME'
+      const liveHomeBanners = [];
       bannerSnap.value.forEach((docSnap) => {
         const d = docSnap.data();
-        if (d.active) {
-          liveBanners.push({
-            eyebrow: d.eyebrow || 'SkillConnect Special',
+        const placement = String(d.placement || '').trim().toUpperCase();
+        if (d.active && placement === 'HOME') {
+          liveHomeBanners.push({
+            eyebrow: d.eyebrow || '',
             headline: d.headline || 'Skilled Local Professionals',
             description: d.description || '',
             ctaLabel: d.ctaLabel || 'Explore Now',
             imageData: d.imageData || 'assets/images/mobile/img_hero_technician.jpg',
             sortOrder: Number(d.sortOrder || 1),
-            placement: d.placement || 'HOME'
+            placement: 'HOME'
           });
         }
       });
-      if (liveBanners.length) {
-        liveBanners.sort((a, b) => a.sortOrder - b.sortOrder);
-        activeBanners = liveBanners;
+      if (liveHomeBanners.length) {
+        liveHomeBanners.sort((a, b) => a.sortOrder - b.sortOrder);
+        activeHomeBanners = liveHomeBanners;
         currentBannerIndex = 0;
         renderHeroBanner();
         renderAdvertisingShowcase();
@@ -571,13 +746,14 @@ document.addEventListener('DOMContentLoaded', () => {
     a.addEventListener('click', () => mobileDrawer.classList.remove('open'))
   );
 
-  // Render initial 10 service groups & search
+  // Render initial 10 service groups & search (updates Explore grid + phone preview grids)
   renderServiceGroups();
+  renderLandingBlogs();
   document.getElementById('serviceSearchInput')?.addEventListener('input', (e) => {
     renderServiceGroups(e.target.value);
   });
 
-  // Service modal close on backdrop/Escape
+  // Service & Guide modal close on backdrop/Escape
   const modalBackdrop = document.getElementById('serviceModalBackdrop');
   modalBackdrop?.addEventListener('click', (e) => {
     if (e.target === modalBackdrop) modalBackdrop.classList.add('hidden');
@@ -586,12 +762,29 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape') modalBackdrop?.classList.add('hidden');
   });
 
-  // Hero interactive phone preview & auto-scroll banner every 4s
+  // Hero interactive phone preview: header Auth Pill toggle (Register Now -> Login -> Connected) + Guide
+  const authPillStates = [
+    { label: 'Register Now', cls: 'state-register' },
+    { label: 'Login', cls: 'state-login' },
+    { label: 'Connected', cls: 'state-connected' }
+  ];
+  let authPillIdx = 0;
+  const authPillBtn = document.getElementById('phoneAuthStateBtn');
+  authPillBtn?.addEventListener('click', () => {
+    authPillIdx = (authPillIdx + 1) % authPillStates.length;
+    const next = authPillStates[authPillIdx];
+    authPillBtn.textContent = next.label;
+    authPillBtn.classList.remove('state-register', 'state-login', 'state-connected');
+    authPillBtn.classList.add(next.cls);
+  });
+  document.getElementById('phoneIntroGuideBtn')?.addEventListener('click', openIntroGuidePreviewModal);
+
+  // Hero interactive phone preview & auto-scroll HOME-only banner every 4s
   setupHeroPreviewTabs();
   renderHeroBanner();
   renderAdvertisingShowcase();
   setInterval(() => {
-    currentBannerIndex = (currentBannerIndex + 1) % Math.max(1, activeBanners.length);
+    currentBannerIndex = (currentBannerIndex + 1) % Math.max(1, activeHomeBanners.length);
     renderHeroBanner();
   }, 4200);
 

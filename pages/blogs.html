@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SkillConnect Blog &amp; Guides | Orion Fx</title>
+  <meta
+    name="description"
+    content="Practical home repair checklists, solar & UPS tips, provider growth guides, and legal consultation insights from SkillConnect."
+  />
+  <link rel="icon" type="image/png" href="../assets/images/mobile/skillconnect_logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../assets/css/landing.css" />
+</head>
+<body>
+  <!-- ==================== STICKY PUBLIC NAVIGATION ==================== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand-link" aria-label="SkillConnect Home">
+        <img
+          src="../assets/images/mobile/skillconnect_logo.png"
+          alt="SkillConnect Logo"
+          class="brand-logo"
+        />
+        <div>
+          <div class="brand-name"><span>Skill</span><span>Connect</span></div>
+          <span class="brand-tag">Find &bull; Hire &bull; Get It Done</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="../index.html#services">Services</a>
+        <a href="../index.html#professionals">For Professionals</a>
+        <a href="../index.html#how-it-works">How It Works</a>
+        <a href="../index.html#download">Download</a>
+        <a href="blogs.html" style="color:var(--sc-emerald-600);">Blog</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#faqs">FAQs</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../index.html" class="btn btn-outline btn-sm">&larr; Main Page</a>
+        <a href="../index.html#download" class="btn btn-primary btn-sm">Download App</a>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggleBtn"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          &#9776;
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-drawer" id="mobileNavDrawer" aria-label="Mobile Navigation">
+      <a href="../index.html">Back to Main Page</a>
+      <a href="../index.html#services">Explore Service Categories</a>
+      <a href="../index.html#professionals">For Skilled Professionals</a>
+      <a href="../index.html#download">Get SkillConnect Android</a>
+      <a href="blogs.html">Blog &amp; Guides</a>
+      <a href="../index.html#contact">Contact &amp; Legal</a>
+      <a href="../admin/">Laptop Admin Console &rarr;</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Directory View -->
+    <div id="blogDirectoryView">
+      <section class="blog-page-hero">
+        <div class="container">
+          <span class="eyebrow-pill">SkillConnect Editorial &amp; Guides</span>
+          <h1>Insights for Customers, Skilled Pros &amp; Advocates</h1>
+          <p>
+            Practical maintenance checklists, solar &amp; electrical tips, provider growth guides, and safety advice built for everyday life across Pakistan.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top:42px;">
+        <div class="container">
+          <div class="blog-filter-bar">
+            <div class="blog-filter-chips" id="blogCategoryChips"></div>
+            <div class="services-search-wrap" style="max-width:340px;">
+              <img src="../assets/icons/search.svg" alt="" />
+              <input
+                type="search"
+                id="blogSearchInput"
+                placeholder="Search articles..."
+                aria-label="Search blog articles"
+              />
+            </div>
+          </div>
+
+          <div class="blogs-directory-grid" id="blogsDirectoryGrid"></div>
+
+          <div class="blogs-empty-state hidden" id="blogsEmptyState">
+            <h3>No matching articles found</h3>
+            <p>Try clearing your search or choosing another topic category.</p>
+            <button type="button" class="btn btn-primary btn-sm" id="resetBlogFilterBtn">Show All Articles</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Full Article Reader View -->
+    <section class="section hidden" id="blogArticleReaderView" style="padding-top:36px;">
+      <div class="container" id="articleReaderInner"></div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-link" style="margin-bottom:12px;">
+            <img
+              src="../assets/images/mobile/skillconnect_logo.png"
+              alt="SkillConnect"
+              class="brand-logo"
+            />
+            <div>
+              <div class="brand-name" style="color:#fff;">
+                <span style="color:#fff;">Skill</span><span style="color:#86efac;">Connect</span>
+              </div>
+              <span class="brand-tag" style="color:rgba(255,255,255,0.7);">Find &bull; Hire &bull; Get It Done</span>
+            </div>
+          </div>
+          <p style="margin:0;font-size:13.5px;color:rgba(255,255,255,0.75);max-width:340px;">
+            Connecting customers with verified local technicians, skilled tradespeople, printing services, and independent Advocates. Developed by Orion Fx / Orion Fx Services.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="../index.html#services">Service Categories</a></li>
+            <li><a href="../index.html#professionals">For Skilled Professionals</a></li>
+            <li><a href="../index.html#how-it-works">How It Works</a></li>
+            <li><a href="../index.html#download">Download Android App</a></li>
+            <li><a href="blogs.html">Blog &amp; Guides</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company &amp; Help</h4>
+          <ul>
+            <li><a href="../index.html#about">About SkillConnect</a></li>
+            <li><a href="../index.html#faqs">FAQs</a></li>
+            <li><a href="../index.html#contact">Contact Support</a></li>
+            <li><a href="../admin/">Laptop Admin Console</a></li>
+            <li><a href="https://github.com/orionfxservis/SkillConnect" target="_blank" rel="noopener">GitHub Repository</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal &amp; Privacy</h4>
+          <ul>
+            <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="../terms-and-conditions.html">Terms &amp; Conditions</a></li>
+            <li><a href="../delete-account.html">Delete Account</a></li>
+            <li><a href="mailto:orionfxservis@gmail.com">orionfxservis@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 SkillConnect &ndash; Orion Fx / Orion Fx Services. All rights reserved.</span>
+        <span>Website: https://orionfxservis.github.io/SkillConnect/</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../assets/js/blogs.js"></script>
+</body>
+</html>
