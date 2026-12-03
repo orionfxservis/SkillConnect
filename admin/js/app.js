@@ -53,7 +53,9 @@ import {
 } from '../../assets/js/blogs-data.js';
 
 const STORAGE_KEY = 'skillconnect_web_admin_v3';
-const APK_RELEASE_URL = '../assets/Android_APK/SkillConnect.apk';
+const LOCAL_FOLDER_APK_URL = '../assets/Android_APK/SkillConnect.apk';
+let APK_RELEASE_URL =
+  'https://github.com/orionfxservis/SkillConnect/releases/latest/download/SkillConnect.apk';
 const PRO_PLAN_ENABLED = false;
 
 function resolveAdminAssetUrl(rawPath) {
@@ -7235,3 +7237,16 @@ function bindStaticListeners() {
 bindStaticListeners();
 renderAll();
 initFirebaseAuth();
+(async () => {
+  try {
+    const res = await fetch(LOCAL_FOLDER_APK_URL, { method: 'HEAD', cache: 'no-store' });
+    const ct = String(res.headers.get('content-type') || '').toLowerCase();
+    if (res.ok && !ct.includes('text/html')) {
+      APK_RELEASE_URL = LOCAL_FOLDER_APK_URL;
+      const hdrBtn = document.getElementById('adminHeaderApkBtn');
+      if (hdrBtn) hdrBtn.setAttribute('href', LOCAL_FOLDER_APK_URL);
+    }
+  } catch (_) {
+    // Keep direct GitHub Releases binary fallback URL
+  }
+})();
