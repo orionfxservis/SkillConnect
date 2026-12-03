@@ -146,7 +146,7 @@ export async function signOutAdmin() {
 }
 
 /* ---------- Public Directory & Banner Listeners ---------- */
-export function subscribePublicDirectory({ onTechnicians, onCategories, onBanners, onError }) {
+export function subscribePublicDirectory({ onTechnicians, onCategories, onBanners, onBlogs, onError }) {
   const unsubs = [];
 
   unsubs.push(
@@ -173,6 +173,16 @@ export function subscribePublicDirectory({ onTechnicians, onCategories, onBanner
     )
   );
 
+  if (onBlogs) {
+    unsubs.push(
+      onSnapshot(
+        query(collection(db, 'blogs'), where('status', '==', 'PUBLISHED')),
+        (snap) => onBlogs(snap.docs.map((d) => ({ id: d.id, ...d.data() }))),
+        (err) => onError && onError('public_blogs', err)
+      )
+    );
+  }
+
   return () => unsubs.forEach((fn) => fn());
 }
 
@@ -189,6 +199,7 @@ export function subscribeAdminWorkspace({
   onSupportConversations,
   onExpenseHeads,
   onExpenses,
+  onBlogs,
   onError
 }) {
   const unsubs = [];
@@ -219,6 +230,9 @@ export function subscribeAdminWorkspace({
   }
   if (onExpenses) {
     bind('expenses', onExpenses);
+  }
+  if (onBlogs) {
+    bind('blogs', onBlogs);
   }
 
   return () => unsubs.forEach((fn) => fn());
@@ -862,3 +876,84 @@ export async function saveExpenseWeb(expense) {
 export async function deleteExpenseWeb(expenseId) {
   await deleteDoc(doc(db, 'expenses', expenseId));
 }
+
+/* ---------- Blog Articles & SEO Management (Landing Page + /pages/blogs.html) ---------- */
+function buildBlogFirestorePayload(blog) {
+  const cleanTags = Array.isArray(blog.tags)
+    ? blog.tags.map((t) => String(t || '').trim().slice(0, 40)).filter(Boolean).slice(0, 20)
+    : [];
+  const cleanHighlights = Array.isArray(blog.highlights)
+    ? blog.highlights.map((h) => String(h || '').trim().slice(0, 220)).filter(Boolean).slice(0, 8)
+    : [];
+
+  return {
+    title: String(blog.title || 'Untitled Article').trim().slice(0, 180),
+    category: String(blog.category || 'Home Maintenance').trim().slice(0, 60),
+    excerpt: String(blog.excerpt || '').trim().slice(0, 500),
+    imageData: String(blog.imageData || blog.image || '').trim().slice(0, 240000),
+    imageAlt: String(blog.imageAlt || blog.title || '').trim().slice(0, 200),
+    content: String(blog.content || '').trim().slice(0, 24000),
+    highlights: cleanHighlights,
+    seoTitle: String(blog.seoTitle || blog.title || '').trim().slice(0, 160),
+    metaDescription: String(blog.metaDescription || blog.excerpt || '').trim().slice(0, 320),
+    slug: String(blog.slug || '').trim().slice(0, 120),
+    focusKeywords: String(blog.focusKeywords || '').trim().slice(0, 240),
+    canonicalUrl: String(blog.canonicalUrl || '').trim().slice(0, 320),
+    tags: cleanTags,
+    author: String(blog.author || 'SkillConnect Editorial Team').trim().slice(0, 100),
+    date: String(blog.date || new Date().toISOString().slice(0, 10)).trim().slice(0, 30),
+    readTime: String(blog.readTime || '4 min read').trim().slice(0, 40),
+    status: ['PUBLISHED', 'DRAFT', 'SCHEDULED'].includes(String(blog.status || '').toUpperCase())
+      ? String(blog.status).toUpperCase()
+      : 'PUBLISHED',
+    featuredOnHome: Boolean(blog.featuredOnHome),
+    allowIndexing: blog.allowIndexing !== false,
+    sortOrder: Math.max(1, Math.min(1000, Number(blog.sortOrder) || 1)),
+    updatedAt: serverTimestamp()
+  };
+}
+
+export async function saveBlogPostAdmin(blog) {
+  const blogId = String(blog.blogId || blog.id || `blog_${Date.now()}`)
+    .trim()
+    .replace(/[^a-zA-Z0-9_-]/g, '_')
+    .slice(0, 80);
+  const ref = doc(db, 'blogs', blogId);
+  const existing = await getDoc(ref);
+  const payload = buildBlogFirestorePayload(blog);
+
+  if (existing.exists()) {
+    await updateDoc(ref, payload);
+  } else {
+    await setDoc(ref, {
+      blogId,
+      ...payload,
+      createdAt: serverTimestamp()
+    });
+  }
+  return blogId;
+}
+
+export async function deleteBlogPostAdmin(blogId) {
+  await deleteDoc(doc(db, 'blogs', blogId));
+}
+
+export async function seedDefaultBlogsAdmin(defaultBlogs) {
+  const existingSnap = await getDocs(collection(db, 'blogs'));
+  const existingIds = new Set(existingSnap.docs.map((d) => d.id));
+  const missing = (defaultBlogs || []).filter((b) => !existingIds.has(b.blogId || b.id));
+  if (!missing.length) return 0;
+
+  const batch = writeBatch(db);
+  missing.forEach((blog) => {
+    const blogId = String(blog.blogId || blog.id).replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 80);
+    batch.set(doc(db, 'blogs', blogId), {
+      blogId,
+      ...buildBlogFirestorePayload(blog),
+      createdAt: serverTimestamp()
+    });
+  });
+  await batch.commit();
+  return missing.length;
+}
+

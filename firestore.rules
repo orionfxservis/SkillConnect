@@ -315,6 +315,32 @@ service cloud.firestore {
              isValidTimestamp(data.updatedAt);
     }
 
+    function isValidBlog(data) {
+      return data.blogId is string && isValidId(data.blogId) &&
+             data.title is string && data.title.size() >= 2 && data.title.size() <= 180 &&
+             data.category is string && data.category.size() >= 2 && data.category.size() <= 60 &&
+             data.excerpt is string && data.excerpt.size() <= 500 &&
+             data.imageData is string && data.imageData.size() <= 240000 &&
+             data.imageAlt is string && data.imageAlt.size() <= 200 &&
+             data.content is string && data.content.size() <= 24000 &&
+             data.highlights is list && data.highlights.size() <= 8 &&
+             data.seoTitle is string && data.seoTitle.size() <= 160 &&
+             data.metaDescription is string && data.metaDescription.size() <= 320 &&
+             data.slug is string && data.slug.size() >= 1 && data.slug.size() <= 120 &&
+             data.focusKeywords is string && data.focusKeywords.size() <= 240 &&
+             data.canonicalUrl is string && data.canonicalUrl.size() <= 320 &&
+             data.tags is list && data.tags.size() <= 20 &&
+             data.author is string && data.author.size() >= 1 && data.author.size() <= 100 &&
+             data.date is string && data.date.size() >= 1 && data.date.size() <= 30 &&
+             data.readTime is string && data.readTime.size() >= 1 && data.readTime.size() <= 40 &&
+             data.status in ['PUBLISHED', 'DRAFT', 'SCHEDULED'] &&
+             data.featuredOnHome is bool &&
+             data.allowIndexing is bool &&
+             data.sortOrder is int && data.sortOrder >= 1 && data.sortOrder <= 1000 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
     // --- 1. Private User Profiles ---
     match /users/{userId} {
       allow get: if isSignedIn() && (request.auth.uid == userId || isAdmin());
@@ -1028,6 +1054,46 @@ service cloud.firestore {
                        ]);
 
       allow delete: if isAdmin() && isValidId(expenseId);
+    }
+
+    // --- 14. Public Blog Articles & SEO Content (Public Read of Published, Admin Write) ---
+    match /blogs/{blogId} {
+      allow get: if isValidId(blogId) && (existing().status == 'PUBLISHED' || isAdmin());
+      allow list: if isBootstrappedAdmin() || existing().status == 'PUBLISHED';
+
+      allow create: if isAdmin() &&
+                       isValidId(blogId) &&
+                       incoming().blogId == blogId &&
+                       incoming().keys().hasAll([
+                         'blogId', 'title', 'category', 'excerpt', 'imageData', 'imageAlt',
+                         'content', 'highlights', 'seoTitle', 'metaDescription', 'slug',
+                         'focusKeywords', 'canonicalUrl', 'tags', 'author', 'date',
+                         'readTime', 'status', 'featuredOnHome', 'allowIndexing',
+                         'sortOrder', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'blogId', 'title', 'category', 'excerpt', 'imageData', 'imageAlt',
+                         'content', 'highlights', 'seoTitle', 'metaDescription', 'slug',
+                         'focusKeywords', 'canonicalUrl', 'tags', 'author', 'date',
+                         'readTime', 'status', 'featuredOnHome', 'allowIndexing',
+                         'sortOrder', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidBlog(incoming());
+
+      allow update: if isAdmin() &&
+                       isValidId(blogId) &&
+                       isValidBlog(incoming()) &&
+                       incoming().blogId == existing().blogId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'title', 'category', 'excerpt', 'imageData', 'imageAlt',
+                         'content', 'highlights', 'seoTitle', 'metaDescription', 'slug',
+                         'focusKeywords', 'canonicalUrl', 'tags', 'author', 'date',
+                         'readTime', 'status', 'featuredOnHome', 'allowIndexing',
+                         'sortOrder', 'updatedAt'
+                       ]);
+
+      allow delete: if isAdmin() && isValidId(blogId);
     }
   }
 }

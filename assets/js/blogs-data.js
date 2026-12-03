@@ -1,6 +1,6 @@
 /* ============================================================================
-   SkillConnect Editorial Blog Articles — Shared Data Module
-   Used by both index.html (Blog preview cards) and /pages/blogs.html
+   SkillConnect Editorial Blog Articles — Shared Schema, Defaults & Helpers
+   Used by index.html (3 Landing Cards), /pages/blogs.html, and Admin Console
    ============================================================================ */
 
 export function escBlogHtml(value) {
@@ -16,24 +16,167 @@ export const BLOG_CATEGORIES = [
   'All',
   'Solar & Electrical',
   'Customer Safety',
+  'Legal Insights',
   'For Skilled Pros',
-  'Legal Insights'
+  'Home Maintenance',
+  'Printing & Business'
 ];
 
-export const BLOG_ARTICLES = [
+export function slugifyBlogTitle(raw) {
+  return String(raw || '')
+    .toLowerCase()
+    .trim()
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 90);
+}
+
+export function estimateReadingTime(text) {
+  const words = String(text || '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+  const mins = Math.max(2, Math.ceil(words / 180));
+  return `${mins} min read`;
+}
+
+export function parseArticleContentToSections(contentText, fallbackSections = []) {
+  const raw = String(contentText || '').trim();
+  if (!raw) return Array.isArray(fallbackSections) ? fallbackSections : [];
+
+  const lines = raw.split(/\r?\n/);
+  const sections = [];
+  let current = { heading: '', paragraphs: [], bullets: [] };
+
+  const pushCurrent = () => {
+    if (current.heading || current.paragraphs.length || current.bullets.length) {
+      sections.push(current);
+      current = { heading: '', paragraphs: [], bullets: [] };
+    }
+  };
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed) continue;
+
+    if (/^#{1,3}\s+/.test(trimmed)) {
+      pushCurrent();
+      current.heading = trimmed.replace(/^#{1,3}\s+/, '').trim();
+    } else if (/^[-*•]\s+/.test(trimmed)) {
+      current.bullets.push(trimmed.replace(/^[-*•]\s+/, '').trim());
+    } else {
+      current.paragraphs.push(trimmed);
+    }
+  }
+  pushCurrent();
+
+  return sections.length ? sections : Array.isArray(fallbackSections) ? fallbackSections : [];
+}
+
+export function sectionsToArticleContent(sections = []) {
+  return (sections || [])
+    .map((sec) => {
+      const parts = [];
+      if (sec.heading) parts.push(`## ${sec.heading}`);
+      for (const p of sec.paragraphs || []) {
+        if (p) parts.push(p);
+      }
+      for (const b of sec.bullets || []) {
+        if (b) parts.push(`- ${b}`);
+      }
+      return parts.join('\n\n');
+    })
+    .join('\n\n');
+}
+
+export function normalizeBlogRecord(raw = {}) {
+  const title = String(raw.title || 'Untitled Article').trim();
+  const slug = slugifyBlogTitle(raw.slug || raw.blogId || raw.id || title) || `blog-${Date.now()}`;
+  const blogId = String(raw.blogId || raw.id || slug)
+    .trim()
+    .replace(/[^a-zA-Z0-9_-]/g, '_')
+    .slice(0, 80);
+  const content = String(raw.content || sectionsToArticleContent(raw.sections || [])).trim();
+  const image = String(raw.imageData || raw.image || 'assets/images/blogs/blog_solar_tech.jpg').trim();
+  const tags = Array.isArray(raw.tags)
+    ? raw.tags.map((t) => String(t || '').trim()).filter(Boolean)
+    : String(raw.tags || '')
+        .split(',')
+        .map((t) => t.trim())
+        .filter(Boolean);
+
+  return {
+    id: blogId,
+    blogId,
+    title,
+    category: String(raw.category || 'Home Maintenance').trim(),
+    excerpt: String(raw.excerpt || '').trim(),
+    image,
+    imageData: image,
+    imageAlt: String(raw.imageAlt || title).trim(),
+    content,
+    sections: parseArticleContentToSections(content, raw.sections || []),
+    highlights: Array.isArray(raw.highlights) ? raw.highlights.filter(Boolean) : [],
+    seoTitle: String(raw.seoTitle || `${title} | SkillConnect Blog`).trim(),
+    metaDescription: String(raw.metaDescription || raw.excerpt || '').trim(),
+    slug,
+    focusKeywords: String(raw.focusKeywords || '').trim(),
+    canonicalUrl: String(raw.canonicalUrl || `https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=${slug}`).trim(),
+    tags,
+    author: String(raw.author || 'SkillConnect Editorial Team').trim(),
+    date: String(raw.date || raw.publishDate || '2026-12-03').trim(),
+    readTime: String(raw.readTime || estimateReadingTime(content)).trim(),
+    status: ['PUBLISHED', 'DRAFT', 'SCHEDULED'].includes(String(raw.status || '').toUpperCase())
+      ? String(raw.status).toUpperCase()
+      : 'PUBLISHED',
+    featuredOnHome: raw.featuredOnHome !== false,
+    allowIndexing: raw.allowIndexing !== false,
+    sortOrder: Math.max(1, Number(raw.sortOrder) || 1)
+  };
+}
+
+export function pickLandingBlogs(blogs = [], limit = 3) {
+  const published = (blogs || [])
+    .map(normalizeBlogRecord)
+    .filter((b) => b.status === 'PUBLISHED');
+
+  const sorted = [...published].sort((a, b) => {
+    if (Boolean(a.featuredOnHome) !== Boolean(b.featuredOnHome)) {
+      return a.featuredOnHome ? -1 : 1;
+    }
+    return (a.sortOrder || 99) - (b.sortOrder || 99);
+  });
+
+  return sorted.slice(0, limit);
+}
+
+const RAW_DEFAULT_BLOG_ARTICLES = [
   {
-    id: 'solar-ups-guide',
-    category: 'Solar & Electrical',
-    readTime: '5 min read',
-    date: 'December 2026',
-    author: 'SkillConnect Technical Desk',
-    image: 'assets/images/mobile/img_cat_slide_2.jpg',
+    blogId: 'solar-ups-guide',
+    slug: 'solar-ups-guide',
     title: 'How to Prepare Your Home for Summer Load-Shedding: Solar, Hybrid Inverters & UPS Checklist',
+    category: 'Solar & Electrical',
     excerpt:
-      'Before temperatures soar, review battery health, DC breaker wiring, earthing, and inverter load balancing so your cooling and home backup run without faults.',
+      'Before peak heat arrives, inspect battery health, DC breaker wiring, earthing, and inverter load balancing with trusted Pakistani solar technicians.',
+    image: 'assets/images/blogs/blog_solar_tech.jpg',
+    imageAlt: 'Pakistani solar and electrical technician inspecting rooftop solar panels and hybrid inverter',
+    seoTitle: 'Summer Solar & UPS Checklist for Pakistani Homes | SkillConnect',
+    metaDescription:
+      'Practical guide on solar panel cleaning, DC breakers, earthing, and booking verified solar & UPS technicians across Pakistan via SkillConnect.',
+    focusKeywords: 'solar technician pakistan, hybrid inverter checklist, UPS repair, SkillConnect solar',
+    canonicalUrl: 'https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=solar-ups-guide',
+    tags: ['Solar Panels', 'Hybrid Inverter', 'UPS Backup', 'Home Safety'],
+    author: 'Tariq Mahmood • SkillConnect Technical Desk',
+    date: '2026-12-01',
+    readTime: '5 min read',
+    status: 'PUBLISHED',
+    featuredOnHome: true,
+    allowIndexing: true,
+    sortOrder: 1,
     highlights: [
       'Calculate real running wattage (fans, inverter ACs, fridge, lights) before upgrading panels or batteries.',
-      'Always use properly rated DC circuit breakers, SPD surge protection, and proper earthing rods.',
+      'Always use properly rated DC circuit breakers, SPD surge protection, and dedicated earthing rods.',
       'Schedule a pre-summer inspection with a verified Solar & Electrical Specialist via SkillConnect.'
     ],
     sections: [
@@ -65,15 +208,27 @@ export const BLOG_ARTICLES = [
     ]
   },
   {
-    id: 'hire-verified-technician-safely',
-    category: 'Customer Safety',
-    readTime: '4 min read',
-    date: 'December 2026',
-    author: 'SkillConnect Trust & Safety',
-    image: 'assets/images/mobile/img_hero_technician.jpg',
+    blogId: 'hire-verified-technician-safely',
+    slug: 'hire-verified-technician-safely',
     title: '5 Things to Check Before Booking a Home Repair Technician Near You',
+    category: 'Customer Safety',
     excerpt:
-      'Learn how to verify provider credentials, agree on visit charges transparently, and use SkillConnect’s live booking timeline for stress-free home maintenance.',
+      'Learn how households across Pakistan verify technician badges, compare upfront visit rates, and track doorstep arrival safely with SkillConnect.',
+    image: 'assets/images/blogs/blog_home_repair.jpg',
+    imageAlt: 'Pakistani woman homeowner greeting a verified Pakistani home repair technician at her doorstep',
+    seoTitle: '5 Safety Checks Before Hiring a Home Repair Technician | SkillConnect',
+    metaDescription:
+      'Protect your family and budget with 5 quick checks for hiring verified electricians, plumbers, and AC technicians in Pakistan.',
+    focusKeywords: 'verified technician pakistan, safe home repair booking, electrician plumber near me',
+    canonicalUrl: 'https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=hire-verified-technician-safely',
+    tags: ['Home Safety', 'Verified Pros', 'Customer Guide', 'Plumbing & AC'],
+    author: 'Ayesha Siddiqui • SkillConnect Trust & Safety',
+    date: '2026-12-02',
+    readTime: '4 min read',
+    status: 'PUBLISHED',
+    featuredOnHome: true,
+    allowIndexing: true,
+    sortOrder: 2,
     highlights: [
       'Look for the Admin-approved Verified Badge on provider profiles before confirming.',
       'Confirm the standard inspection visit fee separately from replacement parts or full job estimates.',
@@ -106,56 +261,27 @@ export const BLOG_ARTICLES = [
     ]
   },
   {
-    id: 'grow-your-trade-business',
-    category: 'For Skilled Pros',
-    readTime: '6 min read',
-    date: 'December 2026',
-    author: 'Orion Fx Partner Success',
-    image: 'assets/images/mobile/img_hero_dispatch.jpg',
-    title: 'How Electricians, Mechanics & Printers Get More Daily Bookings on SkillConnect',
-    excerpt:
-      'A practical playbook for technicians, workshop owners, tutors, and printing presses to complete verification, rank higher in nearby searches, and stand out.',
-    highlights: [
-      'Complete profiles with clear photos, accurate GPS pins, and full specialty tags convert up to 3x better.',
-      'Keeping your Availability toggle accurate improves customer trust and repeat bookings.',
-      'Local shops and service centers can run Home & Category spotlight banners for instant neighborhood reach.'
-    ],
-    sections: [
-      {
-        heading: '1. Build a Complete, Credible Pro Profile',
-        paragraphs: [
-          'Customers comparing two technicians nearby almost always choose the one with a clear profile photo, detailed skill list, realistic visit fee, and completed verification. Take five minutes in Profile → Pro Hub to describe what tools you bring, neighborhoods you cover, and years on the job.'
-        ]
-      },
-      {
-        heading: '2. Keep Your Radar Location & Availability Fresh',
-        paragraphs: [
-          'SkillConnect’s Radar Map ranks active professionals from nearest to farthest. Updating your live status to Available when you are ready for work ensures homeowners, car owners, and offices nearby see you immediately when they need urgent help.'
-        ],
-        bullets: [
-          'Toggle Busy when already on a long job to avoid missed calls or cancellations.',
-          'Respond quickly to incoming Pending bookings so customers do not book elsewhere.',
-          'Ask satisfied customers to leave an honest star rating after job completion.'
-        ]
-      },
-      {
-        heading: '3. Amplify Reach with SkillConnect Business Banners',
-        paragraphs: [
-          'Running a panaflex printing press, auto workshop, mineral water plant, or solar showroom? Promotional banners on SkillConnect’s Home Screen and Category pages link customers straight to your category or offer—synced live without waiting for an app store update.'
-        ]
-      }
-    ]
-  },
-  {
-    id: 'finding-the-right-advocate',
-    category: 'Legal Insights',
-    readTime: '5 min read',
-    date: 'December 2026',
-    author: 'SkillConnect Legal Directory Team',
-    image: 'assets/images/mobile/img_cat_slide_4.jpg',
+    blogId: 'finding-the-right-advocate',
+    slug: 'finding-the-right-advocate',
     title: 'Civil, Family & Property Legal Help: Choosing an Independent Advocate Wisely',
+    category: 'Legal Insights',
     excerpt:
-      'Understand what Bar Council credentials to review, how to organize paperwork before your consultation, and how SkillConnect connects clients with independent Advocates.',
+      'Understand what Bar Council credentials to review, how to organize paperwork before consultation, and how to connect with local Advocates.',
+    image: 'assets/images/blogs/blog_advocate.jpg',
+    imageAlt: 'Pakistani female Advocate lawyer seated at her law chamber desk with legal reference books',
+    seoTitle: 'How to Choose an Independent Advocate in Pakistan | SkillConnect',
+    metaDescription:
+      'Checklist for checking Bar Council enrolment, organizing property or family case documents, and booking independent Advocates through SkillConnect.',
+    focusKeywords: 'advocate in pakistan, family law lawyer, property legal consultation, bar council verified',
+    canonicalUrl: 'https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=finding-the-right-advocate',
+    tags: ['Legal Advocates', 'Family Law', 'Property Registry', 'Bar Council'],
+    author: 'Hina Khan • SkillConnect Legal Directory Desk',
+    date: '2026-12-03',
+    readTime: '5 min read',
+    status: 'PUBLISHED',
+    featuredOnHome: true,
+    allowIndexing: true,
+    sortOrder: 3,
     highlights: [
       'Confirm the Advocate’s practice area (Civil, Criminal, Family, Property, Tax, or Corporate) matches your matter.',
       'Check Provincial Bar Council enrolment details and chamber address on verified profiles.',
@@ -186,5 +312,60 @@ export const BLOG_ARTICLES = [
         ]
       }
     ]
+  },
+  {
+    blogId: 'grow-your-trade-business',
+    slug: 'grow-your-trade-business',
+    title: 'How Electricians, Mechanics & Printers Get More Daily Bookings on SkillConnect',
+    category: 'For Skilled Pros',
+    excerpt:
+      'A practical growth guide for Pakistani workshops, technicians, and printing presses to boost visibility, earn trust badges, and convert nearby searches.',
+    image: 'assets/images/blogs/blog_workshop_pro.jpg',
+    imageAlt: 'Pakistani male automotive and technical workshop specialist smiling beside diagnostic tools',
+    seoTitle: 'Grow Your Trade & Workshop Bookings in Pakistan | SkillConnect',
+    metaDescription:
+      'Step-by-step guide for Pakistani electricians, auto mechanics, and printing presses to rank higher and earn consistent bookings on SkillConnect.',
+    focusKeywords: 'get more technician jobs pakistan, skilled worker app, auto mechanic bookings, printing shop ads',
+    canonicalUrl: 'https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=grow-your-trade-business',
+    tags: ['For Pros', 'Workshops', 'Printing Press', 'Business Growth'],
+    author: 'Kamran Qureshi • Orion Fx Partner Success',
+    date: '2026-12-03',
+    readTime: '6 min read',
+    status: 'PUBLISHED',
+    featuredOnHome: false,
+    allowIndexing: true,
+    sortOrder: 4,
+    highlights: [
+      'Complete profiles with clear local photos, accurate GPS pins, and full specialty tags convert up to 3x better.',
+      'Keeping your Availability toggle accurate improves customer trust and repeat bookings.',
+      'Local shops and service centers can run Home & Category spotlight banners for instant neighborhood reach.'
+    ],
+    sections: [
+      {
+        heading: '1. Build a Complete, Credible Pro Profile',
+        paragraphs: [
+          'Customers comparing two technicians nearby almost always choose the one with a clear profile photo, detailed skill list, realistic visit fee, and completed verification. Take five minutes in Profile → Pro Hub to describe what tools you bring, neighborhoods you cover, and years on the job.'
+        ]
+      },
+      {
+        heading: '2. Keep Your Radar Location & Availability Fresh',
+        paragraphs: [
+          'SkillConnect’s Radar Map ranks active professionals from nearest to farthest. Updating your live status to Available when you are ready for work ensures homeowners, car owners, and offices nearby see you immediately when they need urgent help.'
+        ],
+        bullets: [
+          'Toggle Busy when already on a long job to avoid missed calls or cancellations.',
+          'Respond quickly to incoming Pending bookings so customers do not book elsewhere.',
+          'Ask satisfied customers to leave an honest star rating after job completion.'
+        ]
+      },
+      {
+        heading: '3. Amplify Reach with SkillConnect Business Banners',
+        paragraphs: [
+          'Running a panaflex printing press, auto workshop, mineral water plant, or solar showroom? Promotional banners on SkillConnect’s Home Screen and Category pages link customers straight to your category or offer—synced live without waiting for an app store update.'
+        ]
+      }
+    ]
   }
 ];
+
+export const BLOG_ARTICLES = RAW_DEFAULT_BLOG_ARTICLES.map(normalizeBlogRecord);

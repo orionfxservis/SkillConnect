@@ -1589,8 +1589,8 @@ a {
 
 .blogs-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
 }
 
 .blog-card {
@@ -1928,6 +1928,40 @@ a {
 
 .article-section-block li + li {
   margin-top: 6px;
+}
+
+.article-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--sc-slate-200);
+}
+
+.article-tags-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--sc-slate-600);
+}
+
+.article-tag-chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--sc-slate-100);
+  border: 1px solid var(--sc-slate-200);
+  color: var(--sc-slate-700);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.article-tag-chip:hover {
+  background: var(--sc-emerald-soft);
+  border-color: #bbf7d0;
+  color: var(--sc-emerald-700);
 }
 
 .article-cta-box {
@@ -2336,10 +2370,12 @@ a {
   }
   .steps-4-grid,
   .screenshots-grid,
-  .blogs-grid,
   .blogs-directory-grid,
   .more-articles-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .blogs-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .blog-card-featured {
     grid-template-columns: 1fr;
@@ -2349,6 +2385,12 @@ a {
   }
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 920px) {
+  .blogs-grid {
+    grid-template-columns: 1fr;
   }
 }
 

@@ -39,8 +39,18 @@ import {
   saveExpenseHeadWeb,
   deleteExpenseHeadWeb,
   saveExpenseWeb,
-  deleteExpenseWeb
+  deleteExpenseWeb,
+  saveBlogPostAdmin,
+  deleteBlogPostAdmin,
+  seedDefaultBlogsAdmin
 } from './firebase-admin.js';
+import {
+  BLOG_ARTICLES,
+  BLOG_CATEGORIES,
+  normalizeBlogRecord,
+  slugifyBlogTitle,
+  estimateReadingTime
+} from '../../assets/js/blogs-data.js';
 
 const STORAGE_KEY = 'skillconnect_web_admin_v3';
 const APK_RELEASE_URL = 'https://github.com/orionfxservis/SkillConnect/releases/tag/preview-apk';
@@ -248,6 +258,13 @@ const BANNER_PRESET_IMAGES = [
   { label: 'Slide 3', path: 'assets/images/mobile/img_cat_slide_3.jpg' },
   { label: 'Slide 4', path: 'assets/images/mobile/img_cat_slide_4.jpg' },
   { label: 'Slide 5', path: 'assets/images/mobile/img_cat_slide_5.jpg' }
+];
+
+const BLOG_PRESET_IMAGES = [
+  { label: 'Solar Tech (Local Male)', path: 'assets/images/blogs/blog_solar_tech.jpg' },
+  { label: 'Home Repair (Local Female & Male)', path: 'assets/images/blogs/blog_home_repair.jpg' },
+  { label: 'Advocate (Local Female)', path: 'assets/images/blogs/blog_advocate.jpg' },
+  { label: 'Workshop Pro (Local Male)', path: 'assets/images/blogs/blog_workshop_pro.jpg' }
 ];
 
 const CITIES = [
@@ -714,7 +731,8 @@ function makeInitialSeedData() {
         expenseDate: new Date(now - 33 * DAY_MS).toISOString().slice(0, 10),
         paymentMethod: 'Cash'
       }
-    ]
+    ],
+    blogs: BLOG_ARTICLES.map((b) => ({ ...b }))
   };
 }
 
@@ -735,7 +753,8 @@ function loadLocalData() {
       complaints: Array.isArray(parsed.complaints) ? parsed.complaints : fallback.complaints,
       notifications: Array.isArray(parsed.notifications) ? parsed.notifications : fallback.notifications,
       expenseHeads: Array.isArray(parsed.expenseHeads) && parsed.expenseHeads.length ? parsed.expenseHeads : fallback.expenseHeads,
-      expenses: Array.isArray(parsed.expenses) ? parsed.expenses : fallback.expenses
+      expenses: Array.isArray(parsed.expenses) ? parsed.expenses : fallback.expenses,
+      blogs: Array.isArray(parsed.blogs) && parsed.blogs.length ? parsed.blogs.map(normalizeBlogRecord) : fallback.blogs
     };
   } catch {
     return makeInitialSeedData();
@@ -765,6 +784,9 @@ const state = {
   accountsTab: 'SUMMARY', // SUMMARY | INCOME | EXPENSES | HEADS
   accountsHeadFilter: 'ALL',
   editingExpenseHeadId: null,
+  blogStatusFilter: 'ALL', // ALL | PUBLISHED | DRAFT | SCHEDULED | FEATURED
+  blogCategoryFilter: 'All',
+  blogSearch: '',
 
   data: loadLocalData(),
   liveCollections: {
@@ -778,7 +800,8 @@ const state = {
     complaints: null,
     supportConversations: null,
     expenseHeads: null,
-    expenses: null
+    expenses: null,
+    blogs: null
   },
 
   /* Support Chat & Admin Support Inbox State */
@@ -846,6 +869,13 @@ function getBanners() {
     ? state.liveCollections.banners
     : state.data.banners;
   return [...list].sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
+}
+
+function getBlogs() {
+  const rawList = state.liveCollections.blogs !== null
+    ? state.liveCollections.blogs
+    : (state.data.blogs || BLOG_ARTICLES);
+  return rawList.map(normalizeBlogRecord).sort((a, b) => (a.sortOrder || 99) - (b.sortOrder || 99));
 }
 
 function getTechnicians() {
@@ -1268,6 +1298,10 @@ function startPublicListeners() {
       if (docs.length) state.liveCollections.banners = docs;
       renderAll();
     },
+    onBlogs: (docs) => {
+      if (docs.length) state.liveCollections.blogs = docs;
+      renderAll();
+    },
     onError: () => {
       // Keep graceful preview fallback if offline
     }
@@ -1352,6 +1386,11 @@ function startAdminListeners() {
       state.liveCollections.expenses = docs;
       renderAll();
     },
+    onBlogs: (docs) => {
+      markSynced('blogs');
+      state.liveCollections.blogs = docs;
+      renderAll();
+    },
     onError: (col, err) => {
       syncErrors.add(col);
       const list = Array.from(syncErrors).map((c) => `<strong>${esc(c)}</strong>`).join(', ');
@@ -1424,7 +1463,8 @@ function initFirebaseAuth() {
         complaints: null,
         supportConversations: null,
         expenseHeads: null,
-        expenses: null
+        expenses: null,
+        blogs: null
       };
       startPublicListeners();
       if (user) {
@@ -1598,6 +1638,32 @@ async function performDeleteBanner(bannerId) {
     persistLocal();
   }
   showToast('Banner deleted');
+  renderAll();
+}
+
+async function performSaveBlogPost(blogPayload) {
+  const normalized = normalizeBlogRecord(blogPayload);
+  if (state.isLiveAdmin) {
+    await saveBlogPostAdmin(normalized);
+  } else {
+    if (!Array.isArray(state.data.blogs)) state.data.blogs = [];
+    const idx = state.data.blogs.findIndex((b) => (b.blogId || b.id) === normalized.blogId);
+    if (idx >= 0) state.data.blogs[idx] = normalized;
+    else state.data.blogs.push(normalized);
+    persistLocal();
+  }
+  showToast(`Blog post "${normalized.title}" saved`);
+  renderAll();
+}
+
+async function performDeleteBlogPost(blogId) {
+  if (state.isLiveAdmin) {
+    await deleteBlogPostAdmin(blogId);
+  } else {
+    state.data.blogs = (state.data.blogs || []).filter((b) => (b.blogId || b.id) !== blogId);
+    persistLocal();
+  }
+  showToast('Blog post deleted');
   renderAll();
 }
 
@@ -2068,6 +2134,376 @@ function openBannerEditorModal(existingBanner = null) {
   });
 }
 
+function openBlogEditorModal(existingBlog = null) {
+  const b = existingBlog
+    ? normalizeBlogRecord(existingBlog)
+    : normalizeBlogRecord({
+        blogId: `blog_${Date.now()}`,
+        title: '',
+        category: 'Solar & Electrical',
+        excerpt: '',
+        imageData: BLOG_PRESET_IMAGES[0].path,
+        imageAlt: '',
+        content: '## Introduction\n\nWrite helpful insights for SkillConnect readers here.\n\n## Key Steps\n\n- Practical point 1\n- Practical point 2',
+        seoTitle: '',
+        metaDescription: '',
+        slug: '',
+        focusKeywords: '',
+        canonicalUrl: '',
+        tags: [],
+        author: 'SkillConnect Editorial Team',
+        date: new Date().toISOString().slice(0, 10),
+        readTime: '4 min read',
+        status: 'PUBLISHED',
+        featuredOnHome: true,
+        allowIndexing: true,
+        sortOrder: getBlogs().length + 1
+      });
+
+  let currentImg = b.imageData || BLOG_PRESET_IMAGES[0].path;
+  let slugEditedManually = Boolean(existingBlog);
+  let seoTitleEditedManually = Boolean(existingBlog && existingBlog.seoTitle);
+
+  const categoryChoices = BLOG_CATEGORIES.filter((c) => c !== 'All');
+  if (b.category && !categoryChoices.includes(b.category)) categoryChoices.push(b.category);
+
+  openAdminModal(`
+    <div class="modal-header">
+      <h3>${existingBlog ? 'Edit Blog Article &amp; SEO' : 'Create New Blog Article'}</h3>
+      <button type="button" class="modal-close-btn" id="closeAdminModalBtn">&times;</button>
+    </div>
+
+    <form id="blogEditorForm" style="display:flex;flex-direction:column;gap:14px;">
+      <!-- A. CORE BLOG FIELDS -->
+      <div class="admin-blog-fieldset">
+        <div class="admin-blog-fieldset-title">1. Blog Content &amp; Featured Media</div>
+
+        <div class="form-grid-2">
+          <label class="field-label">
+            Blog Title *
+            <input type="text" id="blogTitleInput" class="field-input" value="${esc(b.title)}" maxlength="180" required placeholder="e.g., 5 Checks Before Booking an Electrician" />
+          </label>
+          <label class="field-label">
+            Blog Category *
+            <select id="blogCategorySelect" class="field-input">
+              ${categoryChoices
+                .map((cat) => `<option value="${esc(cat)}" ${b.category === cat ? 'selected' : ''}>${esc(cat)}</option>`)
+                .join('')}
+            </select>
+          </label>
+        </div>
+
+        <label class="field-label">
+          Short Description / Excerpt *
+          <textarea id="blogExcerptInput" class="field-input" rows="2" maxlength="500" required placeholder="Short 1–2 sentence summary shown on landing page &amp; blog cards...">${esc(b.excerpt)}</textarea>
+        </label>
+
+        <div class="form-grid-2" style="align-items:start;">
+          <div>
+            <div style="font-size:12px;font-weight:600;color:#334155;margin-bottom:6px;">
+              Featured Image (Local Faces Presets or Upload)
+            </div>
+            <img src="${esc(resolveAdminAssetUrl(currentImg))}" alt="${esc(b.imageAlt || b.title)}" class="blog-admin-thumb" id="blogImgPreviewTag" />
+            <div class="preset-thumb-row" id="blogPresetsRow" style="margin-top:8px;">
+              ${BLOG_PRESET_IMAGES.map(
+                (p) => `<button type="button" class="preset-thumb-btn ${currentImg === p.path ? 'active' : ''}" data-blog-preset="${esc(p.path)}" title="${esc(p.label)}">
+                          <img src="${esc(resolveAdminAssetUrl(p.path))}" alt="${esc(p.label)}"/>
+                        </button>`
+              ).join('')}
+            </div>
+            <input type="file" id="blogImageUpload" accept="image/*" style="margin-top:8px;font-size:12px;" />
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <label class="field-label">
+              Featured Image Path / URL
+              <input type="text" id="blogImageUrlInput" class="field-input" value="${esc(currentImg)}" placeholder="assets/images/blogs/blog_solar_tech.jpg or https://..." />
+            </label>
+            <label class="field-label">
+              Image Alt Text *
+              <input type="text" id="blogImageAltInput" class="field-input" value="${esc(b.imageAlt)}" maxlength="200" required placeholder="Describe the local person/scene shown in the photo for SEO &amp; accessibility" />
+            </label>
+            <label class="field-label">
+              Key Takeaways (1 per line, optional)
+              <textarea id="blogHighlightsInput" class="field-input" rows="3" placeholder="Highlight 1&#10;Highlight 2">${esc((b.highlights || []).join('\n'))}</textarea>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px;">
+            <span style="font-size:12px;font-weight:600;color:#334155;">Article Content * (Supports <code>## Heading</code> &amp; <code>- Bullet</code>)</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-outline btn-sm" id="insertHeadingBtn">+ ## Heading</button>
+              <button type="button" class="btn btn-outline btn-sm" id="insertBulletBtn">+ Bullet</button>
+            </div>
+          </div>
+          <textarea id="blogContentInput" class="field-input" rows="8" required placeholder="## Section Heading&#10;&#10;Write full article paragraphs...">${esc(b.content)}</textarea>
+          <div style="font-size:11px;color:#64748b;margin-top:4px;" id="blogContentStats">0 words</div>
+        </div>
+      </div>
+
+      <!-- B. SEO & METADATA -->
+      <div class="admin-blog-fieldset">
+        <div class="admin-blog-fieldset-title">2. SEO &amp; Search Discovery</div>
+
+        <div class="form-grid-2">
+          <label class="field-label">
+            SEO Page Title (<span id="seoTitleCount">0</span>/60)
+            <input type="text" id="blogSeoTitleInput" class="field-input" value="${esc(b.seoTitle)}" maxlength="160" placeholder="Optimized title for Google Search..." />
+          </label>
+          <label class="field-label">
+            URL Slug *
+            <div style="display:flex;gap:6px;">
+              <input type="text" id="blogSlugInput" class="field-input" value="${esc(b.slug)}" maxlength="120" required placeholder="url-friendly-slug" />
+              <button type="button" class="btn btn-outline btn-sm" id="regenSlugBtn">Auto</button>
+            </div>
+          </label>
+        </div>
+
+        <label class="field-label">
+          Meta Description (<span id="metaDescCount">0</span>/160)
+          <textarea id="blogMetaDescInput" class="field-input" rows="2" maxlength="320" placeholder="Compelling 140–160 character search snippet...">${esc(b.metaDescription)}</textarea>
+        </label>
+
+        <div class="form-grid-2">
+          <label class="field-label">
+            Focus Keywords (comma separated)
+            <input type="text" id="blogFocusKeywordsInput" class="field-input" value="${esc(b.focusKeywords)}" maxlength="240" placeholder="e.g., solar technician pakistan, hybrid inverter" />
+          </label>
+          <label class="field-label">
+            Tags (comma separated)
+            <input type="text" id="blogTagsInput" class="field-input" value="${esc((b.tags || []).join(', '))}" maxlength="240" placeholder="e.g., Solar Panels, Safety, Karachi" />
+          </label>
+        </div>
+
+        <label class="field-label">
+          Canonical URL
+          <input type="url" id="blogCanonicalUrlInput" class="field-input" value="${esc(b.canonicalUrl)}" maxlength="320" placeholder="https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=..." />
+        </label>
+
+        <div class="seo-serp-preview">
+          <div class="seo-serp-url" id="serpPreviewUrl"></div>
+          <div class="seo-serp-title" id="serpPreviewTitle"></div>
+          <div class="seo-serp-desc" id="serpPreviewDesc"></div>
+        </div>
+      </div>
+
+      <!-- C. AUTHOR & PUBLISHING SETTINGS -->
+      <div class="admin-blog-fieldset">
+        <div class="admin-blog-fieldset-title">3. Author, Date, Reading Time &amp; Publishing Settings</div>
+
+        <div class="form-grid-2">
+          <label class="field-label">
+            Author Name *
+            <input type="text" id="blogAuthorInput" class="field-input" value="${esc(b.author)}" maxlength="100" required />
+          </label>
+          <div class="form-grid-2">
+            <label class="field-label">
+              Publish Date *
+              <input type="date" id="blogDateInput" class="field-input" value="${esc(/^\d{4}-\d{2}-\d{2}$/.test(b.date) ? b.date : new Date().toISOString().slice(0, 10))}" required />
+            </label>
+            <label class="field-label">
+              Reading Time
+              <div style="display:flex;gap:6px;">
+                <input type="text" id="blogReadTimeInput" class="field-input" value="${esc(b.readTime)}" maxlength="40" required />
+                <button type="button" class="btn btn-outline btn-sm" id="autoReadTimeBtn">Auto</button>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <label class="field-label">
+            Publishing Status
+            <select id="blogStatusSelect" class="field-input">
+              <option value="PUBLISHED" ${b.status === 'PUBLISHED' ? 'selected' : ''}>Published (Visible Publicly)</option>
+              <option value="DRAFT" ${b.status === 'DRAFT' ? 'selected' : ''}>Draft (Hidden from Public)</option>
+              <option value="SCHEDULED" ${b.status === 'SCHEDULED' ? 'selected' : ''}>Scheduled / Upcoming</option>
+            </select>
+          </label>
+          <label class="field-label">
+            Sort Priority Order
+            <input type="number" id="blogSortOrderInput" class="field-input" min="1" max="999" value="${Number(b.sortOrder) || 1}" />
+          </label>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:18px;padding-top:4px;">
+          <label style="display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#0f172a;">
+            <input type="checkbox" id="blogFeaturedCheck" ${b.featuredOnHome ? 'checked' : ''} />
+            Feature on Main Landing Page (up to 3 cards shown)
+          </label>
+          <label style="display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#0f172a;">
+            <input type="checkbox" id="blogAllowIndexCheck" ${b.allowIndexing !== false ? 'checked' : ''} />
+            Allow Search Engines to Index (SEO <code>index, follow</code>)
+          </label>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+        <button type="button" class="btn btn-outline" id="cancelBlogModalBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary">${existingBlog ? 'Save Blog Changes' : 'Save &amp; Publish Blog'}</button>
+      </div>
+    </form>
+  `);
+
+  document.getElementById('adminModalCard')?.classList.add('admin-modal-wide');
+
+  const titleEl = document.getElementById('blogTitleInput');
+  const slugEl = document.getElementById('blogSlugInput');
+  const seoTitleEl = document.getElementById('blogSeoTitleInput');
+  const metaDescEl = document.getElementById('blogMetaDescInput');
+  const canonicalEl = document.getElementById('blogCanonicalUrlInput');
+  const excerptEl = document.getElementById('blogExcerptInput');
+  const contentEl = document.getElementById('blogContentInput');
+  const imgUrlEl = document.getElementById('blogImageUrlInput');
+  const imgPrevEl = document.getElementById('blogImgPreviewTag');
+
+  const syncBlogHelpers = () => {
+    const slugVal = slugifyBlogTitle(slugEl.value || titleEl.value || 'article');
+    const canonicalVal =
+      canonicalEl.value.trim() ||
+      `https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=${slugVal}`;
+    const seoTitleVal = seoTitleEl.value.trim() || `${titleEl.value.trim() || 'SkillConnect Blog'} | SkillConnect`;
+    const metaVal = metaDescEl.value.trim() || excerptEl.value.trim() || 'SkillConnect guide for customers and skilled professionals.';
+
+    document.getElementById('seoTitleCount').textContent = String(seoTitleVal.length);
+    document.getElementById('metaDescCount').textContent = String(metaVal.length);
+    document.getElementById('serpPreviewUrl').textContent = canonicalVal;
+    document.getElementById('serpPreviewTitle').textContent = seoTitleVal;
+    document.getElementById('serpPreviewDesc').textContent = metaVal;
+
+    const words = (contentEl.value || '').trim().split(/\s+/).filter(Boolean).length;
+    document.getElementById('blogContentStats').textContent = `${words} words • Est. ${estimateReadingTime(contentEl.value)}`;
+  };
+
+  syncBlogHelpers();
+
+  titleEl?.addEventListener('input', () => {
+    if (!slugEditedManually) {
+      slugEl.value = slugifyBlogTitle(titleEl.value);
+      canonicalEl.value = `https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=${slugEl.value}`;
+    }
+    if (!seoTitleEditedManually) {
+      seoTitleEl.value = titleEl.value ? `${titleEl.value.trim()} | SkillConnect Blog` : '';
+    }
+    syncBlogHelpers();
+  });
+
+  slugEl?.addEventListener('input', () => {
+    slugEditedManually = true;
+    syncBlogHelpers();
+  });
+
+  seoTitleEl?.addEventListener('input', () => {
+    seoTitleEditedManually = true;
+    syncBlogHelpers();
+  });
+
+  [metaDescEl, canonicalEl, excerptEl, contentEl].forEach((el) =>
+    el?.addEventListener('input', syncBlogHelpers)
+  );
+
+  document.getElementById('regenSlugBtn')?.addEventListener('click', () => {
+    slugEditedManually = false;
+    slugEl.value = slugifyBlogTitle(titleEl.value);
+    canonicalEl.value = `https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=${slugEl.value}`;
+    syncBlogHelpers();
+  });
+
+  document.getElementById('autoReadTimeBtn')?.addEventListener('click', () => {
+    document.getElementById('blogReadTimeInput').value = estimateReadingTime(contentEl.value);
+  });
+
+  document.getElementById('insertHeadingBtn')?.addEventListener('click', () => {
+    contentEl.value = `${contentEl.value.trim()}\n\n## New Section Heading\n\n`;
+    contentEl.focus();
+    syncBlogHelpers();
+  });
+
+  document.getElementById('insertBulletBtn')?.addEventListener('click', () => {
+    contentEl.value = `${contentEl.value.trim()}\n- Bullet item`;
+    contentEl.focus();
+    syncBlogHelpers();
+  });
+
+  document.querySelectorAll('#blogPresetsRow [data-blog-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currentImg = btn.dataset.blogPreset;
+      imgUrlEl.value = currentImg;
+      imgPrevEl.src = resolveAdminAssetUrl(currentImg);
+      document.querySelectorAll('#blogPresetsRow .preset-thumb-btn').forEach((x) => x.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  imgUrlEl?.addEventListener('input', () => {
+    currentImg = imgUrlEl.value.trim();
+    imgPrevEl.src = resolveAdminAssetUrl(currentImg);
+  });
+
+  document.getElementById('blogImageUpload')?.addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      currentImg = await compressImageFileToDataUrl(file);
+      imgUrlEl.value = currentImg;
+      imgPrevEl.src = currentImg;
+      document.querySelectorAll('#blogPresetsRow .preset-thumb-btn').forEach((x) => x.classList.remove('active'));
+      showToast('Featured image compressed & loaded');
+    } catch (err) {
+      showToast(err.message || 'Could not load image');
+    }
+  });
+
+  const cleanupClose = () => {
+    document.getElementById('adminModalCard')?.classList.remove('admin-modal-wide');
+    closeAdminModal();
+  };
+
+  document.getElementById('closeAdminModalBtn')?.addEventListener('click', cleanupClose);
+  document.getElementById('cancelBlogModalBtn')?.addEventListener('click', cleanupClose);
+
+  document.getElementById('blogEditorForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const finalSlug = slugifyBlogTitle(slugEl.value || titleEl.value) || `blog-${Date.now()}`;
+    const highlights = (document.getElementById('blogHighlightsInput').value || '')
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter(Boolean);
+
+    await performSaveBlogPost({
+      blogId: existingBlog ? (existingBlog.blogId || existingBlog.id) : `blog_${Date.now()}`,
+      title: titleEl.value.trim(),
+      category: document.getElementById('blogCategorySelect').value,
+      excerpt: excerptEl.value.trim(),
+      imageData: currentImg || imgUrlEl.value.trim() || BLOG_PRESET_IMAGES[0].path,
+      imageAlt: document.getElementById('blogImageAltInput').value.trim() || titleEl.value.trim(),
+      content: contentEl.value.trim(),
+      highlights,
+      seoTitle: seoTitleEl.value.trim() || `${titleEl.value.trim()} | SkillConnect Blog`,
+      metaDescription: metaDescEl.value.trim() || excerptEl.value.trim(),
+      slug: finalSlug,
+      focusKeywords: document.getElementById('blogFocusKeywordsInput').value.trim(),
+      canonicalUrl:
+        canonicalEl.value.trim() ||
+        `https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=${finalSlug}`,
+      tags: (document.getElementById('blogTagsInput').value || '')
+        .split(',')
+        .map((t) => t.trim())
+        .filter(Boolean),
+      author: document.getElementById('blogAuthorInput').value.trim() || 'SkillConnect Editorial Team',
+      date: document.getElementById('blogDateInput').value || new Date().toISOString().slice(0, 10),
+      readTime: document.getElementById('blogReadTimeInput').value.trim() || estimateReadingTime(contentEl.value),
+      status: document.getElementById('blogStatusSelect').value,
+      featuredOnHome: document.getElementById('blogFeaturedCheck').checked,
+      allowIndexing: document.getElementById('blogAllowIndexCheck').checked,
+      sortOrder: Math.max(1, Number(document.getElementById('blogSortOrderInput').value) || 1)
+    });
+    cleanupClose();
+  });
+}
+
 function openRecordPaymentModal(preselectTechId = '') {
   const techs = getTechnicians();
   const options = techs
@@ -2491,6 +2927,7 @@ function renderSidebarBadges() {
   const openComp = getComplaints().filter((c) => c.status !== 'RESOLVED').length;
   const supportUnread = getAdminSupportConversations()
     .reduce((acc, c) => acc + Number(c.unreadCountAdmin || 0), 0);
+  const blogsCount = getBlogs().filter((b) => b.status === 'PUBLISHED').length;
 
   const setBadge = (id, count) => {
     const el = document.getElementById(id);
@@ -2503,6 +2940,7 @@ function renderSidebarBadges() {
   setBadge('badgePendingPayments', pendingPay);
   setBadge('badgeOpenComplaints', openComp);
   setBadge('badgeSupportUnread', supportUnread);
+  setBadge('badgeBlogsCount', blogsCount);
 
   document.querySelectorAll('.admin-nav-btn[data-admin-section]').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.adminSection === state.adminSection);
@@ -2521,6 +2959,7 @@ function renderAdminPane() {
   if (state.adminSection === 'payments') return renderAdminPayments(root);
   if (state.adminSection === 'accounts_ledger') return renderAdminAccountsLedger(root);
   if (state.adminSection === 'categories') return renderAdminCategories(root);
+  if (state.adminSection === 'blogs') return renderAdminBlogs(root);
   if (state.adminSection === 'support_inbox') return renderAdminSupportInbox(root);
   return renderAdminOperations(root);
 }
@@ -4092,6 +4531,202 @@ function renderAdminCategories(root) {
     btn.addEventListener('click', () => {
       document.getElementById('portalWorkspace').dataset.activePane = 'mobile';
       openCategoryInMobile(btn.dataset.openCatPhone);
+    })
+  );
+}
+
+function renderAdminBlogs(root) {
+  const blogs = getBlogs();
+  const publishedCount = blogs.filter((b) => b.status === 'PUBLISHED').length;
+  const draftCount = blogs.filter((b) => b.status === 'DRAFT').length;
+  const featuredCount = blogs.filter((b) => b.status === 'PUBLISHED' && b.featuredOnHome).length;
+
+  const categories = ['All', ...new Set([...BLOG_CATEGORIES.filter((c) => c !== 'All'), ...blogs.map((b) => b.category)])];
+
+  const q = state.blogSearch.trim().toLowerCase();
+  const filtered = blogs.filter((b) => {
+    if (state.blogStatusFilter === 'PUBLISHED' && b.status !== 'PUBLISHED') return false;
+    if (state.blogStatusFilter === 'DRAFT' && b.status !== 'DRAFT') return false;
+    if (state.blogStatusFilter === 'SCHEDULED' && b.status !== 'SCHEDULED') return false;
+    if (state.blogStatusFilter === 'FEATURED' && (!b.featuredOnHome || b.status !== 'PUBLISHED')) return false;
+    if (state.blogCategoryFilter !== 'All' && b.category !== state.blogCategoryFilter) return false;
+    if (!q) return true;
+    const hay = [b.title, b.category, b.slug, b.author, b.focusKeywords, ...(b.tags || [])].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+
+  root.innerHTML = `
+    <div class="pane-header">
+      <div>
+        <h2>Blog &amp; SEO Content Manager</h2>
+        <p>Manage public blog posts, featured Pakistani portraits, full SEO metadata, URL slugs, tags &amp; landing page 3-card selection</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        ${
+          state.isLiveAdmin
+            ? `<button type="button" class="btn btn-outline" id="seedDefaultBlogsBtn">Sync Default Blogs to Firestore</button>`
+            : ''
+        }
+        <a href="../pages/blogs.html" target="_blank" rel="noopener" class="btn btn-outline">Open /pages/blogs.html</a>
+        <button type="button" class="btn btn-primary" id="addBlogPostBtn">+ Add New Blog Post</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid kpi-grid-corp">
+      <div class="kpi-card kpi-corp-emerald">
+        <span class="kpi-label">Total Articles</span>
+        <span class="kpi-value">${blogs.length}</span>
+        <span class="kpi-sub">Public + Draft archive</span>
+      </div>
+      <div class="kpi-card kpi-corp-blue">
+        <span class="kpi-label">Published Live</span>
+        <span class="kpi-value">${publishedCount}</span>
+        <span class="kpi-sub">Visible on /pages/blogs.html</span>
+      </div>
+      <div class="kpi-card kpi-corp-mint">
+        <span class="kpi-label">Featured on Home</span>
+        <span class="kpi-value">${Math.min(3, featuredCount)} / 3</span>
+        <span class="kpi-sub">${featuredCount} flagged for landing page</span>
+      </div>
+      <div class="kpi-card kpi-corp-amber">
+        <span class="kpi-label">Drafts</span>
+        <span class="kpi-value">${draftCount}</span>
+        <span class="kpi-sub">Hidden until published</span>
+      </div>
+    </div>
+
+    <div class="filter-toolbar">
+      <div class="chip-tabs">
+        <button type="button" class="chip-tab ${state.blogStatusFilter === 'ALL' ? 'active' : ''}" data-blog-status="ALL">All (${blogs.length})</button>
+        <button type="button" class="chip-tab ${state.blogStatusFilter === 'PUBLISHED' ? 'active' : ''}" data-blog-status="PUBLISHED">Published (${publishedCount})</button>
+        <button type="button" class="chip-tab ${state.blogStatusFilter === 'FEATURED' ? 'active' : ''}" data-blog-status="FEATURED">Landing 3-Cards (${featuredCount})</button>
+        <button type="button" class="chip-tab ${state.blogStatusFilter === 'DRAFT' ? 'active' : ''}" data-blog-status="DRAFT">Drafts (${draftCount})</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <select id="adminBlogCategoryFilter" class="field-input" style="width:auto;min-width:170px;">
+          ${categories
+            .map((cat) => `<option value="${esc(cat)}" ${state.blogCategoryFilter === cat ? 'selected' : ''}>${esc(cat)}</option>`)
+            .join('')}
+        </select>
+        <input type="search" id="adminBlogSearchInput" class="search-box" value="${esc(state.blogSearch)}" placeholder="Search title, slug, keywords..." />
+      </div>
+    </div>
+
+    <div class="admin-card-grid">
+      ${
+        filtered.length
+          ? filtered
+              .map((b) => {
+                const statusBadgeCls =
+                  b.status === 'PUBLISHED' ? 'badge-green' : b.status === 'SCHEDULED' ? 'badge-amber' : 'badge-gray';
+                return `
+                  <div class="admin-card">
+                    <div class="info-card-top">
+                      <span class="badge badge-blue">${esc(b.category)}</span>
+                      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        ${b.featuredOnHome ? '<span class="badge badge-amber">Home Featured</span>' : ''}
+                        <span class="badge ${statusBadgeCls}">${esc(b.status)}</span>
+                      </div>
+                    </div>
+
+                    <img src="${esc(resolveAdminAssetUrl(b.imageData))}" alt="${esc(b.imageAlt || b.title)}" class="blog-admin-thumb" />
+
+                    <div>
+                      <strong style="font-size:14.5px;display:block;line-height:1.35;">${esc(b.title)}</strong>
+                      <div style="font-size:11.5px;color:#64748b;margin-top:4px;">
+                        ${esc(b.author)} &bull; ${esc(b.date)} &bull; ${esc(b.readTime)}
+                      </div>
+                    </div>
+
+                    <div style="font-size:12px;color:#475569;line-height:1.45;">${esc(b.excerpt)}</div>
+
+                    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px;font-size:11.5px;">
+                      <div><strong>Slug:</strong> <code>?article=${esc(b.slug)}</code></div>
+                      <div><strong>SEO Title:</strong> ${esc(b.seoTitle)}</div>
+                      <div><strong>Keywords:</strong> ${esc(b.focusKeywords || 'None')}</div>
+                      <div><strong>Alt Text:</strong> ${esc(b.imageAlt || 'Missing')}</div>
+                    </div>
+
+                    <div style="display:flex;flex-wrap:wrap;gap:4px;">
+                      ${(b.tags || []).map((t) => `<span class="badge badge-gray">#${esc(t)}</span>`).join('')}
+                    </div>
+
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:auto;">
+                      <div class="table-actions">
+                        <button type="button" class="btn btn-outline btn-sm" data-edit-blog="${esc(b.blogId)}">Edit &amp; SEO</button>
+                        <button type="button" class="btn btn-outline btn-sm" data-toggle-blog-status="${esc(b.blogId)}">${b.status === 'PUBLISHED' ? 'Move to Draft' : 'Publish'}</button>
+                        <button type="button" class="btn btn-outline btn-sm" data-toggle-blog-home="${esc(b.blogId)}">${b.featuredOnHome ? 'Unpin Home' : 'Pin to Home'}</button>
+                        <a href="../pages/blogs.html?article=${encodeURIComponent(b.slug || b.blogId)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Preview</a>
+                      </div>
+                      <button type="button" class="btn btn-danger btn-sm" data-delete-blog="${esc(b.blogId)}">Delete</button>
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')
+          : '<div class="admin-card"><p style="margin:0;color:#64748b;">No blog posts matched your filter. Click "+ Add New Blog Post" to create one.</p></div>'
+      }
+    </div>
+  `;
+
+  document.getElementById('addBlogPostBtn')?.addEventListener('click', () => openBlogEditorModal(null));
+
+  document.getElementById('seedDefaultBlogsBtn')?.addEventListener('click', async () => {
+    const added = await seedDefaultBlogsAdmin(BLOG_ARTICLES);
+    showToast(added ? `Synced ${added} default blog articles to Firestore` : 'All default blog articles already synced');
+  });
+
+  root.querySelectorAll('[data-blog-status]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      state.blogStatusFilter = btn.dataset.blogStatus;
+      renderAdminPane();
+    })
+  );
+
+  document.getElementById('adminBlogCategoryFilter')?.addEventListener('change', (e) => {
+    state.blogCategoryFilter = e.target.value;
+    renderAdminPane();
+  });
+
+  document.getElementById('adminBlogSearchInput')?.addEventListener('input', (e) => {
+    state.blogSearch = e.target.value;
+    renderAdminPane();
+  });
+
+  root.querySelectorAll('[data-edit-blog]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const target = blogs.find((x) => x.blogId === btn.dataset.editBlog);
+      if (target) openBlogEditorModal(target);
+    })
+  );
+
+  root.querySelectorAll('[data-toggle-blog-status]').forEach((btn) =>
+    btn.addEventListener('click', async () => {
+      const target = blogs.find((x) => x.blogId === btn.dataset.toggleBlogStatus);
+      if (target) {
+        await performSaveBlogPost({
+          ...target,
+          status: target.status === 'PUBLISHED' ? 'DRAFT' : 'PUBLISHED'
+        });
+      }
+    })
+  );
+
+  root.querySelectorAll('[data-toggle-blog-home]').forEach((btn) =>
+    btn.addEventListener('click', async () => {
+      const target = blogs.find((x) => x.blogId === btn.dataset.toggleBlogHome);
+      if (target) {
+        await performSaveBlogPost({
+          ...target,
+          featuredOnHome: !target.featuredOnHome
+        });
+      }
+    })
+  );
+
+  root.querySelectorAll('[data-delete-blog]').forEach((btn) =>
+    btn.addEventListener('click', async () => {
+      await performDeleteBlogPost(btn.dataset.deleteBlog);
     })
   );
 }

@@ -13,7 +13,7 @@ import {
   where
 } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
 import { renderQrSvg } from './qr-svg.js';
-import { BLOG_ARTICLES } from './blogs-data.js';
+import { BLOG_ARTICLES, normalizeBlogRecord, pickLandingBlogs } from './blogs-data.js';
 
 const DOWNLOAD_URL = 'https://github.com/orionfxservis/SkillConnect/releases/tag/preview-apk';
 const SUPPORT_EMAIL = 'orionfxservis@gmail.com';
@@ -555,16 +555,19 @@ function renderHowItWorks(role = 'customer') {
     .join('');
 }
 
-/* ==================== BLOGS PREVIEW (4 CARDS ON MAIN PAGE) ==================== */
+/* ==================== BLOGS PREVIEW (3 CARDS ON MAIN PAGE) ==================== */
+let activeBlogs = [...BLOG_ARTICLES];
+
 function renderLandingBlogs() {
   const grid = document.getElementById('landingBlogsGrid');
   if (!grid) return;
-  grid.innerHTML = BLOG_ARTICLES.slice(0, 4)
+  const featuredThree = pickLandingBlogs(activeBlogs, 3);
+  grid.innerHTML = featuredThree
     .map(
       (post) => `
       <article class="blog-card">
         <div class="blog-card-thumb">
-          <img src="${esc(post.image)}" alt="${esc(post.title)}" loading="lazy" />
+          <img src="${esc(post.image)}" alt="${esc(post.imageAlt || post.title)}" loading="lazy" />
           <span class="blog-cat-pill">${esc(post.category)}</span>
         </div>
         <div class="blog-card-body">
@@ -577,7 +580,7 @@ function renderLandingBlogs() {
           <p>${esc(post.excerpt)}</p>
           <div class="blog-card-footer">
             <a
-              href="pages/blogs.html?article=${encodeURIComponent(post.id)}"
+              href="pages/blogs.html?article=${encodeURIComponent(post.slug || post.id)}"
               class="btn btn-primary btn-sm blog-read-btn"
             >
               Read Full Article &rarr;
@@ -615,10 +618,11 @@ async function syncFromSharedFirebase() {
     const app = initializeApp(FIREBASE_CONFIG, 'skillconnect-public-landing');
     const db = getFirestore(app, FIRESTORE_DATABASE_ID);
 
-    const [catSnap, bannerSnap, techSnap] = await Promise.allSettled([
+    const [catSnap, bannerSnap, techSnap, blogSnap] = await Promise.allSettled([
       getDocs(query(collection(db, 'categories'), where('active', '==', true))),
       getDocs(query(collection(db, 'banners'), where('active', '==', true))),
-      getDocs(query(collection(db, 'technicians'), where('listed', '==', true)))
+      getDocs(query(collection(db, 'technicians'), where('listed', '==', true))),
+      getDocs(query(collection(db, 'blogs'), where('status', '==', 'PUBLISHED')))
     ]);
 
     if (catSnap.status === 'fulfilled' && !catSnap.value.empty) {
@@ -720,6 +724,16 @@ async function syncFromSharedFirebase() {
       if (count > 0) {
         if (heroStatEl) heroStatEl.textContent = `${count}+`;
         if (phoneProsEl) phoneProsEl.textContent = String(count);
+      }
+    }
+
+    if (blogSnap.status === 'fulfilled' && !blogSnap.value.empty) {
+      const liveBlogs = blogSnap.value.docs
+        .map((docSnap) => normalizeBlogRecord({ id: docSnap.id, ...docSnap.data() }))
+        .filter((b) => b.status === 'PUBLISHED');
+      if (liveBlogs.length) {
+        activeBlogs = liveBlogs;
+        renderLandingBlogs();
       }
     }
 
