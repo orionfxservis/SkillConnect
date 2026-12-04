@@ -1,7 +1,7 @@
 /* ============================================================================
    SkillConnect Public Landing Page — Shared Firebase Read-Sync & Interactions
    Repository: https://github.com/orionfxservis/SkillConnect
-   Developer: Orion Fx / Orion Fx Services (orionfxservis@gmail.com)
+   Developer: Orion Fx / Orion Fx Services (support@skillconnect.orionfx.net)
    ============================================================================ */
 
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
@@ -27,7 +27,7 @@ const LIVE_PUBLIC_APK_URL = 'https://orionfxservis.github.io/SkillConnect/assets
 const DIRECT_RELEASE_APK_URL =
   'https://github.com/orionfxservis/SkillConnect/releases/latest/download/SkillConnect.apk';
 const GITHUB_RELEASES_API = 'https://api.github.com/repos/orionfxservis/SkillConnect/releases?per_page=8';
-const SUPPORT_EMAIL = 'orionfxservis@gmail.com';
+const SUPPORT_EMAIL = 'support@skillconnect.orionfx.net';
 const FIRESTORE_DATABASE_ID = 'ai-studio-android-fixnear-1e2833ef-438f-432a-bea1-b8878edb9181';
 
 const FIREBASE_CONFIG = {

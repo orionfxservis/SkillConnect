@@ -236,7 +236,7 @@ export const TRANSLATIONS = {
       'New accounts receive the Free Account plan automatically. During SkillConnect’s initial 6-month launch period, registration for service providers is planned to remain free, with any future paid options announced clearly inside the app.',
     'faqs.q4': 'How can local businesses advertise on SkillConnect banners?',
     'faqs.a4':
-      'Local shops, service centers, printing presses, and suppliers can request Home Screen or Category Page promotional banners by contacting Orion Fx Services at orionfxservis@gmail.com. Approved banners sync directly to the Android app.',
+      'Local shops, service centers, printing presses, and suppliers can request Home Screen or Category Page promotional banners by contacting Orion Fx Services at support@skillconnect.orionfx.net. Approved banners sync directly to the Android app.',
     'faqs.q5': 'Can I switch from a Customer account to a Service Provider profile?',
     'faqs.a5':
       'Yes. Inside the Android app, open Profile → Pro Hub (Register as Skilled Person), complete your category, experience, area, and verification details, and submit your profile for Admin review.',
@@ -252,7 +252,7 @@ export const TRANSLATIONS = {
     'contact.cardDesc':
       'Questions about SkillConnect, provider verification, bookings, or business banner advertising? Reach our team anytime.',
     'contact.devHtml': '<strong>Developer:</strong> Orion Fx / Orion Fx Services',
-    'contact.emailHtml': '<strong>Email:</strong> <a href="mailto:orionfxservis@gmail.com" dir="ltr">orionfxservis@gmail.com</a>',
+    'contact.emailHtml': '<strong>Email:</strong> <a href="mailto:support@skillconnect.orionfx.net" dir="ltr">support@skillconnect.orionfx.net</a>',
     'contact.inAppHtml': '<strong>In-App:</strong> Support tab (Text, Voice, Image &amp; PDF)',
     'contact.namePh': 'Your Name',
     'contact.topic1': 'General Support',
@@ -263,21 +263,24 @@ export const TRANSLATIONS = {
     'contact.sendBtn': 'Send Email',
     'contact.copyBtn': 'Copy Email',
 
-    'legal.cardTitle': 'Privacy Policy & Terms',
+    'legal.cardTitle': 'Legal & Privacy',
     'legal.cardDesc':
-      'Read our complete hosted legal documents covering data collection, GPS permissions, CNIC/document security, customer & provider obligations, bookings, and Advocate disclaimers.',
-    'legal.li1Html': '<strong>Effective Date:</strong> 29 November 2026',
-    'legal.li2': 'Covers Android App & Web Admin Console',
-    'legal.li3': 'Plain-language explanations of public profiles vs. private verification records',
-    'legal.privacyBtn': 'Read Privacy Policy',
+      'Read all official policies used inside the SkillConnect mobile app—covering privacy protection, GPS permissions, CNIC/Bar Council verification, platform rules, bookings, and disclaimers.',
+    'legal.li1Html': '<strong>Privacy Policy:</strong> Data collection, GPS location consent, CNIC &amp; document confidentiality, and user privacy rights.',
+    'legal.li2Html': '<strong>Terms &amp; Conditions:</strong> Account eligibility, 4-stage Admin verification, conduct rules, reviews, and applicable law.',
+    'legal.li3Html': '<strong>Terms of Service:</strong> Booking confirmations, cancellations, visit charges, Pro subscriptions, and dispute review.',
+    'legal.li4Html': '<strong>Independent Pros &amp; Advocates:</strong> Providers operate independently; SkillConnect is not a law firm.',
+    'legal.li5Html': '<strong>Effective Date:</strong> 29 November 2026 &bull; Android App &amp; Web Portal',
+    'legal.privacyBtn': 'Privacy Policy',
     'legal.termsBtn': 'Terms & Conditions',
+    'legal.serviceBtn': 'Terms of Service',
 
     'delete.cardTitle': 'Delete Account Information',
     'delete.cardDescHtml':
       'Deleting the SkillConnect app or signing out does <strong>not</strong> delete your account. You can permanently delete your account using either method:',
     'delete.li1Html': '<strong>In-App:</strong> Open <em>Profile &rarr; Settings &rarr; Delete Account</em> and confirm deletion.',
     'delete.li2Html':
-      '<strong>Outside App:</strong> Submit a request from your registered email to <code dir="ltr">orionfxservis@gmail.com</code> or use our hosted deletion guide.',
+      '<strong>Outside App:</strong> Submit a request from your registered email to <code dir="ltr">support@skillconnect.orionfx.net</code> or use our hosted deletion guide.',
     'delete.li3Html':
       '<strong>What&rsquo;s Removed:</strong> Profile, notification tokens, provider listing, verification records, and sign-in link (subject to brief legal/dispute retention).',
     'delete.guideBtn': 'Account Deletion Guide',
@@ -297,16 +300,15 @@ export const TRANSLATIONS = {
     'footer.linkAbout': 'About SkillConnect',
     'footer.linkFaqs': 'FAQs',
     'footer.linkContact': 'Contact Support',
-    'footer.linkAdmin': 'Laptop Admin Console',
-    'footer.linkGithub': 'GitHub Repository',
     'footer.linkPrivacy': 'Privacy Policy',
     'footer.linkTerms': 'Terms & Conditions',
+    'footer.linkService': 'Terms of Service',
     'footer.linkDelete': 'Delete Account',
     'footer.copyright': '© 2026 SkillConnect – Orion Fx / Orion Fx Services. All rights reserved.',
     'footer.websiteLabel': 'Website:',
 
-    'toast.copied': 'Copied orionfxservis@gmail.com',
-    'toast.supportEmail': 'Support Email: orionfxservis@gmail.com',
+    'toast.copied': 'Copied support@skillconnect.orionfx.net',
+    'toast.supportEmail': 'Support Email: support@skillconnect.orionfx.net',
     'toast.openingEmail': 'Opening your email client to contact Orion Fx Support...',
     'toast.langSwitched': 'Switched to English',
     'toast.downloadingApk': 'Starting SkillConnect.apk download...',
@@ -544,7 +546,7 @@ export const TRANSLATIONS = {
       'نئے اکاؤنٹس کو خودکار طور پر مفت اکاؤنٹ پلان ملتا ہے۔ اسکل کنیکٹ کے ابتدائی 6 ماہ کے لانچ کے دوران رجسٹریشن مفت رکھنے کا منصوبہ ہے، اور مستقبل میں کسی بھی ادائیگی کے آپشن کا اعلان ایپ کے اندر واضح طور پر کیا جائے گا۔',
     'faqs.q4': 'مقامی کاروبار اسکل کنیکٹ بینرز پر اشتہار کیسے دے سکتے ہیں؟',
     'faqs.a4':
-      'مقامی دکانیں، سروس سینٹرز، پرنٹنگ پریس اور سپلائرز orionfxservis@gmail.com پر Orion Fx Services سے رابطہ کر کے ہوم اسکرین یا کیٹیگری پیج بینرز کی درخواست کر سکتے ہیں۔ منظور شدہ بینرز براہِ راست اینڈرائیڈ ایپ میں سنک ہو جاتے ہیں۔',
+      'مقامی دکانیں، سروس سینٹرز، پرنٹنگ پریس اور سپلائرز support@skillconnect.orionfx.net پر Orion Fx Services سے رابطہ کر کے ہوم اسکرین یا کیٹیگری پیج بینرز کی درخواست کر سکتے ہیں۔ منظور شدہ بینرز براہِ راست اینڈرائیڈ ایپ میں سنک ہو جاتے ہیں۔',
     'faqs.q5': 'کیا میں کسٹمر اکاؤنٹ سے سروس پرووائیڈر پروفائل پر منتقل ہو سکتا ہوں؟',
     'faqs.a5':
       'جی ہاں۔ اینڈرائیڈ ایپ کے اندر Profile → Pro Hub (Register as Skilled Person) کھولیں، اپنی کیٹیگری، تجربہ، علاقہ اور تصدیقی تفصیلات مکمل کریں اور ایڈمن کے جائزے کے لیے جمع کروائیں۔',
@@ -560,7 +562,7 @@ export const TRANSLATIONS = {
     'contact.cardDesc':
       'اسکل کنیکٹ، پرووائیڈر تصدیق، بکنگز یا کاروباری بینر اشتہارات کے بارے میں سوالات ہیں؟ کسی بھی وقت ہماری ٹیم سے رابطہ کریں۔',
     'contact.devHtml': '<strong>ڈویلپر:</strong> Orion Fx / Orion Fx Services',
-    'contact.emailHtml': '<strong>ای میل:</strong> <a href="mailto:orionfxservis@gmail.com" dir="ltr">orionfxservis@gmail.com</a>',
+    'contact.emailHtml': '<strong>ای میل:</strong> <a href="mailto:support@skillconnect.orionfx.net" dir="ltr">support@skillconnect.orionfx.net</a>',
     'contact.inAppHtml': '<strong>ایپ میں:</strong> سپورٹ ٹیب (ٹیکسٹ، وائس، تصویر اور PDF)',
     'contact.namePh': 'آپ کا نام',
     'contact.topic1': 'عمومی سپورٹ',
@@ -571,21 +573,24 @@ export const TRANSLATIONS = {
     'contact.sendBtn': 'ای میل بھیجیں',
     'contact.copyBtn': 'ای میل کاپی کریں',
 
-    'legal.cardTitle': 'پرائیویسی پالیسی اور شرائط',
+    'legal.cardTitle': 'قانونی پالیسیاں اور پرائیویسی',
     'legal.cardDesc':
-      'ڈیٹا کلیکشن، GPS اجازتیں، CNIC اور دستاویزات کی سیکیورٹی، صارف و پرووائیڈر کی ذمہ داریاں، بکنگز اور وکلاء کے دستبرداری بیانات پر مشتمل مکمل قانونی دستاویزات پڑھیں۔',
-    'legal.li1Html': '<strong>نفاذ کی تاریخ:</strong> 29 نومبر 2026',
-    'legal.li2': 'اینڈرائیڈ ایپ اور ویب ایڈمن کنسول دونوں پر لاگو',
-    'legal.li3': 'عوامی پروفائلز بمقابلہ خفیہ تصدیقی ریکارڈز کی آسان وضاحت',
-    'legal.privacyBtn': 'پرائیویسی پالیسی پڑھیں',
+      'اسکل کنیکٹ موبائل ایپ میں استعمال ہونے والی تمام باضابطہ پالیسیاں پڑھیں—جن میں پرائیویسی تحفظ، GPS اجازتیں، CNIC/بار کونسل تصدیق، پلیٹ فارم شرائط، بکنگز اور دستبرداری شامل ہیں۔',
+    'legal.li1Html': '<strong>پرائیویسی پالیسی:</strong> ڈیٹا کلیکشن، GPS لوکیشن اجازت، CNIC اور دستاویزات کی رازداری اور صارف کے حقوق۔',
+    'legal.li2Html': '<strong>شرائط و ضوابط:</strong> اکاؤنٹ اہلیت، 4 مرحلے کا ایڈمن تصدیقی نظام، ضابطہ اخلاق، ریویوز اور نافذ قانون۔',
+    'legal.li3Html': '<strong>سروس کی شرائط:</strong> بکنگ کی تصدیق، منسوخی، وزٹ چارجز، پرو پلانز اور تنازعات کا جائزہ۔',
+    'legal.li4Html': '<strong>آزاد ماہرین اور وکلاء:</strong> تمام پرووائیڈرز آزاد پیشہ ور ہیں؛ اسکل کنیکٹ کوئی لا فرم نہیں ہے۔',
+    'legal.li5Html': '<strong>نفاذ کی تاریخ:</strong> 29 نومبر 2026 &bull; اینڈرائیڈ ایپ اور ویب پورٹل',
+    'legal.privacyBtn': 'پرائیویسی پالیسی',
     'legal.termsBtn': 'شرائط و ضوابط',
+    'legal.serviceBtn': 'سروس کی شرائط',
 
     'delete.cardTitle': 'اکاؤنٹ حذف کرنے کی معلومات',
     'delete.cardDescHtml':
       'اسکل کنیکٹ ایپ حذف کرنے یا سائن آؤٹ کرنے سے آپ کا اکاؤنٹ حذف <strong>نہیں</strong> ہوتا۔ آپ ان میں سے کسی بھی طریقے سے مستقل طور پر اکاؤنٹ حذف کر سکتے ہیں:',
     'delete.li1Html': '<strong>ایپ میں:</strong> <em>Profile &rarr; Settings &rarr; Delete Account</em> کھولیں اور تصدیق کریں۔',
     'delete.li2Html':
-      '<strong>ایپ کے باہر:</strong> اپنے رجسٹرڈ ای میل سے <code dir="ltr">orionfxservis@gmail.com</code> پر درخواست بھیجیں یا ہماری ویب گائیڈ استعمال کریں۔',
+      '<strong>ایپ کے باہر:</strong> اپنے رجسٹرڈ ای میل سے <code dir="ltr">support@skillconnect.orionfx.net</code> پر درخواست بھیجیں یا ہماری ویب گائیڈ استعمال کریں۔',
     'delete.li3Html':
       '<strong>کیا حذف ہوتا ہے:</strong> پروفائل، نوٹیفکیشن ٹوکنز، پرووائیڈر لسٹنگ، تصدیقی ریکارڈ اور سائن ان لنک (قانونی یا تنازع کی مختصر مدت کے مطابق)۔',
     'delete.guideBtn': 'اکاؤنٹ حذف کرنے کی گائیڈ',
@@ -605,16 +610,15 @@ export const TRANSLATIONS = {
     'footer.linkAbout': 'اسکل کنیکٹ کا تعارف',
     'footer.linkFaqs': 'سوالات',
     'footer.linkContact': 'سپورٹ سے رابطہ',
-    'footer.linkAdmin': 'لیپ ٹاپ ایڈمن کنسول',
-    'footer.linkGithub': 'گٹ ہب ریپوزٹری',
     'footer.linkPrivacy': 'پرائیویسی پالیسی',
     'footer.linkTerms': 'شرائط و ضوابط',
+    'footer.linkService': 'سروس کی شرائط',
     'footer.linkDelete': 'اکاؤنٹ حذف کریں',
     'footer.copyright': '© 2026 SkillConnect – Orion Fx / Orion Fx Services۔ تمام حقوق محفوظ ہیں۔',
     'footer.websiteLabel': 'ویب سائٹ:',
 
-    'toast.copied': 'ای میل orionfxservis@gmail.com کاپی ہو گیا',
-    'toast.supportEmail': 'سپورٹ ای میل: orionfxservis@gmail.com',
+    'toast.copied': 'ای میل support@skillconnect.orionfx.net کاپی ہو گیا',
+    'toast.supportEmail': 'سپورٹ ای میل: support@skillconnect.orionfx.net',
     'toast.openingEmail': 'Orion Fx سپورٹ سے رابطے کے لیے آپ کی ای میل کھل رہی ہے...',
     'toast.langSwitched': 'زبان اردو میں تبدیل ہو گئی',
     'toast.downloadingApk': 'SkillConnect.apk ڈاؤن لوڈ شروع ہو رہی ہے...',

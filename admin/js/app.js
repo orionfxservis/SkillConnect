@@ -6714,7 +6714,7 @@ const SKILLCONNECT_LEGAL_DOCS = {
         bullets: [
           'Platform: SkillConnect',
           'Developer / Operator: Orion Fx / Orion Fx Services',
-          'Email: orionfxservis@gmail.com',
+          'Email: support@skillconnect.orionfx.net',
           'Website: https://orionfxservis.github.io/SkillConnect/',
           'Support: SkillConnect Help & Support section'
         ]
@@ -6882,7 +6882,7 @@ const SKILLCONNECT_LEGAL_DOCS = {
         bullets: [
           'Platform: SkillConnect',
           'Developer / Operator: Orion Fx / Orion Fx Services',
-          'Email: orionfxservis@gmail.com',
+          'Email: support@skillconnect.orionfx.net',
           'Website: https://orionfxservis.github.io/SkillConnect/',
           'Support: SkillConnect → Help & Support'
         ]
@@ -6893,6 +6893,8 @@ const SKILLCONNECT_LEGAL_DOCS = {
   terms_service: {
     title: 'Terms of Service',
     updated: 'Last updated: 29 November 2026',
+    hostedUrl: '../terms-of-service.html',
+    hostedLabel: 'Open Hosted Terms of Service',
     banner:
       'Bookings, cancellations, service providers, Advocates, payments, and service responsibilities.',
     sections: [
@@ -6959,7 +6961,7 @@ const SKILLCONNECT_LEGAL_DOCS = {
           'App Version: 1.0',
           'Developer: Orion Fx / Orion Fx Services',
           'Website: https://orionfxservis.github.io/SkillConnect/',
-          'Support Email: orionfxservis@gmail.com'
+          'Support Email: support@skillconnect.orionfx.net'
         ]
       }
     ],

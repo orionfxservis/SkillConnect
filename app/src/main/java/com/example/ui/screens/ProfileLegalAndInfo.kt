@@ -76,12 +76,14 @@ object SkillConnectPlatformInfo {
   const val APP_VERSION = "1.0"
   const val DEVELOPER_NAME = "Orion Fx / Orion Fx Services"
   const val PLATFORM_LABEL = "Android Mobile Application and Web-Based Admin Console"
-  const val SUPPORT_EMAIL = "orionfxservis@gmail.com"
+  const val SUPPORT_EMAIL = "support@skillconnect.orionfx.net"
   const val WEBSITE_URL = "https://orionfxservis.github.io/SkillConnect/"
   const val HOSTED_PRIVACY_POLICY_URL =
     "https://orionfxservis.github.io/SkillConnect/privacy-policy.html"
   const val HOSTED_TERMS_CONDITIONS_URL =
     "https://orionfxservis.github.io/SkillConnect/terms-and-conditions.html"
+  const val HOSTED_TERMS_SERVICE_URL =
+    "https://orionfxservis.github.io/SkillConnect/terms-of-service.html"
   const val CURRENT_TERMS_VERSION = TermsConsentTracker.CURRENT_TERMS_VERSION
 }
 
@@ -1105,6 +1107,8 @@ object SkillConnectDocuments {
           lastUpdated = "Last updated: 29 November 2026",
           summaryBanner =
             "These Terms of Service define how service bookings, cancellations, independent providers, Advocates, and subscription or service payments work on SkillConnect.",
+          hostedUrl = SkillConnectPlatformInfo.HOSTED_TERMS_SERVICE_URL,
+          hostedActionLabel = "Open Hosted Terms of Service",
           sections =
             listOf(
               DocumentSection(
