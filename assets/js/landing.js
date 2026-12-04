@@ -41,7 +41,17 @@ const FIREBASE_CONFIG = {
 
 /* ==================== 11 SERVICE GROUPS (KARACHI SEO + FALLBACK) ==================== */
 const CATEGORY_PAGE_URLS = {
-  home_technical: 'karachi/home-technical-services/'
+  home_technical: 'karachi/home-technical-services/',
+  solar_electrical: 'karachi/solar-electrical-systems/',
+  it_security: 'karachi/it-security-services/',
+  construction_engineering: 'karachi/construction-engineering/',
+  education_tutors: 'karachi/education-tutors/',
+  gardening_outdoor: 'karachi/gardening-outdoor-services/',
+  shops_suppliers: 'karachi/shops-local-suppliers/',
+  automotive_services: 'karachi/automotive-services/',
+  printing_advertising: 'karachi/printing-advertising-services/',
+  legal_advocates: 'karachi/legal-advocate-services/',
+  doctors_healthcare: 'karachi/doctors-healthcare-services/'
 };
 
 const BASE_SERVICE_GROUPS = [
@@ -221,6 +231,24 @@ const BASE_SERVICE_GROUPS = [
       'Immigration & Intellectual Property',
       'Legal Documentation & Court Representation'
     ]
+  },
+  {
+    id: 'doctors_healthcare',
+    name: 'Doctors & Healthcare Services',
+    subtitle: 'General Physicians Karachi, Dentists, Paediatricians, Physiotherapists, Home Nursing & Lab Sample Collection',
+    iconPath: '',
+    emoji: '🩺',
+    bg: '#fce7f3',
+    sortOrder: 11,
+    subcategories: [
+      'General Physicians & Family Doctors',
+      'Specialists by Field',
+      'Dentists',
+      'Paediatricians',
+      'Physiotherapists',
+      'Home Nursing & Care',
+      'Home Lab Sample Collection'
+    ]
   }
 ];
 
@@ -231,6 +259,7 @@ const FALLBACK_HOME_BANNERS = [
     description: 'Find verified professionals near your location.',
     ctaLabel: 'Explore Now',
     imageData: 'assets/images/mobile/img_hero_technician.jpg',
+    imageAlt: 'Electrician repairing residential electrical wiring in a Karachi home',
     placement: 'HOME'
   },
   {
@@ -239,6 +268,7 @@ const FALLBACK_HOME_BANNERS = [
     description: 'Enroll free & connect with nearby customers.',
     ctaLabel: 'Join Pro Hub',
     imageData: 'assets/images/mobile/img_welcome_connect.jpg',
+    imageAlt: 'Karachi customer greeting a verified SkillConnect technician at the doorstep',
     placement: 'HOME'
   },
   {
@@ -247,6 +277,7 @@ const FALLBACK_HOME_BANNERS = [
     description: 'Track available pros near you with live distance.',
     ctaLabel: 'Open Map',
     imageData: 'assets/images/mobile/img_hero_dispatch.jpg',
+    imageAlt: 'Verified technician travelling with tools to a scheduled Karachi service visit',
     placement: 'HOME'
   }
 ];
@@ -596,7 +627,7 @@ function renderHeroBanner() {
   const slide = activeHomeBanners[idx];
 
   card.innerHTML = `
-    ${slide.imageData ? `<img src="${esc(slide.imageData)}" alt="${esc(slide.headline)}" class="promo-banner-img" />` : ''}
+    ${slide.imageData ? `<img src="${esc(slide.imageData)}" alt="${esc(slide.imageAlt || slide.headline)}" class="promo-banner-img" />` : ''}
     <div class="promo-banner-content">
       ${slide.eyebrow ? `<div class="promo-eyebrow">${esc(slide.eyebrow)}</div>` : ''}
       <h4 class="promo-title">${esc(slide.headline)}</h4>
@@ -626,7 +657,7 @@ function renderAdvertisingShowcase() {
   const featured = activeHomeBanners[0] || FALLBACK_HOME_BANNERS[0];
   wrap.innerHTML = `
     <div class="promo-banner-card large">
-      <img src="${esc(featured.imageData || 'assets/images/mobile/img_hero_technician.jpg')}" alt="${esc(featured.headline)}" class="promo-banner-img" />
+      <img src="${esc(featured.imageData || 'assets/images/mobile/img_hero_technician.jpg')}" alt="${esc(featured.imageAlt || featured.headline)}" class="promo-banner-img" />
       <div class="promo-banner-content">
         <div class="promo-eyebrow">${esc(featured.eyebrow || 'Featured Local Business')}</div>
         <h3 class="promo-title">${esc(featured.headline)}</h3>
@@ -755,6 +786,16 @@ function canonicalCategoryAlias(name, id) {
   if (n.includes('printing') || rawId.includes('printing')) return 'printing_advertising';
   if (n.includes('legal') || n.includes('advocate') || rawId.includes('legal') || rawId.includes('advocate')) {
     return 'legal_advocates';
+  }
+  if (
+    n.includes('doctor') ||
+    n.includes('healthcare') ||
+    n.includes('medical') ||
+    rawId.includes('doctor') ||
+    rawId.includes('healthcare') ||
+    rawId.includes('medical')
+  ) {
+    return 'doctors_healthcare';
   }
   return n || rawId;
 }

@@ -99,6 +99,16 @@ export const TRANSLATIONS = {
     'services.modalFindBtn': 'Find Nearby Pros in App',
     'services.categoryPagesLabel': 'Karachi Category Pages:',
     'services.pageHomeTech': 'Home & Technical Services in Karachi →',
+    'services.pageSolar': 'Solar & Electrical Systems in Karachi →',
+    'services.pageItSecurity': 'IT & Security Services in Karachi →',
+    'services.pageConstruction': 'Construction & Engineering in Karachi →',
+    'services.pageEducation': 'Education & Tutors in Karachi →',
+    'services.pageGardening': 'Gardening & Outdoor Services in Karachi →',
+    'services.pageShops': 'Shops & Local Suppliers in Karachi →',
+    'services.pageAutomotive': 'Automotive Services in Karachi →',
+    'services.pagePrinting': 'Printing & Advertising Services in Karachi →',
+    'services.pageLegal': 'Legal Advocate Services in Karachi →',
+    'services.pageDoctors': 'Doctors & Healthcare Services in Karachi →',
     'services.emptyTitle': 'No matching service group found for',
     'services.emptyHint': 'Try searching electrician, solar, printing, mechanic, or advocate.',
 
@@ -414,6 +424,16 @@ export const TRANSLATIONS = {
     'services.modalFindBtn': 'ایپ میں قریبی ماہرین تلاش کریں',
     'services.categoryPagesLabel': 'کراچی کیٹیگری صفحات:',
     'services.pageHomeTech': 'کراچی میں ہوم اینڈ ٹیکنیکل سروسز ←',
+    'services.pageSolar': 'کراچی میں سولر اور الیکٹریکل سسٹمز ←',
+    'services.pageItSecurity': 'کراچی میں آئی ٹی اور سیکیورٹی سروسز ←',
+    'services.pageConstruction': 'کراچی میں تعمیر اور انجینئرنگ ←',
+    'services.pageEducation': 'کراچی میں تعلیم اور ٹیوٹرز ←',
+    'services.pageGardening': 'کراچی میں باغبانی اور آؤٹ ڈور خدمات ←',
+    'services.pageShops': 'کراچی میں دکانیں اور مقامی سپلائرز ←',
+    'services.pageAutomotive': 'کراچی میں آٹوموٹیو سروسز ←',
+    'services.pagePrinting': 'کراچی میں پرنٹنگ اور ایڈورٹائزنگ سروسز ←',
+    'services.pageLegal': 'کراچی میں قانونی اور وکیل خدمات ←',
+    'services.pageDoctors': 'کراچی میں ڈاکٹرز اور ہیلتھ کیئر سروسز ←',
     'services.emptyTitle': 'اس تلاش کے لیے کوئی سروس گروپ نہیں ملا:',
     'services.emptyHint': 'الیکٹریشن، سولر، پرنٹنگ، مکینک یا وکیل لکھ کر تلاش کریں۔',
 
@@ -676,6 +696,10 @@ export const CATEGORY_TRANSLATIONS_UR = {
   legal_advocates: {
     name: 'قانونی اور وکیل خدمات',
     subtitle: 'کراچی میں وکیل، فیملی لائر، پراپرٹی لائر، سول، فوجداری، کارپوریٹ اور ٹیکس وکلاء'
+  },
+  doctors_healthcare: {
+    name: 'ڈاکٹرز اور ہیلتھ کیئر سروسز',
+    subtitle: 'کراچی میں جنرل فزیشنز، اسپیشلسٹ ڈاکٹرز، ڈینٹسٹ، بچوں کے ڈاکٹر، فزیوتھراپسٹ، ہوم نرسنگ اور لیب سیمپل'
   }
 };
 

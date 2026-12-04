@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /public/
+
+Sitemap: https://orionfxservis.github.io/SkillConnect/sitemap.xml
