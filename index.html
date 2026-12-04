@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SkillConnect – Find • Hire • Get It Done | Orion Fx</title>
+  <title>Find Verified Electricians, Plumbers &amp; Technicians in Karachi | SkillConnect</title>
   <meta
     name="description"
-    content="SkillConnect connects customers with verified technicians, skilled workers, printing & advertising specialists, and independent Advocates across Pakistan."
+    content="Book verified electricians, plumbers, solar installers, mechanics &amp; advocates in Karachi. See visit rates upfront, track distance live. Free Android app. Expanding soon."
   />
   <link rel="icon" type="image/png" href="assets/images/mobile/skillconnect_logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -68,7 +68,7 @@
     </div>
 
     <nav class="mobile-drawer" id="mobileNavDrawer" aria-label="Mobile Navigation">
-      <a href="#services" data-i18n="nav.drawerServices">Explore 10 Service Groups</a>
+      <a href="#services" data-i18n="nav.drawerServices">Explore 11 Service Groups</a>
       <a href="#professionals" data-i18n="nav.drawerPros">For Skilled Professionals</a>
       <a href="#how-it-works" data-i18n="nav.drawerHow">How SkillConnect Works</a>
       <a href="#advertise" data-i18n="nav.drawerAd">Business Advertising</a>
@@ -87,39 +87,38 @@
         <div>
           <div class="hero-brand-chip">
             <img src="assets/images/mobile/skillconnect_logo.png" alt="" />
-            <span data-i18n="hero.chip">SkillConnect Android &amp; Cloud Platform &bull; By Orion Fx</span>
+            <span data-i18n="hero.chip">Karachi Local Services &bull; Expanding Soon &bull; By Orion Fx</span>
           </div>
 
-          <span class="hero-tagline" data-i18n="hero.tagline">Find &bull; Hire &bull; Get It Done</span>
+          <span class="hero-tagline" data-i18n="hero.tagline">Trusted local pros in Karachi, found in minutes. Expanding to more cities soon.</span>
           <h1 data-i18n-html="hero.titleHtml">
-            Trusted Local Pros &amp; <span class="accent">Verified Experts</span> Near You.
+            Need an electrician, plumber or lawyer? <span class="accent">Find someone you can trust, nearby.</span>
           </h1>
           <p class="hero-lead" data-i18n="hero.lead">
-            Discover nearby electricians, plumbers, solar installers, IT &amp; CCTV technicians, mechanics, printing presses, tutors, and independent Advocates—all organized by city, live GPS distance, and transparent visit rates.
+            SkillConnect shows you verified professionals in Karachi, how far away they are, and what they charge to visit, before you book. No more asking around or guessing prices.
           </p>
 
           <div class="hero-cta-row">
-            <a href="#download" class="btn btn-bright" data-i18n="hero.ctaDownload">Download the App</a>
-            <a href="#how-it-works" class="btn btn-outline" data-i18n="hero.ctaStart">Get Started</a>
-            <a href="#professionals" class="btn btn-outline" data-i18n="hero.ctaJoinPro">Join as a Skilled Pro</a>
+            <a href="#download" class="btn btn-bright" data-i18n="hero.ctaDownload">Get the Free App</a>
+            <a href="#professionals" class="btn btn-outline" data-i18n="hero.ctaJoinPro">Join as a Professional</a>
           </div>
 
           <div class="hero-stats">
             <div class="hero-stat-card">
-              <strong>10</strong>
-              <span data-i18n="hero.statGroups">Main Service Groups</span>
+              <strong id="heroGroupsStatValue">11</strong>
+              <span data-i18n="hero.statGroups">Service categories</span>
             </div>
             <div class="hero-stat-card">
-              <strong id="heroProsStatValue" data-i18n="hero.statProsDefault">Verified</strong>
-              <span data-i18n="hero.statProsLabel">Listed Skill Persons</span>
+              <strong id="heroProsStatValue" data-i18n="hero.statProsDefault">ID-Checked</strong>
+              <span data-i18n="hero.statProsLabel">Professionals</span>
             </div>
             <div class="hero-stat-card">
               <strong data-i18n="hero.statGpsValue">Live GPS</strong>
-              <span data-i18n="hero.statGpsLabel">Near-to-Far Radar</span>
+              <span data-i18n="hero.statGpsLabel">Distance on a map</span>
             </div>
             <div class="hero-stat-card">
-              <strong data-i18n="hero.statVerifyValue">4-Stage</strong>
-              <span data-i18n="hero.statVerifyLabel">Admin Verification</span>
+              <strong data-i18n="hero.statVerifyValue">Reviewed</strong>
+              <span data-i18n="hero.statVerifyLabel">Every profile checked by our team</span>
             </div>
           </div>
         </div>
@@ -128,7 +127,7 @@
         <div class="hero-preview-col">
           <div class="preview-tabs" role="tablist" aria-label="Interactive App Screen Preview">
             <button type="button" class="preview-tab-btn active" data-preview-screen="home" data-i18n="preview.tabHome">Home Screen</button>
-            <button type="button" class="preview-tab-btn" data-preview-screen="categories" data-i18n="preview.tabGroups">10 Groups</button>
+            <button type="button" class="preview-tab-btn" data-preview-screen="categories" data-i18n="preview.tabGroups">11 Groups</button>
             <button type="button" class="preview-tab-btn" data-preview-screen="map" data-i18n="preview.tabMap">Radar Map</button>
             <button type="button" class="preview-tab-btn" data-preview-screen="bookings" data-i18n="preview.tabBookings">Bookings</button>
           </div>
@@ -186,12 +185,12 @@
 
                   <div class="phone-pro-count-bar">
                     <span><img src="assets/icons/verified.svg" alt="" class="phone-inline-verified" /> <span data-i18n="preview.registeredPros">Registered Skill Persons</span></span>
-                    <span class="count" id="phoneLiveProsCount" data-i18n="hero.statProsDefault">Verified</span>
+                    <span class="count" id="phoneLiveProsCount" data-i18n="preview.registeredCountDefault">Verified</span>
                   </div>
 
                   <div class="phone-cat-section-head">
                     <strong data-i18n="preview.serviceCategories">Service Categories</strong>
-                    <span class="phone-groups-pill" id="phoneGroupsCountBadge">10 groups</span>
+                    <span class="phone-groups-pill" id="phoneGroupsCountBadge">11 groups</span>
                   </div>
 
                   <div class="phone-cat-scroll-area">
@@ -211,7 +210,7 @@
                 <div class="phone-screen-view" id="phoneView-categories">
                   <div class="phone-pro-count-bar">
                     <span data-i18n="preview.allServiceCategories">All Service Categories</span>
-                    <span class="count" id="phoneAllGroupsBadge">10 Groups</span>
+                    <span class="count" id="phoneAllGroupsBadge">11 Groups</span>
                   </div>
                   <div class="phone-cat-scroll-area">
                     <div class="phone-cat-mini-grid" id="phoneAllCatGrid">
@@ -269,14 +268,14 @@
       </div>
     </section>
 
-    <!-- ==================== 2. EXPLORE SERVICES (10 MAIN GROUPS) ==================== -->
+    <!-- ==================== 2. EXPLORE SERVICES (11 MAIN GROUPS) ==================== -->
     <section class="section section-muted" id="services">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow-pill" data-i18n="services.eyebrow">Explore Services</span>
-          <h2 data-i18n="services.heading">Explore Our Growing Service Categories</h2>
+          <span class="eyebrow-pill" data-i18n="services.eyebrow">Explore Services in Karachi</span>
+          <h2 data-i18n="services.heading">Whatever needs fixing, we&rsquo;ve probably got someone for it</h2>
           <p data-i18n="services.lead">
-            From Home Repairs, Electrical &amp; Solar Installations, IT Support &amp; Automotive Services to Printing, Education, Legal Consultations &amp; more &mdash; discover a growing range of services, with new Categories added as your needs evolve. Tap any Category to explore available specialties &amp; professionals.
+            From a tripped breaker to a solar setup, a CCTV install, a car that won&rsquo;t start, a print job or legal advice, browse verified professionals across 11 categories in Karachi. Expanding to more cities soon.
           </p>
         </div>
 
@@ -286,7 +285,7 @@
             <input
               type="search"
               id="serviceSearchInput"
-              placeholder="Filter services (e.g., Electrician, Solar, Panaflex, Advocate)..."
+              placeholder="Search Karachi services (e.g., Electrician, AC Technician, Solar, Advocate)..."
               data-i18n-placeholder="services.searchPlaceholder"
               aria-label="Filter service groups"
             />
@@ -297,7 +296,36 @@
         </div>
 
         <div class="services-grid" id="servicesGrid">
-          <!-- Populated dynamically with all 10 service groups by assets/js/landing.js -->
+          <!-- Populated dynamically with all 11 service groups by assets/js/landing.js -->
+        </div>
+
+        <div class="karachi-areas-box" id="karachiAreasBox">
+          <div class="karachi-areas-head">
+            <strong data-i18n="services.areasTitle">Karachi Neighborhoods We Cover</strong>
+            <span data-i18n="services.areasExample">e.g. &ldquo;AC technician in Gulshan-e-Iqbal, Karachi&rdquo; &bull; Expanding to more cities soon</span>
+          </div>
+          <div class="karachi-area-pills" data-i18n-html="services.areaPillsHtml">
+            <span class="karachi-area-pill">DHA</span>
+            <span class="karachi-area-pill">Clifton</span>
+            <span class="karachi-area-pill">Gulshan-e-Iqbal</span>
+            <span class="karachi-area-pill">Gulistan-e-Jauhar</span>
+            <span class="karachi-area-pill">North Nazimabad</span>
+            <span class="karachi-area-pill">Nazimabad</span>
+            <span class="karachi-area-pill">PECHS</span>
+            <span class="karachi-area-pill">Bahadurabad</span>
+            <span class="karachi-area-pill">Saddar</span>
+            <span class="karachi-area-pill">Korangi</span>
+            <span class="karachi-area-pill">Malir</span>
+            <span class="karachi-area-pill">Landhi</span>
+            <span class="karachi-area-pill">Scheme 33</span>
+            <span class="karachi-area-pill">Bahria Town Karachi</span>
+          </div>
+          <div class="service-guide-links">
+            <small data-i18n="services.categoryPagesLabel">Karachi Category Pages:</small>
+            <a href="karachi/home-technical-services/" class="service-guide-pill-link" data-i18n="services.pageHomeTech">
+              Home &amp; Technical Services in Karachi &rarr;
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -307,66 +335,66 @@
       <div class="container pro-layout">
         <div class="pro-highlight-panel">
           <span class="eyebrow-pill" data-i18n="pros.eyebrow">For Technicians, Trades &amp; Advocates</span>
-          <h3 data-i18n="pros.heading">Showcase Your Craft. Get Discovered Nearby.</h3>
+          <h2 data-i18n="pros.heading">Good work deserves to be found</h2>
           <p data-i18n="pros.lead">
-            Whether you are an independent technician, workshop owner, home tutor, printing designer, or Bar Council Advocate, SkillConnect gives you a verified public profile customers can trust.
+            If you&rsquo;re a technician, workshop owner, tutor, designer or advocate, SkillConnect gives you a profile customers can trust. You set your rates, your hours and when you&rsquo;re free. You decide which jobs to take.
           </p>
 
           <ul class="pro-feature-list">
             <li>
               <span class="pro-feature-check">&#10003;</span>
-              <span data-i18n-html="pros.feat1Html"><strong>Verified Provider Badge:</strong> Stand out after Admin review of your CNIC, trade certificates, or Bar Council enrolment.</span>
+              <span data-i18n-html="pros.feat1Html">A <strong>verified badge</strong> after our team checks your CNIC and certificates (or Bar Council details).</span>
             </li>
             <li>
               <span class="pro-feature-check">&#10003;</span>
-              <span data-i18n-html="pros.feat2Html"><strong>You Control Availability &amp; Rates:</strong> Set visit, hourly, or consultation charges, working hours, and live Available / Busy status.</span>
+              <span data-i18n-html="pros.feat2Html"><strong>Your prices, your schedule.</strong> Switch between Available and Busy with one tap.</span>
             </li>
             <li>
               <span class="pro-feature-check">&#10003;</span>
-              <span data-i18n-html="pros.feat3Html"><strong>Direct Booking Management:</strong> Accept or decline requests, update live job status, and build real customer reviews.</span>
+              <span data-i18n-html="pros.feat3Html"><strong>Real reviews</strong> from real customers that build your name over time.</span>
             </li>
             <li>
               <span class="pro-feature-check">&#10003;</span>
-              <span data-i18n-html="pros.feat4Html"><strong>Dedicated Advocate Profiles:</strong> Highlight practice areas, Bar Association credentials, chamber address, and consultation slots.</span>
+              <span data-i18n-html="pros.feat4Html"><strong>Advocate profiles</strong> with practice areas, chamber address and consultation times.</span>
             </li>
           </ul>
 
           <div class="pro-launch-banner">
-            <strong data-i18n="pros.launchTitle">Launch Benefit for Providers</strong>
-            <span data-i18n="pros.launchDesc">New accounts start on the Free Plan automatically, with provider registration planned free during SkillConnect&rsquo;s initial 6-month launch period.</span>
+            <strong data-i18n="pros.launchTitle">Launch Offer</strong>
+            <span data-i18n="pros.launchDesc">Registration is free for the first 6 months.</span>
           </div>
         </div>
 
         <div class="pro-steps-grid">
           <article class="pro-step-card">
             <div class="step-num-badge">01</div>
-            <h3 data-i18n="pros.step1Title">Register &amp; Verify OTP</h3>
+            <h3 data-i18n="pros.step1Title">Sign up in two minutes</h3>
             <p data-i18n="pros.step1Desc">
-              Sign up with your email verification code, set a strong password, and verify your active mobile number with SMS OTP so customers can reach you reliably.
+              Confirm your email and phone number with a code.
             </p>
           </article>
 
           <article class="pro-step-card">
             <div class="step-num-badge">02</div>
-            <h3 data-i18n="pros.step2Title">Create Your Pro Profile</h3>
+            <h3 data-i18n="pros.step2Title">Build your profile</h3>
             <p data-i18n="pros.step2Desc">
-              Select your service group and specialties, list your years of experience, service area, working days, transparent visit charges, and profile photo.
+              Add your skills, experience, area, rates and a photo.
             </p>
           </article>
 
           <article class="pro-step-card">
             <div class="step-num-badge">03</div>
-            <h3 data-i18n="pros.step3Title">Private Verification</h3>
+            <h3 data-i18n="pros.step3Title">Get verified</h3>
             <p data-i18n="pros.step3Desc">
-              Submit identity (CNIC) and trade certificates—or Bar Council documents for Advocates—confidentially for authorized Admin review. Sensitive IDs stay private.
+              Send your documents privately. Only our review team sees them.
             </p>
           </article>
 
           <article class="pro-step-card">
             <div class="step-num-badge">04</div>
-            <h3 data-i18n="pros.step4Title">Receive &amp; Complete Bookings</h3>
+            <h3 data-i18n="pros.step4Title">Start getting jobs</h3>
             <p data-i18n="pros.step4Desc">
-              Appear in near-to-far searches and the live Radar Map when Available. Accept bookings, track progress, and earn verified 5-star reviews.
+              Show up in nearby searches and on the map when you&rsquo;re available.
             </p>
           </article>
         </div>
@@ -403,10 +431,10 @@
         <div>
           <span class="eyebrow-pill" data-i18n="ad.eyebrow">Business Advertising</span>
           <h2 style="margin:14px 0 12px;font-size:clamp(26px,3.2vw,38px);font-weight:800;line-height:1.18;" data-i18n="ad.heading">
-            Promote Your Shop or Service Business Inside SkillConnect
+            Put your shop in front of people who are already looking
           </h2>
           <p style="margin:0;font-size:15.5px;color:rgba(255,255,255,0.86);" data-i18n="ad.lead">
-            Reach local homeowners, vehicle owners, builders, and businesses right when they are searching for trusted help. Feature your brand on SkillConnect&rsquo;s auto-scrolling Home and Category promotional banners.
+            Show your business on SkillConnect&rsquo;s home screen or inside the category your customers browse, whether that&rsquo;s solar, automotive, printing or home repairs. Each banner has a button that takes people straight to you, and new campaigns go live without an app update.
           </p>
 
           <div class="advertise-points">
@@ -458,9 +486,9 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow-pill" data-i18n="download.eyebrow">Get SkillConnect for Android</span>
-          <h2 data-i18n="download.heading">Download the App &amp; Preview Core Screens</h2>
+          <h2 data-i18n="download.heading">Ready when you are</h2>
           <p data-i18n="download.lead">
-            Install SkillConnect on your Android smartphone to discover nearby experts, compare ratings, or launch your own professional profile.
+            Download SkillConnect for Android (7.0 and above), or scan the QR code with your phone camera.
           </p>
         </div>
 
@@ -469,7 +497,7 @@
             <span class="eyebrow-pill" data-i18n="download.versionPill">SkillConnect v1.0 &bull; Android 7.0+</span>
             <h3 style="margin:12px 0 8px;font-size:26px;font-weight:800;" data-i18n="download.boxTitle">Ready to Find, Hire &amp; Get It Done?</h3>
             <p style="margin:0;color:#475569;font-size:15px;" data-i18n="download.boxDesc">
-              Download the latest official release directly or scan the QR code with your Android camera. Powered by Google Firebase for fast real-time bookings, notifications, and verified profiles.
+              Download SkillConnect for Android (7.0 and above), or scan the QR code with your phone camera. Powered by Google Firebase for fast real-time bookings, notifications, and verified profiles.
             </p>
 
             <div class="download-buttons">
@@ -497,7 +525,7 @@
               </a>
             </div>
             <p style="margin:0;font-size:12.5px;color:#64748b;" data-i18n="download.note">
-              Note: Installing or uninstalling the app does not automatically delete your SkillConnect account. Manage account deletion anytime under Settings or our web deletion guide.
+              Deleting the app doesn&rsquo;t delete your account. You can remove your account anytime from Settings.
             </p>
           </div>
 
@@ -513,7 +541,7 @@
             <div class="shot-mockup">
               <div class="shot-mockup-bar">
                 <span data-i18n="shot1.barLeft">Home Discovery</span>
-                <span data-i18n="shot1.barRight">10 Groups</span>
+                <span data-i18n="shot1.barRight">11 Groups</span>
               </div>
               <div class="shot-mockup-body">
                 <div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:7px;">
@@ -531,8 +559,8 @@
                 </div>
               </div>
             </div>
-            <h3 data-i18n="shot1.title">1. Home &amp; 10 Service Groups</h3>
-            <p data-i18n="shot1.desc">Browse all 10 service categories, switch cities, check live registered pros, and view spotlight banners.</p>
+            <h3 data-i18n="shot1.title">1. Home &amp; 11 Service Groups</h3>
+            <p data-i18n="shot1.desc">Browse all 11 service categories in Karachi, check live registered pros, and view spotlight banners.</p>
           </article>
 
           <article class="shot-card">
@@ -632,12 +660,12 @@
       <div class="container">
         <div class="about-card">
           <span class="eyebrow-pill" data-i18n="about.eyebrow">About Us</span>
-          <h2 style="margin:12px 0 10px;font-size:28px;font-weight:800;" data-i18n="about.heading">Built by Orion Fx for Everyday Trust</h2>
+          <h2 style="margin:12px 0 10px;font-size:28px;font-weight:800;" data-i18n="about.heading">Built in Pakistan, for everyday trust</h2>
           <p style="margin:0 0 12px;color:#475569;font-size:15px;" data-i18n-html="about.p1Html">
-            <strong>SkillConnect</strong> is developed and operated by <strong>Orion Fx / Orion Fx Services</strong> to bridge the gap between households, local businesses, skilled professionals, and independent Advocates across Pakistan.
+            <strong>SkillConnect</strong> is made by <strong>Orion Fx Services</strong>. We started it because finding a reliable electrician or mechanic shouldn&rsquo;t depend on luck or who your cousin knows.
           </p>
           <p style="margin:0;color:#475569;font-size:14.5px;" data-i18n="about.p2">
-            SkillConnect acts purely as a discovery and booking technology platform. Technicians, service providers, printing specialists, and Advocates operate as independent professionals responsible for their own qualifications, pricing, and services. SkillConnect does not provide legal advice or act as a law firm.
+            Professionals on the app are independent, and they set their own prices. SkillConnect is a platform that connects you with them, not a law firm, and doesn&rsquo;t give legal advice.
           </p>
 
           <div class="about-meta-grid">
@@ -674,11 +702,11 @@
         <div class="faq-list">
           <div class="faq-item open">
             <button type="button" class="faq-trigger">
-              <span data-i18n="faqs.q1">How does SkillConnect verify technicians, service providers, and Advocates?</span>
+              <span data-i18n="faqs.q1">How do you verify professionals?</span>
               <span class="faq-chevron">+</span>
             </button>
             <div class="faq-answer" data-i18n="faqs.a1">
-              Providers register with verified email and mobile OTP, then submit identity (CNIC) and trade certificates—or Provincial Bar Council enrolment details for Advocates—inside the private verification workflow. Only authorized administrators approve verification and grant the Verified Badge.
+              Every professional confirms their email and phone number, then submits their CNIC and trade certificates (or Bar Council details for advocates). Our team reviews them by hand before a Verified badge is given.
             </div>
           </div>
 
@@ -694,11 +722,11 @@
 
           <div class="faq-item">
             <button type="button" class="faq-trigger">
-              <span data-i18n="faqs.q3">What does it cost for skilled professionals to join SkillConnect?</span>
+              <span data-i18n="faqs.q3">Is it free to join?</span>
               <span class="faq-chevron">+</span>
             </button>
             <div class="faq-answer" data-i18n="faqs.a3">
-              New accounts receive the Free Account plan automatically. During SkillConnect&rsquo;s initial 6-month launch period, registration for service providers is planned to remain free, with any future paid options announced clearly inside the app.
+              Yes. Registration is free for the first 6 months. If paid options come later, we&rsquo;ll tell you clearly in the app first.
             </div>
           </div>
 
@@ -729,6 +757,16 @@
             </button>
             <div class="faq-answer" data-i18n="faqs.a6">
               No. Uninstalling the app or signing out does not delete your stored account or profile. Use Settings &rarr; Delete Account inside the app or follow our web Account Deletion page for permanent removal.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger">
+              <span data-i18n="faqs.q7">Which areas of Karachi does SkillConnect cover?</span>
+              <span class="faq-chevron">+</span>
+            </button>
+            <div class="faq-answer" data-i18n="faqs.a7">
+              SkillConnect covers major areas across Karachi including DHA, Clifton, Gulshan-e-Iqbal, Gulistan-e-Jauhar, North Nazimabad, Nazimabad, PECHS, Bahadurabad, Saddar, Korangi, Malir, Landhi, Scheme 33, and Bahria Town Karachi—whether you need an electrician in DHA or an AC technician in Gulshan-e-Iqbal, Karachi. Expanding to more cities soon.
             </div>
           </div>
         </div>
@@ -843,7 +881,7 @@
             </div>
           </div>
           <p style="margin:0;font-size:13.5px;color:rgba(255,255,255,0.75);max-width:340px;" data-i18n="footer.desc">
-            Connecting customers with verified local technicians, skilled tradespeople, printing services, and independent Advocates. Developed by Orion Fx / Orion Fx Services.
+            Connecting customers in Karachi with verified local technicians, skilled tradespeople, printing services, and independent Advocates. Expanding soon. Developed by Orion Fx / Orion Fx Services.
           </p>
           <div class="footer-social-row" aria-label="SkillConnect Social Media">
             <a
@@ -888,7 +926,7 @@
         <div class="footer-col">
           <h4 data-i18n="footer.colPlatform">Platform</h4>
           <ul>
-            <li><a href="#services" data-i18n="footer.linkGroups">10 Service Groups</a></li>
+            <li><a href="#services" data-i18n="footer.linkGroups">11 Service Groups</a></li>
             <li><a href="#professionals" data-i18n="footer.linkPros">For Skilled Professionals</a></li>
             <li><a href="#how-it-works" data-i18n="footer.linkHow">How It Works</a></li>
             <li><a href="#advertise" data-i18n="footer.linkAdvertise">Business Advertising</a></li>

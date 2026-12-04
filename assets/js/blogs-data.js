@@ -158,13 +158,13 @@ const RAW_DEFAULT_BLOG_ARTICLES = [
     title: 'How to Prepare Your Home for Summer Load-Shedding: Solar, Hybrid Inverters & UPS Checklist',
     category: 'Solar & Electrical',
     excerpt:
-      'Before peak heat arrives, inspect battery health, DC breaker wiring, earthing, and inverter load balancing with trusted Pakistani solar technicians.',
+      'Before peak heat arrives in Karachi, inspect battery health, DC breaker wiring, earthing, and inverter load balancing with trusted local solar technicians.',
     image: 'assets/images/blogs/blog_solar_tech.jpg',
-    imageAlt: 'Pakistani solar and electrical technician inspecting rooftop solar panels and hybrid inverter',
-    seoTitle: 'Summer Solar & UPS Checklist for Pakistani Homes | SkillConnect',
+    imageAlt: 'Karachi solar and electrical technician inspecting rooftop solar panels and hybrid inverter',
+    seoTitle: 'Summer Solar & UPS Checklist for Karachi Homes | SkillConnect',
     metaDescription:
-      'Practical guide on solar panel cleaning, DC breakers, earthing, and booking verified solar & UPS technicians across Pakistan via SkillConnect.',
-    focusKeywords: 'solar technician pakistan, hybrid inverter checklist, UPS repair, SkillConnect solar',
+      'Practical guide on solar panel cleaning, DC breakers, earthing, and booking verified solar & UPS technicians in Karachi via SkillConnect.',
+    focusKeywords: 'solar installer Karachi, solar panel installation Karachi, inverter repair Karachi, SkillConnect solar',
     canonicalUrl: 'https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=solar-ups-guide',
     tags: ['Solar Panels', 'Hybrid Inverter', 'UPS Backup', 'Home Safety'],
     author: 'Tariq Mahmood • SkillConnect Technical Desk',
@@ -195,7 +195,7 @@ const RAW_DEFAULT_BLOG_ARTICLES = [
       {
         heading: '2. Inspect DC Breakers, Earthing & Panel Cleaning',
         paragraphs: [
-          'Dust accumulation across rooftops in Karachi, Lahore, Islamabad, and Multan can cut solar generation efficiency by 15% to 25% in just a few weeks. Clean panels early in the morning with soft water and non-abrasive tools—never cold water on blazing hot glass at midday.',
+          'Coastal humidity and dust accumulation across rooftops in Karachi—from DHA and Clifton to Gulshan-e-Iqbal and Scheme 33—can cut solar generation efficiency by 15% to 25% in just a few weeks. Clean panels early in the morning with soft water and non-abrasive tools—never cold water on blazing hot glass at midday.',
           'Equally critical is electrical protection: ask a qualified Solar Technician to test DC surge protection devices (SPDs), tighten loose MC4 connectors, and verify dedicated AC and DC earthing resistance.'
         ]
       },
@@ -213,13 +213,13 @@ const RAW_DEFAULT_BLOG_ARTICLES = [
     title: '5 Things to Check Before Booking a Home Repair Technician Near You',
     category: 'Customer Safety',
     excerpt:
-      'Learn how households across Pakistan verify technician badges, compare upfront visit rates, and track doorstep arrival safely with SkillConnect.',
+      'Learn how households in Karachi verify technician badges, compare upfront visit rates, and track doorstep arrival safely with SkillConnect.',
     image: 'assets/images/blogs/blog_home_repair.jpg',
-    imageAlt: 'Pakistani woman homeowner greeting a verified Pakistani home repair technician at her doorstep',
-    seoTitle: '5 Safety Checks Before Hiring a Home Repair Technician | SkillConnect',
+    imageAlt: 'Karachi homeowner greeting a verified home repair technician at her doorstep',
+    seoTitle: '5 Safety Checks Before Hiring a Home Repair Technician in Karachi | SkillConnect',
     metaDescription:
-      'Protect your family and budget with 5 quick checks for hiring verified electricians, plumbers, and AC technicians in Pakistan.',
-    focusKeywords: 'verified technician pakistan, safe home repair booking, electrician plumber near me',
+      'Protect your family and budget with 5 quick checks for hiring verified electricians, plumbers, and AC technicians in Karachi.',
+    focusKeywords: 'electrician in Karachi, plumber in Karachi, AC technician Karachi, verified technician Karachi',
     canonicalUrl: 'https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=hire-verified-technician-safely',
     tags: ['Home Safety', 'Verified Pros', 'Customer Guide', 'Plumbing & AC'],
     author: 'Ayesha Siddiqui • SkillConnect Trust & Safety',
@@ -269,10 +269,10 @@ const RAW_DEFAULT_BLOG_ARTICLES = [
       'Understand what Bar Council credentials to review, how to organize paperwork before consultation, and how to connect with local Advocates.',
     image: 'assets/images/blogs/blog_advocate.jpg',
     imageAlt: 'Pakistani female Advocate lawyer seated at her law chamber desk with legal reference books',
-    seoTitle: 'How to Choose an Independent Advocate in Pakistan | SkillConnect',
+    seoTitle: 'How to Choose an Independent Advocate in Karachi | SkillConnect',
     metaDescription:
-      'Checklist for checking Bar Council enrolment, organizing property or family case documents, and booking independent Advocates through SkillConnect.',
-    focusKeywords: 'advocate in pakistan, family law lawyer, property legal consultation, bar council verified',
+      'Checklist for checking Bar Council enrolment, organizing property or family case documents, and booking independent Advocates in Karachi through SkillConnect.',
+    focusKeywords: 'lawyer in Karachi, family lawyer Karachi, property lawyer Karachi, bar council verified',
     canonicalUrl: 'https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=finding-the-right-advocate',
     tags: ['Legal Advocates', 'Family Law', 'Property Registry', 'Bar Council'],
     author: 'Hina Khan • SkillConnect Legal Directory Desk',
@@ -319,13 +319,13 @@ const RAW_DEFAULT_BLOG_ARTICLES = [
     title: 'How Electricians, Mechanics & Printers Get More Daily Bookings on SkillConnect',
     category: 'For Skilled Pros',
     excerpt:
-      'A practical growth guide for Pakistani workshops, technicians, and printing presses to boost visibility, earn trust badges, and convert nearby searches.',
+      'A practical growth guide for Karachi workshops, technicians, and printing presses to boost visibility, earn trust badges, and convert nearby searches.',
     image: 'assets/images/blogs/blog_workshop_pro.jpg',
-    imageAlt: 'Pakistani male automotive and technical workshop specialist smiling beside diagnostic tools',
-    seoTitle: 'Grow Your Trade & Workshop Bookings in Pakistan | SkillConnect',
+    imageAlt: 'Karachi automotive and technical workshop specialist smiling beside diagnostic tools',
+    seoTitle: 'Grow Your Trade & Workshop Bookings in Karachi | SkillConnect',
     metaDescription:
-      'Step-by-step guide for Pakistani electricians, auto mechanics, and printing presses to rank higher and earn consistent bookings on SkillConnect.',
-    focusKeywords: 'get more technician jobs pakistan, skilled worker app, auto mechanic bookings, printing shop ads',
+      'Step-by-step guide for electricians, auto mechanics, and printing presses in Karachi to rank higher and earn consistent bookings on SkillConnect.',
+    focusKeywords: 'car mechanic Karachi, printing press Karachi, electrician in Karachi, SkillConnect bookings',
     canonicalUrl: 'https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=grow-your-trade-business',
     tags: ['For Pros', 'Workshops', 'Printing Press', 'Business Growth'],
     author: 'Kamran Qureshi • Orion Fx Partner Success',

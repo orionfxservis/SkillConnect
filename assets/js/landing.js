@@ -39,12 +39,16 @@ const FIREBASE_CONFIG = {
   appId: '1:507428043401:android:4e78827ed0ad239ca6a458'
 };
 
-/* ==================== 10 MAIN SERVICE GROUPS ==================== */
+/* ==================== 11 SERVICE GROUPS (KARACHI SEO + FALLBACK) ==================== */
+const CATEGORY_PAGE_URLS = {
+  home_technical: 'karachi/home-technical-services/'
+};
+
 const BASE_SERVICE_GROUPS = [
   {
     id: 'home_technical',
     name: 'Home & Technical Services',
-    subtitle: 'Electrician, Plumber, Carpenter, Painter, AC, Welder, Generator & Lift',
+    subtitle: 'Electrician in Karachi, Plumber in Karachi, AC Technician Karachi, Carpenter Karachi, Home Painter Karachi, Welder & Generator',
     iconPath: 'assets/icons/cat-electrician.svg',
     emoji: '🛠️',
     bg: '#fef3c7',
@@ -64,7 +68,7 @@ const BASE_SERVICE_GROUPS = [
   {
     id: 'solar_electrical',
     name: 'Solar & Electrical Systems',
-    subtitle: 'Solar Panels, Solar Installers, UPS & Hybrid Inverter Specialists',
+    subtitle: 'Solar Installer Karachi, Solar Panel Installation Karachi, Inverter Repair Karachi, UPS & Hybrid Systems',
     iconPath: '',
     emoji: '☀️',
     bg: '#fef9c3',
@@ -80,7 +84,7 @@ const BASE_SERVICE_GROUPS = [
   {
     id: 'it_security',
     name: 'IT & Security Services',
-    subtitle: 'IT Support, Networking, CCTV Installation, Computer & Mobile Repair',
+    subtitle: 'CCTV Installation Karachi, Laptop Repair at Home Karachi, WiFi Technician Karachi, Computer & Mobile Repair',
     iconPath: 'assets/icons/cat-cctv.svg',
     emoji: '💻',
     bg: '#ede9fe',
@@ -97,7 +101,7 @@ const BASE_SERVICE_GROUPS = [
   {
     id: 'construction_engineering',
     name: 'Construction & Engineering',
-    subtitle: 'Civil Engineer, Architect, Contractor, Mason, Tile & Steel Fixer',
+    subtitle: 'Civil Engineer Karachi, Architect, Construction Contractor Karachi, Mason, Tile & Steel Fixer',
     iconPath: 'assets/icons/cat-carpenter.svg',
     emoji: '🧱',
     bg: '#fee2e2',
@@ -116,7 +120,7 @@ const BASE_SERVICE_GROUPS = [
   {
     id: 'education_tutors',
     name: 'Education & Tutors',
-    subtitle: 'Home Tutor, School Teacher, Quran Teacher, English, Computer & Online',
+    subtitle: 'Home Tutor Karachi, O Level Tutor Karachi, Matric Tutor Karachi, Quran, English & Online Tuition',
     iconPath: '',
     emoji: '📚',
     bg: '#fae8ff',
@@ -134,7 +138,7 @@ const BASE_SERVICE_GROUPS = [
   {
     id: 'gardening_outdoor',
     name: 'Gardening & Outdoor Services',
-    subtitle: 'Gardener, Landscaping Expert, Plant Care, Lawn & Tree Trimming',
+    subtitle: 'Gardener & Mali Karachi, Landscaping Expert Karachi, Plant Care, Lawn & Tree Trimming',
     iconPath: '',
     emoji: '🌿',
     bg: '#dcfce7',
@@ -150,7 +154,7 @@ const BASE_SERVICE_GROUPS = [
   {
     id: 'shops_suppliers',
     name: 'Shops & Local Suppliers',
-    subtitle: 'Mineral Water Shops, Drinking Water Delivery, Tank Cleaning & RO Tech',
+    subtitle: 'Mineral Water Delivery Karachi, Drinking Water Supplier Karachi, Water Tank Cleaning Karachi & RO Technician',
     iconPath: 'assets/icons/cat-plumber.svg',
     emoji: '💧',
     bg: '#e0f2fe',
@@ -166,7 +170,7 @@ const BASE_SERVICE_GROUPS = [
   {
     id: 'automotive_services',
     name: 'Automotive Services',
-    subtitle: 'Car & Motorcycle Mechanics, Auto Electrician, Car AC & Diagnostics',
+    subtitle: 'Car Mechanic Karachi, Home Mechanic Service Karachi, Car AC Repair Karachi, Auto Electrician & Motorcycle',
     iconPath: 'assets/icons/cat-mechanic.svg',
     emoji: '🚗',
     bg: '#ffedd5',
@@ -182,7 +186,7 @@ const BASE_SERVICE_GROUPS = [
   {
     id: 'printing_advertising',
     name: 'Printing & Advertising Services',
-    subtitle: 'Visiting Cards, Brochures, Panaflex, Neon Signs, Stickers & Graphic Design',
+    subtitle: 'Printing Press Karachi, Banner Printing Karachi, Visiting Card Printing Karachi, Panaflex, Neon Signs & Design',
     iconPath: '',
     emoji: '🖨️',
     bg: '#fce7f3',
@@ -202,7 +206,7 @@ const BASE_SERVICE_GROUPS = [
   {
     id: 'legal_advocates',
     name: 'Legal Advocate Services',
-    subtitle: 'Civil, Criminal, Family, Property, Corporate, Tax & Cyber Law Advocates',
+    subtitle: 'Lawyer in Karachi, Family Lawyer Karachi, Property Lawyer Karachi, Civil, Criminal, Corporate & Tax Advocates',
     iconPath: '',
     emoji: '⚖️',
     bg: '#e2e8f0',
@@ -252,7 +256,7 @@ const HOW_IT_WORKS_DATA = {
     {
       step: 'Step 01',
       title: 'Pick Category or Live GPS',
-      desc: 'Select your city or tap Current Location to discover nearby professionals across 10 service groups or on the Radar Map.'
+      desc: 'Browse 11 service groups in Karachi or tap Current Location to find nearby professionals on the Radar Map. Expanding to more cities soon.'
     },
     {
       step: 'Step 02',
@@ -273,23 +277,23 @@ const HOW_IT_WORKS_DATA = {
   provider: [
     {
       step: 'Step 01',
-      title: 'Register & Verify OTP',
-      desc: 'Create your SkillConnect account, verify your email code, and confirm your active mobile number via SMS OTP.'
+      title: 'Sign up in two minutes',
+      desc: 'Confirm your email and phone number with a code.'
     },
     {
       step: 'Step 02',
-      title: 'Build Your Public Profile',
-      desc: 'Choose your service categories, add skills, experience, transparent visit or consultation fees, working hours, and service radius.'
+      title: 'Build your profile',
+      desc: 'Add your skills, experience, area, rates and a photo.'
     },
     {
       step: 'Step 03',
-      title: 'Submit Credentials Safely',
-      desc: 'Upload CNIC and trade certificates—or Bar Council enrolment details for Advocates—through private verification to earn your Verified Badge.'
+      title: 'Get verified',
+      desc: 'Send your documents privately. Only our review team sees them.'
     },
     {
       step: 'Step 04',
-      title: 'Accept Bookings & Grow',
-      desc: 'Toggle live availability anytime, accept incoming customer requests, update job statuses cleanly, and build verified 5-star reviews.'
+      title: 'Start getting jobs',
+      desc: "Show up in nearby searches and on the map when you're available."
     }
   ]
 };
@@ -415,7 +419,7 @@ function applyLanguage(lang, announce = false) {
   }
 }
 
-/* ==================== RENDER 10 SERVICE GROUPS ==================== */
+/* ==================== RENDER 11 SERVICE GROUPS ==================== */
 function renderServiceGroups(filterText = '') {
   const grid = document.getElementById('servicesGrid');
   if (!grid) return;
@@ -497,13 +501,17 @@ function renderPhoneCategoryGrids() {
     document.getElementById('phoneAllCatGrid')
   ].filter(Boolean);
 
-  const countText = `${activeGroups.length} ${
-    activeGroups.length === 1 ? t('services.groupSingular') : t('services.groupPlural')
+  const syncedFromFirestore = activeGroups.some((g) => g._fromFirestore);
+  const displayGroupCount = syncedFromFirestore ? activeGroups.length : 11;
+  const countText = `${displayGroupCount} ${
+    displayGroupCount === 1 ? t('services.groupSingular') : t('services.groupPlural')
   }`;
+  const heroGroupStat = document.getElementById('heroGroupsStatValue');
   const homeBadge = document.getElementById('phoneGroupsCountBadge');
   const allBadge = document.getElementById('phoneAllGroupsBadge');
+  if (heroGroupStat) heroGroupStat.textContent = String(displayGroupCount);
   if (homeBadge) homeBadge.textContent = countText;
-  if (allBadge) allBadge.textContent = `${activeGroups.length} ${t('services.groupsLabel')}`;
+  if (allBadge) allBadge.textContent = `${displayGroupCount} ${t('services.groupsLabel')}`;
 
   if (!grids.length) return;
 
@@ -545,6 +553,9 @@ function openGroupModal(groupId) {
   const body = document.getElementById('serviceModalBody');
   if (!group || !backdrop || !body) return;
 
+  const canonicalId = canonicalCategoryAlias(group.name, group.id);
+  const categoryPageUrl = CATEGORY_PAGE_URLS[group.id] || CATEGORY_PAGE_URLS[canonicalId] || '';
+
   const loc = getLocalizedGroup(group);
   const groupName = loc.displayName || group.name;
   const groupSubtitle = loc.displaySubtitle || group.subtitle;
@@ -562,6 +573,7 @@ function openGroupModal(groupId) {
       ${subs.map((s) => `<span class="modal-sub-chip">${esc(s)}</span>`).join('')}
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;border-top:1px solid #e2e8f0;padding-top:14px;">
+      ${categoryPageUrl ? `<a href="${esc(categoryPageUrl)}" class="btn btn-outline btn-sm">${esc(t('services.modalGuideBtn'))}</a>` : ''}
       <a href="#professionals" class="btn btn-outline btn-sm" id="modalJoinProLink">${esc(t('services.modalRegisterBtn'))}</a>
       <a href="#download" class="btn btn-primary btn-sm" id="modalDownloadLink">${esc(t('services.modalFindBtn'))}</a>
     </div>
@@ -640,7 +652,7 @@ function openIntroGuidePreviewModal() {
     <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin-bottom:12px;">
       <strong style="display:block;color:#027245;margin-bottom:4px;">English Edition (27 Sections)</strong>
       <p style="margin:0;font-size:13.5px;color:#475569;">
-        Step-by-step instructions covering Register Now &amp; OTP verification, all 10 service groups, Advocate credentials, service bookings, live status tracking, Help &amp; Support, Privacy Policy, and Delete Account.
+        Step-by-step instructions covering Register Now &amp; OTP verification, all 11 service groups in Karachi, Advocate credentials, service bookings, live status tracking, Help &amp; Support, Privacy Policy, and Delete Account.
       </p>
     </div>
     <div dir="rtl" style="background:#fffbeb;border:1px solid rgba(245,158,11,0.45);border-radius:14px;padding:14px;margin-bottom:14px;text-align:right;">
