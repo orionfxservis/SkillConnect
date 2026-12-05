@@ -3,6 +3,7 @@ package com.example
 import android.Manifest
 import android.app.Activity
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -128,11 +129,15 @@ object AppRoutes {
   const val PROFILE = "profile"
   const val SUBSCRIPTION = "my_subscription"
   const val SUPER_ADMIN = "super_admin"
-  const val CATEGORY_CANDIDATES = "category_candidates/{categoryId}"
+  const val CATEGORY_CANDIDATES = "category_candidates/{categoryId}?sub={sub}"
   const val TECH_DETAIL = "technician_detail/{techId}"
   const val BOOKING_DETAIL = "booking_detail/{bookingId}"
 
-  fun categoryCandidates(categoryId: String) = "category_candidates/$categoryId"
+  fun categoryCandidates(categoryId: String, subcategory: String? = null): String {
+    val base = "category_candidates/${Uri.encode(categoryId)}"
+    val cleanSub = subcategory?.trim()?.takeIf { it.isNotEmpty() }
+    return if (cleanSub != null) "$base?sub=${Uri.encode(cleanSub)}" else base
+  }
 
   fun techDetail(techId: String) = "technician_detail/$techId"
 
@@ -692,6 +697,9 @@ private fun MainFixNearShell(
               onOpenCategory = { categoryId ->
                 navController.navigate(AppRoutes.categoryCandidates(categoryId))
               },
+              onOpenPriorityService = { categoryId, subcategory ->
+                navController.navigate(AppRoutes.categoryCandidates(categoryId, subcategory))
+              },
               onOpenMap = { navigateTopLevel(AppRoutes.MAP) },
               onOpenProHub = { navigateTopLevel(AppRoutes.PRO_HUB) },
               onOpenBooking = { bookingId ->
@@ -717,11 +725,21 @@ private fun MainFixNearShell(
 
           composable(
             route = AppRoutes.CATEGORY_CANDIDATES,
-            arguments = listOf(navArgument("categoryId") { type = NavType.StringType }),
+            arguments =
+              listOf(
+                navArgument("categoryId") { type = NavType.StringType },
+                navArgument("sub") {
+                  type = NavType.StringType
+                  nullable = true
+                  defaultValue = null
+                },
+              ),
           ) { entry ->
             val categoryId = entry.arguments?.getString("categoryId") ?: "home_technical"
+            val initialSubcategory = entry.arguments?.getString("sub")
             CategoryCandidatesScreen(
               categoryId = categoryId,
+              initialSubcategory = initialSubcategory,
               allTechniciansState = allTechniciansNearToFarState,
               categories = categories,
               userCoordinates = userCoordinates,

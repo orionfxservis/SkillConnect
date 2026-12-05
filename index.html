@@ -195,6 +195,10 @@
                   </div>
 
                   <div class="phone-cat-scroll-area">
+                    <div class="phone-priority-grid" id="phonePriorityGrid">
+                      <!-- Populated dynamically with the 7 priority trades + مزید سروسز -->
+                    </div>
+                    <div class="phone-cat-divider" data-i18n="preview.allServiceCategories">All Service Categories</div>
                     <div class="phone-cat-mini-grid" id="phoneHomeCatGrid">
                       <!-- Populated dynamically with all updated categories -->
                     </div>
@@ -296,6 +300,20 @@
           </div>
         </div>
 
+        <div class="priority-services-wrap" id="priorityServicesWrap">
+          <div class="priority-services-head">
+            <h3 data-i18n="services.priorityTitle">Quick Home &amp; Technical Services</h3>
+            <span class="priority-services-sub" data-i18n="services.prioritySub">Tap a trade to view specialists &amp; rates</span>
+          </div>
+          <div class="priority-services-grid" id="priorityServicesGrid">
+            <!-- Populated dynamically with the 7 priority Home & Technical trades + More Services -->
+          </div>
+        </div>
+
+        <div class="all-categories-bar" id="allCategoriesAnchor">
+          <h3 data-i18n="services.allCategoriesTitle">All Service Categories</h3>
+        </div>
+
         <div class="services-grid" id="servicesGrid">
           <!-- Populated dynamically with all 11 service groups by assets/js/landing.js -->
         </div>
@@ -342,7 +360,7 @@
               Gardening &amp; Outdoor Services in Karachi &rarr;
             </a>
             <a href="karachi/shops-local-suppliers/" class="service-guide-pill-link" data-i18n="services.pageShops">
-              Shops &amp; Local Suppliers in Karachi &rarr;
+              Mineral Water Shops &amp; Local Suppliers in Karachi &rarr;
             </a>
             <a href="karachi/automotive-services/" class="service-guide-pill-link" data-i18n="services.pageAutomotive">
               Automotive Services in Karachi &rarr;

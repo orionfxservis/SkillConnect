@@ -34,13 +34,17 @@ class ExampleUnitTest {
 
   @Test
   fun categories_and_statuses_resolveSafely() {
-    assertEquals(8, ServiceCategories.defaults.size)
-    assertEquals("Home & Technical Services", ServiceCategories.byId("electrical").name)
-    assertEquals("Home & Technical Services", ServiceCategories.byId("electrician").name)
-    assertEquals("Solar & Electrical Systems", ServiceCategories.byId("solar_technician").name)
-    assertEquals("Automotive Services", ServiceCategories.byId("mechanic").name)
+    assertEquals(11, ServiceCategories.defaults.size)
+    assertEquals("گھریلو اور تکنیکی خدمات", ServiceCategories.byId("electrical").name)
+    assertEquals("گھریلو اور تکنیکی خدمات", ServiceCategories.byId("electrician").name)
+    assertEquals("سولر اور برقی نظام", ServiceCategories.byId("solar_technician").name)
+    assertEquals("گاڑیوں کی مرمت اور دیکھ بھال", ServiceCategories.byId("mechanic").name)
+    assertEquals("منرل واٹر شاپس اور مقامی سپلائرز", ServiceCategories.byId("shops_suppliers").name)
+    assertEquals("پرنٹنگ اور تشہیری خدمات", ServiceCategories.byId("printing_advertising").name)
+    assertEquals("قانونی اور وکالتی خدمات", ServiceCategories.byId("legal_advocates").name)
+    assertEquals("ڈاکٹرز اور طبی سہولیات", ServiceCategories.byId("doctors_healthcare").name)
     assertEquals("Electrician", ServiceCategories.legacySubcategoryForId("electrician"))
-    assertEquals("Home & Technical Services", ServiceCategories.byId("unknown_id").name)
+    assertEquals("گھریلو اور تکنیکی خدمات", ServiceCategories.byId("unknown_id").name)
     assertEquals(BookingStatus.EN_ROUTE, BookingStatus.fromRaw("EN_ROUTE"))
     assertEquals(BookingStatus.REQUESTED, BookingStatus.fromRaw("LEGACY_UNKNOWN"))
     assertEquals(VerificationStatus.APPROVED, VerificationStatus.fromRaw("APPROVED"))
@@ -60,6 +64,16 @@ class ExampleUnitTest {
             sortOrder = 1L,
           ),
           ServiceCategoryEntity(
+            id = "shops_suppliers",
+            categoryId = "shops_suppliers",
+            name = "Shops & Local Suppliers",
+            subtitle = "Water and local stores",
+            iconKey = "shops_suppliers",
+            subcategories = listOf("Mineral Water Shop"),
+            active = true,
+            sortOrder = 7L,
+          ),
+          ServiceCategoryEntity(
             id = "drone_tech",
             categoryId = "drone_tech",
             name = "Drone Repair",
@@ -71,8 +85,31 @@ class ExampleUnitTest {
           ),
         )
       )
-    assertEquals(9, merged.size)
+    assertEquals(12, merged.size)
+    assertEquals("منرل واٹر شاپس اور مقامی سپلائرز", ServiceCategories.byId("shops_suppliers", merged).name)
     assertEquals("Drone Repair", ServiceCategories.byId("drone_tech", merged).name)
+
+    // Verify the 7 priority shortcuts connect to existing home_technical subcategories (no duplicate groups)
+    assertEquals(7, ServiceCategories.priorityHomeServices.size)
+    assertEquals(11, ServiceCategories.defaults.size)
+    val expectedPriorityPairs =
+      listOf(
+        "الیکٹریشن" to "Electrician",
+        "پلمبر" to "Plumber",
+        "اے سی ٹیکنیشن" to "AC Technician",
+        "کارپینٹر" to "Carpenter",
+        "ہوم پینٹر" to "Painter",
+        "ویلڈر" to "Welder",
+        "جنریٹر ماہر" to "Generator Technician",
+      )
+    assertEquals(
+      expectedPriorityPairs,
+      ServiceCategories.priorityHomeServices.map { it.labelUr to it.subcategory },
+    )
+    assertTrue(ServiceCategories.priorityHomeServices.all { it.categoryId == "home_technical" })
+    val homeTechSubs = ServiceCategories.byId("home_technical").subcategories
+    assertTrue(ServiceCategories.priorityHomeServices.all { it.subcategory in homeTechSubs })
+    assertEquals("جنریٹر ماہر", ServiceCategories.urduLabelForSubcategory("generator technician"))
   }
 
   @Test

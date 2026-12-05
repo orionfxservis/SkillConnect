@@ -15,6 +15,7 @@ import {
 import { renderQrSvg } from './qr-svg.js';
 import { BLOG_ARTICLES, normalizeBlogRecord, pickLandingBlogs } from './blogs-data.js';
 import {
+  CATEGORY_TRANSLATIONS_EN,
   CATEGORY_TRANSLATIONS_UR,
   HOW_IT_WORKS_I18N,
   getSavedLanguage,
@@ -50,9 +51,81 @@ const CATEGORY_PAGE_URLS = {
   shops_suppliers: 'karachi/shops-local-suppliers/',
   automotive_services: 'karachi/automotive-services/',
   printing_advertising: 'karachi/printing-advertising-services/',
+  'printing-advertising-services': 'karachi/printing-advertising-services/',
   legal_advocates: 'karachi/legal-advocate-services/',
-  doctors_healthcare: 'karachi/doctors-healthcare-services/'
+  'legal-advocate-services': 'karachi/legal-advocate-services/',
+  doctors_healthcare: 'karachi/doctors-healthcare-services/',
+  'doctors-healthcare': 'karachi/doctors-healthcare-services/'
 };
+
+const PRIORITY_HOME_SERVICES = [
+  {
+    id: 'electrician',
+    categoryId: 'home_technical',
+    subcategory: 'Electrician',
+    labelEn: 'Electrician',
+    labelUr: 'الیکٹریشن',
+    iconSvg:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>'
+  },
+  {
+    id: 'plumber',
+    categoryId: 'home_technical',
+    subcategory: 'Plumber',
+    labelEn: 'Plumber',
+    labelUr: 'پلمبر',
+    iconSvg:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>'
+  },
+  {
+    id: 'ac_technician',
+    categoryId: 'home_technical',
+    subcategory: 'AC Technician',
+    labelEn: 'AC Technician',
+    labelUr: 'اے سی ٹیکنیشن',
+    iconSvg:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>'
+  },
+  {
+    id: 'carpenter',
+    categoryId: 'home_technical',
+    subcategory: 'Carpenter',
+    labelEn: 'Carpenter',
+    labelUr: 'کارپینٹر',
+    iconSvg:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 12-8.5 8.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L12 9"/><path d="M17.64 15 22 10.64"/><path d="m20.91 11.7-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91"/></svg>'
+  },
+  {
+    id: 'painter',
+    categoryId: 'home_technical',
+    subcategory: 'Painter',
+    labelEn: 'Home Painter',
+    labelUr: 'ہوم پینٹر',
+    iconSvg:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="6" x="2" y="2" rx="2"/><path d="M10 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect width="4" height="6" x="8" y="16" rx="1"/></svg>'
+  },
+  {
+    id: 'welder',
+    categoryId: 'home_technical',
+    subcategory: 'Welder',
+    labelEn: 'Welder',
+    labelUr: 'ویلڈر',
+    iconSvg:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>'
+  },
+  {
+    id: 'generator',
+    categoryId: 'home_technical',
+    subcategory: 'Generator Technician',
+    labelEn: 'Generator Expert',
+    labelUr: 'جنریٹر ماہر',
+    iconSvg:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
+  }
+];
+
+const MORE_SERVICES_ICON_SVG =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>';
 
 const BASE_SERVICE_GROUPS = [
   {
@@ -163,7 +236,7 @@ const BASE_SERVICE_GROUPS = [
   },
   {
     id: 'shops_suppliers',
-    name: 'Shops & Local Suppliers',
+    name: 'Mineral Water Shops & Local Suppliers',
     subtitle: 'Mineral Water Delivery Karachi, Drinking Water Supplier Karachi, Water Tank Cleaning Karachi & RO Technician',
     iconPath: 'assets/icons/cat-plumber.svg',
     emoji: '💧',
@@ -336,6 +409,7 @@ let currentLang = getSavedLanguage();
 let currentHowRole = 'customer';
 let firebaseSyncState = 'connecting';
 let liveTechCount = 0;
+let liveListedTechs = [];
 let authPillIdx = 0;
 
 function t(key) {
@@ -343,14 +417,21 @@ function t(key) {
 }
 
 function getLocalizedGroup(group) {
-  if (currentLang !== 'ur') return group;
   const canonicalId = canonicalCategoryAlias(group.name, group.id);
-  const tr = CATEGORY_TRANSLATIONS_UR[group.id] || CATEGORY_TRANSLATIONS_UR[canonicalId];
-  if (!tr) return group;
+  if (currentLang === 'ur') {
+    const tr = CATEGORY_TRANSLATIONS_UR[group.id] || CATEGORY_TRANSLATIONS_UR[canonicalId];
+    if (!tr) return group;
+    return {
+      ...group,
+      displayName: tr.name || group.name,
+      displaySubtitle: tr.subtitle || group.subtitle
+    };
+  }
+  const enTr = CATEGORY_TRANSLATIONS_EN[group.id] || CATEGORY_TRANSLATIONS_EN[canonicalId];
+  if (!enTr) return group;
   return {
     ...group,
-    displayName: tr.name || group.name,
-    displaySubtitle: tr.subtitle || group.subtitle
+    displayName: enTr.name || group.name
   };
 }
 
@@ -439,6 +520,7 @@ function applyLanguage(lang, announce = false) {
 
   updatePhoneAuthButton();
   updateFirebaseSyncBadge();
+  renderPriorityServices();
   renderServiceGroups(document.getElementById('serviceSearchInput')?.value || '');
   renderHowItWorks(currentHowRole);
   renderHeroBanner();
@@ -448,6 +530,61 @@ function applyLanguage(lang, announce = false) {
   if (announce) {
     showToast(t('toast.langSwitched'));
   }
+}
+
+/* ==================== RENDER 7 PRIORITY SERVICES + MORE SERVICES ==================== */
+function getPriorityLabel(item) {
+  return currentLang === 'ur' ? item.labelUr : item.labelEn;
+}
+
+function renderPriorityServices() {
+  const grid = document.getElementById('priorityServicesGrid');
+  if (!grid) return;
+
+  const cardsHtml = PRIORITY_HOME_SERVICES.map(
+    (item) => `
+      <button
+        type="button"
+        class="priority-service-card"
+        data-priority-cat="${esc(item.categoryId)}"
+        data-priority-sub="${esc(item.subcategory)}"
+        aria-label="${esc(getPriorityLabel(item))}"
+      >
+        <span class="priority-service-icon" aria-hidden="true">${item.iconSvg}</span>
+        <span class="priority-service-label">${esc(getPriorityLabel(item))}</span>
+      </button>
+    `
+  ).join('');
+
+  const moreCardHtml = `
+    <button
+      type="button"
+      class="priority-service-card priority-service-card-more"
+      data-priority-action="more"
+      aria-label="${esc(t('services.priorityMore'))}"
+    >
+      <span class="priority-service-icon" aria-hidden="true">${MORE_SERVICES_ICON_SVG}</span>
+      <span class="priority-service-label">${esc(t('services.priorityMore'))}</span>
+    </button>
+  `;
+
+  grid.innerHTML = cardsHtml + moreCardHtml;
+
+  grid.querySelectorAll('[data-priority-cat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      openGroupModal(btn.dataset.priorityCat, btn.dataset.prioritySub);
+    });
+  });
+
+  grid.querySelector('[data-priority-action="more"]')?.addEventListener('click', () => {
+    const searchInput = document.getElementById('serviceSearchInput');
+    if (searchInput && searchInput.value) {
+      searchInput.value = '';
+      renderServiceGroups('');
+    }
+    const anchor = document.getElementById('allCategoriesAnchor') || document.getElementById('servicesGrid');
+    anchor?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 }
 
 /* ==================== RENDER 11 SERVICE GROUPS ==================== */
@@ -570,6 +707,38 @@ function renderPhoneCategoryGrids() {
     })
     .join('');
 
+  const phonePriorityEl = document.getElementById('phonePriorityGrid');
+  if (phonePriorityEl) {
+    const phoneCards = PRIORITY_HOME_SERVICES.map(
+      (item) => `
+        <button
+          type="button"
+          class="phone-priority-tile"
+          data-phone-priority-cat="${esc(item.categoryId)}"
+          data-phone-priority-sub="${esc(item.subcategory)}"
+        >
+          <span class="phone-priority-icon" aria-hidden="true">${item.iconSvg}</span>
+          <span>${esc(item.labelUr)}</span>
+        </button>
+      `
+    ).join('');
+    const phoneMore = `
+      <button type="button" class="phone-priority-tile" data-phone-priority-more="true">
+        <span class="phone-priority-icon" aria-hidden="true">${MORE_SERVICES_ICON_SVG}</span>
+        <span>مزید سروسز</span>
+      </button>
+    `;
+    phonePriorityEl.innerHTML = phoneCards + phoneMore;
+    phonePriorityEl.querySelectorAll('[data-phone-priority-cat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openGroupModal(btn.dataset.phonePriorityCat, btn.dataset.phonePrioritySub);
+      });
+    });
+    phonePriorityEl.querySelector('[data-phone-priority-more]')?.addEventListener('click', () => {
+      document.querySelector('[data-preview-screen="categories"]')?.click();
+    });
+  }
+
   grids.forEach((el) => {
     el.innerHTML = tilesHtml;
     el.querySelectorAll('[data-phone-group-id]').forEach((tile) => {
@@ -578,7 +747,41 @@ function renderPhoneCategoryGrids() {
   });
 }
 
-function openGroupModal(groupId) {
+function countMatchingListedPros(groupId, subcategory) {
+  if (!Array.isArray(liveListedTechs) || !liveListedTechs.length) return 0;
+  const subLower = String(subcategory || '').trim().toLowerCase();
+  return liveListedTechs.filter((tech) => {
+    const cat = String(tech.categoryId || '').trim().toLowerCase();
+    const extra = Array.isArray(tech.additionalCategoryIds)
+      ? tech.additionalCategoryIds.map((x) => String(x || '').trim().toLowerCase())
+      : [];
+    const catMatch =
+      cat === groupId ||
+      extra.includes(groupId) ||
+      (groupId === 'home_technical' &&
+        [
+          'electrician',
+          'electrical',
+          'plumber',
+          'plumbing',
+          'ac_technician',
+          'ac_tech',
+          'carpenter',
+          'painter',
+          'welder',
+          'generator_technician'
+        ].includes(cat));
+    if (!catMatch) return false;
+    if (!subLower) return true;
+    return (
+      String(tech.subcategory || '').trim().toLowerCase() === subLower ||
+      String(tech.expertise || '').toLowerCase().includes(subLower) ||
+      String(tech.professionalTitle || '').toLowerCase().includes(subLower)
+    );
+  }).length;
+}
+
+function openGroupModal(groupId, highlightedSub = null) {
   const group = activeGroups.find((g) => g.id === groupId);
   const backdrop = document.getElementById('serviceModalBackdrop');
   const body = document.getElementById('serviceModalBody');
@@ -591,17 +794,57 @@ function openGroupModal(groupId) {
   const groupName = loc.displayName || group.name;
   const groupSubtitle = loc.displaySubtitle || group.subtitle;
   const subs = Array.isArray(group.subcategories) ? group.subcategories : [];
+  const subLower = String(highlightedSub || '').trim().toLowerCase();
+  const priorityEntry = PRIORITY_HOME_SERVICES.find(
+    (p) => p.subcategory.toLowerCase() === subLower
+  );
+  const selectedLabel = priorityEntry
+    ? currentLang === 'ur'
+      ? priorityEntry.labelUr
+      : priorityEntry.labelEn
+    : highlightedSub;
+
+  let availabilityNoticeHtml = '';
+  if (highlightedSub) {
+    const matchingCount = countMatchingListedPros(group.id, highlightedSub);
+    if (matchingCount > 0) {
+      const countText =
+        matchingCount === 1
+          ? t('services.modalAvailableProsSingular')
+          : t('services.modalAvailableProsPlural');
+      availabilityNoticeHtml = `
+        <div class="modal-availability-notice available">
+          <strong>${esc(selectedLabel)}</strong> &bull; ${matchingCount} ${esc(countText)}
+        </div>
+      `;
+    } else {
+      availabilityNoticeHtml = `
+        <div class="modal-availability-notice empty">
+          <strong>${esc(selectedLabel)}</strong> &mdash; ${esc(t('services.modalEmptyService'))}
+        </div>
+      `;
+    }
+  }
+
   body.innerHTML = `
     <div class="modal-head">
       <div>
-        <span class="eyebrow-pill" style="margin-bottom:8px;">${esc(t('services.modalGroupEyebrow'))}</span>
+        <span class="eyebrow-pill" style="margin-bottom:8px;">${esc(
+          highlightedSub ? `${t('services.modalSelectedBadge')}: ${selectedLabel}` : t('services.modalGroupEyebrow')
+        )}</span>
         <h3>${esc(groupName)}</h3>
       </div>
       <button type="button" class="modal-close" id="closeServiceModalBtn" aria-label="Close">&times;</button>
     </div>
     <p style="margin:0;color:#475569;font-size:14px;">${esc(groupSubtitle)}</p>
+    ${availabilityNoticeHtml}
     <div class="modal-sub-chips">
-      ${subs.map((s) => `<span class="modal-sub-chip">${esc(s)}</span>`).join('')}
+      ${subs
+        .map((s) => {
+          const isActive = subLower && s.toLowerCase() === subLower;
+          return `<span class="modal-sub-chip${isActive ? ' active' : ''}">${esc(s)}</span>`;
+        })
+        .join('')}
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;border-top:1px solid #e2e8f0;padding-top:14px;">
       ${categoryPageUrl ? `<a href="${esc(categoryPageUrl)}" class="btn btn-outline btn-sm">${esc(t('services.modalGuideBtn'))}</a>` : ''}
@@ -783,6 +1026,9 @@ function normalizeCategoryName(name) {
 function canonicalCategoryAlias(name, id) {
   const n = normalizeCategoryName(name);
   const rawId = normalizeCategoryName(id);
+  if (rawId === 'shops suppliers' || n.includes('mineral water') || n.includes('local suppliers')) {
+    return 'shops_suppliers';
+  }
   if (n.includes('printing') || rawId.includes('printing')) return 'printing_advertising';
   if (n.includes('legal') || n.includes('advocate') || rawId.includes('legal') || rawId.includes('advocate')) {
     return 'legal_advocates';
@@ -907,6 +1153,7 @@ async function syncFromSharedFirebase() {
     }
 
     if (techSnap.status === 'fulfilled') {
+      liveListedTechs = techSnap.value.docs.map((d) => ({ id: d.id, ...d.data() }));
       const count = techSnap.value.size;
       const heroStatEl = document.getElementById('heroProsStatValue');
       const phoneProsEl = document.getElementById('phoneLiveProsCount');

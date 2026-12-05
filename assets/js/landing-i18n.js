@@ -104,13 +104,21 @@ export const TRANSLATIONS = {
     'services.pageConstruction': 'Construction & Engineering in Karachi →',
     'services.pageEducation': 'Education & Tutors in Karachi →',
     'services.pageGardening': 'Gardening & Outdoor Services in Karachi →',
-    'services.pageShops': 'Shops & Local Suppliers in Karachi →',
+    'services.pageShops': 'Mineral Water Shops & Local Suppliers in Karachi →',
     'services.pageAutomotive': 'Automotive Services in Karachi →',
     'services.pagePrinting': 'Printing & Advertising Services in Karachi →',
     'services.pageLegal': 'Legal Advocate Services in Karachi →',
     'services.pageDoctors': 'Doctors & Healthcare Services in Karachi →',
     'services.emptyTitle': 'No matching service group found for',
     'services.emptyHint': 'Try searching electrician, solar, printing, mechanic, or advocate.',
+    'services.priorityTitle': 'Quick Home & Technical Services',
+    'services.prioritySub': 'Tap a trade to view specialists & rates',
+    'services.priorityMore': 'More Services',
+    'services.allCategoriesTitle': 'All Service Categories',
+    'services.modalSelectedBadge': 'Selected Service',
+    'services.modalEmptyService': 'No verified professional is currently listed for this specialty right now. Explore all Home & Technical services or check back soon in the app.',
+    'services.modalAvailableProsSingular': 'verified professional currently available in Karachi',
+    'services.modalAvailableProsPlural': 'verified professionals currently available in Karachi',
 
     'pros.eyebrow': 'For Technicians, Trades & Advocates',
     'pros.heading': 'Good work deserves to be found',
@@ -423,19 +431,27 @@ export const TRANSLATIONS = {
     'services.modalRegisterBtn': 'اس گروپ میں رجسٹر ہوں',
     'services.modalFindBtn': 'ایپ میں قریبی ماہرین تلاش کریں',
     'services.categoryPagesLabel': 'کراچی کیٹیگری صفحات:',
-    'services.pageHomeTech': 'کراچی میں ہوم اینڈ ٹیکنیکل سروسز ←',
-    'services.pageSolar': 'کراچی میں سولر اور الیکٹریکل سسٹمز ←',
-    'services.pageItSecurity': 'کراچی میں آئی ٹی اور سیکیورٹی سروسز ←',
-    'services.pageConstruction': 'کراچی میں تعمیر اور انجینئرنگ ←',
-    'services.pageEducation': 'کراچی میں تعلیم اور ٹیوٹرز ←',
-    'services.pageGardening': 'کراچی میں باغبانی اور آؤٹ ڈور خدمات ←',
-    'services.pageShops': 'کراچی میں دکانیں اور مقامی سپلائرز ←',
-    'services.pageAutomotive': 'کراچی میں آٹوموٹیو سروسز ←',
-    'services.pagePrinting': 'کراچی میں پرنٹنگ اور ایڈورٹائزنگ سروسز ←',
-    'services.pageLegal': 'کراچی میں قانونی اور وکیل خدمات ←',
-    'services.pageDoctors': 'کراچی میں ڈاکٹرز اور ہیلتھ کیئر سروسز ←',
+    'services.pageHomeTech': 'کراچی میں گھریلو اور تکنیکی خدمات ←',
+    'services.pageSolar': 'کراچی میں سولر اور برقی نظام ←',
+    'services.pageItSecurity': 'کراچی میں آئی ٹی اور سیکیورٹی خدمات ←',
+    'services.pageConstruction': 'کراچی میں تعمیرات اور انجینئرنگ ←',
+    'services.pageEducation': 'کراچی میں تعلیم اور نجی تدریس ←',
+    'services.pageGardening': 'کراچی میں باغبانی اور بیرونی خدمات ←',
+    'services.pageShops': 'کراچی میں منرل واٹر شاپس اور مقامی سپلائرز ←',
+    'services.pageAutomotive': 'کراچی میں گاڑیوں کی مرمت اور دیکھ بھال ←',
+    'services.pagePrinting': 'کراچی میں پرنٹنگ اور تشہیری خدمات ←',
+    'services.pageLegal': 'کراچی میں قانونی اور وکالتی خدمات ←',
+    'services.pageDoctors': 'کراچی میں ڈاکٹرز اور طبی سہولیات ←',
     'services.emptyTitle': 'اس تلاش کے لیے کوئی سروس گروپ نہیں ملا:',
     'services.emptyHint': 'الیکٹریشن، سولر، پرنٹنگ، مکینک یا وکیل لکھ کر تلاش کریں۔',
+    'services.priorityTitle': 'فوری دستیاب سروسز',
+    'services.prioritySub': 'براہِ راست سروس منتخب کریں',
+    'services.priorityMore': 'مزید سروسز',
+    'services.allCategoriesTitle': 'تمام سروس کیٹیگریز',
+    'services.modalSelectedBadge': 'منتخب سروس',
+    'services.modalEmptyService': 'اس سروس کے لیے فی الحال کوئی تصدیق شدہ ماہر دستیاب نہیں ہے۔ آپ دیگر گھریلو اور تکنیکی خدمات دیکھ سکتے ہیں یا ایپ میں جلد دوبارہ چیک کریں۔',
+    'services.modalAvailableProsSingular': 'تصدیق شدہ ماہر کراچی میں دستیاب ہے',
+    'services.modalAvailableProsPlural': 'تصدیق شدہ ماہرین کراچی میں دستیاب ہیں',
 
     'pros.eyebrow': 'ٹیکنیشنز، ہنر مند افراد اور وکلاء کے لیے',
     'pros.heading': 'اچھے کام کی پہچان ہونی چاہیے',
@@ -656,49 +672,85 @@ export const TRANSLATIONS = {
   }
 };
 
+export const CATEGORY_TRANSLATIONS_EN = {
+  home_technical: {
+    name: 'Home & Technical Services'
+  },
+  solar_electrical: {
+    name: 'Solar & Electrical Systems'
+  },
+  it_security: {
+    name: 'IT & Security Services'
+  },
+  construction_engineering: {
+    name: 'Construction & Engineering'
+  },
+  education_tutors: {
+    name: 'Education & Tutors'
+  },
+  gardening_outdoor: {
+    name: 'Gardening & Outdoor Services'
+  },
+  shops_suppliers: {
+    name: 'Mineral Water Shops & Local Suppliers'
+  },
+  automotive_services: {
+    name: 'Automotive Services'
+  },
+  printing_advertising: {
+    name: 'Printing & Advertising Services'
+  },
+  legal_advocates: {
+    name: 'Legal Advocate Services'
+  },
+  doctors_healthcare: {
+    name: 'Doctors & Healthcare Services'
+  }
+};
+
 export const CATEGORY_TRANSLATIONS_UR = {
   home_technical: {
-    name: 'ہوم اینڈ ٹیکنیکل سروسز',
+    name: 'گھریلو اور تکنیکی خدمات',
     subtitle: 'کراچی میں الیکٹریشن، پلمبر، اے سی ٹیکنیشن، کارپینٹر، ہوم پینٹر، ویلڈر اور جنریٹر ماہر'
   },
   solar_electrical: {
-    name: 'سولر اور الیکٹریکل سسٹمز',
+    name: 'سولر اور برقی نظام',
     subtitle: 'کراچی میں سولر انسٹالر، سولر پینل انسٹالیشن، انورٹر مرمت، یو پی ایس اور ہائبرڈ سسٹمز'
   },
   it_security: {
-    name: 'آئی ٹی اور سیکیورٹی سروسز',
+    name: 'آئی ٹی اور سیکیورٹی خدمات',
     subtitle: 'کراچی میں سی سی ٹی وی انسٹالیشن، گھر پر لیپ ٹاپ مرمت، وائی فائی ٹیکنیشن اور موبائل مرمت'
   },
   construction_engineering: {
-    name: 'تعمیر اور انجینئرنگ',
+    name: 'تعمیرات اور انجینئرنگ',
     subtitle: 'کراچی میں سول انجینئر، آرکیٹیکٹ، کنسٹرکشن کنٹریکٹر، راج مستری، ٹائل اور اسٹیل فکسر'
   },
   education_tutors: {
-    name: 'تعلیم اور ٹیوٹرز',
+    name: 'تعلیم اور نجی تدریس',
     subtitle: 'کراچی میں ہوم ٹیوٹر، او لیول ٹیوٹر، میٹرک ٹیوٹر، قرآن، انگلش اور آن لائن ٹیوشن'
   },
   gardening_outdoor: {
-    name: 'باغبانی اور آؤٹ ڈور خدمات',
+    name: 'باغبانی اور بیرونی خدمات',
     subtitle: 'کراچی میں مالی اور گارڈنر، لینڈ اسکیپنگ ایکسپرٹ، پودوں کی دیکھ بھال، لان اور درختوں کی کٹائی'
   },
   shops_suppliers: {
-    name: 'دکانیں اور مقامی سپلائرز',
+    name: 'منرل واٹر شاپس اور مقامی سپلائرز',
     subtitle: 'کراچی میں منرل واٹر ڈیلیوری، پینے کے پانی کے سپلائر، واٹر ٹینک کلیننگ اور آر او ٹیکنیشن'
   },
   automotive_services: {
-    name: 'آٹوموٹیو سروسز',
+    name: 'گاڑیوں کی مرمت اور دیکھ بھال',
     subtitle: 'کراچی میں کار مکینک، ہوم مکینک سروس، کار اے سی مرمت، آٹو الیکٹریشن اور موٹر سائیکل'
   },
   printing_advertising: {
-    name: 'پرنٹنگ اور ایڈورٹائزنگ سروسز',
+    name: 'پرنٹنگ اور تشہیری خدمات',
     subtitle: 'کراچی میں پرنٹنگ پریس، بینر پرنٹنگ، وزیٹنگ کارڈ پرنٹنگ، پینافلیکس، نیون سائنز اور ڈیزائن'
   },
   legal_advocates: {
-    name: 'قانونی اور وکیل خدمات',
+    name: 'قانونی اور وکالتی خدمات',
     subtitle: 'کراچی میں وکیل، فیملی لائر، پراپرٹی لائر، سول، فوجداری، کارپوریٹ اور ٹیکس وکلاء'
   },
   doctors_healthcare: {
-    name: 'ڈاکٹرز اور ہیلتھ کیئر سروسز',
+    name: 'ڈاکٹرز اور طبی سہولیات',
     subtitle: 'کراچی میں جنرل فزیشنز، اسپیشلسٹ ڈاکٹرز، ڈینٹسٹ، بچوں کے ڈاکٹر، فزیوتھراپسٹ، ہوم نرسنگ اور لیب سیمپل'
   }
 };

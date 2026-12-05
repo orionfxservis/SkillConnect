@@ -27,10 +27,8 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
@@ -40,8 +38,17 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.outlined.Air
+import androidx.compose.material.icons.outlined.Build
+import androidx.compose.material.icons.outlined.ElectricBolt
+import androidx.compose.material.icons.outlined.GridView
+import androidx.compose.material.icons.outlined.Hardware
+import androidx.compose.material.icons.outlined.ImagesearchRoller
+import androidx.compose.material.icons.outlined.LocalFireDepartment
 import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.rounded.Call
+import androidx.compose.material.icons.rounded.ChevronLeft
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.GpsFixed
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
@@ -91,6 +98,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -171,6 +179,7 @@ fun DiscoverScreen(
   onSearchQueryChange: (String) -> Unit,
   onOpenTechnician: (String) -> Unit,
   onOpenCategory: (String) -> Unit = onSelectCategory,
+  onOpenPriorityService: (String, String) -> Unit = { categoryId, _ -> onOpenCategory(categoryId) },
   onOpenMap: () -> Unit,
   onOpenProHub: () -> Unit,
   onOpenBooking: (String) -> Unit,
@@ -184,6 +193,7 @@ fun DiscoverScreen(
 ) {
   val context = LocalContext.current
   val scope = rememberCoroutineScope()
+  val discoverListState = rememberLazyListState()
   var showLocationDialog by remember { mutableStateOf(false) }
   var showNotificationsSheet by remember { mutableStateOf(false) }
   var showIntroGuideDialog by remember { mutableStateOf(false) }
@@ -397,182 +407,194 @@ fun DiscoverScreen(
           }
         }
       } else {
-        // 8 Main Service Group Cards (2-column grid matching website) + Hero Banner
-        Column(
-          modifier = Modifier.fillMaxWidth().weight(1f).padding(top = 8.dp, bottom = 4.dp),
+        // Scrollable Home Discovery: Intro Guide, Registered Count, 7 Priority Services + مزید سروسز, and 11 Main Categories
+        LazyColumn(
+          state = discoverListState,
+          modifier = Modifier.fillMaxWidth().weight(1f),
+          contentPadding = PaddingValues(top = 6.dp, bottom = 6.dp),
+          verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-          // Prominent Bilingual Introductory Guide Button (English & Urdu)
-          Surface(
-            onClick = { showIntroGuideDialog = true },
-            shape = RoundedCornerShape(14.dp),
-            color = Color(0xFFFFFBEB),
-            border = BorderStroke(1.dp, Color(0xFFF59E0B).copy(alpha = 0.55f)),
-            shadowElevation = 1.dp,
-            modifier =
-              Modifier.fillMaxWidth()
-                .padding(horizontal = 16.dp)
-                .testTag("introductory_guide_button"),
-          ) {
-            Row(
-              modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
-              horizontalArrangement = Arrangement.SpaceBetween,
-              verticalAlignment = Alignment.CenterVertically,
+          item(key = "intro_guide") {
+            // Prominent Bilingual Introductory Guide Button (English & Urdu)
+            Surface(
+              onClick = { showIntroGuideDialog = true },
+              shape = RoundedCornerShape(12.dp),
+              color = Color(0xFFFFFBEB),
+              border = BorderStroke(1.dp, Color(0xFFF59E0B).copy(alpha = 0.55f)),
+              shadowElevation = 1.dp,
+              modifier =
+                Modifier.fillMaxWidth()
+                  .padding(horizontal = 16.dp)
+                  .testTag("introductory_guide_button"),
             ) {
               Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 5.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.weight(1f),
-              ) {
-                Icon(
-                  imageVector = Icons.AutoMirrored.Rounded.MenuBook,
-                  contentDescription = "Introductory Guide",
-                  tint = Color(0xFFB45309),
-                  modifier = Modifier.size(18.dp),
-                )
-                Text(
-                  text = "Introductory Guide • تعارفی رہنما",
-                  style = MaterialTheme.typography.labelLarge,
-                  fontWeight = FontWeight.Bold,
-                  color = Color(0xFF78350F),
-                  maxLines = 1,
-                  overflow = TextOverflow.Ellipsis,
-                )
-              }
-              Spacer(modifier = Modifier.width(8.dp))
-              Surface(
-                shape = RoundedCornerShape(50),
-                color = DeepTeal,
               ) {
                 Row(
-                  modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                   verticalAlignment = Alignment.CenterVertically,
-                  horizontalArrangement = Arrangement.spacedBy(4.dp),
+                  horizontalArrangement = Arrangement.spacedBy(8.dp),
+                  modifier = Modifier.weight(1f),
+                ) {
+                  Icon(
+                    imageVector = Icons.AutoMirrored.Rounded.MenuBook,
+                    contentDescription = "Introductory Guide",
+                    tint = Color(0xFFB45309),
+                    modifier = Modifier.size(18.dp),
+                  )
+                  Text(
+                    text = "Introductory Guide • تعارفی رہنما",
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = Color(0xFF78350F),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                  )
+                }
+                Spacer(modifier = Modifier.width(8.dp))
+                Surface(
+                  shape = RoundedCornerShape(50),
+                  color = DeepTeal,
+                ) {
+                  Row(
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                  ) {
+                    Text(
+                      text = "Read • پڑھیں",
+                      fontSize = 11.sp,
+                      fontWeight = FontWeight.Bold,
+                      color = Color.White,
+                      maxLines = 1,
+                      softWrap = false,
+                    )
+                    Icon(
+                      imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                      contentDescription = null,
+                      tint = Color.White,
+                      modifier = Modifier.size(13.dp),
+                    )
+                  }
+                }
+              }
+            }
+          }
+
+          item(key = "registered_pros_badge") {
+            Surface(
+              shape = RoundedCornerShape(12.dp),
+              color = EmeraldContainer,
+              border = BorderStroke(1.dp, DeepTeal.copy(alpha = 0.16f)),
+              modifier =
+                Modifier.fillMaxWidth()
+                  .padding(horizontal = 16.dp)
+                  .testTag("registered_skill_persons_badge"),
+            ) {
+              Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 5.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+              ) {
+                Row(
+                  verticalAlignment = Alignment.CenterVertically,
+                  horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                  Icon(
+                    imageVector = Icons.Rounded.Verified,
+                    contentDescription = null,
+                    tint = DeepTeal,
+                    modifier = Modifier.size(18.dp),
+                  )
+                  Text(
+                    text = "Registered Skill Persons",
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = OnEmeraldContainer,
+                  )
+                }
+                Surface(
+                  shape = RoundedCornerShape(50),
+                  color = DeepTeal,
                 ) {
                   Text(
-                    text = "Read • پڑھیں",
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
+                    text = registeredSkillPersonsCount.toString(),
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.ExtraBold,
                     color = Color.White,
-                    maxLines = 1,
-                    softWrap = false,
-                  )
-                  Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                    contentDescription = null,
-                    tint = Color.White,
-                    modifier = Modifier.size(13.dp),
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 3.dp),
                   )
                 }
               }
             }
           }
 
-          Spacer(modifier = Modifier.height(6.dp))
+          item(key = "priority_services_section") {
+            PriorityServicesSection(
+              onSelectPriorityService = { shortcut ->
+                onOpenPriorityService(shortcut.categoryId, shortcut.subcategory)
+              },
+              onExploreMoreServices = {
+                scope.launch { discoverListState.animateScrollToItem(3) }
+              },
+              modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp),
+            )
+          }
 
-          Surface(
-            shape = RoundedCornerShape(14.dp),
-            color = EmeraldContainer,
-            border = BorderStroke(1.dp, DeepTeal.copy(alpha = 0.16f)),
-            modifier =
-              Modifier.fillMaxWidth()
-                .padding(horizontal = 16.dp)
-                .testTag("registered_skill_persons_badge"),
-          ) {
+          item(key = "all_categories_header") {
             Row(
-              modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+              modifier =
+                Modifier.fillMaxWidth()
+                  .padding(start = 16.dp, end = 16.dp, top = 2.dp)
+                  .testTag("all_categories_header"),
               horizontalArrangement = Arrangement.SpaceBetween,
               verticalAlignment = Alignment.CenterVertically,
             ) {
-              Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-              ) {
-                Icon(
-                  imageVector = Icons.Rounded.Verified,
-                  contentDescription = null,
-                  tint = DeepTeal,
-                  modifier = Modifier.size(18.dp),
-                )
-                Text(
-                  text = "Registered Skill Persons",
-                  style = MaterialTheme.typography.labelLarge,
-                  fontWeight = FontWeight.Bold,
-                  color = OnEmeraldContainer,
-                )
-              }
               Surface(
                 shape = RoundedCornerShape(50),
-                color = DeepTeal,
+                color = EmeraldContainer,
               ) {
                 Text(
-                  text = registeredSkillPersonsCount.toString(),
-                  style = MaterialTheme.typography.labelLarge,
-                  fontWeight = FontWeight.ExtraBold,
-                  color = Color.White,
-                  modifier = Modifier.padding(horizontal = 12.dp, vertical = 3.dp),
+                  text = "${orderedCategories.size} کیٹیگریز",
+                  style = MaterialTheme.typography.labelMedium,
+                  fontWeight = FontWeight.SemiBold,
+                  color = OnEmeraldContainer,
+                  modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
                 )
               }
-            }
-          }
-
-          Spacer(modifier = Modifier.height(8.dp))
-
-          Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-          ) {
-            Text(
-              text = "Service Categories",
-              style = MaterialTheme.typography.titleLarge,
-              fontWeight = FontWeight.Bold,
-              color = MaterialTheme.colorScheme.onBackground,
-            )
-            Surface(
-              shape = RoundedCornerShape(50),
-              color = EmeraldContainer,
-            ) {
               Text(
-                text = "${orderedCategories.size} groups",
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = OnEmeraldContainer,
-                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                text = "تمام سروس کیٹیگریز",
+                style = MaterialTheme.typography.titleMedium,
+                fontSize = 15.5.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color(0xFF0F172A),
+                textAlign = TextAlign.End,
               )
             }
           }
 
-          Spacer(modifier = Modifier.height(6.dp))
-
-          LazyVerticalGrid(
-            columns = GridCells.Fixed(2),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 2.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.fillMaxWidth().weight(1f).testTag("popular_categories_carousel"),
-          ) {
-            items(
-              items = orderedCategories,
-              key = { it.id },
-            ) { cat ->
-              CategoryTile(
-                category = cat,
-                selected = selectedCategoryId == cat.id,
-                onClick = { onOpenCategory(cat.id) },
-                modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp),
-              )
-            }
+          items(
+            items = orderedCategories,
+            key = { it.id },
+          ) { cat ->
+            MainCategoryListCard(
+              category = cat,
+              selected = selectedCategoryId == cat.id,
+              onClick = { onOpenCategory(cat.id) },
+              modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            )
           }
         }
 
         // Fixed Hero Banner Carousel + Dot Indicators at the bottom of Categories
-        Column(modifier = Modifier.padding(top = 4.dp, bottom = 8.dp)) {
+        Column(modifier = Modifier.padding(top = 2.dp, bottom = 5.dp)) {
           HorizontalPager(
             state = pagerState,
             contentPadding = PaddingValues(horizontal = 16.dp),
             pageSpacing = 12.dp,
             userScrollEnabled = homeSlides.size > 1,
-            modifier = Modifier.fillMaxWidth().height(148.dp).testTag("home_promo_pager"),
+            modifier = Modifier.fillMaxWidth().height(128.dp).testTag("home_promo_pager"),
           ) { page ->
             val slide = homeSlides[page]
             HeroPromoSlide(
@@ -811,8 +833,8 @@ private fun CurvedBrandHeader(
       modifier =
         Modifier.fillMaxWidth()
           .statusBarsPadding()
-          .padding(start = 14.dp, end = 12.dp, top = 6.dp, bottom = 20.dp),
-      verticalArrangement = Arrangement.spacedBy(9.dp),
+          .padding(start = 14.dp, end = 12.dp, top = 4.dp, bottom = 16.dp),
+      verticalArrangement = Arrangement.spacedBy(7.dp),
     ) {
       // Brand Row (Logo on left + SkillConnect name) + Register Now / Login Pill + Notification Bell
       Row(
@@ -1084,9 +1106,9 @@ private fun HeroPromoSlide(
   imageData: String = "",
 ) {
   Card(
-    shape = RoundedCornerShape(18.dp),
+    shape = RoundedCornerShape(16.dp),
     elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
-    modifier = Modifier.fillMaxWidth().height(148.dp),
+    modifier = Modifier.fillMaxWidth().height(128.dp),
   ) {
     Box(
       modifier =
@@ -1115,20 +1137,20 @@ private fun HeroPromoSlide(
         contentDescription = title,
         modifier =
           Modifier.fillMaxHeight()
-            .width(158.dp)
+            .width(148.dp)
             .align(Alignment.CenterEnd)
             .clip(rightArcShape),
       )
 
       Column(
-        modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 10.dp),
+        modifier = Modifier.fillMaxSize().padding(horizontal = 14.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.SpaceBetween,
       ) {
         Column(modifier = Modifier.fillMaxWidth(0.58f)) {
           if (eyebrow.isNotBlank()) {
             Text(
               text = eyebrow,
-              fontSize = 10.sp,
+              fontSize = 9.5.sp,
               fontWeight = FontWeight.Bold,
               color = StarGold,
               maxLines = 1,
@@ -1138,19 +1160,19 @@ private fun HeroPromoSlide(
           }
           Text(
             text = title,
-            fontSize = if (eyebrow.isNotBlank()) 15.5.sp else 17.5.sp,
+            fontSize = if (eyebrow.isNotBlank()) 14.5.sp else 16.sp,
             fontWeight = FontWeight.Bold,
             color = Color.White,
-            lineHeight = if (eyebrow.isNotBlank()) 18.5.sp else 20.5.sp,
+            lineHeight = if (eyebrow.isNotBlank()) 17.sp else 18.5.sp,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
           )
-          Spacer(modifier = Modifier.height(3.dp))
+          Spacer(modifier = Modifier.height(2.dp))
           Text(
             text = subtitle,
-            fontSize = 11.sp,
+            fontSize = 10.5.sp,
             color = Color.White.copy(alpha = 0.92f),
-            lineHeight = 14.sp,
+            lineHeight = 13.sp,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
           )
@@ -1164,8 +1186,8 @@ private fun HeroPromoSlide(
               containerColor = Color(0xFF27B75E),
               contentColor = Color.White,
             ),
-          contentPadding = PaddingValues(horizontal = 14.dp, vertical = 4.dp),
-          modifier = Modifier.height(34.dp).testTag("hero_cta_button"),
+          contentPadding = PaddingValues(horizontal = 12.dp, vertical = 2.dp),
+          modifier = Modifier.height(30.dp).testTag("hero_cta_button"),
         ) {
           Text(
             text = ctaLabel,
@@ -1243,8 +1265,143 @@ internal fun ServiceCategoryIcon(
   }
 }
 
+private sealed class PriorityGridEntry {
+  data class Service(val shortcut: com.example.model.PriorityServiceShortcut, val icon: ImageVector) :
+    PriorityGridEntry()
+
+  data object MoreServices : PriorityGridEntry()
+}
+
+private fun priorityIconFor(id: String): ImageVector =
+  when (id) {
+    "electrician" -> Icons.Outlined.ElectricBolt
+    "plumber" -> Icons.Outlined.Build
+    "ac_technician" -> Icons.Outlined.Air
+    "carpenter" -> Icons.Outlined.Hardware
+    "painter" -> Icons.Outlined.ImagesearchRoller
+    "welder" -> Icons.Outlined.LocalFireDepartment
+    "generator" -> Icons.Outlined.Settings
+    else -> Icons.Outlined.Build
+  }
+
 @Composable
-private fun CategoryTile(
+private fun PriorityServicesSection(
+  onSelectPriorityService: (com.example.model.PriorityServiceShortcut) -> Unit,
+  onExploreMoreServices: () -> Unit,
+  modifier: Modifier = Modifier,
+) {
+  val entries =
+    remember {
+      ServiceCategories.priorityHomeServices.map { shortcut ->
+        PriorityGridEntry.Service(shortcut = shortcut, icon = priorityIconFor(shortcut.id))
+      } + PriorityGridEntry.MoreServices
+    }
+
+  Column(
+    modifier = modifier.fillMaxWidth().testTag("priority_services_section"),
+    verticalArrangement = Arrangement.spacedBy(6.dp),
+  ) {
+    Text(
+      text = "فوری دستیاب سروسز",
+      style = MaterialTheme.typography.titleMedium,
+      fontSize = 15.5.sp,
+      fontWeight = FontWeight.Bold,
+      color = Color(0xFF0F172A),
+      textAlign = TextAlign.End,
+      modifier = Modifier.fillMaxWidth(),
+    )
+
+    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+      val columnCount = if (maxWidth >= 560.dp) 4 else 3
+      val rows = remember(entries, columnCount) { entries.chunked(columnCount) }
+
+      Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+      ) {
+        rows.forEach { rowItems ->
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+          ) {
+            rowItems.forEach { entry ->
+              when (entry) {
+                is PriorityGridEntry.Service -> {
+                  PriorityServiceCard(
+                    labelUr = entry.shortcut.labelUr,
+                    icon = entry.icon,
+                    onClick = { onSelectPriorityService(entry.shortcut) },
+                    modifier = Modifier.weight(1f).testTag(entry.shortcut.testTag),
+                  )
+                }
+                PriorityGridEntry.MoreServices -> {
+                  PriorityServiceCard(
+                    labelUr = "مزید سروسز",
+                    icon = Icons.Outlined.GridView,
+                    onClick = onExploreMoreServices,
+                    modifier = Modifier.weight(1f).testTag("priority_more_services"),
+                  )
+                }
+              }
+            }
+            val emptySlots = columnCount - rowItems.size
+            repeat(emptySlots) {
+              Spacer(modifier = Modifier.weight(1f))
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@Composable
+private fun PriorityServiceCard(
+  labelUr: String,
+  icon: ImageVector,
+  onClick: () -> Unit,
+  modifier: Modifier = Modifier,
+) {
+  Surface(
+    shape = RoundedCornerShape(11.dp),
+    color = Color.White,
+    border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
+    shadowElevation = 0.5.dp,
+    modifier =
+      modifier
+        .heightIn(min = 50.dp)
+        .clip(RoundedCornerShape(11.dp))
+        .clickable(onClick = onClick),
+  ) {
+    Column(
+      modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 5.dp),
+      horizontalAlignment = Alignment.CenterHorizontally,
+      verticalArrangement = Arrangement.Center,
+    ) {
+      Icon(
+        imageVector = icon,
+        contentDescription = labelUr,
+        tint = Color(0xFF0F766E),
+        modifier = Modifier.size(17.dp),
+      )
+      Spacer(modifier = Modifier.height(3.dp))
+      Text(
+        text = labelUr,
+        fontSize = 11.sp,
+        lineHeight = 14.sp,
+        fontWeight = FontWeight.Bold,
+        color = Color(0xFF0F172A),
+        textAlign = TextAlign.Center,
+        maxLines = 1,
+        softWrap = true,
+        overflow = TextOverflow.Ellipsis,
+      )
+    }
+  }
+}
+
+@Composable
+private fun MainCategoryListCard(
   category: ServiceCategory,
   selected: Boolean,
   onClick: () -> Unit,
@@ -1252,60 +1409,69 @@ private fun CategoryTile(
 ) {
   val hasCustomIcon = category.iconData.isNotBlank()
   Surface(
-    shape = RoundedCornerShape(14.dp),
+    shape = RoundedCornerShape(12.dp),
     color = if (selected) EmeraldContainer else Color.White,
     border =
       if (selected) BorderStroke(1.5.dp, DeepTeal)
       else BorderStroke(1.dp, CategoryTileBorder),
-    shadowElevation = 1.dp,
+    shadowElevation = 0.5.dp,
     modifier =
       modifier
-        .clip(RoundedCornerShape(14.dp))
+        .heightIn(min = 54.dp)
+        .clip(RoundedCornerShape(12.dp))
         .clickable(onClick = onClick)
         .testTag("category_chip_${category.id}"),
   ) {
     Row(
-      modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 9.dp),
+      modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 7.dp),
       verticalAlignment = Alignment.CenterVertically,
-      horizontalArrangement = Arrangement.spacedBy(9.dp),
+      horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
+      Icon(
+        imageVector = Icons.Rounded.ChevronLeft,
+        contentDescription = null,
+        tint = Color(0xFF475569),
+        modifier = Modifier.size(18.dp),
+      )
+      Column(
+        modifier = Modifier.weight(1f),
+        horizontalAlignment = Alignment.End,
+        verticalArrangement = Arrangement.Center,
+      ) {
+        Text(
+          text = category.name,
+          fontSize = 13.sp,
+          lineHeight = 17.sp,
+          fontWeight = FontWeight.Bold,
+          color = Color(0xFF0F172A),
+          textAlign = TextAlign.End,
+          maxLines = 2,
+          softWrap = true,
+          overflow = TextOverflow.Ellipsis,
+        )
+        Spacer(modifier = Modifier.height(1.dp))
+        Text(
+          text = "مزید متعلقہ سروسز دریافت کریں",
+          fontSize = 10.5.sp,
+          lineHeight = 13.sp,
+          fontWeight = FontWeight.Medium,
+          color = Color(0xFF64748B),
+          textAlign = TextAlign.End,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis,
+        )
+      }
       Box(
         modifier =
-          Modifier.size(38.dp)
-            .clip(RoundedCornerShape(10.dp))
+          Modifier.size(32.dp)
+            .clip(RoundedCornerShape(9.dp))
             .background(if (hasCustomIcon) Color.Transparent else category.containerBg),
         contentAlignment = Alignment.Center,
       ) {
         ServiceCategoryIcon(
           category = category,
           tint = category.tint,
-          modifier = Modifier.size(if (hasCustomIcon) 32.dp else 21.dp),
-        )
-      }
-      Column(
-        modifier = Modifier.weight(1f),
-        verticalArrangement = Arrangement.Center,
-      ) {
-        Text(
-          text = category.name,
-          fontSize = 11.5.sp,
-          lineHeight = 13.5.sp,
-          letterSpacing = (-0.15).sp,
-          fontWeight = FontWeight.Bold,
-          color = Color(0xFF0F172A),
-          maxLines = 2,
-          softWrap = true,
-          overflow = TextOverflow.Ellipsis,
-        )
-        Spacer(modifier = Modifier.height(2.dp))
-        Text(
-          text = "${category.subcategories.size} services",
-          fontSize = 10.sp,
-          lineHeight = 12.sp,
-          fontWeight = FontWeight.Medium,
-          color = Color(0xFF64748B),
-          maxLines = 1,
-          overflow = TextOverflow.Ellipsis,
+          modifier = Modifier.size(if (hasCustomIcon) 26.dp else 18.dp),
         )
       }
     }

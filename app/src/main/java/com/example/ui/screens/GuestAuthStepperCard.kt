@@ -903,7 +903,7 @@ private fun AuthRoleCategoryCard(
         width = if (selected) 2.dp else 1.dp,
         color = if (selected) accentColor else defaultBorder,
       ),
-    modifier = Modifier.width(136.dp).height(84.dp).testTag("auth_category_${category.id}"),
+    modifier = Modifier.width(142.dp).height(94.dp).testTag("auth_category_${category.id}"),
   ) {
     Column(
       modifier = Modifier.fillMaxSize().padding(horizontal = 8.dp, vertical = 6.dp),
@@ -928,10 +928,10 @@ private fun AuthRoleCategoryCard(
       Text(
         text = category.name,
         fontSize = 11.sp,
-        lineHeight = 13.sp,
+        lineHeight = 15.sp,
         fontWeight = FontWeight.Bold,
         color = if (selected) accentColor else MaterialTheme.colorScheme.onSurface,
-        maxLines = 1,
+        maxLines = 2,
         overflow = TextOverflow.Ellipsis,
         textAlign = TextAlign.Center,
       )

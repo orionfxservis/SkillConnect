@@ -2,12 +2,15 @@ package com.example.model
 
 import androidx.annotation.Keep
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Balance
 import androidx.compose.material.icons.rounded.Build
 import androidx.compose.material.icons.rounded.Construction
 import androidx.compose.material.icons.rounded.DirectionsCar
 import androidx.compose.material.icons.rounded.Handyman
 import androidx.compose.material.icons.rounded.LaptopMac
+import androidx.compose.material.icons.rounded.LocalHospital
 import androidx.compose.material.icons.rounded.Park
+import androidx.compose.material.icons.rounded.Print
 import androidx.compose.material.icons.rounded.School
 import androidx.compose.material.icons.rounded.SolarPower
 import androidx.compose.material.icons.rounded.WaterDrop
@@ -47,12 +50,81 @@ data class ServiceCategoryEntity(
   @ServerTimestamp val updatedAt: Timestamp? = null,
 )
 
+data class PriorityServiceShortcut(
+  val id: String,
+  val labelUr: String,
+  val categoryId: String,
+  val subcategory: String,
+  val testTag: String,
+)
+
 object ServiceCategories {
+  val priorityHomeServices: List<PriorityServiceShortcut> =
+    listOf(
+      PriorityServiceShortcut(
+        id = "electrician",
+        labelUr = "الیکٹریشن",
+        categoryId = "home_technical",
+        subcategory = "Electrician",
+        testTag = "priority_service_electrician",
+      ),
+      PriorityServiceShortcut(
+        id = "plumber",
+        labelUr = "پلمبر",
+        categoryId = "home_technical",
+        subcategory = "Plumber",
+        testTag = "priority_service_plumber",
+      ),
+      PriorityServiceShortcut(
+        id = "ac_technician",
+        labelUr = "اے سی ٹیکنیشن",
+        categoryId = "home_technical",
+        subcategory = "AC Technician",
+        testTag = "priority_service_ac_technician",
+      ),
+      PriorityServiceShortcut(
+        id = "carpenter",
+        labelUr = "کارپینٹر",
+        categoryId = "home_technical",
+        subcategory = "Carpenter",
+        testTag = "priority_service_carpenter",
+      ),
+      PriorityServiceShortcut(
+        id = "painter",
+        labelUr = "ہوم پینٹر",
+        categoryId = "home_technical",
+        subcategory = "Painter",
+        testTag = "priority_service_painter",
+      ),
+      PriorityServiceShortcut(
+        id = "welder",
+        labelUr = "ویلڈر",
+        categoryId = "home_technical",
+        subcategory = "Welder",
+        testTag = "priority_service_welder",
+      ),
+      PriorityServiceShortcut(
+        id = "generator",
+        labelUr = "جنریٹر ماہر",
+        categoryId = "home_technical",
+        subcategory = "Generator Technician",
+        testTag = "priority_service_generator",
+      ),
+    )
+
+  fun urduLabelForSubcategory(subcategory: String?): String? {
+    val clean = subcategory?.trim().orEmpty()
+    if (clean.isEmpty()) return null
+    return priorityHomeServices
+      .firstOrNull { it.subcategory.equals(clean, ignoreCase = true) }
+      ?.labelUr
+  }
+
   val defaults: List<ServiceCategory> =
     listOf(
       ServiceCategory(
         id = "home_technical",
-        name = "Home & Technical Services",
+        name = "گھریلو اور تکنیکی خدمات",
         subtitle = "Electrician, Plumber, Carpenter, AC, Welder, Generator & Lift",
         icon = Icons.Rounded.Handyman,
         tint = Color(0xFFD97706),
@@ -73,7 +145,7 @@ object ServiceCategories {
       ),
       ServiceCategory(
         id = "solar_electrical",
-        name = "Solar & Electrical Systems",
+        name = "سولر اور برقی نظام",
         subtitle = "Solar Panels, Installation, UPS & Hybrid Inverters",
         icon = Icons.Rounded.SolarPower,
         tint = Color(0xFFCA8A04),
@@ -84,12 +156,13 @@ object ServiceCategories {
             "Solar Installer",
             "UPS Technician",
             "Inverter Technician",
+            "Electrical Systems Specialist",
           ),
         sortOrder = 2,
       ),
       ServiceCategory(
         id = "it_security",
-        name = "IT & Security Services",
+        name = "آئی ٹی اور سیکیورٹی خدمات",
         subtitle = "IT Support, Networking, CCTV, Computer & Mobile Repair",
         icon = Icons.Rounded.LaptopMac,
         tint = Color(0xFF7C3AED),
@@ -107,7 +180,7 @@ object ServiceCategories {
       ),
       ServiceCategory(
         id = "construction_engineering",
-        name = "Construction & Engineering",
+        name = "تعمیرات اور انجینئرنگ",
         subtitle = "Civil Engineer, Architect, Contractor, Mason, Tile & Steel Fixer",
         icon = Icons.Rounded.Construction,
         tint = Color(0xFFDC2626),
@@ -127,7 +200,7 @@ object ServiceCategories {
       ),
       ServiceCategory(
         id = "education_tutors",
-        name = "Education & Tutors",
+        name = "تعلیم اور نجی تدریس",
         subtitle = "Home Tutor, School, Quran, English, Computer & Online Tuition",
         icon = Icons.Rounded.School,
         tint = Color(0xFFC026D3),
@@ -146,7 +219,7 @@ object ServiceCategories {
       ),
       ServiceCategory(
         id = "gardening_outdoor",
-        name = "Gardening & Outdoor Services",
+        name = "باغبانی اور بیرونی خدمات",
         subtitle = "Gardener, Landscaping, Plant Care, Lawn & Tree Trimming",
         icon = Icons.Rounded.Park,
         tint = Color(0xFF16A34A),
@@ -163,7 +236,7 @@ object ServiceCategories {
       ),
       ServiceCategory(
         id = "shops_suppliers",
-        name = "Shops & Local Suppliers",
+        name = "منرل واٹر شاپس اور مقامی سپلائرز",
         subtitle = "Mineral Water Shops, Delivery, Tank Cleaning & RO Filter Tech",
         icon = Icons.Rounded.WaterDrop,
         tint = Color(0xFF0284C7),
@@ -180,7 +253,7 @@ object ServiceCategories {
       ),
       ServiceCategory(
         id = "automotive_services",
-        name = "Automotive Services",
+        name = "گاڑیوں کی مرمت اور دیکھ بھال",
         subtitle = "Car & Bike Mechanics, Auto Electrician, Car AC & Diagnostics",
         icon = Icons.Rounded.DirectionsCar,
         tint = Color(0xFFEA580C),
@@ -194,6 +267,66 @@ object ServiceCategories {
             "Vehicle Diagnostic Expert",
           ),
         sortOrder = 8,
+      ),
+      ServiceCategory(
+        id = "printing-advertising-services",
+        name = "پرنٹنگ اور تشہیری خدمات",
+        subtitle = "Visiting Cards, Brochures, Panaflex, Neon Signs & Design",
+        icon = Icons.Rounded.Print,
+        tint = Color(0xFFDB2777),
+        containerBg = Color(0xFFFCE7F3),
+        subcategories =
+          listOf(
+            "Visiting Cards",
+            "Brochures & Pamphlets",
+            "Panaflex & Flex Printing",
+            "Neon Signs",
+            "Receipt Books & Letterheads",
+            "Stickers & Labels",
+            "Invitation Cards & Posters",
+            "Graphic Designing",
+            "Digital & Screen Printing",
+          ),
+        sortOrder = 9,
+      ),
+      ServiceCategory(
+        id = "legal-advocate-services",
+        name = "قانونی اور وکالتی خدمات",
+        subtitle = "Civil, Criminal, Family, Property, Corporate & Tax Advocates",
+        icon = Icons.Rounded.Balance,
+        tint = Color(0xFF334155),
+        containerBg = Color(0xFFE2E8F0),
+        subcategories =
+          listOf(
+            "Civil & Criminal Law",
+            "Family Law, Divorce & Khula",
+            "Property, Rent & Tenancy Law",
+            "Corporate & Tax Law",
+            "Labour & Banking Law",
+            "Consumer & Cyber Crime Law",
+            "Immigration & Intellectual Property",
+            "Legal Documentation & Court Representation",
+          ),
+        sortOrder = 10,
+      ),
+      ServiceCategory(
+        id = "doctors-healthcare",
+        name = "ڈاکٹرز اور طبی سہولیات",
+        subtitle = "General Physicians, Dentists, Paediatricians, Physio & Home Care",
+        icon = Icons.Rounded.LocalHospital,
+        tint = Color(0xFFBE123C),
+        containerBg = Color(0xFFFFE4E6),
+        subcategories =
+          listOf(
+            "General Physicians & Family Doctors",
+            "Specialists by Field",
+            "Dentists",
+            "Paediatricians",
+            "Physiotherapists",
+            "Home Nursing & Care",
+            "Home Lab Sample Collection",
+          ),
+        sortOrder = 11,
       ),
     )
 
@@ -246,6 +379,14 @@ object ServiceCategories {
       "auto" to "automotive_services",
       "driver" to "automotive_services",
       "mover" to "automotive_services",
+      "printing_advertising" to "printing-advertising-services",
+      "printing" to "printing-advertising-services",
+      "legal_advocates" to "legal-advocate-services",
+      "legal" to "legal-advocate-services",
+      "advocate" to "legal-advocate-services",
+      "doctors_healthcare" to "doctors-healthcare",
+      "doctors" to "doctors-healthcare",
+      "healthcare" to "doctors-healthcare",
     )
 
   private val LEGACY_SUBCATEGORY_MAP =
@@ -311,8 +452,53 @@ object ServiceCategories {
       "gardening_outdoor" -> Icons.Rounded.Park
       "shops_suppliers" -> Icons.Rounded.WaterDrop
       "automotive_services" -> Icons.Rounded.DirectionsCar
+      "printing-advertising-services" -> Icons.Rounded.Print
+      "legal-advocate-services" -> Icons.Rounded.Balance
+      "doctors-healthcare" -> Icons.Rounded.LocalHospital
       else -> Icons.Rounded.Build
     }
+
+  private val URDU_HEADING_BY_GROUP_ID =
+    mapOf(
+      "home_technical" to "گھریلو اور تکنیکی خدمات",
+      "solar_electrical" to "سولر اور برقی نظام",
+      "it_security" to "آئی ٹی اور سیکیورٹی خدمات",
+      "construction_engineering" to "تعمیرات اور انجینئرنگ",
+      "education_tutors" to "تعلیم اور نجی تدریس",
+      "gardening_outdoor" to "باغبانی اور بیرونی خدمات",
+      "shops_suppliers" to "منرل واٹر شاپس اور مقامی سپلائرز",
+      "automotive_services" to "گاڑیوں کی مرمت اور دیکھ بھال",
+      "printing-advertising-services" to "پرنٹنگ اور تشہیری خدمات",
+      "legal-advocate-services" to "قانونی اور وکالتی خدمات",
+      "doctors-healthcare" to "ڈاکٹرز اور طبی سہولیات",
+    )
+
+  fun urduHeadingFor(rawId: String, rawName: String = ""): String? {
+    val cleanId = rawId.trim().lowercase()
+    URDU_HEADING_BY_GROUP_ID[cleanId]?.let { return it }
+    LEGACY_GROUP_MAP[cleanId]?.let { mapped -> URDU_HEADING_BY_GROUP_ID[mapped]?.let { return it } }
+    val n = rawName.trim().lowercase()
+    return when {
+      n.contains("home") && n.contains("technical") -> URDU_HEADING_BY_GROUP_ID["home_technical"]
+      n.contains("solar") -> URDU_HEADING_BY_GROUP_ID["solar_electrical"]
+      n.contains("security") || n.startsWith("it ") || n.contains("it &") ->
+        URDU_HEADING_BY_GROUP_ID["it_security"]
+      n.contains("construction") || n.contains("engineering") ->
+        URDU_HEADING_BY_GROUP_ID["construction_engineering"]
+      n.contains("education") || n.contains("tutor") -> URDU_HEADING_BY_GROUP_ID["education_tutors"]
+      n.contains("garden") || n.contains("outdoor") -> URDU_HEADING_BY_GROUP_ID["gardening_outdoor"]
+      n.contains("water") || n.contains("supplier") || n.contains("shops") ->
+        URDU_HEADING_BY_GROUP_ID["shops_suppliers"]
+      n.contains("automotive") -> URDU_HEADING_BY_GROUP_ID["automotive_services"]
+      n.contains("printing") || n.contains("advertising") ->
+        URDU_HEADING_BY_GROUP_ID["printing-advertising-services"]
+      n.contains("legal") || n.contains("advocate") ->
+        URDU_HEADING_BY_GROUP_ID["legal-advocate-services"]
+      n.contains("doctor") || n.contains("healthcare") || n.contains("medical") ->
+        URDU_HEADING_BY_GROUP_ID["doctors-healthcare"]
+      else -> null
+    }
+  }
 
   fun tintForId(id: String): Color {
     val normalized = normalizeGroupId(id)
@@ -332,22 +518,29 @@ object ServiceCategories {
     remote.forEach { entity ->
       val rawId = entity.categoryId.ifBlank { entity.id }.trim().lowercase()
       if (rawId.isEmpty()) return@forEach
-      // Skip legacy flat categories still lingering in Firestore so only the 8 main groups (plus custom groups) render
-      if (rawId in LEGACY_GROUP_MAP.keys) return@forEach
+      // Skip legacy flat categories (not canonical groups) lingering in Firestore
+      val mappedId = LEGACY_GROUP_MAP[rawId]
+      if (mappedId != null && rawId !in defaultsById.keys && rawId !in setOf("printing_advertising", "legal_advocates", "doctors_healthcare")) {
+        return@forEach
+      }
 
-      val base = defaultsById[rawId]
-      byId[rawId] =
+      val targetId = if (rawId in defaultsById.keys) rawId else (mappedId ?: rawId)
+      val base = defaultsById[targetId]
+      val displayName =
+        urduHeadingFor(targetId, entity.name)
+          ?: entity.name.ifBlank { base?.name ?: targetId }
+      byId[targetId] =
         ServiceCategory(
-          id = rawId,
-          name = entity.name.ifBlank { base?.name ?: rawId },
+          id = targetId,
+          name = displayName,
           subtitle = entity.subtitle.ifBlank { base?.subtitle.orEmpty() },
-          icon = base?.icon ?: iconForKey(entity.iconKey.ifBlank { rawId }),
-          tint = base?.tint ?: tintForId(rawId),
+          icon = base?.icon ?: iconForKey(entity.iconKey.ifBlank { targetId }),
+          tint = base?.tint ?: tintForId(targetId),
           subcategories =
             entity.subcategories.ifEmpty { base?.subcategories.orEmpty() },
           active = entity.active,
           sortOrder = if (entity.sortOrder > 0L) entity.sortOrder.toInt() else (base?.sortOrder ?: 99),
-          containerBg = base?.containerBg ?: bgForId(rawId),
+          containerBg = base?.containerBg ?: bgForId(targetId),
           iconData = entity.iconData,
         )
     }

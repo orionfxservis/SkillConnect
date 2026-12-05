@@ -106,6 +106,7 @@ fun CategoryCandidatesScreen(
   onOpenMap: () -> Unit = {},
   onOpenSubscription: () -> Unit = {},
   banners: List<PromoBannerEntity> = emptyList(),
+  initialSubcategory: String? = null,
   modifier: Modifier = Modifier,
 ) {
   val context = LocalContext.current
@@ -115,7 +116,14 @@ fun CategoryCandidatesScreen(
   val promoSlides =
     remember(category.id, banners) { CategoryPromoSlides.forCategory(category.id, banners) }
   var localQuery by remember(categoryId) { mutableStateOf("") }
-  var selectedSub by remember(categoryId) { mutableStateOf<String?>(null) }
+  var selectedSub by
+    remember(categoryId, initialSubcategory) {
+      val initial = initialSubcategory?.trim()?.takeIf { it.isNotEmpty() }
+      val resolved =
+        if (initial == null) null
+        else category.subcategories.firstOrNull { it.equals(initial, ignoreCase = true) } ?: initial
+      mutableStateOf<String?>(resolved)
+    }
 
   val handlePromoSlideAction: (CategoryPromoAction) -> Unit = { action ->
     when (action) {
@@ -146,10 +154,15 @@ fun CategoryCandidatesScreen(
                 tech.additionalCategoryIds.any {
                   ServiceCategories.byId(it, categories).id == category.id
                 }
+              val resolvedTechSub =
+                tech.subcategory.ifBlank {
+                  ServiceCategories.legacySubcategoryForId(tech.categoryId).orEmpty()
+                }
               val subMatch =
                 selectedSub == null ||
-                  tech.subcategory.equals(selectedSub, ignoreCase = true) ||
-                  tech.expertise.contains(selectedSub!!, ignoreCase = true)
+                  resolvedTechSub.equals(selectedSub, ignoreCase = true) ||
+                  tech.expertise.contains(selectedSub!!, ignoreCase = true) ||
+                  tech.professionalTitle.contains(selectedSub!!, ignoreCase = true)
               val queryMatch =
                 q.isEmpty() ||
                   tech.fullName.lowercase().contains(q) ||
@@ -215,10 +228,19 @@ fun CategoryCandidatesScreen(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
               )
+              val activeUrduSub = ServiceCategories.urduLabelForSubcategory(selectedSub)
+              val subPrefix =
+                when {
+                  !activeUrduSub.isNullOrBlank() -> "$activeUrduSub • "
+                  !selectedSub.isNullOrBlank() -> "$selectedSub • "
+                  else -> ""
+                }
               Text(
-                text = "$totalCount candidate(s) • Near to Far",
+                text = "$subPrefix$totalCount candidate(s) • Near to Far",
                 style = MaterialTheme.typography.labelSmall,
                 color = Color.White.copy(alpha = 0.85f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
               )
             }
           }
@@ -384,30 +406,65 @@ fun CategoryCandidatesScreen(
                           modifier = Modifier.size(28.dp),
                         )
                       }
+                      val activeSub = selectedSub
+                      val activeUrduSub = ServiceCategories.urduLabelForSubcategory(activeSub)
+                      val emptyHeadline =
+                        when {
+                          !activeUrduSub.isNullOrBlank() ->
+                            "$activeUrduSub کی سروس کے لیے فی الحال کوئی ماہر دستیاب نہیں"
+                          !activeSub.isNullOrBlank() ->
+                            "No $activeSub professionals available right now"
+                          localQuery.isNotBlank() ->
+                            "No matching professionals found"
+                          else ->
+                            "اس کیٹیگری میں فی الحال کوئی ماہر دستیاب نہیں"
+                        }
+                      val emptyBody =
+                        when {
+                          !activeUrduSub.isNullOrBlank() ->
+                            "ابھی $activeUrduSub کے شعبے میں کوئی تصدیق شدہ ماہر دستیاب نہیں ہے۔ آپ دیگر ${category.name} ماہرین دیکھ سکتے ہیں یا جلد دوبارہ چیک کریں۔"
+                          !activeSub.isNullOrBlank() ->
+                            "No verified $activeSub is currently listed in your area. You can clear this filter to see all ${category.name} professionals or check back soon."
+                          localQuery.isNotBlank() ->
+                            "Try clearing your search to see all available ${category.name} professionals."
+                          else ->
+                            "فی الحال کوئی پروفیشنل دستیاب نہیں ہے۔ اگر آپ ہنر مند ماہر ہیں تو Pro Hub کے ذریعے رجسٹر ہوں۔"
+                        }
                       Text(
-                        text = "No ${category.name} candidates found",
+                        text = emptyHeadline,
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.testTag("category_empty_headline"),
                       )
                       Text(
-                        text =
-                          if (localQuery.isNotBlank() || selectedSub != null)
-                            "Try clearing your search or subcategory filter."
-                          else
-                            "Be the first ${category.name} professional in this category by enrolling in Pro Hub.",
+                        text = emptyBody,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
                       )
-                      if (localQuery.isNotBlank() || selectedSub != null) {
-                        OutlinedButton(
-                          onClick = {
-                            localQuery = ""
-                            selectedSub = null
-                          },
-                          shape = RoundedCornerShape(12.dp),
+                      if (localQuery.isNotBlank() || activeSub != null) {
+                        Row(
+                          horizontalArrangement = Arrangement.spacedBy(8.dp),
+                          verticalAlignment = Alignment.CenterVertically,
                         ) {
-                          Text("Clear Filter")
+                          OutlinedButton(
+                            onClick = {
+                              localQuery = ""
+                              selectedSub = null
+                            },
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.testTag("category_clear_filter_button"),
+                          ) {
+                            Text("تمام سروسز دیکھیں")
+                          }
+                          Button(
+                            onClick = onOpenProHub,
+                            shape = RoundedCornerShape(12.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = DeepTeal),
+                          ) {
+                            Text("Join Pro Hub")
+                          }
                         }
                       } else {
                         Button(
@@ -415,7 +472,7 @@ fun CategoryCandidatesScreen(
                           shape = RoundedCornerShape(12.dp),
                           colors = ButtonDefaults.buttonColors(containerColor = DeepTeal),
                         ) {
-                          Text("Enrol as ${category.name}")
+                          Text("Join Pro Hub")
                         }
                       }
                     }
