@@ -5024,8 +5024,8 @@ function renderAdminPartners(root) {
   root.innerHTML = `
     <div class="pane-header">
       <div>
-        <h2>Business Partners Showcase</h2>
-        <p>Add, edit, reorder, or delete partner logos &amp; taglines shown under &ldquo;Common Questions Answered&rdquo; on the landing page</p>
+        <h2>Official Business Partners</h2>
+        <p>Add, edit, reorder, or delete partner company logos, names &amp; descriptions synced to the landing page and /business-partners/</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         ${
@@ -5033,7 +5033,8 @@ function renderAdminPartners(root) {
             ? `<button type="button" class="btn btn-outline" id="seedDefaultPartnersBtn">Sync Default Partners to Firestore</button>`
             : ''
         }
-        <a href="../index.html#partners" target="_blank" rel="noopener" class="btn btn-outline">View Landing Section</a>
+        <a href="../index.html#partners" target="_blank" rel="noopener" class="btn btn-outline">Landing Section</a>
+        <a href="../business-partners/" target="_blank" rel="noopener" class="btn btn-outline">/business-partners/</a>
         <button type="button" class="btn btn-primary" id="addPartnerBtn">+ Add Business Partner</button>
       </div>
     </div>
