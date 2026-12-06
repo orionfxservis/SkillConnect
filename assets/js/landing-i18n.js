@@ -276,6 +276,14 @@ export const TRANSLATIONS = {
     'faqs.a7':
       'SkillConnect covers major areas across Karachi including DHA, Clifton, Gulshan-e-Iqbal, Gulistan-e-Jauhar, North Nazimabad, Nazimabad, PECHS, Bahadurabad, Saddar, Korangi, Malir, Landhi, Scheme 33, and Bahria Town Karachi—whether you need an electrician in DHA or an AC technician in Gulshan-e-Iqbal, Karachi. Expanding to more cities soon.',
 
+    'partners.eyebrow': 'Trusted Collaborations',
+    'partners.heading': 'Business Partners',
+    'partners.lead':
+      'Local suppliers, technical distributors, and service brands partnering with SkillConnect across Karachi.',
+    'partners.ctaNote': 'Want your business logo featured here?',
+    'partners.ctaBtn': 'Partner With Us →',
+    'partners.empty': 'New business partner logos are added from our Admin Console.',
+
     'contact.eyebrow': 'Support, Policies & Account Controls',
     'contact.heading': 'Contact, Legal Policies & Delete Account',
     'contact.lead':
@@ -331,6 +339,7 @@ export const TRANSLATIONS = {
     'footer.linkBlogs': 'Blog & Guides',
     'footer.linkAbout': 'About SkillConnect',
     'footer.linkFaqs': 'FAQs',
+    'footer.linkPartners': 'Business Partners',
     'footer.linkContact': 'Contact Support',
     'footer.linkPrivacy': 'Privacy Policy',
     'footer.linkTerms': 'Terms & Conditions',
@@ -618,6 +627,14 @@ export const TRANSLATIONS = {
     'faqs.a7':
       'اسکل کنیکٹ کراچی کے تمام بڑے علاقوں میں دستیاب ہے جن میں ڈی ایچ اے، کلفٹن، گلشنِ اقبال، گلستانِ جوہر، نارتھ ناظم آباد، ناظم آباد، پی ای سی ایچ ایس، بہادرآباد، صدر، کورنگی، ملیر، لانڈھی، اسکیم 33 اور بحریہ ٹاؤن کراچی شامل ہیں—چاہے آپ کو ڈی ایچ اے میں الیکٹریشن چاہیے یا گلشنِ اقبال، کراچی میں اے سی ٹیکنیشن۔ جلد مزید شہروں میں توسیع کی جائے گی۔',
 
+    'partners.eyebrow': 'معتمد کاروباری شراکت داری',
+    'partners.heading': 'بزنس پارٹنرز (Business Partners)',
+    'partners.lead':
+      'کراچی بھر میں اسکل کنیکٹ کے ساتھ منسلک مقامی سپلائرز، ٹیکنیکل ڈسٹری بیوٹرز اور سروس برانڈز۔',
+    'partners.ctaNote': 'کیا آپ اپنے کاروبار کا لوگو یہاں شامل کرنا چاہتے ہیں؟',
+    'partners.ctaBtn': 'ہمارے ساتھ پارٹنر بنیں ←',
+    'partners.empty': 'نئے بزنس پارٹنرز کے لوگوز ایڈمن کنسول سے شامل کیے جاتے ہیں۔',
+
     'contact.eyebrow': 'سپورٹ، پالیسیاں اور اکاؤنٹ کنٹرولز',
     'contact.heading': 'رابطہ، قانونی پالیسیاں اور اکاؤنٹ حذف کریں',
     'contact.lead':
@@ -673,6 +690,7 @@ export const TRANSLATIONS = {
     'footer.linkBlogs': 'بلاگ اور گائیڈز',
     'footer.linkAbout': 'اسکل کنیکٹ کا تعارف',
     'footer.linkFaqs': 'سوالات',
+    'footer.linkPartners': 'بزنس پارٹنرز',
     'footer.linkContact': 'سپورٹ سے رابطہ',
     'footer.linkPrivacy': 'پرائیویسی پالیسی',
     'footer.linkTerms': 'شرائط و ضوابط',

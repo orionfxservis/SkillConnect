@@ -342,6 +342,19 @@ service cloud.firestore {
              isValidTimestamp(data.updatedAt);
     }
 
+    function isValidBusinessPartner(data) {
+      return data.partnerId is string && isValidId(data.partnerId) &&
+             data.name is string && data.name.size() >= 2 && data.name.size() <= 100 &&
+             data.tagline is string && data.tagline.size() <= 160 &&
+             (!('taglineUr' in data) || (data.taglineUr is string && data.taglineUr.size() <= 160)) &&
+             data.logoData is string && data.logoData.size() <= 240000 &&
+             data.websiteUrl is string && data.websiteUrl.size() <= 320 &&
+             data.active is bool &&
+             data.sortOrder is int && data.sortOrder >= 1 && data.sortOrder <= 1000 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
     // --- 1. Private User Profiles ---
     match /users/{userId} {
       allow get: if isSignedIn() && (request.auth.uid == userId || isAdmin());
@@ -1095,6 +1108,37 @@ service cloud.firestore {
                        ]);
 
       allow delete: if isAdmin() && isValidId(blogId);
+    }
+
+    // --- 15. Business Partners Showcase (Public Read of Active, Admin Write/Delete) ---
+    match /business_partners/{partnerId} {
+      allow get: if isValidId(partnerId) && (existing().active == true || isAdmin());
+      allow list: if isBootstrappedAdmin() || existing().active == true;
+
+      allow create: if isAdmin() &&
+                       isValidId(partnerId) &&
+                       incoming().partnerId == partnerId &&
+                       incoming().keys().hasAll([
+                         'partnerId', 'name', 'tagline', 'logoData',
+                         'websiteUrl', 'active', 'sortOrder', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'partnerId', 'name', 'tagline', 'taglineUr', 'logoData',
+                         'websiteUrl', 'active', 'sortOrder', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidBusinessPartner(incoming());
+
+      allow update: if isAdmin() &&
+                       isValidId(partnerId) &&
+                       isValidBusinessPartner(incoming()) &&
+                       incoming().partnerId == existing().partnerId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'name', 'tagline', 'taglineUr', 'logoData',
+                         'websiteUrl', 'active', 'sortOrder', 'updatedAt'
+                       ]);
+
+      allow delete: if isAdmin() && isValidId(partnerId);
     }
   }
 }

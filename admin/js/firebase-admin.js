@@ -146,7 +146,7 @@ export async function signOutAdmin() {
 }
 
 /* ---------- Public Directory & Banner Listeners ---------- */
-export function subscribePublicDirectory({ onTechnicians, onCategories, onBanners, onBlogs, onError }) {
+export function subscribePublicDirectory({ onTechnicians, onCategories, onBanners, onBlogs, onPartners, onError }) {
   const unsubs = [];
 
   unsubs.push(
@@ -183,6 +183,16 @@ export function subscribePublicDirectory({ onTechnicians, onCategories, onBanner
     );
   }
 
+  if (onPartners) {
+    unsubs.push(
+      onSnapshot(
+        query(collection(db, 'business_partners'), where('active', '==', true)),
+        (snap) => onPartners(snap.docs.map((d) => ({ id: d.id, ...d.data() }))),
+        (err) => onError && onError('public_business_partners', err)
+      )
+    );
+  }
+
   return () => unsubs.forEach((fn) => fn());
 }
 
@@ -200,6 +210,7 @@ export function subscribeAdminWorkspace({
   onExpenseHeads,
   onExpenses,
   onBlogs,
+  onPartners,
   onError
 }) {
   const unsubs = [];
@@ -233,6 +244,9 @@ export function subscribeAdminWorkspace({
   }
   if (onBlogs) {
     bind('blogs', onBlogs);
+  }
+  if (onPartners) {
+    bind('business_partners', onPartners);
   }
 
   return () => unsubs.forEach((fn) => fn());
@@ -957,3 +971,60 @@ export async function seedDefaultBlogsAdmin(defaultBlogs) {
   return missing.length;
 }
 
+/* ---------- Business Partners Management (Landing Page Showcase) ---------- */
+function buildBusinessPartnerPayload(partner) {
+  return {
+    name: String(partner.name || 'Business Partner').trim().slice(0, 100),
+    tagline: String(partner.tagline || '').trim().slice(0, 160),
+    taglineUr: String(partner.taglineUr || '').trim().slice(0, 160),
+    logoData: String(partner.logoData || '').trim().slice(0, 240000),
+    websiteUrl: String(partner.websiteUrl || '').trim().slice(0, 320),
+    active: partner.active !== false,
+    sortOrder: Math.max(1, Math.min(1000, Number(partner.sortOrder) || 1)),
+    updatedAt: serverTimestamp()
+  };
+}
+
+export async function saveBusinessPartnerAdmin(partner) {
+  const partnerId = String(partner.partnerId || partner.id || `partner_${Date.now()}`)
+    .trim()
+    .replace(/[^a-zA-Z0-9_-]/g, '_')
+    .slice(0, 80);
+  const ref = doc(db, 'business_partners', partnerId);
+  const existing = await getDoc(ref);
+  const payload = buildBusinessPartnerPayload(partner);
+
+  if (existing.exists()) {
+    await updateDoc(ref, payload);
+  } else {
+    await setDoc(ref, {
+      partnerId,
+      ...payload,
+      createdAt: serverTimestamp()
+    });
+  }
+  return partnerId;
+}
+
+export async function deleteBusinessPartnerAdmin(partnerId) {
+  await deleteDoc(doc(db, 'business_partners', partnerId));
+}
+
+export async function seedDefaultPartnersAdmin(defaultPartners) {
+  const existingSnap = await getDocs(collection(db, 'business_partners'));
+  const existingIds = new Set(existingSnap.docs.map((d) => d.id));
+  const missing = (defaultPartners || []).filter((p) => !existingIds.has(p.partnerId || p.id));
+  if (!missing.length) return 0;
+
+  const batch = writeBatch(db);
+  missing.forEach((partner) => {
+    const partnerId = String(partner.partnerId || partner.id).replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 80);
+    batch.set(doc(db, 'business_partners', partnerId), {
+      partnerId,
+      ...buildBusinessPartnerPayload(partner),
+      createdAt: serverTimestamp()
+    });
+  });
+  await batch.commit();
+  return missing.length;
+}

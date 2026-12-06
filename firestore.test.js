@@ -880,5 +880,71 @@ test("Admin manages Accounts expense heads and monthly expenses while non-admins
   await assertSucceeds(adminDb.collection("expenses").doc("exp_1").delete());
 });
 
+test("Public reads active business_partners while only Super Admin can create, update, or delete partners", async () => {
+  const unauthDb = testEnv.unauthenticatedContext().firestore();
+  const clientDb = testEnv.authenticatedContext(CLIENT_UID).firestore();
+  const adminDb = testEnv.authenticatedContext(ADMIN_UID, {
+    email: "admin-skillconnect@orionfx.net",
+    email_verified: true,
+  }).firestore();
+  const ts = pastDate(2000);
 
+  // Non-admin cannot create a business partner
+  await assertFails(
+    clientDb.collection("business_partners").doc("partner_orionfx").set({
+      partnerId: "partner_orionfx",
+      name: "Orion Fx Services",
+      tagline: "Technology & platform operations partner.",
+      logoData: "",
+      websiteUrl: "https://skillconnect.orionfx.net",
+      active: true,
+      sortOrder: 1,
+      createdAt: ts,
+      updatedAt: ts,
+    })
+  );
 
+  // Admin creates active and inactive partners
+  await assertSucceeds(
+    adminDb.collection("business_partners").doc("partner_orionfx").set({
+      partnerId: "partner_orionfx",
+      name: "Orion Fx Services",
+      tagline: "Technology & platform operations partner.",
+      taglineUr: "ٹیکنالوجی اور پلیٹ فارم آپریشنز پارٹنر۔",
+      logoData: "assets/images/mobile/skillconnect_logo.png",
+      websiteUrl: "https://skillconnect.orionfx.net",
+      active: true,
+      sortOrder: 1,
+      createdAt: ts,
+      updatedAt: ts,
+    })
+  );
+  await assertSucceeds(
+    adminDb.collection("business_partners").doc("partner_draft").set({
+      partnerId: "partner_draft",
+      name: "Hidden Partner",
+      tagline: "Pending onboarding",
+      logoData: "",
+      websiteUrl: "",
+      active: false,
+      sortOrder: 2,
+      createdAt: ts,
+      updatedAt: ts,
+    })
+  );
+
+  // Unauthenticated public visitor can query active == true and read active partner, but not inactive partner
+  await assertSucceeds(unauthDb.collection("business_partners").where("active", "==", true).get());
+  await assertSucceeds(unauthDb.collection("business_partners").doc("partner_orionfx").get());
+  await assertFails(unauthDb.collection("business_partners").doc("partner_draft").get());
+
+  // Admin can list all, update, and delete
+  await assertSucceeds(adminDb.collection("business_partners").get());
+  await assertSucceeds(
+    adminDb.collection("business_partners").doc("partner_orionfx").update({
+      tagline: "Official platform engineering & digital partner in Karachi.",
+      updatedAt: pastDate(1000),
+    })
+  );
+  await assertSucceeds(adminDb.collection("business_partners").doc("partner_draft").delete());
+});

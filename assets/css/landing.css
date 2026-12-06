@@ -2759,7 +2759,131 @@ a {
   display: block;
 }
 
-/* ==================== 9. CONTACT, LEGAL & DELETE ACCOUNT ==================== */
+/* ==================== 9. BUSINESS PARTNERS ==================== */
+.partners-grid {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.partner-card {
+  background: var(--sc-white);
+  border: 1px solid var(--sc-slate-200);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: var(--sc-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.partner-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sc-shadow-md);
+  border-color: #a7f3d0;
+}
+
+.partner-logo-frame {
+  width: 100%;
+  height: 76px;
+  border-radius: 12px;
+  background: var(--sc-slate-50);
+  border: 1px solid var(--sc-slate-100);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.partner-logo-frame img {
+  max-width: 100%;
+  max-height: 54px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.partner-logo-monogram {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--sc-teal-900), var(--sc-emerald-600));
+  color: var(--sc-white);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.partner-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.partner-name {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--sc-slate-900);
+  line-height: 1.3;
+}
+
+.partner-tagline {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--sc-slate-600);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.partners-empty-note {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 24px 16px;
+  border-radius: 16px;
+  background: var(--sc-slate-50);
+  border: 1px dashed var(--sc-slate-200);
+  color: var(--sc-slate-600);
+  font-size: 13.5px;
+}
+
+.partners-cta-note {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--sc-slate-600);
+}
+
+.partners-cta-link {
+  font-weight: 700;
+  color: var(--sc-emerald-700);
+  text-decoration: none;
+}
+
+.partners-cta-link:hover {
+  text-decoration: underline;
+}
+
+/* ==================== 10. CONTACT, LEGAL & DELETE ACCOUNT ==================== */
 .trust-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3353,6 +3477,9 @@ a {
   .priority-services-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+  .partners-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 920px) {
@@ -3433,6 +3560,16 @@ a {
   .footer-grid,
   .about-meta-grid {
     grid-template-columns: 1fr;
+  }
+  .partners-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .partner-card {
+    padding: 12px 10px;
+  }
+  .partner-logo-frame {
+    height: 66px;
   }
   .article-reader {
     padding: 20px;

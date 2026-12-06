@@ -388,6 +388,27 @@
         "readTime", "status", "featuredOnHome", "allowIndexing",
         "sortOrder", "createdAt", "updatedAt"
       ]
+    },
+    "BusinessPartner": {
+      "title": "BusinessPartner",
+      "description": "Business partners with logo and short partner description displayed on the public landing page and managed in the Laptop Admin Console.",
+      "type": "object",
+      "properties": {
+        "partnerId": { "type": "string" },
+        "name": { "type": "string" },
+        "tagline": { "type": "string" },
+        "taglineUr": { "type": "string" },
+        "logoData": { "type": "string" },
+        "websiteUrl": { "type": "string" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "partnerId", "name", "tagline", "logoData",
+        "websiteUrl", "active", "sortOrder", "createdAt", "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -446,6 +467,10 @@
     "/blogs/{blogId}": {
       "schema": { "$ref": "BlogArticle" },
       "description": "Public blog articles and SEO metadata managed by Super Admin."
+    },
+    "/business_partners/{partnerId}": {
+      "schema": { "$ref": "BusinessPartner" },
+      "description": "Public business partner logos and taglines managed in the Laptop Admin Console."
     }
   }
 }

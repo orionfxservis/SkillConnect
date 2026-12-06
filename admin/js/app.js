@@ -42,7 +42,10 @@ import {
   deleteExpenseWeb,
   saveBlogPostAdmin,
   deleteBlogPostAdmin,
-  seedDefaultBlogsAdmin
+  seedDefaultBlogsAdmin,
+  saveBusinessPartnerAdmin,
+  deleteBusinessPartnerAdmin,
+  seedDefaultPartnersAdmin
 } from './firebase-admin.js';
 import {
   BLOG_ARTICLES,
@@ -51,6 +54,12 @@ import {
   slugifyBlogTitle,
   estimateReadingTime
 } from '../../assets/js/blogs-data.js';
+import {
+  DEFAULT_BUSINESS_PARTNERS,
+  normalizePartnerRecord,
+  sanitizePartnerUrl,
+  sanitizePartnerLogoUrl
+} from '../../assets/js/partners-data.js';
 
 const STORAGE_KEY = 'skillconnect_web_admin_v3';
 const LOCAL_FOLDER_APK_URL = '../assets/Android_APK/SkillConnect.apk';
@@ -734,7 +743,8 @@ function makeInitialSeedData() {
         paymentMethod: 'Cash'
       }
     ],
-    blogs: BLOG_ARTICLES.map((b) => ({ ...b }))
+    blogs: BLOG_ARTICLES.map((b) => ({ ...b })),
+    partners: DEFAULT_BUSINESS_PARTNERS.map((p) => normalizePartnerRecord(p))
   };
 }
 
@@ -756,7 +766,8 @@ function loadLocalData() {
       notifications: Array.isArray(parsed.notifications) ? parsed.notifications : fallback.notifications,
       expenseHeads: Array.isArray(parsed.expenseHeads) && parsed.expenseHeads.length ? parsed.expenseHeads : fallback.expenseHeads,
       expenses: Array.isArray(parsed.expenses) ? parsed.expenses : fallback.expenses,
-      blogs: Array.isArray(parsed.blogs) && parsed.blogs.length ? parsed.blogs.map(normalizeBlogRecord) : fallback.blogs
+      blogs: Array.isArray(parsed.blogs) && parsed.blogs.length ? parsed.blogs.map(normalizeBlogRecord) : fallback.blogs,
+      partners: Array.isArray(parsed.partners) ? parsed.partners.map(normalizePartnerRecord) : fallback.partners
     };
   } catch {
     return makeInitialSeedData();
@@ -789,6 +800,8 @@ const state = {
   blogStatusFilter: 'ALL', // ALL | PUBLISHED | DRAFT | SCHEDULED | FEATURED
   blogCategoryFilter: 'All',
   blogSearch: '',
+  partnerStatusFilter: 'ALL', // ALL | ACTIVE | HIDDEN
+  partnerSearch: '',
 
   data: loadLocalData(),
   liveCollections: {
@@ -803,7 +816,8 @@ const state = {
     supportConversations: null,
     expenseHeads: null,
     expenses: null,
-    blogs: null
+    blogs: null,
+    partners: null
   },
 
   /* Support Chat & Admin Support Inbox State */
@@ -878,6 +892,13 @@ function getBlogs() {
     ? state.liveCollections.blogs
     : (state.data.blogs || BLOG_ARTICLES);
   return rawList.map(normalizeBlogRecord).sort((a, b) => (a.sortOrder || 99) - (b.sortOrder || 99));
+}
+
+function getPartners() {
+  const rawList = state.liveCollections.partners !== null
+    ? state.liveCollections.partners
+    : (state.data.partners || DEFAULT_BUSINESS_PARTNERS);
+  return rawList.map(normalizePartnerRecord).sort((a, b) => (a.sortOrder || 99) - (b.sortOrder || 99));
 }
 
 function getTechnicians() {
@@ -1228,6 +1249,63 @@ async function processCategoryIconFileToDataUrl(file) {
   });
 }
 
+async function processPartnerLogoFileToDataUrl(file) {
+  if (!file) throw new Error('No logo file selected');
+  const lowerName = String(file.name || '').toLowerCase();
+  const mime = String(file.type || '').toLowerCase();
+  if (mime === 'image/svg+xml' || lowerName.endsWith('.svg')) {
+    const text = await file.text();
+    const res = sanitizeSvgToSquareDataUrl(text);
+    return res.dataUrl;
+  }
+
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Failed to read logo file'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Invalid logo image. Try PNG, JPG, WebP, or SVG.'));
+      img.onload = () => {
+        const srcW = img.naturalWidth || img.width || 400;
+        const srcH = img.naturalHeight || img.height || 160;
+        const widths = [480, 360, 260];
+        for (const maxW of widths) {
+          const scale = Math.min(1, maxW / srcW);
+          const w = Math.max(1, Math.round(srcW * scale));
+          const h = Math.max(1, Math.round(srcH * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.clearRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+
+          const pngOut = canvas.toDataURL('image/png');
+          if (pngOut.length <= 195000) return resolve(pngOut);
+
+          const webpOut = canvas.toDataURL('image/webp', 0.88);
+          if (webpOut.length <= 195000) return resolve(webpOut);
+        }
+        const fallbackScale = Math.min(1, 360 / srcW);
+        const fw = Math.max(1, Math.round(srcW * fallbackScale));
+        const fh = Math.max(1, Math.round(srcH * fallbackScale));
+        const canvas = document.createElement('canvas');
+        canvas.width = fw;
+        canvas.height = fh;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, fw, fh);
+        ctx.drawImage(img, 0, 0, fw, fh);
+        const jpgOut = canvas.toDataURL('image/jpeg', 0.84);
+        if (jpgOut.length <= 210000) return resolve(jpgOut);
+        reject(new Error('Logo file is too large after compression. Please choose a smaller logo.'));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 /* ==================== FIREBASE AUTH & REAL-TIME SYNC ==================== */
 function updateAuthUi() {
   const pillDot = document.getElementById('firebaseStatusDot');
@@ -1302,6 +1380,10 @@ function startPublicListeners() {
     },
     onBlogs: (docs) => {
       if (docs.length) state.liveCollections.blogs = docs;
+      renderAll();
+    },
+    onPartners: (docs) => {
+      if (docs.length) state.liveCollections.partners = docs;
       renderAll();
     },
     onError: () => {
@@ -1393,6 +1475,11 @@ function startAdminListeners() {
       state.liveCollections.blogs = docs;
       renderAll();
     },
+    onPartners: (docs) => {
+      markSynced('business_partners');
+      state.liveCollections.partners = docs;
+      renderAll();
+    },
     onError: (col, err) => {
       syncErrors.add(col);
       const list = Array.from(syncErrors).map((c) => `<strong>${esc(c)}</strong>`).join(', ');
@@ -1466,7 +1553,8 @@ function initFirebaseAuth() {
         supportConversations: null,
         expenseHeads: null,
         expenses: null,
-        blogs: null
+        blogs: null,
+        partners: null
       };
       startPublicListeners();
       if (user) {
@@ -1666,6 +1754,32 @@ async function performDeleteBlogPost(blogId) {
     persistLocal();
   }
   showToast('Blog post deleted');
+  renderAll();
+}
+
+async function performSavePartner(partnerPayload) {
+  const normalized = normalizePartnerRecord(partnerPayload);
+  if (state.isLiveAdmin) {
+    await saveBusinessPartnerAdmin(normalized);
+  } else {
+    if (!Array.isArray(state.data.partners)) state.data.partners = [];
+    const idx = state.data.partners.findIndex((p) => (p.partnerId || p.id) === normalized.partnerId);
+    if (idx >= 0) state.data.partners[idx] = normalized;
+    else state.data.partners.push(normalized);
+    persistLocal();
+  }
+  showToast(`Partner "${normalized.name}" saved`);
+  renderAll();
+}
+
+async function performDeletePartner(partnerId) {
+  if (state.isLiveAdmin) {
+    await deleteBusinessPartnerAdmin(partnerId);
+  } else {
+    state.data.partners = (state.data.partners || []).filter((p) => (p.partnerId || p.id) !== partnerId);
+    persistLocal();
+  }
+  showToast('Business partner deleted');
   renderAll();
 }
 
@@ -2506,6 +2620,164 @@ function openBlogEditorModal(existingBlog = null) {
   });
 }
 
+function partnerInitials(name) {
+  const words = String(name || 'BP').trim().split(/\s+/).filter(Boolean);
+  if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+  return String(name || 'BP').slice(0, 2).toUpperCase();
+}
+
+function openPartnerEditorModal(existingPartner = null) {
+  const p = existingPartner
+    ? normalizePartnerRecord(existingPartner)
+    : normalizePartnerRecord({
+        partnerId: `partner_${Date.now()}`,
+        name: '',
+        tagline: '',
+        taglineUr: '',
+        logoData: '',
+        websiteUrl: '',
+        active: true,
+        sortOrder: getPartners().length + 1
+      });
+
+  let currentLogo = p.logoData || '';
+
+  openAdminModal(`
+    <div class="modal-header">
+      <h3>${existingPartner ? 'Edit Business Partner' : 'Add Business Partner'}</h3>
+      <button type="button" class="modal-close-btn" id="closeAdminModalBtn">&times;</button>
+    </div>
+
+    <div class="partner-live-preview-card" id="partnerModalLivePreview"></div>
+
+    <form id="partnerEditorForm" style="display:flex;flex-direction:column;gap:12px;margin-top:12px;">
+      <div class="form-grid-2">
+        <label class="field-label">
+          Partner Business Name *
+          <input type="text" id="partnerNameInput" class="field-input" value="${esc(p.name)}" minlength="2" maxlength="100" required placeholder="e.g., Karachi Solar & Power" />
+        </label>
+        <label class="field-label">
+          Display Order (Sort)
+          <input type="number" id="partnerSortInput" class="field-input" value="${esc(p.sortOrder)}" min="1" max="1000" />
+        </label>
+      </div>
+
+      <label class="field-label">
+        Text Line About Partner (Shown under Logo) *
+        <input type="text" id="partnerTaglineInput" class="field-input" value="${esc(p.tagline)}" maxlength="160" required placeholder="e.g., Official solar panels & hybrid inverter supplier in Karachi." />
+      </label>
+
+      <label class="field-label">
+        Urdu Text Line (Optional — shown when Urdu language selected)
+        <input type="text" id="partnerTaglineUrInput" class="field-input" dir="rtl" value="${esc(p.taglineUr)}" maxlength="160" placeholder="اختیاری اردو تعارفی سطر..." />
+      </label>
+
+      <div class="form-grid-2" style="align-items:end;">
+        <label class="field-label">
+          Upload Partner Logo (PNG / SVG / WebP / JPG)
+          <input type="file" id="partnerLogoUpload" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
+        </label>
+        <label class="field-label">
+          Or Logo Image URL / Path
+          <div style="display:flex;gap:6px;">
+            <input type="text" id="partnerLogoUrlInput" class="field-input" value="${esc(currentLogo)}" placeholder="https://... or assets/..." />
+            <button type="button" class="btn btn-outline btn-sm" id="clearPartnerLogoBtn">Clear</button>
+          </div>
+        </label>
+      </div>
+
+      <label class="field-label">
+        Partner Website Link (Optional)
+        <input type="url" id="partnerWebsiteInput" class="field-input" value="${esc(p.websiteUrl)}" maxlength="320" placeholder="https://partner-website.com" />
+      </label>
+
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer;">
+        <input type="checkbox" id="partnerActiveCheck" ${p.active !== false ? 'checked' : ''} />
+        Visible on Public Landing Page (under Business Partners)
+      </label>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="cancelPartnerModalBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary">${existingPartner ? 'Save Partner Changes' : 'Add Business Partner'}</button>
+      </div>
+    </form>
+  `);
+
+  const nameEl = document.getElementById('partnerNameInput');
+  const taglineEl = document.getElementById('partnerTaglineInput');
+  const logoUrlEl = document.getElementById('partnerLogoUrlInput');
+  const prevBox = document.getElementById('partnerModalLivePreview');
+
+  const syncPartnerPreview = () => {
+    const cleanName = nameEl.value.trim() || 'Partner Name';
+    const cleanTagline = taglineEl.value.trim() || 'Short text line about this partner appears here.';
+    const safeLogo = sanitizePartnerLogoUrl(currentLogo);
+    prevBox.innerHTML = `
+      <div class="partner-admin-logo-wrap">
+        ${
+          safeLogo
+            ? `<img src="${esc(resolveAdminAssetUrl(safeLogo))}" alt="${esc(cleanName)} logo" />`
+            : `<span class="partner-admin-monogram">${esc(partnerInitials(cleanName))}</span>`
+        }
+      </div>
+      <strong>${esc(cleanName)}</strong>
+      <span>${esc(cleanTagline)}</span>
+    `;
+  };
+  syncPartnerPreview();
+
+  nameEl?.addEventListener('input', syncPartnerPreview);
+  taglineEl?.addEventListener('input', syncPartnerPreview);
+  logoUrlEl?.addEventListener('input', () => {
+    currentLogo = logoUrlEl.value.trim();
+    syncPartnerPreview();
+  });
+
+  document.getElementById('clearPartnerLogoBtn')?.addEventListener('click', () => {
+    currentLogo = '';
+    logoUrlEl.value = '';
+    const uploadEl = document.getElementById('partnerLogoUpload');
+    if (uploadEl) uploadEl.value = '';
+    syncPartnerPreview();
+  });
+
+  document.getElementById('partnerLogoUpload')?.addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      currentLogo = await processPartnerLogoFileToDataUrl(file);
+      logoUrlEl.value = currentLogo;
+      syncPartnerPreview();
+      showToast('Partner logo loaded & optimized');
+    } catch (err) {
+      showToast(err.message || 'Could not process partner logo');
+    }
+  });
+
+  document.getElementById('closeAdminModalBtn')?.addEventListener('click', closeAdminModal);
+  document.getElementById('cancelPartnerModalBtn')?.addEventListener('click', closeAdminModal);
+
+  document.getElementById('partnerEditorForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const rawSite = document.getElementById('partnerWebsiteInput').value.trim();
+    if (rawSite && !sanitizePartnerUrl(rawSite)) {
+      showToast('Website URL must start with https:// or http://');
+      return;
+    }
+    await performSavePartner({
+      partnerId: existingPartner ? (existingPartner.partnerId || existingPartner.id) : `partner_${Date.now()}`,
+      name: nameEl.value.trim(),
+      tagline: taglineEl.value.trim(),
+      taglineUr: document.getElementById('partnerTaglineUrInput').value.trim(),
+      logoData: sanitizePartnerLogoUrl(currentLogo || logoUrlEl.value.trim()),
+      websiteUrl: sanitizePartnerUrl(rawSite),
+      active: document.getElementById('partnerActiveCheck').checked,
+      sortOrder: Math.max(1, Number(document.getElementById('partnerSortInput').value) || 1)
+    });
+    closeAdminModal();
+  });
+}
+
 function openRecordPaymentModal(preselectTechId = '') {
   const techs = getTechnicians();
   const options = techs
@@ -2930,6 +3202,7 @@ function renderSidebarBadges() {
   const supportUnread = getAdminSupportConversations()
     .reduce((acc, c) => acc + Number(c.unreadCountAdmin || 0), 0);
   const blogsCount = getBlogs().filter((b) => b.status === 'PUBLISHED').length;
+  const partnersCount = getPartners().filter((p) => p.active !== false).length;
 
   const setBadge = (id, count) => {
     const el = document.getElementById(id);
@@ -2943,6 +3216,7 @@ function renderSidebarBadges() {
   setBadge('badgeOpenComplaints', openComp);
   setBadge('badgeSupportUnread', supportUnread);
   setBadge('badgeBlogsCount', blogsCount);
+  setBadge('badgePartnersCount', partnersCount);
 
   document.querySelectorAll('.admin-nav-btn[data-admin-section]').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.adminSection === state.adminSection);
@@ -2962,6 +3236,7 @@ function renderAdminPane() {
   if (state.adminSection === 'accounts_ledger') return renderAdminAccountsLedger(root);
   if (state.adminSection === 'categories') return renderAdminCategories(root);
   if (state.adminSection === 'blogs') return renderAdminBlogs(root);
+  if (state.adminSection === 'partners') return renderAdminPartners(root);
   if (state.adminSection === 'support_inbox') return renderAdminSupportInbox(root);
   return renderAdminOperations(root);
 }
@@ -4729,6 +5004,155 @@ function renderAdminBlogs(root) {
   root.querySelectorAll('[data-delete-blog]').forEach((btn) =>
     btn.addEventListener('click', async () => {
       await performDeleteBlogPost(btn.dataset.deleteBlog);
+    })
+  );
+}
+
+function renderAdminPartners(root) {
+  const partners = getPartners();
+  const activeCount = partners.filter((p) => p.active !== false).length;
+  const hiddenCount = partners.length - activeCount;
+  const q = state.partnerSearch.trim().toLowerCase();
+
+  const filtered = partners.filter((p) => {
+    if (state.partnerStatusFilter === 'ACTIVE' && p.active === false) return false;
+    if (state.partnerStatusFilter === 'HIDDEN' && p.active !== false) return false;
+    if (!q) return true;
+    return [p.name, p.tagline, p.taglineUr, p.websiteUrl].join(' ').toLowerCase().includes(q);
+  });
+
+  root.innerHTML = `
+    <div class="pane-header">
+      <div>
+        <h2>Business Partners Showcase</h2>
+        <p>Add, edit, reorder, or delete partner logos &amp; taglines shown under &ldquo;Common Questions Answered&rdquo; on the landing page</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        ${
+          state.isLiveAdmin
+            ? `<button type="button" class="btn btn-outline" id="seedDefaultPartnersBtn">Sync Default Partners to Firestore</button>`
+            : ''
+        }
+        <a href="../index.html#partners" target="_blank" rel="noopener" class="btn btn-outline">View Landing Section</a>
+        <button type="button" class="btn btn-primary" id="addPartnerBtn">+ Add Business Partner</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid kpi-grid-corp">
+      <div class="kpi-card kpi-corp-emerald">
+        <span class="kpi-label">Total Partners</span>
+        <span class="kpi-value">${partners.length}</span>
+        <span class="kpi-sub">Configured partner cards</span>
+      </div>
+      <div class="kpi-card kpi-corp-mint">
+        <span class="kpi-label">Live on Landing Page</span>
+        <span class="kpi-value">${activeCount}</span>
+        <span class="kpi-sub">Visible under FAQs section</span>
+      </div>
+      <div class="kpi-card kpi-corp-amber">
+        <span class="kpi-label">Hidden / Inactive</span>
+        <span class="kpi-value">${hiddenCount}</span>
+        <span class="kpi-sub">Paused from public view</span>
+      </div>
+    </div>
+
+    <div class="filter-toolbar">
+      <div class="chip-tabs">
+        <button type="button" class="chip-tab ${state.partnerStatusFilter === 'ALL' ? 'active' : ''}" data-partner-filter="ALL">All (${partners.length})</button>
+        <button type="button" class="chip-tab ${state.partnerStatusFilter === 'ACTIVE' ? 'active' : ''}" data-partner-filter="ACTIVE">Visible (${activeCount})</button>
+        <button type="button" class="chip-tab ${state.partnerStatusFilter === 'HIDDEN' ? 'active' : ''}" data-partner-filter="HIDDEN">Hidden (${hiddenCount})</button>
+      </div>
+      <input type="search" id="adminPartnerSearchInput" class="search-box" value="${esc(state.partnerSearch)}" placeholder="Search partner name or tagline..." />
+    </div>
+
+    <div class="admin-card-grid">
+      ${
+        filtered.length
+          ? filtered
+              .map((p) => {
+                const safeLogo = sanitizePartnerLogoUrl(p.logoData);
+                return `
+                  <div class="admin-card">
+                    <div class="info-card-top">
+                      <span class="badge badge-blue">Order #${esc(p.sortOrder)}</span>
+                      <span class="badge ${p.active !== false ? 'badge-green' : 'badge-gray'}">${p.active !== false ? 'Visible' : 'Hidden'}</span>
+                    </div>
+
+                    <div class="partner-admin-logo-wrap">
+                      ${
+                        safeLogo
+                          ? `<img src="${esc(resolveAdminAssetUrl(safeLogo))}" alt="${esc(p.name)} logo" />`
+                          : `<span class="partner-admin-monogram">${esc(partnerInitials(p.name))}</span>`
+                      }
+                    </div>
+
+                    <div>
+                      <strong style="font-size:14.5px;display:block;color:#0f172a;">${esc(p.name)}</strong>
+                      <div style="font-size:12.5px;color:#475569;margin-top:4px;line-height:1.45;">${esc(p.tagline || 'No description line added yet.')}</div>
+                      ${
+                        p.taglineUr
+                          ? `<div dir="rtl" style="font-size:12px;color:#64748b;margin-top:4px;text-align:right;">${esc(p.taglineUr)}</div>`
+                          : ''
+                      }
+                      ${
+                        p.websiteUrl
+                          ? `<div style="font-size:11.5px;margin-top:6px;"><a href="${esc(p.websiteUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.websiteUrl)}</a></div>`
+                          : ''
+                      }
+                    </div>
+
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:auto;">
+                      <div class="table-actions">
+                        <button type="button" class="btn btn-outline btn-sm" data-edit-partner="${esc(p.partnerId)}">Edit</button>
+                        <button type="button" class="btn btn-outline btn-sm" data-toggle-partner="${esc(p.partnerId)}">${p.active !== false ? 'Hide' : 'Show'}</button>
+                      </div>
+                      <button type="button" class="btn btn-danger btn-sm" data-delete-partner="${esc(p.partnerId)}">Delete</button>
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')
+          : '<div class="admin-card"><p style="margin:0;color:#64748b;">No business partners found. Click "+ Add Business Partner" to add your first partner logo.</p></div>'
+      }
+    </div>
+  `;
+
+  document.getElementById('addPartnerBtn')?.addEventListener('click', () => openPartnerEditorModal(null));
+
+  document.getElementById('seedDefaultPartnersBtn')?.addEventListener('click', async () => {
+    const added = await seedDefaultPartnersAdmin(DEFAULT_BUSINESS_PARTNERS);
+    showToast(added ? `Synced ${added} default partners to Firestore` : 'All default partners already synced');
+  });
+
+  root.querySelectorAll('[data-partner-filter]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      state.partnerStatusFilter = btn.dataset.partnerFilter;
+      renderAdminPane();
+    })
+  );
+
+  document.getElementById('adminPartnerSearchInput')?.addEventListener('input', (e) => {
+    state.partnerSearch = e.target.value;
+    renderAdminPane();
+  });
+
+  root.querySelectorAll('[data-edit-partner]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const target = partners.find((x) => x.partnerId === btn.dataset.editPartner);
+      if (target) openPartnerEditorModal(target);
+    })
+  );
+
+  root.querySelectorAll('[data-toggle-partner]').forEach((btn) =>
+    btn.addEventListener('click', async () => {
+      const target = partners.find((x) => x.partnerId === btn.dataset.togglePartner);
+      if (target) await performSavePartner({ ...target, active: target.active === false });
+    })
+  );
+
+  root.querySelectorAll('[data-delete-partner]').forEach((btn) =>
+    btn.addEventListener('click', async () => {
+      await performDeletePartner(btn.dataset.deletePartner);
     })
   );
 }

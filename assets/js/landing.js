@@ -14,6 +14,7 @@ import {
 } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
 import { renderQrSvg } from './qr-svg.js';
 import { BLOG_ARTICLES, normalizeBlogRecord, pickLandingBlogs } from './blogs-data.js';
+import { DEFAULT_BUSINESS_PARTNERS, normalizePartnerRecord } from './partners-data.js';
 import {
   CATEGORY_TRANSLATIONS_EN,
   CATEGORY_TRANSLATIONS_UR,
@@ -532,6 +533,7 @@ function applyLanguage(lang, announce = false) {
   renderHeroBanner();
   renderAdvertisingShowcase();
   renderLandingBlogs();
+  renderLandingPartners();
 
   if (announce) {
     showToast(t('toast.langSwitched'));
@@ -1040,6 +1042,49 @@ function renderLandingBlogs() {
     .join('');
 }
 
+/* ==================== BUSINESS PARTNERS SHOWCASE ==================== */
+let activePartners = DEFAULT_BUSINESS_PARTNERS.map((p) => normalizePartnerRecord(p));
+
+function partnerMonogram(name) {
+  const words = String(name || 'BP').trim().split(/\s+/).filter(Boolean);
+  if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+  return String(name || 'BP').slice(0, 2).toUpperCase();
+}
+
+function renderLandingPartners() {
+  const grid = document.getElementById('landingPartnersGrid');
+  if (!grid) return;
+  const visible = activePartners
+    .filter((p) => p.active !== false)
+    .sort((a, b) => (a.sortOrder || 99) - (b.sortOrder || 99));
+
+  if (!visible.length) {
+    grid.innerHTML = `<div class="partners-empty-note">${esc(t('partners.empty'))}</div>`;
+    return;
+  }
+
+  grid.innerHTML = visible
+    .map((partner) => {
+      const tagline =
+        currentLang === 'ur' && partner.taglineUr ? partner.taglineUr : partner.tagline;
+      const logoMarkup = partner.logoData
+        ? `<img src="${esc(partner.logoData)}" alt="${esc(partner.name)} logo" loading="lazy" />`
+        : `<span class="partner-logo-monogram" aria-hidden="true">${esc(partnerMonogram(partner.name))}</span>`;
+      const inner = `
+        <div class="partner-logo-frame">${logoMarkup}</div>
+        <div class="partner-card-body">
+          <h3 class="partner-name">${esc(partner.name)}</h3>
+          ${tagline ? `<p class="partner-tagline">${esc(tagline)}</p>` : ''}
+        </div>
+      `;
+      if (partner.websiteUrl) {
+        return `<a href="${esc(partner.websiteUrl)}" target="_blank" rel="noopener noreferrer" class="partner-card">${inner}</a>`;
+      }
+      return `<article class="partner-card">${inner}</article>`;
+    })
+    .join('');
+}
+
 function normalizeCategoryName(name) {
   return String(name || '')
     .toLowerCase()
@@ -1078,11 +1123,12 @@ async function syncFromSharedFirebase() {
     const app = initializeApp(FIREBASE_CONFIG, 'skillconnect-public-landing');
     const db = getFirestore(app, FIRESTORE_DATABASE_ID);
 
-    const [catSnap, bannerSnap, techSnap, blogSnap] = await Promise.allSettled([
+    const [catSnap, bannerSnap, techSnap, blogSnap, partnerSnap] = await Promise.allSettled([
       getDocs(query(collection(db, 'categories'), where('active', '==', true))),
       getDocs(query(collection(db, 'banners'), where('active', '==', true))),
       getDocs(query(collection(db, 'technicians'), where('listed', '==', true))),
-      getDocs(query(collection(db, 'blogs'), where('status', '==', 'PUBLISHED')))
+      getDocs(query(collection(db, 'blogs'), where('status', '==', 'PUBLISHED'))),
+      getDocs(query(collection(db, 'business_partners'), where('active', '==', true)))
     ]);
 
     if (catSnap.status === 'fulfilled' && !catSnap.value.empty) {
@@ -1196,6 +1242,17 @@ async function syncFromSharedFirebase() {
       if (liveBlogs.length) {
         activeBlogs = liveBlogs;
         renderLandingBlogs();
+      }
+    }
+
+    if (partnerSnap.status === 'fulfilled' && !partnerSnap.value.empty) {
+      const livePartners = partnerSnap.value.docs
+        .map((docSnap) => normalizePartnerRecord({ id: docSnap.id, ...docSnap.data() }))
+        .filter((p) => p.active !== false)
+        .sort((a, b) => (a.sortOrder || 99) - (b.sortOrder || 99));
+      if (livePartners.length) {
+        activePartners = livePartners;
+        renderLandingPartners();
       }
     }
 
