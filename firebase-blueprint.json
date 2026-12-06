@@ -54,6 +54,7 @@
         "fullName": { "type": "string" },
         "email": { "type": "string" },
         "gender": { "type": "string" },
+        "age": { "type": "integer" },
         "categoryId": { "type": "string" },
         "additionalCategoryIds": { "type": "array" },
         "subcategory": { "type": "string" },

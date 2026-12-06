@@ -511,6 +511,12 @@ function applyLanguage(lang, announce = false) {
     if (val) el.setAttribute('placeholder', val);
   });
 
+  document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+    const key = el.dataset.i18nAlt;
+    const val = t(key);
+    if (val) el.setAttribute('alt', val);
+  });
+
   if (liveTechCount > 0) {
     const heroStatEl = document.getElementById('heroProsStatValue');
     const phoneProsEl = document.getElementById('phoneLiveProsCount');
@@ -582,7 +588,7 @@ function renderPriorityServices() {
       searchInput.value = '';
       renderServiceGroups('');
     }
-    const anchor = document.getElementById('allCategoriesAnchor') || document.getElementById('servicesGrid');
+    const anchor = document.getElementById('servicesGrid');
     anchor?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 }
@@ -617,33 +623,29 @@ function renderServiceGroups(filterText = '') {
     return;
   }
 
+  const isOddWide = filtered.length > 1 && filtered.length % 2 === 1;
+
   grid.innerHTML = filtered
-    .map((group) => {
+    .map((group, idx) => {
       const loc = getLocalizedGroup(group);
       const groupName = loc.displayName || group.name;
-      const groupSubtitle = loc.displaySubtitle || group.subtitle;
-      const iconHtml = group.iconData
-        ? `<img src="${esc(group.iconData)}" alt="${esc(groupName)}" />`
-        : group.iconPath
-          ? `<img src="${esc(group.iconPath)}" alt="${esc(groupName)}" />`
-          : `<span>${esc(group.emoji || '🛠️')}</span>`;
+      const numLabel = String(idx + 1).padStart(2, '0');
+      const isLastWide = isOddWide && idx === filtered.length - 1;
       const subs = Array.isArray(group.subcategories) ? group.subcategories : [];
-      const topChips = subs.slice(0, 3);
       const specLabel =
         subs.length === 1 ? t('services.specialtiesSingular') : t('services.specialtiesPlural');
       return `
-        <article class="service-card" tabindex="0" data-group-id="${esc(group.id)}" aria-label="${esc(groupName)}">
-          <div class="service-card-top">
-            <div class="service-icon-box" style="background:${esc(group.bg || '#dcfce7')};">${iconHtml}</div>
-            <span class="service-count-tag">${subs.length} ${esc(specLabel)}</span>
+        <article
+          class="service-card${isLastWide ? ' service-card-wide' : ''}"
+          tabindex="0"
+          data-group-id="${esc(group.id)}"
+          aria-label="${esc(groupName)}"
+          title="${esc(groupName)} (${subs.length} ${esc(specLabel)})"
+        >
+          <span class="service-num-badge" aria-hidden="true">${numLabel}</span>
+          <div class="service-card-body">
+            <h3>${esc(groupName)}</h3>
           </div>
-          <h3>${esc(groupName)}</h3>
-          <p>${esc(groupSubtitle)}</p>
-          <div class="service-chips">
-            ${topChips.map((s) => `<span class="service-chip">${esc(s)}</span>`).join('')}
-            ${subs.length > 3 ? `<span class="service-chip">+${subs.length - 3} ${esc(t('services.moreSuffix'))}</span>` : ''}
-          </div>
-          <span class="service-card-link">${esc(t('services.viewAll'))}</span>
         </article>
       `;
     })
@@ -664,10 +666,8 @@ function renderServiceGroups(filterText = '') {
 }
 
 function renderPhoneCategoryGrids() {
-  const grids = [
-    document.getElementById('phoneHomeCatGrid'),
-    document.getElementById('phoneAllCatGrid')
-  ].filter(Boolean);
+  const homeGrid = document.getElementById('phoneHomeCatGrid');
+  const allGrid = document.getElementById('phoneAllCatGrid');
 
   const syncedFromFirestore = activeGroups.some((g) => g._fromFirestore);
   const displayGroupCount = syncedFromFirestore ? activeGroups.length : 11;
@@ -681,31 +681,55 @@ function renderPhoneCategoryGrids() {
   if (homeBadge) homeBadge.textContent = countText;
   if (allBadge) allBadge.textContent = `${displayGroupCount} ${t('services.groupsLabel')}`;
 
-  if (!grids.length) return;
-
-  const tilesHtml = activeGroups
-    .map((group) => {
-      const loc = getLocalizedGroup(group);
-      const groupName = loc.displayName || group.name;
-      const iconHtml = group.iconData
-        ? `<img src="${esc(group.iconData)}" alt="${esc(groupName)}" />`
-        : group.iconPath
-          ? `<img src="${esc(group.iconPath)}" alt="${esc(groupName)}" />`
-          : `<span>${esc(group.emoji || '🛠️')}</span>`;
-      const subs = Array.isArray(group.subcategories) ? group.subcategories : [];
-      const specLabel =
-        subs.length === 1 ? t('services.specialtiesSingular') : t('services.specialtiesPlural');
-      return `
-        <button type="button" class="phone-cat-tile" data-phone-group-id="${esc(group.id)}">
-          <div class="phone-cat-icon" style="background:${esc(group.bg || '#dcfce7')};">${iconHtml}</div>
-          <div style="min-width:0;">
+  if (homeGrid) {
+    homeGrid.innerHTML = activeGroups
+      .map((group, idx) => {
+        const loc = getLocalizedGroup(group);
+        const groupName = loc.displayName || group.name;
+        const numLabel = String(idx + 1).padStart(2, '0');
+        return `
+          <button type="button" class="phone-cat-row-card" data-phone-group-id="${esc(group.id)}">
+            <span class="phone-cat-num" aria-hidden="true">${numLabel}</span>
             <strong>${esc(groupName)}</strong>
-            <small>${subs.length} ${esc(specLabel)}</small>
-          </div>
-        </button>
-      `;
-    })
-    .join('');
+          </button>
+        `;
+      })
+      .join('');
+
+    homeGrid.querySelectorAll('[data-phone-group-id]').forEach((tile) => {
+      tile.addEventListener('click', () => openGroupModal(tile.dataset.phoneGroupId));
+    });
+  }
+
+  if (allGrid) {
+    allGrid.innerHTML = activeGroups
+      .map((group) => {
+        const loc = getLocalizedGroup(group);
+        const groupName = loc.displayName || group.name;
+        const iconHtml = group.iconData
+          ? `<img src="${esc(group.iconData)}" alt="${esc(groupName)}" />`
+          : group.iconPath
+            ? `<img src="${esc(group.iconPath)}" alt="${esc(groupName)}" />`
+            : `<span>${esc(group.emoji || '🛠️')}</span>`;
+        const subs = Array.isArray(group.subcategories) ? group.subcategories : [];
+        const specLabel =
+          subs.length === 1 ? t('services.specialtiesSingular') : t('services.specialtiesPlural');
+        return `
+          <button type="button" class="phone-cat-tile" data-phone-group-id="${esc(group.id)}">
+            <div class="phone-cat-icon" style="background:${esc(group.bg || '#dcfce7')};">${iconHtml}</div>
+            <div style="min-width:0;">
+              <strong>${esc(groupName)}</strong>
+              <small>${subs.length} ${esc(specLabel)}</small>
+            </div>
+          </button>
+        `;
+      })
+      .join('');
+
+    allGrid.querySelectorAll('[data-phone-group-id]').forEach((tile) => {
+      tile.addEventListener('click', () => openGroupModal(tile.dataset.phoneGroupId));
+    });
+  }
 
   const phonePriorityEl = document.getElementById('phonePriorityGrid');
   if (phonePriorityEl) {
@@ -738,13 +762,6 @@ function renderPhoneCategoryGrids() {
       document.querySelector('[data-preview-screen="categories"]')?.click();
     });
   }
-
-  grids.forEach((el) => {
-    el.innerHTML = tilesHtml;
-    el.querySelectorAll('[data-phone-group-id]').forEach((tile) => {
-      tile.addEventListener('click', () => openGroupModal(tile.dataset.phoneGroupId));
-    });
-  });
 }
 
 function countMatchingListedPros(groupId, subcategory) {
@@ -946,13 +963,21 @@ function openIntroGuidePreviewModal() {
 
 function setupHeroPreviewTabs() {
   const tabButtons = document.querySelectorAll('[data-preview-screen]');
+  const navTabs = document.querySelectorAll('.phone-nav-tab[data-preview-jump]');
   const views = document.querySelectorAll('.phone-screen-view');
+
+  const activateScreen = (target) => {
+    tabButtons.forEach((b) => b.classList.toggle('active', b.dataset.previewScreen === target));
+    navTabs.forEach((n) => n.classList.toggle('active', n.dataset.previewJump === target));
+    views.forEach((v) => v.classList.toggle('active', v.id === `phoneView-${target}`));
+  };
+
   tabButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.previewScreen;
-      tabButtons.forEach((b) => b.classList.toggle('active', b === btn));
-      views.forEach((v) => v.classList.toggle('active', v.id === `phoneView-${target}`));
-    });
+    btn.addEventListener('click', () => activateScreen(btn.dataset.previewScreen));
+  });
+
+  navTabs.forEach((navBtn) => {
+    navBtn.addEventListener('click', () => activateScreen(navBtn.dataset.previewJump));
   });
 }
 

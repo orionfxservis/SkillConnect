@@ -588,12 +588,13 @@ private fun AdminVerificationsPane(
                 color = MaterialTheme.colorScheme.primary,
               )
               Text("Phone: ${tech.contactPhone} (SMS Verified: ${tech.phoneVerified})")
-              if (tech.email.isNotBlank() || tech.gender.isNotBlank()) {
+              if (tech.email.isNotBlank() || tech.gender.isNotBlank() || tech.age > 0L) {
                 Text(
                   text =
                     listOfNotNull(
                       tech.email.takeIf { it.isNotBlank() }?.let { "Email: $it" },
                       tech.gender.takeIf { it.isNotBlank() }?.let { "Gender: $it" },
+                      tech.age.takeIf { it > 0L }?.let { "Age: $it" },
                     ).joinToString(" • "),
                   style = MaterialTheme.typography.bodySmall,
                 )

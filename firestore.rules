@@ -88,6 +88,7 @@ service cloud.firestore {
     function isValidTechnicianProfile(data) {
       return data.userId is string && data.userId.size() <= 128 &&
              data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 60 &&
+             (!('age' in data) || (data.age is int && data.age >= 0 && data.age <= 120)) &&
              data.categoryId is string && data.categoryId.size() >= 2 && data.categoryId.size() <= 60 &&
              data.subcategory is string && data.subcategory.size() <= 80 &&
              data.expertise is string && data.expertise.size() >= 2 && data.expertise.size() <= 220 &&
@@ -464,7 +465,7 @@ service cloud.firestore {
                          'locationUpdatedAt', 'createdAt', 'updatedAt'
                        ]) &&
                        incoming().keys().hasOnly([
-                         'userId', 'fullName', 'email', 'gender', 'categoryId', 'additionalCategoryIds',
+                         'userId', 'fullName', 'email', 'gender', 'age', 'categoryId', 'additionalCategoryIds',
                          'subcategory', 'professionalTitle', 'expertise', 'bio', 'qualification',
                          'yearsExperience', 'contactPhone', 'phoneVerified', 'visitCharge',
                          'hourlyCharge', 'dailyCharge', 'serviceChargeNote', 'workingDays',
@@ -493,7 +494,7 @@ service cloud.firestore {
                            incoming().averageRating == existing().averageRating &&
                            incoming().completedJobs == existing().completedJobs &&
                            incoming().diff(existing()).affectedKeys().hasOnly([
-                             'fullName', 'email', 'gender', 'categoryId', 'additionalCategoryIds',
+                             'fullName', 'email', 'gender', 'age', 'categoryId', 'additionalCategoryIds',
                              'subcategory', 'professionalTitle', 'expertise', 'bio', 'qualification',
                              'yearsExperience', 'contactPhone', 'phoneVerified', 'visitCharge',
                              'hourlyCharge', 'dailyCharge', 'serviceChargeNote', 'workingDays',

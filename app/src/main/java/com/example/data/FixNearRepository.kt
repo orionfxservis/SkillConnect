@@ -507,6 +507,7 @@ class FixNearRepository(
       val cleanName = input.fullName.trim()
       val cleanEmail = input.email.trim().take(120)
       val cleanGender = input.gender.trim().take(30)
+      val cleanAge = input.age.coerceIn(0L, 120L)
       val cleanCategory = input.categoryId.trim().take(60)
       val cleanExtraCats =
         input.additionalCategoryIds
@@ -568,6 +569,7 @@ class FixNearRepository(
             "fullName" to cleanName,
             "email" to cleanEmail,
             "gender" to cleanGender,
+            "age" to cleanAge,
             "categoryId" to cleanCategory,
             "additionalCategoryIds" to cleanExtraCats,
             "subcategory" to cleanSubcategory,
@@ -634,6 +636,7 @@ class FixNearRepository(
             "fullName" to cleanName,
             "email" to cleanEmail,
             "gender" to cleanGender,
+            "age" to cleanAge,
             "categoryId" to cleanCategory,
             "additionalCategoryIds" to cleanExtraCats,
             "subcategory" to cleanSubcategory,

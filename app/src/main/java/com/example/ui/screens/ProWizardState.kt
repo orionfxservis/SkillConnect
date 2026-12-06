@@ -100,6 +100,9 @@ class ProWizardState(
   var gender by mutableStateOf(
     existingTech?.gender?.takeIf { it in GenderOptions } ?: ""
   )
+  var ageText by mutableStateOf(
+    existingTech?.age?.takeIf { it > 0L }?.toString() ?: ""
+  )
   var profilePhotoData by mutableStateOf(existingTech?.profilePhotoData ?: "")
   var cnicNumber by mutableStateOf(existingVerify?.cnicNumber ?: "")
 
@@ -227,6 +230,8 @@ class ProWizardState(
       categoryId.trim().isEmpty() -> "Please select a service category."
       fullName.trim().length < 2 -> "Enter your full name (at least 2 characters)."
       contactPhone.trim().length < 5 -> "Enter a valid mobile number (e.g. +92300...)."
+      ageText.isNotBlank() && (ageText.toLongOrNull() !in 14L..100L) ->
+        "Enter a valid age between 14 and 100."
       else -> null
     }
 
@@ -239,6 +244,8 @@ class ProWizardState(
           contactPhone.trim().length < 5 -> "Enter a valid mobile number (e.g. +92300...)."
           profilePhotoData.isBlank() -> "Please upload or capture your profile photograph."
           gender !in GenderOptions -> "Please select your gender (Male or Female)."
+          ageText.isNotBlank() && (ageText.toLongOrNull() !in 14L..100L) ->
+            "Enter a valid age between 14 and 100."
           else -> null
         }
       1 ->
@@ -298,6 +305,7 @@ class ProWizardState(
       fullName = fullName,
       email = email,
       gender = gender,
+      age = ageText.trim().toLongOrNull()?.coerceIn(0L, 120L) ?: 0L,
       categoryId = selectedCategory.id,
       additionalCategoryIds = additionalCategoryIds.filter { it != selectedCategory.id },
       subcategory = resolvedSub,

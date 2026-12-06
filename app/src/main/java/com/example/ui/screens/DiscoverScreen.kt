@@ -1284,6 +1284,73 @@ private fun priorityIconFor(id: String): ImageVector =
     else -> Icons.Outlined.Build
   }
 
+private data class PriorityCardPalette(
+  val borderColor: Color,
+  val surfaceBg: Color,
+  val iconBg: Color,
+  val iconTint: Color,
+)
+
+private fun priorityPaletteFor(id: String): PriorityCardPalette =
+  when (id) {
+    "electrician" ->
+      PriorityCardPalette(
+        borderColor = Color(0xFFD97706),
+        surfaceBg = Color(0xFFFFFBEB),
+        iconBg = Color(0xFFFEF3C7),
+        iconTint = Color(0xFFB45309),
+      )
+    "plumber" ->
+      PriorityCardPalette(
+        borderColor = Color(0xFF0284C7),
+        surfaceBg = Color(0xFFF0F9FF),
+        iconBg = Color(0xFFE0F2FE),
+        iconTint = Color(0xFF0369A1),
+      )
+    "ac_technician" ->
+      PriorityCardPalette(
+        borderColor = Color(0xFF0891B2),
+        surfaceBg = Color(0xFFECFEFF),
+        iconBg = Color(0xFFCFFAFE),
+        iconTint = Color(0xFF0E7490),
+      )
+    "carpenter" ->
+      PriorityCardPalette(
+        borderColor = Color(0xFFC2410C),
+        surfaceBg = Color(0xFFFFF7ED),
+        iconBg = Color(0xFFFFEDD5),
+        iconTint = Color(0xFF9A3412),
+      )
+    "painter" ->
+      PriorityCardPalette(
+        borderColor = Color(0xFF7C3AED),
+        surfaceBg = Color(0xFFF5F3FF),
+        iconBg = Color(0xFFEDE9FE),
+        iconTint = Color(0xFF6D28D9),
+      )
+    "welder" ->
+      PriorityCardPalette(
+        borderColor = Color(0xFFDC2626),
+        surfaceBg = Color(0xFFFEF2F2),
+        iconBg = Color(0xFFFEE2E2),
+        iconTint = Color(0xFFB91C1C),
+      )
+    "generator" ->
+      PriorityCardPalette(
+        borderColor = Color(0xFF059669),
+        surfaceBg = Color(0xFFECFDF5),
+        iconBg = Color(0xFFD1FAE5),
+        iconTint = Color(0xFF047857),
+      )
+    else ->
+      PriorityCardPalette(
+        borderColor = Color(0xFF4F46E5),
+        surfaceBg = Color(0xFFEEF2FF),
+        iconBg = Color(0xFFE0E7FF),
+        iconTint = Color(0xFF4338CA),
+      )
+  }
+
 @Composable
 private fun PriorityServicesSection(
   onSelectPriorityService: (com.example.model.PriorityServiceShortcut) -> Unit,
@@ -1317,12 +1384,12 @@ private fun PriorityServicesSection(
 
       Column(
         modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(7.dp),
       ) {
         rows.forEach { rowItems ->
           Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(7.dp),
           ) {
             rowItems.forEach { entry ->
               when (entry) {
@@ -1330,6 +1397,7 @@ private fun PriorityServicesSection(
                   PriorityServiceCard(
                     labelUr = entry.shortcut.labelUr,
                     icon = entry.icon,
+                    palette = remember(entry.shortcut.id) { priorityPaletteFor(entry.shortcut.id) },
                     onClick = { onSelectPriorityService(entry.shortcut) },
                     modifier = Modifier.weight(1f).testTag(entry.shortcut.testTag),
                   )
@@ -1338,6 +1406,7 @@ private fun PriorityServicesSection(
                   PriorityServiceCard(
                     labelUr = "مزید سروسز",
                     icon = Icons.Outlined.GridView,
+                    palette = remember { priorityPaletteFor("more") },
                     onClick = onExploreMoreServices,
                     modifier = Modifier.weight(1f).testTag("priority_more_services"),
                   )
@@ -1359,18 +1428,19 @@ private fun PriorityServicesSection(
 private fun PriorityServiceCard(
   labelUr: String,
   icon: ImageVector,
+  palette: PriorityCardPalette,
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
   Surface(
-    shape = RoundedCornerShape(11.dp),
-    color = Color.White,
-    border = BorderStroke(1.dp, Color(0xFFE2E8F0)),
-    shadowElevation = 0.5.dp,
+    shape = RoundedCornerShape(12.dp),
+    color = palette.surfaceBg,
+    border = BorderStroke(1.5.dp, palette.borderColor),
+    shadowElevation = 1.5.dp,
     modifier =
       modifier
-        .heightIn(min = 50.dp)
-        .clip(RoundedCornerShape(11.dp))
+        .heightIn(min = 54.dp)
+        .clip(RoundedCornerShape(12.dp))
         .clickable(onClick = onClick),
   ) {
     Column(
@@ -1378,16 +1448,25 @@ private fun PriorityServiceCard(
       horizontalAlignment = Alignment.CenterHorizontally,
       verticalArrangement = Arrangement.Center,
     ) {
-      Icon(
-        imageVector = icon,
-        contentDescription = labelUr,
-        tint = Color(0xFF0F766E),
-        modifier = Modifier.size(17.dp),
-      )
+      Box(
+        modifier =
+          Modifier
+            .size(25.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .background(palette.iconBg),
+        contentAlignment = Alignment.Center,
+      ) {
+        Icon(
+          imageVector = icon,
+          contentDescription = labelUr,
+          tint = palette.iconTint,
+          modifier = Modifier.size(16.dp),
+        )
+      }
       Spacer(modifier = Modifier.height(3.dp))
       Text(
         text = labelUr,
-        fontSize = 11.sp,
+        fontSize = 11.5.sp,
         lineHeight = 14.sp,
         fontWeight = FontWeight.Bold,
         color = Color(0xFF0F172A),

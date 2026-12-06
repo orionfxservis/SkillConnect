@@ -354,41 +354,62 @@ fun ProWizardStep1Personal(
   )
 
   var genderExpanded by remember { mutableStateOf(false) }
-  ExposedDropdownMenuBox(
-    expanded = genderExpanded,
-    onExpandedChange = { genderExpanded = !genderExpanded },
+  Row(
+    modifier = Modifier.fillMaxWidth(),
+    horizontalArrangement = Arrangement.spacedBy(10.dp),
+    verticalAlignment = Alignment.Top,
   ) {
-    OutlinedTextField(
-      value = state.gender,
-      onValueChange = {},
-      readOnly = true,
-      label = { Text("Gender *") },
-      placeholder = { Text("Select Male or Female") },
-      leadingIcon = { Icon(Icons.Rounded.Wc, contentDescription = null) },
-      trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = genderExpanded) },
-      singleLine = true,
-      shape = RoundedCornerShape(12.dp),
-      colors = greenThemeTextFieldColors(highlighted = genderExpanded),
-      modifier =
-        Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable)
-          .fillMaxWidth()
-          .testTag("enroll_gender_dropdown"),
-    )
-    ExposedDropdownMenu(
+    ExposedDropdownMenuBox(
       expanded = genderExpanded,
-      onDismissRequest = { genderExpanded = false },
+      onExpandedChange = { genderExpanded = !genderExpanded },
+      modifier = Modifier.weight(1f),
     ) {
-      GenderOptions.forEach { option ->
-        DropdownMenuItem(
-          text = { Text(option) },
-          onClick = {
-            state.gender = option
-            genderExpanded = false
-          },
-          modifier = Modifier.testTag("enroll_gender_${option.lowercase()}"),
-        )
+      OutlinedTextField(
+        value = state.gender,
+        onValueChange = {},
+        readOnly = true,
+        label = { Text("Gender *") },
+        placeholder = { Text("Select") },
+        leadingIcon = { Icon(Icons.Rounded.Wc, contentDescription = null) },
+        trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = genderExpanded) },
+        singleLine = true,
+        shape = RoundedCornerShape(12.dp),
+        colors = greenThemeTextFieldColors(highlighted = genderExpanded),
+        modifier =
+          Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable)
+            .fillMaxWidth()
+            .testTag("enroll_gender_dropdown"),
+      )
+      ExposedDropdownMenu(
+        expanded = genderExpanded,
+        onDismissRequest = { genderExpanded = false },
+      ) {
+        GenderOptions.forEach { option ->
+          DropdownMenuItem(
+            text = { Text(option) },
+            onClick = {
+              state.gender = option
+              genderExpanded = false
+            },
+            modifier = Modifier.testTag("enroll_gender_${option.lowercase()}"),
+          )
+        }
       }
     }
+
+    OutlinedTextField(
+      value = state.ageText,
+      onValueChange = { raw ->
+        state.ageText = raw.filter { ch -> ch.isDigit() }.take(3)
+      },
+      label = { Text("Age:") },
+      placeholder = { Text("e.g. 28") },
+      singleLine = true,
+      keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+      shape = RoundedCornerShape(12.dp),
+      colors = greenThemeTextFieldColors(),
+      modifier = Modifier.weight(1f).testTag("enroll_age_input"),
+    )
   }
 
   OutlinedTextField(

@@ -45,6 +45,7 @@ function makeTechnicianProfile(uid, name = "Bob Electrical") {
     fullName: name,
     email: "bob@example.com",
     gender: "Male",
+    age: 29,
     categoryId: "electrician",
     additionalCategoryIds: ["solar_technician"],
     subcategory: "Breaker Panels & Rewiring",

@@ -39,19 +39,11 @@
         <a href="#professionals" data-i18n="nav.professionals">For Professionals</a>
         <a href="#how-it-works" data-i18n="nav.howItWorks">How It Works</a>
         <a href="#advertise" data-i18n="nav.advertise">Advertise</a>
-        <a href="#download" data-i18n="nav.download">Download</a>
         <a href="#blogs" data-i18n="nav.blog">Blog</a>
-        <a href="#about" data-i18n="nav.about">About</a>
-        <a href="#faqs" data-i18n="nav.faqs">FAQs</a>
-        <a href="#contact" data-i18n="nav.contact">Contact</a>
-        <div class="lang-toggle-group" id="navLangToggle" role="group" aria-label="Language Switcher">
-          <button type="button" class="lang-toggle-btn active" data-lang="en" aria-pressed="true">EN</button>
-          <button type="button" class="lang-toggle-btn" data-lang="ur" aria-pressed="false">اردو</button>
-        </div>
       </nav>
 
       <div class="nav-actions">
-        <div class="lang-toggle-group lang-toggle-mobile" id="mobileHeaderLangToggle" role="group" aria-label="Language Switcher">
+        <div class="lang-toggle-group" id="navLangToggle" role="group" aria-label="Language Switcher">
           <button type="button" class="lang-toggle-btn active" data-lang="en" aria-pressed="true">EN</button>
           <button type="button" class="lang-toggle-btn" data-lang="ur" aria-pressed="false">اردو</button>
         </div>
@@ -82,16 +74,15 @@
   </header>
 
   <main>
-    <!-- ==================== 1. HERO SECTION ==================== -->
+    <!-- ==================== 1. HERO SECTION (TEXT LEFT, 3-PHOTO COLLAGE RIGHT) ==================== -->
     <section class="hero" id="hero">
       <div class="container hero-grid">
-        <div>
+        <div class="hero-copy-col">
           <div class="hero-brand-chip">
             <img src="assets/images/mobile/skillconnect_logo.png" alt="SkillConnect Karachi app icon" />
             <span data-i18n="hero.chip">Karachi Local Services &bull; Expanding Soon &bull; By Orion Fx</span>
           </div>
 
-          <span class="hero-tagline" data-i18n="hero.tagline">Trusted local pros in Karachi, found in minutes. Expanding to more cities soon.</span>
           <h1 data-i18n-html="hero.titleHtml">
             Need an electrician, plumber or lawyer? <span class="accent">Find someone you can trust, nearby.</span>
           </h1>
@@ -100,172 +91,68 @@
           </p>
 
           <div class="hero-cta-row">
-            <a href="#download" class="btn btn-bright" data-i18n="hero.ctaDownload">Get the Free App</a>
-            <a href="#professionals" class="btn btn-outline" data-i18n="hero.ctaJoinPro">Join as a Professional</a>
+            <a href="#download" class="btn btn-primary" data-i18n="hero.ctaDownload">Get the Free App</a>
+            <a href="#professionals" class="btn btn-outline-emerald" data-i18n="hero.ctaJoinPro">Join as a Professional</a>
           </div>
 
           <div class="hero-stats">
-            <div class="hero-stat-card">
+            <div class="hero-stat-item">
               <strong id="heroGroupsStatValue">11</strong>
               <span data-i18n="hero.statGroups">Service categories</span>
             </div>
-            <div class="hero-stat-card">
-              <strong id="heroProsStatValue" data-i18n="hero.statProsDefault">ID-Checked</strong>
+            <div class="hero-stat-item">
+              <strong id="heroProsStatValue" data-i18n="hero.statProsDefault">ID-checked</strong>
               <span data-i18n="hero.statProsLabel">Professionals</span>
             </div>
-            <div class="hero-stat-card">
+            <div class="hero-stat-item">
               <strong data-i18n="hero.statGpsValue">Live GPS</strong>
               <span data-i18n="hero.statGpsLabel">Distance on a map</span>
             </div>
-            <div class="hero-stat-card">
+            <div class="hero-stat-item">
               <strong data-i18n="hero.statVerifyValue">Reviewed</strong>
               <span data-i18n="hero.statVerifyLabel">Every profile checked by our team</span>
             </div>
           </div>
         </div>
 
-        <!-- Attractive Interactive Mobile App Preview -->
-        <div class="hero-preview-col">
-          <div class="preview-tabs" role="tablist" aria-label="Interactive App Screen Preview">
-            <button type="button" class="preview-tab-btn active" data-preview-screen="home" data-i18n="preview.tabHome">Home Screen</button>
-            <button type="button" class="preview-tab-btn" data-preview-screen="categories" data-i18n="preview.tabGroups">11 Groups</button>
-            <button type="button" class="preview-tab-btn" data-preview-screen="map" data-i18n="preview.tabMap">Radar Map</button>
-            <button type="button" class="preview-tab-btn" data-preview-screen="bookings" data-i18n="preview.tabBookings">Bookings</button>
-          </div>
+        <!-- 3-Photo Collage + Floating Verified Pro Card -->
+        <div class="hero-collage-col">
+          <div class="hero-photo-collage">
+            <figure class="hero-photo-card hero-photo-tall">
+              <img
+                src="assets/images/blogs/blog_home_repair.jpg"
+                alt="Verified technician arriving with tools at a Karachi home"
+                data-i18n-alt="hero.photo1Alt"
+                style="object-position: 64% 20%;"
+              />
+              <figcaption class="hero-photo-caption" data-i18n="hero.photo1Caption">Electrician in a Karachi home</figcaption>
+            </figure>
 
-          <div class="phone-frame" aria-label="SkillConnect Android App Interactive Preview">
-            <div class="phone-screen">
-              <div class="phone-app-header">
-                <div class="phone-brand-row">
-                  <div class="phone-brand-left">
-                    <img src="assets/images/mobile/skillconnect_logo.png" alt="SkillConnect" />
-                    <div>
-                      <div class="phone-brand-title"><span>Skill</span><span>Connect</span></div>
-                      <div class="phone-brand-sub" data-i18n="brand.tag">Find &bull; Hire &bull; Get It Done</div>
-                    </div>
-                  </div>
-                  <div class="phone-header-actions">
-                    <button
-                      type="button"
-                      class="phone-auth-pill state-register"
-                      id="phoneAuthStateBtn"
-                      title="Click to preview Register Now / Login / Connected states"
-                    >
-                      Register Now
-                    </button>
-                    <span class="phone-bell-wrap" aria-hidden="true">
-                      <img src="assets/icons/bell.svg" alt="" />
-                      <span class="phone-bell-dot">3</span>
-                    </span>
-                  </div>
-                </div>
+            <figure class="hero-photo-card">
+              <img
+                src="assets/images/mobile/img_cat_slide_2.jpg"
+                alt="Plumber fixing kitchen sink plumbing and technician checking electrical breaker panel"
+                data-i18n-alt="hero.photo2Alt"
+                style="object-position: 24% 48%;"
+              />
+              <figcaption class="hero-photo-caption" data-i18n="hero.photo2Caption">Plumber fixing a tap</figcaption>
+            </figure>
 
-                <div class="phone-location-row">
-                  <span class="phone-location-pill">
-                    <img src="assets/icons/pin-green.svg" alt="" />
-                    <span data-i18n="preview.citySample">Karachi, Sindh</span>
-                  </span>
-                  <span class="phone-gps-pill" title="Current GPS Location">
-                    <img src="assets/icons/gps.svg" alt="GPS" />
-                  </span>
-                </div>
+            <figure class="hero-photo-card">
+              <img
+                src="assets/images/blogs/blog_solar_tech.jpg"
+                alt="Solar technician inspecting rooftop solar panels and hybrid inverter in Karachi"
+                data-i18n-alt="hero.photo3Alt"
+                style="object-position: center 18%;"
+              />
+              <figcaption class="hero-photo-caption" data-i18n="hero.photo3Caption">Solar panel installation</figcaption>
+            </figure>
 
-                <div class="phone-search-mock">
-                  <img src="assets/icons/search.svg" alt="" />
-                  <span data-i18n="preview.searchMock">Search electricians, plumbers, area...</span>
-                </div>
-              </div>
-
-              <div class="phone-body">
-                <!-- Screen 1: Home Discovery (Matches Updated Android Main Page) -->
-                <div class="phone-screen-view active" id="phoneView-home">
-                  <button type="button" class="phone-guide-bar" id="phoneIntroGuideBtn">
-                    <span class="phone-guide-text">📖 Introductory Guide &bull; تعارفی رہنما</span>
-                    <span class="phone-guide-pill">Read &bull; پڑھیں &rarr;</span>
-                  </button>
-
-                  <div class="phone-pro-count-bar">
-                    <span><img src="assets/icons/verified.svg" alt="" class="phone-inline-verified" /> <span data-i18n="preview.registeredPros">Registered Skill Persons</span></span>
-                    <span class="count" id="phoneLiveProsCount" data-i18n="preview.registeredCountDefault">Verified</span>
-                  </div>
-
-                  <div class="phone-cat-section-head">
-                    <strong data-i18n="preview.serviceCategories">Service Categories</strong>
-                    <span class="phone-groups-pill" id="phoneGroupsCountBadge">11 groups</span>
-                  </div>
-
-                  <div class="phone-cat-scroll-area">
-                    <div class="phone-priority-grid" id="phonePriorityGrid">
-                      <!-- Populated dynamically with the 7 priority trades + مزید سروسز -->
-                    </div>
-                    <div class="phone-cat-divider" data-i18n="preview.allServiceCategories">All Service Categories</div>
-                    <div class="phone-cat-mini-grid" id="phoneHomeCatGrid">
-                      <!-- Populated dynamically with all updated categories -->
-                    </div>
-                  </div>
-
-                  <!-- Main Page ONLY Promotional Banner Carousel (Placement = HOME) -->
-                  <div class="phone-banner-dock">
-                    <div class="promo-banner-card" id="heroPhoneBannerCard"></div>
-                    <div class="phone-dots" id="heroPhoneDots"></div>
-                  </div>
-                </div>
-
-                <!-- Screen 2: All Service Groups -->
-                <div class="phone-screen-view" id="phoneView-categories">
-                  <div class="phone-pro-count-bar">
-                    <span data-i18n="preview.allServiceCategories">All Service Categories</span>
-                    <span class="count" id="phoneAllGroupsBadge">11 Groups</span>
-                  </div>
-                  <div class="phone-cat-scroll-area">
-                    <div class="phone-cat-mini-grid" id="phoneAllCatGrid">
-                      <!-- Populated dynamically with all updated categories -->
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Screen 3: Radar Map -->
-                <div class="phone-screen-view" id="phoneView-map">
-                  <div class="phone-map-box">
-                    <div class="phone-radar-ring" aria-hidden="true"></div>
-                    <div class="phone-pin-badge">
-                      <strong data-i18n="preview.radarTitle">Live Radar Discovery</strong>
-                      <div style="color:#475569;" data-i18n="preview.radarDesc">Scanning verified providers near your GPS location</div>
-                    </div>
-                    <div class="phone-pin-badge" style="border-color:#bbf7d0;">
-                      <strong data-i18n="preview.radarSampleTitle">Ali Raza &bull; Verified Electrician</strong>
-                      <div style="color:#027245;font-weight:700;" data-i18n="preview.radarSampleDesc">1.4 km away &bull; Available Now &bull; Rs. 500 visit</div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Screen 4: Bookings -->
-                <div class="phone-screen-view" id="phoneView-bookings">
-                  <div class="phone-pro-count-bar">
-                    <span data-i18n="preview.bookingLifecycle">Booking Lifecycle</span>
-                    <span class="count" data-i18n="preview.bookingLive">Live Status</span>
-                  </div>
-                  <div class="phone-pin-badge">
-                    <strong data-i18n="preview.bookingStep1Title">1. Requested / Pending</strong>
-                    <div style="color:#475569;" data-i18n="preview.bookingStep1Desc">Sent directly to your chosen provider</div>
-                  </div>
-                  <div class="phone-pin-badge">
-                    <strong data-i18n="preview.bookingStep2Title">2. Accepted &amp; On the Way</strong>
-                    <div style="color:#027245;font-weight:700;" data-i18n="preview.bookingStep2Desc">Real-time progress updates &amp; booking chat</div>
-                  </div>
-                  <div class="phone-pin-badge">
-                    <strong data-i18n="preview.bookingStep3Title">3. Completed &amp; Reviewed</strong>
-                    <div style="color:#475569;" data-i18n="preview.bookingStep3Desc">Rate quality honestly to guide other customers</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="phone-bottom-nav" aria-hidden="true">
-                <div class="phone-nav-tab active"><img src="assets/icons/nav-home.svg" alt="" /><span data-i18n="preview.navHome">Home</span></div>
-                <div class="phone-nav-tab"><img src="assets/icons/nav-map.svg" alt="" /><span data-i18n="preview.navMap">Map</span></div>
-                <div class="phone-nav-tab"><img src="assets/icons/nav-bookings.svg" alt="" /><span data-i18n="preview.navBookings">Bookings</span></div>
-                <div class="phone-nav-tab"><img src="assets/icons/nav-support.svg" alt="" /><span data-i18n="preview.navSupport">Support</span></div>
-                <div class="phone-nav-tab"><img src="assets/icons/nav-profile.svg" alt="" /><span data-i18n="preview.navProfile">Profile</span></div>
+            <div class="hero-verified-float" aria-label="Featured verified electrician">
+              <span class="hero-verified-dot" aria-hidden="true">&#10003;</span>
+              <div>
+                <strong data-i18n="hero.verifiedCardTitle">Ali Raza &bull; Verified electrician</strong>
+                <span data-i18n="hero.verifiedCardMeta">1.4 km away &bull; Available now &bull; Rs. 500 visit</span>
               </div>
             </div>
           </div>
@@ -273,30 +160,186 @@
       </div>
     </section>
 
-    <!-- ==================== 2. EXPLORE SERVICES (11 MAIN GROUPS) ==================== -->
-    <section class="section section-muted" id="services">
+    <!-- ==================== 2. EXPLORE SERVICES (CATEGORIES LEFT, LIVE APP PREVIEW RIGHT) ==================== -->
+    <section class="section" id="services">
       <div class="container">
-        <div class="section-head">
-          <span class="eyebrow-pill" data-i18n="services.eyebrow">Explore Services in Karachi</span>
-          <h2 data-i18n="services.heading">Whatever needs fixing, we&rsquo;ve probably got someone for it</h2>
-          <p data-i18n="services.lead">
-            From a tripped breaker to a solar setup, a CCTV install, a car that won&rsquo;t start, a print job or legal advice, browse verified professionals across 11 categories in Karachi. Expanding to more cities soon.
-          </p>
-        </div>
+        <div class="services-split">
+          <div class="services-left-col">
+            <div class="section-head services-section-head">
+              <span class="services-eyebrow-text" data-i18n="services.eyebrow">Explore Services in Karachi</span>
+              <h2 data-i18n="services.heading">Whatever needs fixing, we&rsquo;ve probably got someone for it</h2>
+              <p data-i18n="services.lead">
+                Browse verified professionals across 11 categories in Karachi. Expanding to more cities soon.
+              </p>
+            </div>
 
-        <div class="services-toolbar">
-          <div class="services-search-wrap">
-            <img src="assets/icons/search.svg" alt="" />
-            <input
-              type="search"
-              id="serviceSearchInput"
-              placeholder="Search Karachi services (e.g., Electrician, AC Technician, Solar, Advocate)..."
-              data-i18n-placeholder="services.searchPlaceholder"
-              aria-label="Filter service groups"
-            />
+            <div class="services-toolbar">
+              <div class="services-search-wrap">
+                <img src="assets/icons/search.svg" alt="" />
+                <input
+                  type="search"
+                  id="serviceSearchInput"
+                  placeholder="Search electricians, plumbers, area"
+                  data-i18n-placeholder="services.searchPlaceholder"
+                  aria-label="Filter service groups"
+                />
+              </div>
+              <div class="sync-pill" id="firebaseSyncBadge">
+                <span class="sync-dot"></span> <span id="firebaseSyncText" data-i18n="services.syncConnecting">Connecting to Shared Firebase...</span>
+              </div>
+            </div>
+
+            <div class="services-grid" id="servicesGrid">
+              <!-- Populated dynamically with numbered 01-11 service groups by assets/js/landing.js -->
+            </div>
           </div>
-          <div class="sync-pill" id="firebaseSyncBadge">
-            <span class="sync-dot"></span> <span id="firebaseSyncText" data-i18n="services.syncConnecting">Connecting to Shared Firebase...</span>
+
+          <!-- Right Column: Soft Mint Container + Live App Preview Phone Mockup -->
+          <div class="services-preview-col">
+            <div class="app-preview-panel">
+              <div class="preview-tabs" role="tablist" aria-label="Interactive App Screen Preview">
+                <button type="button" class="preview-tab-btn active" data-preview-screen="home" data-i18n="preview.tabHome">Home Screen</button>
+                <button type="button" class="preview-tab-btn" data-preview-screen="categories" data-i18n="preview.tabGroups">11 Groups</button>
+                <button type="button" class="preview-tab-btn" data-preview-screen="map" data-i18n="preview.tabMap">Radar Map</button>
+                <button type="button" class="preview-tab-btn" data-preview-screen="bookings" data-i18n="preview.tabBookings">Bookings</button>
+              </div>
+
+              <div class="phone-frame" aria-label="SkillConnect Android App Interactive Preview">
+                <div class="phone-screen">
+                  <div class="phone-app-header">
+                    <div class="phone-brand-row">
+                      <div class="phone-brand-left">
+                        <img src="assets/images/mobile/skillconnect_logo.png" alt="SkillConnect" />
+                        <div>
+                          <div class="phone-brand-title"><span>Skill</span><span>Connect</span></div>
+                          <div class="phone-brand-sub" data-i18n="brand.tag">Find &bull; Hire &bull; Get It Done</div>
+                        </div>
+                      </div>
+                      <div class="phone-header-actions">
+                        <button
+                          type="button"
+                          class="phone-auth-pill state-register"
+                          id="phoneAuthStateBtn"
+                          title="Click to preview Register Now / Login / Connected states"
+                        >
+                          Register Now
+                        </button>
+                        <span class="phone-bell-wrap" aria-hidden="true">
+                          <img src="assets/icons/bell.svg" alt="" />
+                          <span class="phone-bell-dot">3</span>
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="phone-location-row">
+                      <span class="phone-location-pill">
+                        <img src="assets/icons/pin-green.svg" alt="" />
+                        <span data-i18n="preview.citySample">Karachi, Sindh</span>
+                      </span>
+                      <button type="button" class="phone-gps-pill" id="phoneIntroGuideBtn" title="Open Introductory Guide">
+                        <img src="assets/icons/gps.svg" alt="GPS" />
+                      </button>
+                    </div>
+
+                    <div class="phone-search-mock">
+                      <img src="assets/icons/search.svg" alt="" />
+                      <span data-i18n="preview.searchMock">Search electricians, plumbers</span>
+                    </div>
+                  </div>
+
+                  <div class="phone-body">
+                    <!-- Screen 1: Home Discovery -->
+                    <div class="phone-screen-view active" id="phoneView-home">
+                      <div class="phone-cat-section-head">
+                        <strong data-i18n="preview.serviceCategories">Service categories</strong>
+                        <span class="phone-groups-pill" id="phoneGroupsCountBadge">11 groups</span>
+                      </div>
+
+                      <div class="phone-cat-scroll-area">
+                        <div class="phone-cat-mini-grid" id="phoneHomeCatGrid">
+                          <!-- Populated dynamically with numbered 01-11 service rows -->
+                        </div>
+                        <div class="phone-cat-divider" data-i18n="services.priorityTitle">Quick Home &amp; Technical Services</div>
+                        <div class="phone-priority-grid" id="phonePriorityGrid">
+                          <!-- Populated dynamically with the 7 priority trades + مزید سروسز -->
+                        </div>
+                        <div class="phone-banner-dock">
+                          <div class="promo-banner-card" id="heroPhoneBannerCard"></div>
+                          <div class="phone-dots" id="heroPhoneDots"></div>
+                        </div>
+                      </div>
+
+                      <div class="phone-spotlight-card">
+                        <strong data-i18n="preview.radarSampleTitle">Ali Raza &bull; Verified electrician</strong>
+                        <span data-i18n="preview.spotlightMeta">1.4 km away &bull; Available now</span>
+                      </div>
+                    </div>
+
+                    <!-- Screen 2: All Service Groups -->
+                    <div class="phone-screen-view" id="phoneView-categories">
+                      <div class="phone-pro-count-bar">
+                        <span data-i18n="preview.allServiceCategories">All Service Categories</span>
+                        <span class="count" id="phoneAllGroupsBadge">11 Groups</span>
+                      </div>
+                      <div class="phone-cat-scroll-area">
+                        <div class="phone-cat-mini-grid" id="phoneAllCatGrid">
+                          <!-- Populated dynamically with all 11 categories -->
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Screen 3: Radar Map -->
+                    <div class="phone-screen-view" id="phoneView-map">
+                      <div class="phone-pro-count-bar">
+                        <span><img src="assets/icons/verified.svg" alt="" class="phone-inline-verified" /> <span data-i18n="preview.registeredPros">Registered Skill Persons</span></span>
+                        <span class="count" id="phoneLiveProsCount" data-i18n="preview.registeredCountDefault">Verified</span>
+                      </div>
+                      <div class="phone-map-box">
+                        <div class="phone-radar-ring" aria-hidden="true"></div>
+                        <div class="phone-pin-badge">
+                          <strong data-i18n="preview.radarTitle">Live Radar Discovery</strong>
+                          <div style="color:#475569;" data-i18n="preview.radarDesc">Scanning verified providers near your GPS location</div>
+                        </div>
+                        <div class="phone-pin-badge" style="border-color:#bbf7d0;">
+                          <strong data-i18n="preview.radarSampleTitle">Ali Raza &bull; Verified electrician</strong>
+                          <div style="color:#027245;font-weight:700;" data-i18n="preview.radarSampleDesc">1.4 km away &bull; Available Now &bull; Rs. 500 visit</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Screen 4: Bookings -->
+                    <div class="phone-screen-view" id="phoneView-bookings">
+                      <div class="phone-pro-count-bar">
+                        <span data-i18n="preview.bookingLifecycle">Booking Lifecycle</span>
+                        <span class="count" data-i18n="preview.bookingLive">Live Status</span>
+                      </div>
+                      <div class="phone-pin-badge">
+                        <strong data-i18n="preview.bookingStep1Title">1. Requested / Pending</strong>
+                        <div style="color:#475569;" data-i18n="preview.bookingStep1Desc">Sent directly to your chosen provider</div>
+                      </div>
+                      <div class="phone-pin-badge">
+                        <strong data-i18n="preview.bookingStep2Title">2. Accepted &amp; On the Way</strong>
+                        <div style="color:#027245;font-weight:700;" data-i18n="preview.bookingStep2Desc">Real-time progress updates &amp; booking chat</div>
+                      </div>
+                      <div class="phone-pin-badge">
+                        <strong data-i18n="preview.bookingStep3Title">3. Completed &amp; Reviewed</strong>
+                        <div style="color:#475569;" data-i18n="preview.bookingStep3Desc">Rate quality honestly to guide other customers</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="phone-bottom-nav" aria-hidden="true">
+                    <div class="phone-nav-tab active" data-preview-jump="home"><img src="assets/icons/nav-home.svg" alt="" /><span data-i18n="preview.navHome">Home</span></div>
+                    <div class="phone-nav-tab" data-preview-jump="map"><img src="assets/icons/nav-map.svg" alt="" /><span data-i18n="preview.navMap">Map</span></div>
+                    <div class="phone-nav-tab" data-preview-jump="bookings"><img src="assets/icons/nav-bookings.svg" alt="" /><span data-i18n="preview.navBookings">Bookings</span></div>
+                    <div class="phone-nav-tab" data-preview-jump="categories"><img src="assets/icons/nav-support.svg" alt="" /><span data-i18n="preview.navSupport">Support</span></div>
+                    <div class="phone-nav-tab" data-preview-jump="home"><img src="assets/icons/nav-profile.svg" alt="" /><span data-i18n="preview.navProfile">Profile</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="app-preview-caption" data-i18n="preview.liveCaption">Live app preview</p>
+            </div>
           </div>
         </div>
 
@@ -308,14 +351,6 @@
           <div class="priority-services-grid" id="priorityServicesGrid">
             <!-- Populated dynamically with the 7 priority Home & Technical trades + More Services -->
           </div>
-        </div>
-
-        <div class="all-categories-bar" id="allCategoriesAnchor">
-          <h3 data-i18n="services.allCategoriesTitle">All Service Categories</h3>
-        </div>
-
-        <div class="services-grid" id="servicesGrid">
-          <!-- Populated dynamically with all 11 service groups by assets/js/landing.js -->
         </div>
 
         <div class="karachi-areas-box" id="karachiAreasBox">
@@ -380,7 +415,7 @@
     </section>
 
     <!-- ==================== 3. FOR SKILLED PROFESSIONALS ==================== -->
-    <section class="section" id="professionals">
+    <section class="section section-muted" id="professionals">
       <div class="container pro-layout">
         <div class="pro-highlight-panel">
           <span class="eyebrow-pill" data-i18n="pros.eyebrow">For Technicians, Trades &amp; Advocates</span>
@@ -451,7 +486,7 @@
     </section>
 
     <!-- ==================== 4. HOW SKILLCONNECT WORKS ==================== -->
-    <section class="section section-muted" id="how-it-works">
+    <section class="section" id="how-it-works">
       <div class="container">
         <div class="section-head centered">
           <span class="eyebrow-pill" data-i18n="how.eyebrow">Simple 4-Step Flow</span>
