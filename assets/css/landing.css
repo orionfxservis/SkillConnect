@@ -2198,6 +2198,180 @@ a {
   color: var(--sc-slate-600);
 }
 
+/* ==================== 5B. PROMOTIONAL VIDEOS (3 IN A ROW, 16:9 720p) ==================== */
+.videos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.video-card {
+  background: var(--sc-white);
+  border: 1px solid var(--sc-slate-200);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--sc-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.video-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sc-shadow-md);
+  border-color: #a7f3d0;
+}
+
+.video-frame-16x9 {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #072226;
+  overflow: hidden;
+}
+
+.video-frame-16x9 video,
+.video-frame-16x9 iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  object-fit: cover;
+  background: #072226;
+}
+
+.video-poster-trigger {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #072226;
+  cursor: pointer;
+  display: block;
+}
+
+.video-poster-trigger img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.76);
+  transition: transform 0.25s ease, filter 0.2s ease;
+}
+
+.video-poster-trigger:hover img {
+  transform: scale(1.03);
+  filter: brightness(0.66);
+}
+
+.video-poster-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(7, 34, 38, 0.15) 0%, rgba(7, 34, 38, 0.72) 100%);
+}
+
+.video-play-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  background: rgba(2, 114, 69, 0.92);
+  color: var(--sc-white);
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.video-poster-hint {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #ecfdf5;
+  background: rgba(7, 34, 38, 0.78);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.video-card-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.video-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.video-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--sc-emerald-soft);
+  color: var(--sc-emerald-700);
+}
+
+.video-spec-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--sc-slate-100);
+  color: var(--sc-slate-600);
+}
+
+.video-card h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--sc-slate-900);
+}
+
+.video-card p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--sc-slate-600);
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.videos-empty-note {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 28px 18px;
+  border-radius: 16px;
+  background: var(--sc-white);
+  border: 1px dashed var(--sc-slate-200);
+  color: var(--sc-slate-600);
+  font-size: 14px;
+}
+
 /* ==================== 7. BLOGS & GUIDES + /pages/blogs.html ==================== */
 .blogs-header-row {
   display: flex;
@@ -3462,7 +3636,8 @@ a {
   .more-articles-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .blogs-grid {
+  .blogs-grid,
+  .videos-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .blog-card-featured {
@@ -3485,6 +3660,9 @@ a {
 @media (max-width: 920px) {
   .blogs-grid {
     grid-template-columns: 1fr;
+  }
+  .videos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -3553,6 +3731,7 @@ a {
   .steps-4-grid,
   .screenshots-grid,
   .blogs-grid,
+  .videos-grid,
   .blogs-directory-grid,
   .more-articles-grid,
   .specialty-list-grid,

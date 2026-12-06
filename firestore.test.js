@@ -948,3 +948,81 @@ test("Public reads active business_partners while only Super Admin can create, u
   );
   await assertSucceeds(adminDb.collection("business_partners").doc("partner_draft").delete());
 });
+
+test("Public reads active promo_videos while only Super Admin can create, update, or delete videos", async () => {
+  const unauthDb = testEnv.unauthenticatedContext().firestore();
+  const clientDb = testEnv.authenticatedContext(CLIENT_UID).firestore();
+  const adminDb = testEnv.authenticatedContext(ADMIN_UID, {
+    email: "admin-skillconnect@orionfx.net",
+    email_verified: true,
+  }).firestore();
+  const ts = pastDate(2000);
+
+  await assertFails(
+    clientDb.collection("promo_videos").doc("vid_1").set({
+      videoId: "vid_1",
+      title: "Rogue Promo",
+      description: "Unauthorized video upload",
+      categoryLabel: "Promo",
+      videoUrl: "https://example.com/video.mp4",
+      storagePath: "",
+      posterData: "",
+      resolutionLabel: "1280x720 • 16:9",
+      durationLabel: "0:30",
+      active: true,
+      sortOrder: 1,
+      createdAt: ts,
+      updatedAt: ts,
+    })
+  );
+
+  await assertSucceeds(
+    adminDb.collection("promo_videos").doc("vid_1").set({
+      videoId: "vid_1",
+      title: "Book Verified Electricians in Karachi",
+      titleUr: "کراچی میں تصدیق شدہ الیکٹریشن بک کریں",
+      description: "See how SkillConnect connects Karachi households with ID-checked technicians.",
+      descriptionUr: "دیکھیں اسکل کنیکٹ کس طرح کراچی کے صارفین کو تصدیق شدہ ماہرین سے جوڑتا ہے۔",
+      categoryLabel: "Customer Guide",
+      videoUrl: "https://firebasestorage.googleapis.com/v0/b/demo/o/promo.mp4",
+      storagePath: "promo-videos/vid_1/promo.mp4",
+      posterData: "assets/images/mobile/img_hero_technician.jpg",
+      resolutionLabel: "720p HD • 16:9",
+      durationLabel: "0:45",
+      active: true,
+      sortOrder: 1,
+      createdAt: ts,
+      updatedAt: ts,
+    })
+  );
+  await assertSucceeds(
+    adminDb.collection("promo_videos").doc("vid_hidden").set({
+      videoId: "vid_hidden",
+      title: "Draft Promo",
+      description: "Hidden draft",
+      categoryLabel: "Draft",
+      videoUrl: "",
+      storagePath: "",
+      posterData: "",
+      resolutionLabel: "720p HD • 16:9",
+      durationLabel: "",
+      active: false,
+      sortOrder: 2,
+      createdAt: ts,
+      updatedAt: ts,
+    })
+  );
+
+  await assertSucceeds(unauthDb.collection("promo_videos").where("active", "==", true).get());
+  await assertSucceeds(unauthDb.collection("promo_videos").doc("vid_1").get());
+  await assertFails(unauthDb.collection("promo_videos").doc("vid_hidden").get());
+
+  await assertSucceeds(adminDb.collection("promo_videos").get());
+  await assertSucceeds(
+    adminDb.collection("promo_videos").doc("vid_1").update({
+      title: "Hire Trusted Technicians in Karachi (720p)",
+      updatedAt: pastDate(1000),
+    })
+  );
+  await assertSucceeds(adminDb.collection("promo_videos").doc("vid_hidden").delete());
+});

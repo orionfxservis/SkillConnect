@@ -355,6 +355,24 @@ service cloud.firestore {
              isValidTimestamp(data.updatedAt);
     }
 
+    function isValidPromoVideo(data) {
+      return data.videoId is string && isValidId(data.videoId) &&
+             data.title is string && data.title.size() >= 2 && data.title.size() <= 140 &&
+             (!('titleUr' in data) || (data.titleUr is string && data.titleUr.size() <= 140)) &&
+             data.description is string && data.description.size() <= 300 &&
+             (!('descriptionUr' in data) || (data.descriptionUr is string && data.descriptionUr.size() <= 300)) &&
+             data.categoryLabel is string && data.categoryLabel.size() <= 60 &&
+             data.videoUrl is string && data.videoUrl.size() <= 2000 &&
+             data.storagePath is string && data.storagePath.size() <= 240 &&
+             data.posterData is string && data.posterData.size() <= 240000 &&
+             data.resolutionLabel is string && data.resolutionLabel.size() <= 40 &&
+             data.durationLabel is string && data.durationLabel.size() <= 24 &&
+             data.active is bool &&
+             data.sortOrder is int && data.sortOrder >= 1 && data.sortOrder <= 1000 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
     // --- 1. Private User Profiles ---
     match /users/{userId} {
       allow get: if isSignedIn() && (request.auth.uid == userId || isAdmin());
@@ -1139,6 +1157,43 @@ service cloud.firestore {
                        ]);
 
       allow delete: if isAdmin() && isValidId(partnerId);
+    }
+
+    // --- 16. Promotional Videos Showcase (16:9 720p — Public Read of Active, Admin Write/Delete) ---
+    match /promo_videos/{videoId} {
+      allow get: if isValidId(videoId) && (existing().active == true || isAdmin());
+      allow list: if isBootstrappedAdmin() || existing().active == true;
+
+      allow create: if isAdmin() &&
+                       isValidId(videoId) &&
+                       incoming().videoId == videoId &&
+                       incoming().keys().hasAll([
+                         'videoId', 'title', 'description', 'categoryLabel',
+                         'videoUrl', 'storagePath', 'posterData',
+                         'resolutionLabel', 'durationLabel', 'active', 'sortOrder',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'videoId', 'title', 'titleUr', 'description', 'descriptionUr',
+                         'categoryLabel', 'videoUrl', 'storagePath', 'posterData',
+                         'resolutionLabel', 'durationLabel', 'active', 'sortOrder',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidPromoVideo(incoming());
+
+      allow update: if isAdmin() &&
+                       isValidId(videoId) &&
+                       isValidPromoVideo(incoming()) &&
+                       incoming().videoId == existing().videoId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'title', 'titleUr', 'description', 'descriptionUr',
+                         'categoryLabel', 'videoUrl', 'storagePath', 'posterData',
+                         'resolutionLabel', 'durationLabel', 'active', 'sortOrder',
+                         'updatedAt'
+                       ]);
+
+      allow delete: if isAdmin() && isValidId(videoId);
     }
   }
 }

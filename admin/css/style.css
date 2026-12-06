@@ -896,6 +896,56 @@ select {
   line-height: 1.4;
 }
 
+.video-admin-16x9 {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--sc-border);
+  background: #072226;
+}
+
+.video-admin-16x9 video,
+.video-admin-16x9 iframe,
+.video-admin-16x9 img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+  display: block;
+}
+
+.video-admin-overlay-pill {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ecfdf5;
+  background: rgba(7, 34, 38, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.video-upload-progress {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.video-upload-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--sc-header-dark), var(--sc-green-primary));
+  transition: width 0.2s ease;
+}
+
 .seo-serp-preview {
   background: #ffffff;
   border: 1px solid var(--sc-border);

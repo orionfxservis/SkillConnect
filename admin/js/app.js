@@ -45,7 +45,11 @@ import {
   seedDefaultBlogsAdmin,
   saveBusinessPartnerAdmin,
   deleteBusinessPartnerAdmin,
-  seedDefaultPartnersAdmin
+  seedDefaultPartnersAdmin,
+  uploadPromoVideoWeb,
+  savePromoVideoAdmin,
+  deletePromoVideoAdmin,
+  seedDefaultVideosAdmin
 } from './firebase-admin.js';
 import {
   BLOG_ARTICLES,
@@ -60,6 +64,13 @@ import {
   sanitizePartnerUrl,
   sanitizePartnerLogoUrl
 } from '../../assets/js/partners-data.js';
+import {
+  DEFAULT_PROMO_VIDEOS,
+  normalizeVideoRecord,
+  parseVideoSource,
+  sanitizeVideoUrl,
+  sanitizePosterUrl
+} from '../../assets/js/videos-data.js';
 
 const STORAGE_KEY = 'skillconnect_web_admin_v3';
 const LOCAL_FOLDER_APK_URL = '../assets/Android_APK/SkillConnect.apk';
@@ -744,7 +755,8 @@ function makeInitialSeedData() {
       }
     ],
     blogs: BLOG_ARTICLES.map((b) => ({ ...b })),
-    partners: DEFAULT_BUSINESS_PARTNERS.map((p) => normalizePartnerRecord(p))
+    partners: DEFAULT_BUSINESS_PARTNERS.map((p) => normalizePartnerRecord(p)),
+    promoVideos: DEFAULT_PROMO_VIDEOS.map((v) => normalizeVideoRecord(v))
   };
 }
 
@@ -767,7 +779,8 @@ function loadLocalData() {
       expenseHeads: Array.isArray(parsed.expenseHeads) && parsed.expenseHeads.length ? parsed.expenseHeads : fallback.expenseHeads,
       expenses: Array.isArray(parsed.expenses) ? parsed.expenses : fallback.expenses,
       blogs: Array.isArray(parsed.blogs) && parsed.blogs.length ? parsed.blogs.map(normalizeBlogRecord) : fallback.blogs,
-      partners: Array.isArray(parsed.partners) ? parsed.partners.map(normalizePartnerRecord) : fallback.partners
+      partners: Array.isArray(parsed.partners) ? parsed.partners.map(normalizePartnerRecord) : fallback.partners,
+      promoVideos: Array.isArray(parsed.promoVideos) ? parsed.promoVideos.map(normalizeVideoRecord) : fallback.promoVideos
     };
   } catch {
     return makeInitialSeedData();
@@ -802,6 +815,8 @@ const state = {
   blogSearch: '',
   partnerStatusFilter: 'ALL', // ALL | ACTIVE | HIDDEN
   partnerSearch: '',
+  videoStatusFilter: 'ALL', // ALL | ACTIVE | HIDDEN
+  videoSearch: '',
 
   data: loadLocalData(),
   liveCollections: {
@@ -817,7 +832,8 @@ const state = {
     expenseHeads: null,
     expenses: null,
     blogs: null,
-    partners: null
+    partners: null,
+    promoVideos: null
   },
 
   /* Support Chat & Admin Support Inbox State */
@@ -899,6 +915,13 @@ function getPartners() {
     ? state.liveCollections.partners
     : (state.data.partners || DEFAULT_BUSINESS_PARTNERS);
   return rawList.map(normalizePartnerRecord).sort((a, b) => (a.sortOrder || 99) - (b.sortOrder || 99));
+}
+
+function getPromoVideos() {
+  const rawList = state.liveCollections.promoVideos !== null
+    ? state.liveCollections.promoVideos
+    : (state.data.promoVideos || DEFAULT_PROMO_VIDEOS);
+  return rawList.map(normalizeVideoRecord).sort((a, b) => (a.sortOrder || 99) - (b.sortOrder || 99));
 }
 
 function getTechnicians() {
@@ -1386,6 +1409,10 @@ function startPublicListeners() {
       if (docs.length) state.liveCollections.partners = docs;
       renderAll();
     },
+    onVideos: (docs) => {
+      if (docs.length) state.liveCollections.promoVideos = docs;
+      renderAll();
+    },
     onError: () => {
       // Keep graceful preview fallback if offline
     }
@@ -1480,6 +1507,11 @@ function startAdminListeners() {
       state.liveCollections.partners = docs;
       renderAll();
     },
+    onVideos: (docs) => {
+      markSynced('promo_videos');
+      state.liveCollections.promoVideos = docs;
+      renderAll();
+    },
     onError: (col, err) => {
       syncErrors.add(col);
       const list = Array.from(syncErrors).map((c) => `<strong>${esc(c)}</strong>`).join(', ');
@@ -1554,7 +1586,8 @@ function initFirebaseAuth() {
         expenseHeads: null,
         expenses: null,
         blogs: null,
-        partners: null
+        partners: null,
+        promoVideos: null
       };
       startPublicListeners();
       if (user) {
@@ -1780,6 +1813,32 @@ async function performDeletePartner(partnerId) {
     persistLocal();
   }
   showToast('Business partner deleted');
+  renderAll();
+}
+
+async function performSavePromoVideo(videoPayload) {
+  const normalized = normalizeVideoRecord(videoPayload);
+  if (state.isLiveAdmin) {
+    await savePromoVideoAdmin(normalized);
+  } else {
+    if (!Array.isArray(state.data.promoVideos)) state.data.promoVideos = [];
+    const idx = state.data.promoVideos.findIndex((v) => (v.videoId || v.id) === normalized.videoId);
+    if (idx >= 0) state.data.promoVideos[idx] = normalized;
+    else state.data.promoVideos.push(normalized);
+    persistLocal();
+  }
+  showToast(`Video "${normalized.title}" saved`);
+  renderAll();
+}
+
+async function performDeletePromoVideo(videoId, storagePath = '') {
+  if (state.isLiveAdmin) {
+    await deletePromoVideoAdmin(videoId, storagePath);
+  } else {
+    state.data.promoVideos = (state.data.promoVideos || []).filter((v) => (v.videoId || v.id) !== videoId);
+    persistLocal();
+  }
+  showToast('Promotional video deleted');
   renderAll();
 }
 
@@ -2778,6 +2837,424 @@ function openPartnerEditorModal(existingPartner = null) {
   });
 }
 
+function formatDurationSeconds(sec) {
+  const total = Math.max(0, Math.round(Number(sec) || 0));
+  if (!total) return '';
+  const mins = Math.floor(total / 60);
+  const rem = total % 60;
+  return `${mins}:${String(rem).padStart(2, '0')}`;
+}
+
+function extractVideoMetadataAndPoster(file) {
+  return new Promise((resolve, reject) => {
+    if (!file) return reject(new Error('No video file selected'));
+    const objectUrl = URL.createObjectURL(file);
+    const videoEl = document.createElement('video');
+    videoEl.preload = 'metadata';
+    videoEl.muted = true;
+    videoEl.playsInline = true;
+
+    let finished = false;
+    const cleanup = () => {
+      videoEl.removeAttribute('src');
+      videoEl.load();
+      URL.revokeObjectURL(objectUrl);
+    };
+
+    const timeoutId = setTimeout(() => {
+      if (finished) return;
+      finished = true;
+      cleanup();
+      resolve({
+        width: 1280,
+        height: 720,
+        is16x9: true,
+        is720pOrHigher: true,
+        resolutionLabel: '720p HD • 16:9',
+        durationLabel: '',
+        posterData: ''
+      });
+    }, 6500);
+
+    videoEl.onerror = () => {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timeoutId);
+      cleanup();
+      reject(new Error('Could not read video file. Please use MP4 (H.264) or WebM 720p 16:9 format.'));
+    };
+
+    videoEl.onloadedmetadata = () => {
+      const w = videoEl.videoWidth || 1280;
+      const h = videoEl.videoHeight || 720;
+      const ratio = h > 0 ? w / h : 16 / 9;
+      const is16x9 = Math.abs(ratio - 16 / 9) <= 0.12;
+      const is720pOrHigher = h >= 720;
+      const durationLabel = formatDurationSeconds(videoEl.duration);
+      const resolutionLabel =
+        w === 1280 && h === 720
+          ? '720p HD • 16:9'
+          : `${w}×${h}${is16x9 ? ' • 16:9' : ''}`;
+
+      const seekTarget = Math.min(1.2, Math.max(0.1, (Number(videoEl.duration) || 1) * 0.2));
+      try {
+        videoEl.currentTime = seekTarget;
+      } catch (_) {
+        if (!finished) {
+          finished = true;
+          clearTimeout(timeoutId);
+          cleanup();
+          resolve({ width: w, height: h, is16x9, is720pOrHigher, resolutionLabel, durationLabel, posterData: '' });
+        }
+      }
+
+      videoEl.onseeked = () => {
+        if (finished) return;
+        finished = true;
+        clearTimeout(timeoutId);
+        let posterData = '';
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = 640;
+          canvas.height = 360;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#072226';
+          ctx.fillRect(0, 0, 640, 360);
+          ctx.drawImage(videoEl, 0, 0, 640, 360);
+          posterData = canvas.toDataURL('image/jpeg', 0.8);
+          if (posterData.length > 220000) posterData = canvas.toDataURL('image/jpeg', 0.65);
+        } catch (_) {
+          posterData = '';
+        }
+        cleanup();
+        resolve({ width: w, height: h, is16x9, is720pOrHigher, resolutionLabel, durationLabel, posterData });
+      };
+    };
+
+    videoEl.src = objectUrl;
+  });
+}
+
+function openVideoEditorModal(existingVideo = null) {
+  const v = existingVideo
+    ? normalizeVideoRecord(existingVideo)
+    : normalizeVideoRecord({
+        videoId: `video_${Date.now()}`,
+        title: '',
+        titleUr: '',
+        description: '',
+        descriptionUr: '',
+        categoryLabel: 'Promo',
+        videoUrl: '',
+        storagePath: '',
+        posterData: 'assets/images/mobile/img_hero_technician.jpg',
+        resolutionLabel: '720p HD • 16:9',
+        durationLabel: '',
+        active: true,
+        sortOrder: getPromoVideos().length + 1
+      });
+
+  let currentVideoUrl = v.videoUrl || '';
+  let currentStoragePath = v.storagePath || '';
+  let currentPosterData = v.posterData || '';
+  let pendingVideoFile = null;
+  let pendingObjectPreviewUrl = '';
+
+  openAdminModal(`
+    <div class="modal-header">
+      <h3>${existingVideo ? 'Edit Promotional Video' : 'Add Promotional Video (16:9 720p)'}</h3>
+      <button type="button" class="modal-close-btn" id="closeAdminModalBtn">&times;</button>
+    </div>
+
+    <div class="video-admin-16x9" id="videoModalLivePreview"></div>
+    <div id="videoAspectCheckNote" style="font-size:12px;color:#475569;margin-top:6px;">
+      Recommended format: <strong>1280×720 (720p HD) • 16:9 widescreen</strong> MP4 / WebM upload (up to 100 MB) or direct MP4/YouTube URL.
+    </div>
+
+    <form id="videoEditorForm" style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+      <div class="form-grid-2">
+        <label class="field-label">
+          Video Title (English) *
+          <input type="text" id="videoTitleInput" class="field-input" value="${esc(v.title)}" minlength="2" maxlength="140" required placeholder="e.g., SkillConnect Karachi Promo" />
+        </label>
+        <label class="field-label">
+          Video Title (Urdu — Optional)
+          <input type="text" id="videoTitleUrInput" class="field-input" dir="rtl" value="${esc(v.titleUr)}" maxlength="140" placeholder="اختیاری اردو عنوان..." />
+        </label>
+      </div>
+
+      <div class="form-grid-2">
+        <label class="field-label">
+          Description (English)
+          <input type="text" id="videoDescInput" class="field-input" value="${esc(v.description)}" maxlength="300" placeholder="Short promotional summary shown below the video..." />
+        </label>
+        <label class="field-label">
+          Description (Urdu — Optional)
+          <input type="text" id="videoDescUrInput" class="field-input" dir="rtl" value="${esc(v.descriptionUr)}" maxlength="300" placeholder="اختیاری اردو تفصیل..." />
+        </label>
+      </div>
+
+      <div class="form-grid-2" style="align-items:end;">
+        <label class="field-label">
+          Upload 16:9 720p Video File (MP4 / WebM / MOV, max 100 MB)
+          <input type="file" id="videoFileUploadInput" accept="video/mp4,video/webm,video/quicktime,video/x-m4v" />
+        </label>
+        <label class="field-label">
+          Or Paste Direct MP4 / YouTube / Vimeo URL
+          <div style="display:flex;gap:6px;">
+            <input type="text" id="videoUrlInput" class="field-input" value="${esc(currentVideoUrl)}" maxlength="2000" placeholder="https://... or https://youtu.be/..." />
+            <button type="button" class="btn btn-outline btn-sm" id="clearVideoUrlBtn">Clear</button>
+          </div>
+        </label>
+      </div>
+
+      <div id="videoUploadProgressWrap" class="hidden" style="display:flex;flex-direction:column;gap:5px;">
+        <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:#027245;">
+          <span id="videoUploadProgressText">Uploading 720p video to Firebase Storage...</span>
+          <span id="videoUploadProgressPct">0%</span>
+        </div>
+        <div class="video-upload-progress">
+          <div class="video-upload-progress-bar" id="videoUploadProgressBar"></div>
+        </div>
+      </div>
+
+      <div class="form-grid-2" style="align-items:end;">
+        <label class="field-label">
+          Custom 16:9 Thumbnail / Poster Image (Optional)
+          <input type="file" id="videoPosterUploadInput" accept="image/png,image/jpeg,image/webp" />
+        </label>
+        <label class="field-label">
+          Or Poster Image Path / URL
+          <input type="text" id="videoPosterUrlInput" class="field-input" value="${esc(currentPosterData)}" placeholder="assets/images/mobile/... or https://..." />
+        </label>
+      </div>
+
+      <div class="form-grid-2" style="grid-template-columns:1.2fr 1fr 0.8fr 0.7fr;">
+        <label class="field-label">
+          Category / Tag
+          <input type="text" id="videoCatInput" class="field-input" value="${esc(v.categoryLabel)}" maxlength="60" placeholder="Platform Intro" />
+        </label>
+        <label class="field-label">
+          Resolution Label
+          <input type="text" id="videoResInput" class="field-input" value="${esc(v.resolutionLabel)}" maxlength="40" placeholder="720p HD • 16:9" />
+        </label>
+        <label class="field-label">
+          Duration
+          <input type="text" id="videoDurInput" class="field-input" value="${esc(v.durationLabel)}" maxlength="24" placeholder="0:45" />
+        </label>
+        <label class="field-label">
+          Sort #
+          <input type="number" id="videoSortInput" class="field-input" value="${esc(v.sortOrder)}" min="1" max="1000" />
+        </label>
+      </div>
+
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer;">
+        <input type="checkbox" id="videoActiveCheck" ${v.active !== false ? 'checked' : ''} />
+        Visible on Public Landing Page (3-in-a-row 16:9 Video Section)
+      </label>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="cancelVideoModalBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="saveVideoSubmitBtn">${existingVideo ? 'Save Video Changes' : 'Save Promotional Video'}</button>
+      </div>
+    </form>
+  `);
+
+  const titleEl = document.getElementById('videoTitleInput');
+  const urlEl = document.getElementById('videoUrlInput');
+  const posterUrlEl = document.getElementById('videoPosterUrlInput');
+  const resEl = document.getElementById('videoResInput');
+  const durEl = document.getElementById('videoDurInput');
+  const previewBox = document.getElementById('videoModalLivePreview');
+  const aspectNote = document.getElementById('videoAspectCheckNote');
+
+  const cleanupModalPreview = () => {
+    if (pendingObjectPreviewUrl) {
+      URL.revokeObjectURL(pendingObjectPreviewUrl);
+      pendingObjectPreviewUrl = '';
+    }
+    closeAdminModal();
+  };
+
+  const syncVideoPreview = () => {
+    const cleanPoster = sanitizePosterUrl(currentPosterData) || '../assets/images/mobile/img_hero_technician.jpg';
+    const previewPoster = resolveAdminAssetUrl(cleanPoster);
+    const titlePreview = titleEl.value.trim() || '16:9 720p Video Preview';
+    const specBadge = [resEl.value.trim() || '720p HD • 16:9', durEl.value.trim()].filter(Boolean).join(' • ');
+
+    if (pendingObjectPreviewUrl) {
+      previewBox.innerHTML = `<video controls playsinline poster="${esc(previewPoster)}" src="${esc(pendingObjectPreviewUrl)}"></video>`;
+      return;
+    }
+
+    const parsed = parseVideoSource(currentVideoUrl);
+    if (parsed.type === 'direct') {
+      previewBox.innerHTML = `<video controls preload="metadata" playsinline poster="${esc(previewPoster)}" src="${esc(resolveAdminAssetUrl(parsed.src))}"></video>`;
+    } else if (parsed.type === 'youtube' || parsed.type === 'vimeo') {
+      previewBox.innerHTML = `<iframe src="${esc(parsed.embedUrl)}" title="${esc(titlePreview)}" allowfullscreen></iframe>`;
+    } else {
+      previewBox.innerHTML = `
+        <img src="${esc(previewPoster)}" alt="${esc(titlePreview)}" />
+        <span class="video-admin-overlay-pill">${esc(specBadge)} &bull; Ready for Video Upload / URL</span>
+      `;
+    }
+  };
+  syncVideoPreview();
+
+  urlEl?.addEventListener('input', () => {
+    if (pendingObjectPreviewUrl) {
+      URL.revokeObjectURL(pendingObjectPreviewUrl);
+      pendingObjectPreviewUrl = '';
+    }
+    pendingVideoFile = null;
+    currentVideoUrl = urlEl.value.trim();
+    if (!currentVideoUrl) currentStoragePath = '';
+    syncVideoPreview();
+  });
+
+  posterUrlEl?.addEventListener('input', () => {
+    currentPosterData = posterUrlEl.value.trim();
+    syncVideoPreview();
+  });
+
+  resEl?.addEventListener('input', syncVideoPreview);
+  durEl?.addEventListener('input', syncVideoPreview);
+
+  document.getElementById('clearVideoUrlBtn')?.addEventListener('click', () => {
+    if (pendingObjectPreviewUrl) {
+      URL.revokeObjectURL(pendingObjectPreviewUrl);
+      pendingObjectPreviewUrl = '';
+    }
+    pendingVideoFile = null;
+    currentVideoUrl = '';
+    currentStoragePath = '';
+    urlEl.value = '';
+    const fileInput = document.getElementById('videoFileUploadInput');
+    if (fileInput) fileInput.value = '';
+    syncVideoPreview();
+  });
+
+  document.getElementById('videoFileUploadInput')?.addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 100 * 1024 * 1024) {
+      showToast('Video exceeds 100 MB limit. Compress to 720p MP4 before uploading.');
+      e.target.value = '';
+      return;
+    }
+
+    pendingVideoFile = file;
+    if (pendingObjectPreviewUrl) URL.revokeObjectURL(pendingObjectPreviewUrl);
+    pendingObjectPreviewUrl = URL.createObjectURL(file);
+
+    try {
+      const meta = await extractVideoMetadataAndPoster(file);
+      resEl.value = meta.resolutionLabel;
+      if (meta.durationLabel) durEl.value = meta.durationLabel;
+      if (meta.posterData) {
+        currentPosterData = meta.posterData;
+        posterUrlEl.value = meta.posterData;
+      }
+      if (!meta.is16x9 || !meta.is720pOrHigher) {
+        aspectNote.innerHTML = `<span style="color:#b45309;font-weight:700;">Detected ${meta.width}×${meta.height}. Recommended: 1280×720 (720p HD, 16:9). Video will still fit the 16:9 frame cleanly.</span>`;
+      } else {
+        aspectNote.innerHTML = `<span style="color:#027245;font-weight:700;">Verified ${meta.width}×${meta.height} (16:9 ${meta.is720pOrHigher ? '720p+' : ''}) &bull; Auto-captured 16:9 poster thumbnail!</span>`;
+      }
+      if (!titleEl.value.trim()) {
+        titleEl.value = file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').slice(0, 120);
+      }
+    } catch (err) {
+      aspectNote.innerHTML = `<span style="color:#b45309;">${esc(err.message)}</span>`;
+    }
+    syncVideoPreview();
+  });
+
+  document.getElementById('videoPosterUploadInput')?.addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      currentPosterData = await compressImageFileToDataUrl(file, 960, 180000);
+      posterUrlEl.value = currentPosterData;
+      syncVideoPreview();
+      showToast('16:9 poster thumbnail loaded');
+    } catch (err) {
+      showToast(err.message || 'Could not process poster image');
+    }
+  });
+
+  document.getElementById('closeAdminModalBtn')?.addEventListener('click', cleanupModalPreview);
+  document.getElementById('cancelVideoModalBtn')?.addEventListener('click', cleanupModalPreview);
+
+  document.getElementById('videoEditorForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const videoId = existingVideo ? (existingVideo.videoId || existingVideo.id) : `video_${Date.now()}`;
+    const submitBtn = document.getElementById('saveVideoSubmitBtn');
+    const progWrap = document.getElementById('videoUploadProgressWrap');
+    const progBar = document.getElementById('videoUploadProgressBar');
+    const progPct = document.getElementById('videoUploadProgressPct');
+    const progTxt = document.getElementById('videoUploadProgressText');
+
+    let finalVideoUrl = currentVideoUrl || urlEl.value.trim();
+    let finalStoragePath = currentStoragePath || '';
+
+    if (pendingVideoFile) {
+      if (!state.isLiveAdmin) {
+        showToast('Sign in as Live Admin first to upload video files to Firebase Storage, or paste a direct Video/YouTube URL.');
+        return;
+      }
+      try {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Uploading Video...';
+        progWrap.classList.remove('hidden');
+        const uploaded = await uploadPromoVideoWeb({
+          videoId,
+          file: pendingVideoFile,
+          onProgress: (pct) => {
+            progBar.style.width = `${pct}%`;
+            progPct.textContent = `${pct}%`;
+          }
+        });
+        finalVideoUrl = uploaded.downloadUrl;
+        finalStoragePath = uploaded.storagePath;
+        progTxt.textContent = 'Upload complete — saving video record...';
+      } catch (err) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = existingVideo ? 'Save Video Changes' : 'Save Promotional Video';
+        showToast(err.message || 'Video upload failed');
+        aspectNote.innerHTML = `<span style="color:#b91c1c;font-weight:700;">${esc(err.message || 'Video upload failed')}</span>`;
+        return;
+      }
+    } else if (finalVideoUrl && !sanitizeVideoUrl(finalVideoUrl)) {
+      showToast('Video URL must start with https://, http://, or assets/');
+      return;
+    }
+
+    try {
+      submitBtn.disabled = true;
+      await performSavePromoVideo({
+        videoId,
+        title: titleEl.value.trim(),
+        titleUr: document.getElementById('videoTitleUrInput').value.trim(),
+        description: document.getElementById('videoDescInput').value.trim(),
+        descriptionUr: document.getElementById('videoDescUrInput').value.trim(),
+        categoryLabel: document.getElementById('videoCatInput').value.trim() || 'Promo',
+        videoUrl: sanitizeVideoUrl(finalVideoUrl),
+        storagePath: finalStoragePath,
+        posterData: sanitizePosterUrl(currentPosterData || posterUrlEl.value.trim()),
+        resolutionLabel: resEl.value.trim() || '720p HD • 16:9',
+        durationLabel: durEl.value.trim(),
+        active: document.getElementById('videoActiveCheck').checked,
+        sortOrder: Math.max(1, Number(document.getElementById('videoSortInput').value) || 1)
+      });
+      cleanupModalPreview();
+    } catch (err) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = existingVideo ? 'Save Video Changes' : 'Save Promotional Video';
+      showToast(err.message || 'Failed to save video');
+    }
+  });
+}
+
 function openRecordPaymentModal(preselectTechId = '') {
   const techs = getTechnicians();
   const options = techs
@@ -3203,6 +3680,7 @@ function renderSidebarBadges() {
     .reduce((acc, c) => acc + Number(c.unreadCountAdmin || 0), 0);
   const blogsCount = getBlogs().filter((b) => b.status === 'PUBLISHED').length;
   const partnersCount = getPartners().filter((p) => p.active !== false).length;
+  const videosCount = getPromoVideos().filter((v) => v.active !== false).length;
 
   const setBadge = (id, count) => {
     const el = document.getElementById(id);
@@ -3217,6 +3695,7 @@ function renderSidebarBadges() {
   setBadge('badgeSupportUnread', supportUnread);
   setBadge('badgeBlogsCount', blogsCount);
   setBadge('badgePartnersCount', partnersCount);
+  setBadge('badgeVideosCount', videosCount);
 
   document.querySelectorAll('.admin-nav-btn[data-admin-section]').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.adminSection === state.adminSection);
@@ -3237,6 +3716,7 @@ function renderAdminPane() {
   if (state.adminSection === 'categories') return renderAdminCategories(root);
   if (state.adminSection === 'blogs') return renderAdminBlogs(root);
   if (state.adminSection === 'partners') return renderAdminPartners(root);
+  if (state.adminSection === 'videos') return renderAdminVideos(root);
   if (state.adminSection === 'support_inbox') return renderAdminSupportInbox(root);
   return renderAdminOperations(root);
 }
@@ -5154,6 +5634,162 @@ function renderAdminPartners(root) {
   root.querySelectorAll('[data-delete-partner]').forEach((btn) =>
     btn.addEventListener('click', async () => {
       await performDeletePartner(btn.dataset.deletePartner);
+    })
+  );
+}
+
+function renderAdminVideos(root) {
+  const videos = getPromoVideos();
+  const activeCount = videos.filter((v) => v.active !== false).length;
+  const hiddenCount = videos.length - activeCount;
+  const uploadedCount = videos.filter((v) => Boolean(v.videoUrl)).length;
+  const q = state.videoSearch.trim().toLowerCase();
+
+  const filtered = videos.filter((v) => {
+    if (state.videoStatusFilter === 'ACTIVE' && v.active === false) return false;
+    if (state.videoStatusFilter === 'HIDDEN' && v.active !== false) return false;
+    if (!q) return true;
+    return [v.title, v.titleUr, v.description, v.categoryLabel, v.videoUrl].join(' ').toLowerCase().includes(q);
+  });
+
+  root.innerHTML = `
+    <div class="pane-header">
+      <div>
+        <h2>Manage Videos (16:9 720p Promo Section)</h2>
+        <p>Upload 16:9 720p MP4/WebM promotional videos or link YouTube/MP4 URLs. Displayed 3 in a row on the public landing page.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        ${
+          state.isLiveAdmin
+            ? `<button type="button" class="btn btn-outline" id="seedDefaultVideosBtn">Sync Starter Slots to Firestore</button>`
+            : ''
+        }
+        <a href="../index.html#videos" target="_blank" rel="noopener" class="btn btn-outline">View Landing Videos</a>
+        <button type="button" class="btn btn-primary" id="addPromoVideoBtn">+ Upload / Add 720p Video</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid kpi-grid-corp">
+      <div class="kpi-card kpi-corp-emerald">
+        <span class="kpi-label">Total Video Slots</span>
+        <span class="kpi-value">${videos.length}</span>
+        <span class="kpi-sub">3 cards per row on desktop</span>
+      </div>
+      <div class="kpi-card kpi-corp-mint">
+        <span class="kpi-label">Published on Landing</span>
+        <span class="kpi-value">${activeCount}</span>
+        <span class="kpi-sub">${uploadedCount} with live video source</span>
+      </div>
+      <div class="kpi-card kpi-corp-amber">
+        <span class="kpi-label">Hidden / Paused</span>
+        <span class="kpi-value">${hiddenCount}</span>
+        <span class="kpi-sub">Not shown publicly</span>
+      </div>
+    </div>
+
+    <div class="filter-toolbar">
+      <div class="chip-tabs">
+        <button type="button" class="chip-tab ${state.videoStatusFilter === 'ALL' ? 'active' : ''}" data-video-filter="ALL">All (${videos.length})</button>
+        <button type="button" class="chip-tab ${state.videoStatusFilter === 'ACTIVE' ? 'active' : ''}" data-video-filter="ACTIVE">Visible (${activeCount})</button>
+        <button type="button" class="chip-tab ${state.videoStatusFilter === 'HIDDEN' ? 'active' : ''}" data-video-filter="HIDDEN">Hidden (${hiddenCount})</button>
+      </div>
+      <input type="search" id="adminVideoSearchInput" class="search-box" value="${esc(state.videoSearch)}" placeholder="Search video title or category..." />
+    </div>
+
+    <div class="admin-card-grid">
+      ${
+        filtered.length
+          ? filtered
+              .map((v) => {
+                const parsed = parseVideoSource(v.videoUrl);
+                const posterSrc = resolveAdminAssetUrl(v.posterData || 'assets/images/mobile/img_hero_technician.jpg');
+                let mediaPreview = '';
+                if (parsed.type === 'direct') {
+                  mediaPreview = `<video controls preload="metadata" playsinline poster="${esc(posterSrc)}" src="${esc(resolveAdminAssetUrl(parsed.src))}"></video>`;
+                } else if (parsed.type === 'youtube' || parsed.type === 'vimeo') {
+                  mediaPreview = `<iframe src="${esc(parsed.embedUrl)}" title="${esc(v.title)}" loading="lazy" allowfullscreen></iframe>`;
+                } else {
+                  mediaPreview = `
+                    <img src="${esc(posterSrc)}" alt="${esc(v.title)}" />
+                    <span class="video-admin-overlay-pill">Slot Ready — Upload 720p Video</span>
+                  `;
+                }
+                const specText = [v.resolutionLabel || '720p HD • 16:9', v.durationLabel].filter(Boolean).join(' • ');
+                return `
+                  <div class="admin-card">
+                    <div class="info-card-top">
+                      <span class="badge badge-blue">Order #${esc(v.sortOrder)} &bull; ${esc(v.categoryLabel || 'Promo')}</span>
+                      <span class="badge ${v.active !== false ? 'badge-green' : 'badge-gray'}">${v.active !== false ? 'Visible' : 'Hidden'}</span>
+                    </div>
+
+                    <div class="video-admin-16x9">
+                      ${mediaPreview}
+                    </div>
+
+                    <div>
+                      <div style="font-size:11px;font-weight:700;color:#027245;margin-bottom:3px;">${esc(specText)}</div>
+                      <strong style="font-size:14.5px;display:block;color:#0f172a;">${esc(v.title)}</strong>
+                      <div style="font-size:12.5px;color:#475569;margin-top:4px;line-height:1.45;">${esc(v.description || 'No description added.')}</div>
+                      ${
+                        v.titleUr
+                          ? `<div dir="rtl" style="font-size:12px;color:#64748b;margin-top:4px;text-align:right;">${esc(v.titleUr)}</div>`
+                          : ''
+                      }
+                    </div>
+
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:auto;">
+                      <div class="table-actions">
+                        <button type="button" class="btn btn-outline btn-sm" data-edit-video="${esc(v.videoId)}">Edit / Upload</button>
+                        <button type="button" class="btn btn-outline btn-sm" data-toggle-video="${esc(v.videoId)}">${v.active !== false ? 'Hide' : 'Show'}</button>
+                      </div>
+                      <button type="button" class="btn btn-danger btn-sm" data-delete-video="${esc(v.videoId)}">Delete</button>
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')
+          : '<div class="admin-card"><p style="margin:0;color:#64748b;">No promotional videos found. Click "+ Upload / Add 720p Video" to add your first 16:9 promo video.</p></div>'
+      }
+    </div>
+  `;
+
+  document.getElementById('addPromoVideoBtn')?.addEventListener('click', () => openVideoEditorModal(null));
+
+  document.getElementById('seedDefaultVideosBtn')?.addEventListener('click', async () => {
+    const added = await seedDefaultVideosAdmin(DEFAULT_PROMO_VIDEOS);
+    showToast(added ? `Synced ${added} starter video slots to Firestore` : 'All starter video slots already synced');
+  });
+
+  root.querySelectorAll('[data-video-filter]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      state.videoStatusFilter = btn.dataset.videoFilter;
+      renderAdminPane();
+    })
+  );
+
+  document.getElementById('adminVideoSearchInput')?.addEventListener('input', (e) => {
+    state.videoSearch = e.target.value;
+    renderAdminPane();
+  });
+
+  root.querySelectorAll('[data-edit-video]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const target = videos.find((x) => x.videoId === btn.dataset.editVideo);
+      if (target) openVideoEditorModal(target);
+    })
+  );
+
+  root.querySelectorAll('[data-toggle-video]').forEach((btn) =>
+    btn.addEventListener('click', async () => {
+      const target = videos.find((x) => x.videoId === btn.dataset.toggleVideo);
+      if (target) await performSavePromoVideo({ ...target, active: target.active === false });
+    })
+  );
+
+  root.querySelectorAll('[data-delete-video]').forEach((btn) =>
+    btn.addEventListener('click', async () => {
+      const target = videos.find((x) => x.videoId === btn.dataset.deleteVideo);
+      await performDeletePromoVideo(btn.dataset.deleteVideo, target?.storagePath || '');
     })
   );
 }

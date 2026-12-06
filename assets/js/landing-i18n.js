@@ -12,6 +12,7 @@ export const TRANSLATIONS = {
     'nav.professionals': 'For Professionals',
     'nav.howItWorks': 'How It Works',
     'nav.advertise': 'Advertise',
+    'nav.videos': 'Videos',
     'nav.download': 'Download',
     'nav.blog': 'Blog',
     'nav.about': 'About',
@@ -22,6 +23,7 @@ export const TRANSLATIONS = {
     'nav.drawerPros': 'For Skilled Professionals',
     'nav.drawerHow': 'How SkillConnect Works',
     'nav.drawerAd': 'Business Advertising',
+    'nav.drawerVideos': 'Promotional Videos',
     'nav.drawerDownload': 'Download the App',
     'nav.drawerBlog': 'Blog & Guides',
     'nav.drawerAbout': 'About Us',
@@ -29,7 +31,7 @@ export const TRANSLATIONS = {
     'nav.drawerContact': 'Contact & Legal',
 
     'hero.chip': 'Karachi local services • Expanding soon • By Orion Fx',
-    'hero.titleHtml': 'Need an electrician, plumber or lawyer? <span class="accent">Find someone you can trust, nearby.</span>',
+    'hero.titleHtml': 'Need an Electrician, Plumber or Lawyer?<br /><span class="accent">Find someone you can trust, nearby.</span>',
     'hero.lead':
       'SkillConnect shows you verified professionals in Karachi, how far away they are, and what they charge to visit, before you book. No more asking around or guessing prices.',
     'hero.ctaDownload': 'Get the free app',
@@ -175,6 +177,14 @@ export const TRANSLATIONS = {
     'ad.cta': 'Advertise Your Business →',
     'ad.note':
       'Live banner layout preview: dark teal-green copy panel on the left, clean business graphic on the right.',
+
+    'videos.eyebrow': '16:9 720p Promotional Videos',
+    'videos.heading': 'Watch SkillConnect in Action',
+    'videos.lead':
+      'Explore 720p widescreen guides and business promo highlights showing verified professionals, live GPS discovery, and local partner offers.',
+    'videos.empty': 'No promotional videos are currently published. Upload 16:9 720p videos in Manage Videos from the Admin Console.',
+    'videos.awaitingUpload': '720p 16:9 slot ready — upload video in Admin Console',
+    'videos.awaitingToast': 'This 720p 16:9 video slot is ready. Upload or link a video from Admin Console → Manage Videos.',
 
     'download.eyebrow': 'Get SkillConnect for Android',
     'download.heading': 'Ready when you are',
@@ -336,6 +346,7 @@ export const TRANSLATIONS = {
     'footer.linkPros': 'For Skilled Professionals',
     'footer.linkHow': 'How It Works',
     'footer.linkAdvertise': 'Business Advertising',
+    'footer.linkVideos': 'Promotional Videos',
     'footer.linkDownload': 'Download Android App',
     'footer.linkBlogs': 'Blog & Guides',
     'footer.linkAbout': 'About SkillConnect',
@@ -364,6 +375,7 @@ export const TRANSLATIONS = {
     'nav.professionals': 'ماہرین کے لیے',
     'nav.howItWorks': 'طریقہ کار',
     'nav.advertise': 'اشتہارات',
+    'nav.videos': 'ویڈیوز',
     'nav.download': 'ڈاؤن لوڈ',
     'nav.blog': 'بلاگ',
     'nav.about': 'تعارف',
@@ -374,6 +386,7 @@ export const TRANSLATIONS = {
     'nav.drawerPros': 'ہنر مند ماہرین کے لیے',
     'nav.drawerHow': 'اسکل کنیکٹ کیسے کام کرتا ہے',
     'nav.drawerAd': 'کاروباری اشتہارات',
+    'nav.drawerVideos': 'پرومو ویڈیوز',
     'nav.drawerDownload': 'ایپ ڈاؤن لوڈ کریں',
     'nav.drawerBlog': 'بلاگ اور رہنما مضامین',
     'nav.drawerAbout': 'ہمارے بارے میں',
@@ -381,7 +394,7 @@ export const TRANSLATIONS = {
     'nav.drawerContact': 'رابطہ اور قانونی پالیسیاں',
 
     'hero.chip': 'کراچی لوکل سروسز • جلد مزید شہروں میں توسیع • Orion Fx',
-    'hero.titleHtml': 'الیکٹریشن، پلمبر یا وکیل چاہیے؟ <span class="accent">اپنے قریب قابلِ اعتماد ماہر تلاش کریں۔</span>',
+    'hero.titleHtml': 'الیکٹریشن، پلمبر یا وکیل چاہیے؟<br /><span class="accent">اپنے قریب قابلِ اعتماد ماہر تلاش کریں۔</span>',
     'hero.lead':
       'اسکل کنیکٹ آپ کو بکنگ سے پہلے کراچی کے تصدیق شدہ ماہرین، ان کا فاصلہ اور وزٹ فیس دکھاتا ہے۔ اب ادھر ادھر پوچھنے یا نرخوں کا اندازہ لگانے کی ضرورت نہیں۔',
     'hero.ctaDownload': 'مفت ایپ حاصل کریں',
@@ -527,6 +540,14 @@ export const TRANSLATIONS = {
     'ad.cta': 'اپنے کاروبار کا اشتہار دیں ←',
     'ad.note':
       'لائیو بینر لے آؤٹ پیش نظارہ: ایک جانب گہرے سبز پینل پر تحریر اور دوسری جانب صاف کاروباری تصویر۔',
+
+    'videos.eyebrow': '16:9 720p پروموشنل ویڈیوز',
+    'videos.heading': 'اسکل کنیکٹ کو عملی طور پر دیکھیں',
+    'videos.lead':
+      'تصدیق شدہ ماہرین، لائیو GPS تلاش اور مقامی پارٹنرز کی پیشکشیں دکھانے والی 720p وائیڈ اسکرین ویڈیوز دیکھیں۔',
+    'videos.empty': 'فی الحال کوئی پروموشنل ویڈیو شائع نہیں ہے۔ ایڈمن کنسول میں Manage Videos سے 16:9 720p ویڈیوز اپلوڈ کریں۔',
+    'videos.awaitingUpload': '720p 16:9 سلاٹ تیار ہے — ایڈمن کنسول سے ویڈیو اپلوڈ کریں',
+    'videos.awaitingToast': 'یہ 720p 16:9 ویڈیو سلاٹ تیار ہے۔ Admin Console → Manage Videos سے ویڈیو اپلوڈ یا لنک کریں۔',
 
     'download.eyebrow': 'اینڈرائیڈ کے لیے اسکل کنیکٹ حاصل کریں',
     'download.heading': 'جب آپ تیار ہوں، ہم موجود ہیں',
@@ -688,6 +709,7 @@ export const TRANSLATIONS = {
     'footer.linkPros': 'ہنر مند ماہرین کے لیے',
     'footer.linkHow': 'طریقہ کار',
     'footer.linkAdvertise': 'کاروباری اشتہارات',
+    'footer.linkVideos': 'پروموشنل ویڈیوز',
     'footer.linkDownload': 'اینڈرائیڈ ایپ ڈاؤن لوڈ',
     'footer.linkBlogs': 'بلاگ اور گائیڈز',
     'footer.linkAbout': 'اسکل کنیکٹ کا تعارف',

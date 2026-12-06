@@ -75,5 +75,21 @@ service firebase.storage {
 
       allow update, delete: if false;
     }
+
+    match /promo-videos/{videoId}/{fileName} {
+      allow get: if true;
+      allow list: if isSupportAdmin();
+
+      allow create, update: if isSupportAdmin() &&
+                               videoId.matches('^[a-zA-Z0-9_-]{3,80}$') &&
+                               fileName.matches('^[a-zA-Z0-9._-]{3,120}$') &&
+                               request.resource != null &&
+                               request.resource.contentType is string &&
+                               request.resource.contentType.matches('^video/(mp4|webm|quicktime|x-m4v)$') &&
+                               request.resource.size > 0 &&
+                               request.resource.size <= 100 * 1024 * 1024;
+
+      allow delete: if isSupportAdmin();
+    }
   }
 }

@@ -409,6 +409,34 @@
         "partnerId", "name", "tagline", "logoData",
         "websiteUrl", "active", "sortOrder", "createdAt", "updatedAt"
       ]
+    },
+    "PromoVideo": {
+      "title": "PromoVideo",
+      "description": "16:9 720p promotional videos displayed on the public landing page and managed in the Laptop Admin Console.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string" },
+        "title": { "type": "string" },
+        "titleUr": { "type": "string" },
+        "description": { "type": "string" },
+        "descriptionUr": { "type": "string" },
+        "categoryLabel": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "storagePath": { "type": "string" },
+        "posterData": { "type": "string" },
+        "resolutionLabel": { "type": "string" },
+        "durationLabel": { "type": "string" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "videoId", "title", "description", "categoryLabel",
+        "videoUrl", "storagePath", "posterData",
+        "resolutionLabel", "durationLabel", "active", "sortOrder",
+        "createdAt", "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -471,6 +499,10 @@
     "/business_partners/{partnerId}": {
       "schema": { "$ref": "BusinessPartner" },
       "description": "Public business partner logos and taglines managed in the Laptop Admin Console."
+    },
+    "/promo_videos/{videoId}": {
+      "schema": { "$ref": "PromoVideo" },
+      "description": "16:9 720p promotional videos displayed on the public landing page and managed in the Laptop Admin Console."
     }
   }
 }

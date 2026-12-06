@@ -15,6 +15,7 @@ import {
 import { renderQrSvg } from './qr-svg.js';
 import { BLOG_ARTICLES, normalizeBlogRecord, pickLandingBlogs } from './blogs-data.js';
 import { DEFAULT_BUSINESS_PARTNERS, normalizePartnerRecord } from './partners-data.js';
+import { DEFAULT_PROMO_VIDEOS, normalizeVideoRecord, parseVideoSource } from './videos-data.js';
 import {
   CATEGORY_TRANSLATIONS_EN,
   CATEGORY_TRANSLATIONS_UR,
@@ -532,6 +533,7 @@ function applyLanguage(lang, announce = false) {
   renderHowItWorks(currentHowRole);
   renderHeroBanner();
   renderAdvertisingShowcase();
+  renderLandingVideos();
   renderLandingBlogs();
   renderLandingPartners();
 
@@ -1085,6 +1087,73 @@ function renderLandingPartners() {
     .join('');
 }
 
+/* ==================== PROMOTIONAL VIDEOS (3 IN A ROW, 16:9 720p) ==================== */
+let activePromoVideos = DEFAULT_PROMO_VIDEOS.map((v) => normalizeVideoRecord(v));
+
+function renderLandingVideos() {
+  const grid = document.getElementById('landingVideosGrid');
+  if (!grid) return;
+
+  const visible = activePromoVideos
+    .filter((v) => v.active !== false)
+    .sort((a, b) => (a.sortOrder || 99) - (b.sortOrder || 99));
+
+  if (!visible.length) {
+    grid.innerHTML = `<div class="videos-empty-note">${esc(t('videos.empty'))}</div>`;
+    return;
+  }
+
+  grid.innerHTML = visible
+    .map((video) => {
+      const title = currentLang === 'ur' && video.titleUr ? video.titleUr : video.title;
+      const desc = currentLang === 'ur' && video.descriptionUr ? video.descriptionUr : video.description;
+      const parsed = parseVideoSource(video.videoUrl);
+      const posterSrc = video.posterData || 'assets/images/mobile/img_hero_technician.jpg';
+
+      let mediaMarkup = '';
+      if (parsed.type === 'direct') {
+        mediaMarkup = `<video controls preload="metadata" playsinline poster="${esc(posterSrc)}" src="${esc(parsed.src)}"></video>`;
+      } else if (parsed.type === 'youtube' || parsed.type === 'vimeo') {
+        mediaMarkup = `<iframe src="${esc(parsed.embedUrl)}" title="${esc(title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+      } else {
+        mediaMarkup = `
+          <button type="button" class="video-poster-trigger" data-video-awaiting="${esc(video.videoId)}" aria-label="${esc(title)}">
+            <img src="${esc(posterSrc)}" alt="${esc(title)}" loading="lazy" />
+            <div class="video-poster-overlay">
+              <span class="video-play-circle" aria-hidden="true">&#9654;</span>
+              <span class="video-poster-hint">${esc(t('videos.awaitingUpload'))}</span>
+            </div>
+          </button>
+        `;
+      }
+
+      const specText = [video.resolutionLabel || '720p HD • 16:9', video.durationLabel].filter(Boolean).join(' • ');
+
+      return `
+        <article class="video-card">
+          <div class="video-frame-16x9">
+            ${mediaMarkup}
+          </div>
+          <div class="video-card-body">
+            <div class="video-badge-row">
+              <span class="video-cat-pill">${esc(video.categoryLabel || 'Promo')}</span>
+              <span class="video-spec-pill">${esc(specText)}</span>
+            </div>
+            <h3>${esc(title)}</h3>
+            ${desc ? `<p>${esc(desc)}</p>` : ''}
+          </div>
+        </article>
+      `;
+    })
+    .join('');
+
+  grid.querySelectorAll('[data-video-awaiting]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      showToast(t('videos.awaitingToast'));
+    });
+  });
+}
+
 function normalizeCategoryName(name) {
   return String(name || '')
     .toLowerCase()
@@ -1123,12 +1192,13 @@ async function syncFromSharedFirebase() {
     const app = initializeApp(FIREBASE_CONFIG, 'skillconnect-public-landing');
     const db = getFirestore(app, FIRESTORE_DATABASE_ID);
 
-    const [catSnap, bannerSnap, techSnap, blogSnap, partnerSnap] = await Promise.allSettled([
+    const [catSnap, bannerSnap, techSnap, blogSnap, partnerSnap, videoSnap] = await Promise.allSettled([
       getDocs(query(collection(db, 'categories'), where('active', '==', true))),
       getDocs(query(collection(db, 'banners'), where('active', '==', true))),
       getDocs(query(collection(db, 'technicians'), where('listed', '==', true))),
       getDocs(query(collection(db, 'blogs'), where('status', '==', 'PUBLISHED'))),
-      getDocs(query(collection(db, 'business_partners'), where('active', '==', true)))
+      getDocs(query(collection(db, 'business_partners'), where('active', '==', true))),
+      getDocs(query(collection(db, 'promo_videos'), where('active', '==', true)))
     ]);
 
     if (catSnap.status === 'fulfilled' && !catSnap.value.empty) {
@@ -1253,6 +1323,17 @@ async function syncFromSharedFirebase() {
       if (livePartners.length) {
         activePartners = livePartners;
         renderLandingPartners();
+      }
+    }
+
+    if (videoSnap.status === 'fulfilled' && !videoSnap.value.empty) {
+      const liveVideos = videoSnap.value.docs
+        .map((docSnap) => normalizeVideoRecord({ id: docSnap.id, ...docSnap.data() }))
+        .filter((v) => v.active !== false)
+        .sort((a, b) => (a.sortOrder || 99) - (b.sortOrder || 99));
+      if (liveVideos.length) {
+        activePromoVideos = liveVideos;
+        renderLandingVideos();
       }
     }
 

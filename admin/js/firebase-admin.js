@@ -34,6 +34,8 @@ import {
   getStorage,
   ref as storageRef,
   uploadBytes,
+  uploadBytesResumable,
+  deleteObject,
   getDownloadURL
 } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js';
 
@@ -146,7 +148,7 @@ export async function signOutAdmin() {
 }
 
 /* ---------- Public Directory & Banner Listeners ---------- */
-export function subscribePublicDirectory({ onTechnicians, onCategories, onBanners, onBlogs, onPartners, onError }) {
+export function subscribePublicDirectory({ onTechnicians, onCategories, onBanners, onBlogs, onPartners, onVideos, onError }) {
   const unsubs = [];
 
   unsubs.push(
@@ -193,6 +195,16 @@ export function subscribePublicDirectory({ onTechnicians, onCategories, onBanner
     );
   }
 
+  if (onVideos) {
+    unsubs.push(
+      onSnapshot(
+        query(collection(db, 'promo_videos'), where('active', '==', true)),
+        (snap) => onVideos(snap.docs.map((d) => ({ id: d.id, ...d.data() }))),
+        (err) => onError && onError('public_promo_videos', err)
+      )
+    );
+  }
+
   return () => unsubs.forEach((fn) => fn());
 }
 
@@ -211,6 +223,7 @@ export function subscribeAdminWorkspace({
   onExpenses,
   onBlogs,
   onPartners,
+  onVideos,
   onError
 }) {
   const unsubs = [];
@@ -247,6 +260,9 @@ export function subscribeAdminWorkspace({
   }
   if (onPartners) {
     bind('business_partners', onPartners);
+  }
+  if (onVideos) {
+    bind('promo_videos', onVideos);
   }
 
   return () => unsubs.forEach((fn) => fn());
@@ -1022,6 +1038,167 @@ export async function seedDefaultPartnersAdmin(defaultPartners) {
     batch.set(doc(db, 'business_partners', partnerId), {
       partnerId,
       ...buildBusinessPartnerPayload(partner),
+      createdAt: serverTimestamp()
+    });
+  });
+  await batch.commit();
+  return missing.length;
+}
+
+/* ---------- Promotional Videos Management (16:9 720p, Storage + Firestore) ---------- */
+export async function uploadPromoVideoWeb({ videoId, file, onProgress }) {
+  const cleanVideoId =
+    String(videoId || `video_${Date.now()}`)
+      .trim()
+      .replace(/[^a-zA-Z0-9_-]/g, '_')
+      .slice(0, 80) || `video_${Date.now()}`;
+
+  const rawName = String(file?.name || `promo_${Date.now()}.mp4`);
+  const safeName = rawName.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-80) || `promo_${Date.now()}.mp4`;
+  const path = `promo-videos/${cleanVideoId}/${Date.now()}_${safeName}`;
+
+  let cleanMime = String(file?.type || 'video/mp4')
+    .split(';')[0]
+    .trim()
+    .toLowerCase();
+  if (!/^video\/(mp4|webm|quicktime|x-m4v)$/.test(cleanMime)) {
+    if (safeName.toLowerCase().endsWith('.webm')) cleanMime = 'video/webm';
+    else if (safeName.toLowerCase().endsWith('.mov')) cleanMime = 'video/quicktime';
+    else cleanMime = 'video/mp4';
+  }
+
+  const metadata = {
+    contentType: cleanMime,
+    customMetadata: {
+      videoId: cleanVideoId,
+      uploadedBy: String(auth.currentUser?.uid || '')
+    }
+  };
+
+  function runUpload(targetStorage) {
+    return new Promise((resolve, reject) => {
+      const fileRef = storageRef(targetStorage, path);
+      const task = uploadBytesResumable(fileRef, file, metadata);
+      task.on(
+        'state_changed',
+        (snapshot) => {
+          if (onProgress && snapshot.totalBytes > 0) {
+            const pct = Math.min(100, Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100));
+            onProgress(pct);
+          }
+        },
+        (err) => reject(err),
+        async () => {
+          try {
+            const downloadUrl = await getDownloadURL(task.snapshot.ref);
+            resolve({ downloadUrl, storagePath: path });
+          } catch (urlErr) {
+            reject(urlErr);
+          }
+        }
+      );
+    });
+  }
+
+  try {
+    return await runUpload(storage);
+  } catch (err) {
+    const code = String(err?.code || '');
+    const msg = String(err?.message || '');
+    if (code === 'storage/object-not-found' || code === 'storage/bucket-not-found' || msg.includes('404')) {
+      try {
+        const fallbackStorage = getStorage(app, `gs://${FIREBASE_CONFIG.projectId}.appspot.com`);
+        return await runUpload(fallbackStorage);
+      } catch (fallbackErr) {
+        const fCode = String(fallbackErr?.code || '');
+        if (fCode === 'storage/unauthorized' || String(fallbackErr?.message || '').includes('403')) {
+          throw new Error('Storage permission denied: publish storage.rules in Firebase Console -> Storage -> Rules, or paste a direct Video/YouTube URL.');
+        }
+        throw new Error(
+          `Firebase Storage is not initialized for ${FIREBASE_CONFIG.projectId}. Enable Storage & publish storage.rules in Firebase Console, or paste a direct MP4/YouTube URL.`
+        );
+      }
+    }
+    if (code === 'storage/unauthorized' || msg.includes('403')) {
+      throw new Error('Storage permission denied: publish storage.rules in Firebase Console -> Storage -> Rules, or paste a direct Video/YouTube URL.');
+    }
+    throw err;
+  }
+}
+
+export async function deletePromoVideoStorageFile(storagePath) {
+  const cleanPath = String(storagePath || '').trim();
+  if (!cleanPath || !cleanPath.startsWith('promo-videos/')) return;
+  try {
+    await deleteObject(storageRef(storage, cleanPath));
+  } catch (_) {
+    try {
+      const fallbackStorage = getStorage(app, `gs://${FIREBASE_CONFIG.projectId}.appspot.com`);
+      await deleteObject(storageRef(fallbackStorage, cleanPath));
+    } catch (_) {
+      // Ignore missing or already-removed storage objects
+    }
+  }
+}
+
+function buildPromoVideoPayload(video) {
+  return {
+    title: String(video.title || 'Promotional Video').trim().slice(0, 140),
+    titleUr: String(video.titleUr || '').trim().slice(0, 140),
+    description: String(video.description || '').trim().slice(0, 300),
+    descriptionUr: String(video.descriptionUr || '').trim().slice(0, 300),
+    categoryLabel: String(video.categoryLabel || 'Promo').trim().slice(0, 60),
+    videoUrl: String(video.videoUrl || '').trim().slice(0, 2000),
+    storagePath: String(video.storagePath || '').trim().slice(0, 240),
+    posterData: String(video.posterData || '').trim().slice(0, 240000),
+    resolutionLabel: String(video.resolutionLabel || '720p HD • 16:9').trim().slice(0, 40),
+    durationLabel: String(video.durationLabel || '').trim().slice(0, 24),
+    active: video.active !== false,
+    sortOrder: Math.max(1, Math.min(1000, Number(video.sortOrder) || 1)),
+    updatedAt: serverTimestamp()
+  };
+}
+
+export async function savePromoVideoAdmin(video) {
+  const videoId = String(video.videoId || video.id || `video_${Date.now()}`)
+    .trim()
+    .replace(/[^a-zA-Z0-9_-]/g, '_')
+    .slice(0, 80);
+  const ref = doc(db, 'promo_videos', videoId);
+  const existing = await getDoc(ref);
+  const payload = buildPromoVideoPayload(video);
+
+  if (existing.exists()) {
+    await updateDoc(ref, payload);
+  } else {
+    await setDoc(ref, {
+      videoId,
+      ...payload,
+      createdAt: serverTimestamp()
+    });
+  }
+  return videoId;
+}
+
+export async function deletePromoVideoAdmin(videoId, storagePath = '') {
+  await deleteDoc(doc(db, 'promo_videos', videoId));
+  if (storagePath) {
+    await deletePromoVideoStorageFile(storagePath);
+  }
+}
+
+export async function seedDefaultVideosAdmin(defaultVideos) {
+  const existingSnap = await getDocs(collection(db, 'promo_videos'));
+  const existingIds = new Set(existingSnap.docs.map((d) => d.id));
+  const missing = (defaultVideos || []).filter((v) => !existingIds.has(v.videoId || v.id));
+  if (!missing.length) return 0;
+
+  const batch = writeBatch(db);
+  missing.forEach((video) => {
+    const videoId = String(video.videoId || video.id).replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 80);
+    batch.set(doc(db, 'promo_videos', videoId), {
+      videoId,
+      ...buildPromoVideoPayload(video),
       createdAt: serverTimestamp()
     });
   });
