@@ -301,6 +301,17 @@ export const TRANSLATIONS = {
     'partners.ctaBtn': 'Partner With Us →',
     'partners.empty': 'New official business partner logos are added from our Admin Console.',
 
+    'team.eyebrow': 'THE PEOPLE BEHIND OUR PLATFORM',
+    'team.heading': 'Meet Our Team',
+    'team.lead':
+      'Dedicated leaders guiding SkillConnect’s technology, verification standards, and trusted local service network.',
+    'team.motto': '"Together, We Connect Skills with Opportunities."',
+    'team.viewProfile': 'View Profile',
+    'team.linkedinLabel': 'LinkedIn Profile',
+    'team.facebookLabel': 'Facebook Profile',
+    'team.socialLabel': 'Social / Website Profile',
+    'team.empty': 'Leadership and team profiles are managed via the SkillConnect Admin Console and will appear here once published.',
+
     'contact.eyebrow': 'Support & Inquiries',
     'contact.heading': 'Contact Us',
     'contact.lead':
@@ -365,6 +376,7 @@ export const TRANSLATIONS = {
     'footer.linkVideos': 'Promotional Videos',
     'footer.linkDownload': 'Download Android App',
     'footer.linkBlogs': 'Blog & Guides',
+    'footer.linkTeam': 'Meet Our Team',
     'footer.linkAbout': 'About SkillConnect',
     'footer.linkFaqs': 'FAQs',
     'footer.linkPartners': 'Official Business Partners',
@@ -689,6 +701,17 @@ export const TRANSLATIONS = {
     'partners.ctaBtn': 'ہمارے ساتھ پارٹنر بنیں ←',
     'partners.empty': 'نئے آفیشل کاروباری شراکت داروں کے لوگوز ایڈمن کنسول سے شامل کیے جاتے ہیں۔',
 
+    'team.eyebrow': 'ہمارے پلیٹ فارم کے پیچھے کام کرنے والی ٹیم',
+    'team.heading': 'ہماری ٹیم سے ملیں',
+    'team.lead':
+      'اسکل کنیکٹ کی ٹیکنالوجی، تصدیقی معیار اور قابلِ اعتماد مقامی سروس نیٹ ورک کی رہنمائی کرنے والی ٹیم۔',
+    'team.motto': '"مل کر، ہم ہنر کو مواقع سے جوڑتے ہیں۔"',
+    'team.viewProfile': 'پروفائل دیکھیں',
+    'team.linkedinLabel': 'لنکڈ ان پروفائل',
+    'team.facebookLabel': 'فیس بک پروفائل',
+    'team.socialLabel': 'ویب سائٹ / سوشل پروفائل',
+    'team.empty': 'ٹیم ممبرز کے پروفائلز اسکل کنیکٹ ایڈمن کنسول سے منظم اور شائع کیے جاتے ہیں۔',
+
     'contact.eyebrow': 'سپورٹ اور رابطہ',
     'contact.heading': 'ہم سے رابطہ کریں',
     'contact.lead':
@@ -753,6 +776,7 @@ export const TRANSLATIONS = {
     'footer.linkVideos': 'پروموشنل ویڈیوز',
     'footer.linkDownload': 'اینڈرائیڈ ایپ ڈاؤن لوڈ',
     'footer.linkBlogs': 'بلاگ اور گائیڈز',
+    'footer.linkTeam': 'ہماری ٹیم سے ملیں',
     'footer.linkAbout': 'اسکل کنیکٹ کا تعارف',
     'footer.linkFaqs': 'سوالات',
     'footer.linkPartners': 'آفیشل کاروباری شراکت دار',

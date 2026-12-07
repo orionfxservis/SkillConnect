@@ -15,6 +15,7 @@ import {
 import { renderQrSvg } from './qr-svg.js';
 import { BLOG_ARTICLES, normalizeBlogRecord, pickLandingBlogs } from './blogs-data.js';
 import { DEFAULT_BUSINESS_PARTNERS, normalizePartnerRecord } from './partners-data.js';
+import { DEFAULT_TEAM_MEMBERS, getTeamInitials, normalizeTeamMemberRecord } from './team-data.js';
 import { DEFAULT_PROMO_VIDEOS, normalizeVideoRecord, parseVideoSource } from './videos-data.js';
 import { ABOUT_US_CONTENT } from './about-data.js';
 import {
@@ -550,6 +551,7 @@ function applyLanguage(lang, announce = false) {
   renderAdvertisingShowcase();
   renderLandingVideos();
   renderLandingBlogs();
+  renderLandingTeam();
   renderLandingAbout();
   renderLandingPartners();
 
@@ -1222,6 +1224,155 @@ function renderLandingAbout() {
   });
 }
 
+/* ==================== MEET OUR TEAM SECTION ==================== */
+let activeTeamMembers = DEFAULT_TEAM_MEMBERS.map((m) => normalizeTeamMemberRecord(m));
+let teamFadeObserver = null;
+
+function setupTeamFadeObserver(cards) {
+  if (!cards || !cards.length) return;
+  if (typeof IntersectionObserver !== 'function') {
+    cards.forEach((c) => c.classList.add('is-visible'));
+    return;
+  }
+  if (teamFadeObserver) {
+    teamFadeObserver.disconnect();
+  }
+  teamFadeObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          teamFadeObserver?.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
+  );
+  cards.forEach((card) => teamFadeObserver.observe(card));
+}
+
+function openTeamProfileModal(member) {
+  const modalBackdrop = document.getElementById('serviceModalBackdrop');
+  const modalBody = document.getElementById('serviceModalBody');
+  if (!modalBackdrop || !modalBody || !member) return;
+
+  const roleText = currentLang === 'ur' && member.designationUr ? member.designationUr : member.designation;
+  const bioText = currentLang === 'ur' && member.bioUr ? member.bioUr : member.bio;
+
+  const avatarHtml = member.photoData
+    ? `<img src="${esc(member.photoData)}" alt="${esc(member.name)}" />`
+    : `<span class="team-avatar-monogram" aria-hidden="true">${esc(getTeamInitials(member.name))}</span>`;
+
+  const socialButtons = [
+    member.linkedinUrl
+      ? `<a href="${esc(member.linkedinUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">LinkedIn</a>`
+      : '',
+    member.facebookUrl
+      ? `<a href="${esc(member.facebookUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Facebook</a>`
+      : '',
+    member.otherSocialUrl
+      ? `<a href="${esc(member.otherSocialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${esc(t('team.socialLabel'))}</a>`
+      : ''
+  ]
+    .filter(Boolean)
+    .join('');
+
+  modalBody.innerHTML = `
+    <div style="display:flex;justify-content:flex-end;">
+      <button type="button" class="btn btn-outline btn-sm" id="closeTeamModalBtn">&times;</button>
+    </div>
+    <div class="team-modal-profile">
+      <div class="team-avatar-ring team-avatar-ring-lg">${avatarHtml}</div>
+      <h3 style="margin:12px 0 4px;font-size:21px;font-weight:800;color:var(--sc-slate-900);">${esc(member.name)}</h3>
+      <p class="team-member-role" style="margin:0 0 12px;">${esc(roleText)}</p>
+      ${bioText ? `<p style="margin:0 0 16px;font-size:14.5px;color:var(--sc-slate-600);line-height:1.7;">${esc(bioText)}</p>` : ''}
+      ${socialButtons ? `<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">${socialButtons}</div>` : ''}
+    </div>
+  `;
+
+  modalBackdrop.classList.remove('hidden');
+  document.getElementById('closeTeamModalBtn')?.addEventListener('click', () => {
+    modalBackdrop.classList.add('hidden');
+  });
+}
+
+function renderLandingTeam() {
+  const grid = document.getElementById('landingTeamGrid');
+  if (!grid) return;
+
+  const visible = activeTeamMembers
+    .filter((m) => m.active !== false && m.featured !== false)
+    .sort((a, b) => (a.sortOrder || 99) - (b.sortOrder || 99));
+
+  if (!visible.length) {
+    grid.classList.remove('team-grid-single-mobile');
+    grid.innerHTML = `<div class="team-empty-note">${esc(t('team.empty'))}</div>`;
+    return;
+  }
+
+  const hasLongBio = visible.some((m) => {
+    const bioText = currentLang === 'ur' && m.bioUr ? m.bioUr : m.bio;
+    return String(bioText || '').trim().length > 95;
+  });
+  grid.classList.toggle('team-grid-single-mobile', hasLongBio);
+
+  const linkedinIcon =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 0 0-4 0"/></svg>';
+  const facebookIcon =
+    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.3-1.5 1.6-1.5h1.7V4.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.2H7.5V14h2.7v8h3.3z"/></svg>';
+  const globeIcon =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/></svg>';
+
+  grid.innerHTML = visible
+    .map((member, index) => {
+      const roleText =
+        currentLang === 'ur' && member.designationUr ? member.designationUr : member.designation;
+      const bioText = currentLang === 'ur' && member.bioUr ? member.bioUr : member.bio;
+      const avatarMarkup = member.photoData
+        ? `<img src="${esc(member.photoData)}" alt="${esc(member.name)}" loading="lazy" />`
+        : `<span class="team-avatar-monogram" aria-hidden="true">${esc(getTeamInitials(member.name))}</span>`;
+
+      const socialIcons = [
+        member.linkedinUrl
+          ? `<a href="${esc(member.linkedinUrl)}" target="_blank" rel="noopener noreferrer" class="team-social-btn team-social-linkedin" aria-label="${esc(member.name)} ${esc(t('team.linkedinLabel'))}" title="LinkedIn">${linkedinIcon}</a>`
+          : '',
+        member.facebookUrl
+          ? `<a href="${esc(member.facebookUrl)}" target="_blank" rel="noopener noreferrer" class="team-social-btn team-social-facebook" aria-label="${esc(member.name)} ${esc(t('team.facebookLabel'))}" title="Facebook">${facebookIcon}</a>`
+          : '',
+        member.otherSocialUrl
+          ? `<a href="${esc(member.otherSocialUrl)}" target="_blank" rel="noopener noreferrer" class="team-social-btn team-social-globe" aria-label="${esc(member.name)} ${esc(t('team.socialLabel'))}" title="${esc(t('team.socialLabel'))}">${globeIcon}</a>`
+          : ''
+      ]
+        .filter(Boolean)
+        .join('');
+
+      return `
+        <article class="team-card team-card-fade" style="transition-delay:${Math.min(index * 70, 280)}ms;">
+          <div class="team-avatar-ring">${avatarMarkup}</div>
+          <h3 class="team-member-name">${esc(member.name)}</h3>
+          <p class="team-member-role">${esc(roleText)}</p>
+          ${bioText ? `<p class="team-member-bio">${esc(bioText)}</p>` : ''}
+          ${socialIcons ? `<div class="team-social-row">${socialIcons}</div>` : ''}
+          <div class="team-card-actions">
+            <button type="button" class="team-profile-btn" data-team-profile="${esc(member.memberId)}">
+              ${esc(t('team.viewProfile'))}
+            </button>
+          </div>
+        </article>
+      `;
+    })
+    .join('');
+
+  grid.querySelectorAll('[data-team-profile]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = visible.find((m) => m.memberId === btn.dataset.teamProfile);
+      if (target) openTeamProfileModal(target);
+    });
+  });
+
+  setupTeamFadeObserver(grid.querySelectorAll('.team-card-fade'));
+}
+
 /* ==================== BUSINESS PARTNERS SHOWCASE ==================== */
 let activePartners = DEFAULT_BUSINESS_PARTNERS.map((p) => normalizePartnerRecord(p));
 
@@ -1370,13 +1521,14 @@ async function syncFromSharedFirebase() {
     const app = initializeApp(FIREBASE_CONFIG, 'skillconnect-public-landing');
     const db = getFirestore(app, FIRESTORE_DATABASE_ID);
 
-    const [catSnap, bannerSnap, techSnap, blogSnap, partnerSnap, videoSnap] = await Promise.allSettled([
+    const [catSnap, bannerSnap, techSnap, blogSnap, partnerSnap, videoSnap, teamSnap] = await Promise.allSettled([
       getDocs(query(collection(db, 'categories'), where('active', '==', true))),
       getDocs(query(collection(db, 'banners'), where('active', '==', true))),
       getDocs(query(collection(db, 'technicians'), where('listed', '==', true))),
       getDocs(query(collection(db, 'blogs'), where('status', '==', 'PUBLISHED'))),
       getDocs(query(collection(db, 'business_partners'), where('active', '==', true))),
-      getDocs(query(collection(db, 'promo_videos'), where('active', '==', true)))
+      getDocs(query(collection(db, 'promo_videos'), where('active', '==', true))),
+      getDocs(query(collection(db, 'team_members'), where('active', '==', true)))
     ]);
 
     if (catSnap.status === 'fulfilled' && !catSnap.value.empty) {
@@ -1513,6 +1665,15 @@ async function syncFromSharedFirebase() {
         activePromoVideos = liveVideos;
         renderLandingVideos();
       }
+    }
+
+    if (teamSnap.status === 'fulfilled') {
+      const liveMembers = teamSnap.value.docs
+        .map((docSnap) => normalizeTeamMemberRecord({ id: docSnap.id, ...docSnap.data() }))
+        .filter((m) => m.active !== false && m.featured !== false)
+        .sort((a, b) => (a.sortOrder || 99) - (b.sortOrder || 99));
+      activeTeamMembers = liveMembers;
+      renderLandingTeam();
     }
 
     firebaseSyncState = 'live';

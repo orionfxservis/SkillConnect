@@ -46,6 +46,8 @@ import {
   saveBusinessPartnerAdmin,
   deleteBusinessPartnerAdmin,
   seedDefaultPartnersAdmin,
+  saveTeamMemberAdmin,
+  deleteTeamMemberAdmin,
   uploadPromoVideoWeb,
   savePromoVideoAdmin,
   deletePromoVideoAdmin,
@@ -64,6 +66,13 @@ import {
   sanitizePartnerUrl,
   sanitizePartnerLogoUrl
 } from '../../assets/js/partners-data.js';
+import {
+  DEFAULT_TEAM_MEMBERS,
+  getTeamInitials,
+  normalizeTeamMemberRecord,
+  sanitizeTeamUrl,
+  sanitizeTeamPhotoUrl
+} from '../../assets/js/team-data.js';
 import {
   DEFAULT_PROMO_VIDEOS,
   normalizeVideoRecord,
@@ -760,6 +769,7 @@ function makeInitialSeedData() {
     ],
     blogs: BLOG_ARTICLES.map((b) => ({ ...b })),
     partners: DEFAULT_BUSINESS_PARTNERS.map((p) => normalizePartnerRecord(p)),
+    teamMembers: DEFAULT_TEAM_MEMBERS.map((m) => normalizeTeamMemberRecord(m)),
     promoVideos: DEFAULT_PROMO_VIDEOS.map((v) => normalizeVideoRecord(v))
   };
 }
@@ -784,6 +794,7 @@ function loadLocalData() {
       expenses: Array.isArray(parsed.expenses) ? parsed.expenses : fallback.expenses,
       blogs: Array.isArray(parsed.blogs) && parsed.blogs.length ? parsed.blogs.map(normalizeBlogRecord) : fallback.blogs,
       partners: Array.isArray(parsed.partners) ? parsed.partners.map(normalizePartnerRecord) : fallback.partners,
+      teamMembers: Array.isArray(parsed.teamMembers) ? parsed.teamMembers.map(normalizeTeamMemberRecord) : fallback.teamMembers,
       promoVideos: Array.isArray(parsed.promoVideos) ? parsed.promoVideos.map(normalizeVideoRecord) : fallback.promoVideos
     };
   } catch {
@@ -819,6 +830,8 @@ const state = {
   blogSearch: '',
   partnerStatusFilter: 'ALL', // ALL | ACTIVE | HIDDEN
   partnerSearch: '',
+  teamStatusFilter: 'ALL', // ALL | LIVE | ACTIVE | INACTIVE | FEATURED
+  teamSearch: '',
   videoStatusFilter: 'ALL', // ALL | ACTIVE | HIDDEN
   videoSearch: '',
 
@@ -837,6 +850,7 @@ const state = {
     expenses: null,
     blogs: null,
     partners: null,
+    teamMembers: null,
     promoVideos: null
   },
 
@@ -919,6 +933,13 @@ function getPartners() {
     ? state.liveCollections.partners
     : (state.data.partners || DEFAULT_BUSINESS_PARTNERS);
   return rawList.map(normalizePartnerRecord).sort((a, b) => (a.sortOrder || 99) - (b.sortOrder || 99));
+}
+
+function getTeamMembers() {
+  const rawList = state.liveCollections.teamMembers !== null
+    ? state.liveCollections.teamMembers
+    : (state.data.teamMembers || DEFAULT_TEAM_MEMBERS);
+  return rawList.map(normalizeTeamMemberRecord).sort((a, b) => (a.sortOrder || 99) - (b.sortOrder || 99));
 }
 
 function getPromoVideos() {
@@ -1333,6 +1354,47 @@ async function processPartnerLogoFileToDataUrl(file) {
   });
 }
 
+async function processTeamPhotoFileToDataUrl(file) {
+  if (!file) throw new Error('No profile photo selected');
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Failed to read profile photo'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Invalid image file. Try JPG, PNG, or WebP.'));
+      img.onload = () => {
+        const srcW = img.naturalWidth || img.width || 360;
+        const srcH = img.naturalHeight || img.height || 360;
+        const side = Math.min(srcW, srcH);
+        const sx = Math.max(0, Math.round((srcW - side) / 2));
+        const sy = Math.max(0, Math.round((srcH - side) / 2));
+
+        for (const targetSize of [360, 280, 220]) {
+          const canvas = document.createElement('canvas');
+          canvas.width = targetSize;
+          canvas.height = targetSize;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, targetSize, targetSize);
+          ctx.drawImage(img, sx, sy, side, side, 0, 0, targetSize, targetSize);
+
+          const webpOut = canvas.toDataURL('image/webp', 0.88);
+          if (webpOut.startsWith('data:image/webp') && webpOut.length <= 195000) {
+            return resolve(webpOut);
+          }
+          const jpgOut = canvas.toDataURL('image/jpeg', 0.86);
+          if (jpgOut.length <= 195000) {
+            return resolve(jpgOut);
+          }
+        }
+        reject(new Error('Profile photo is too large after compression. Please pick a smaller image.'));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 /* ==================== FIREBASE AUTH & REAL-TIME SYNC ==================== */
 function updateAuthUi() {
   const pillDot = document.getElementById('firebaseStatusDot');
@@ -1411,6 +1473,10 @@ function startPublicListeners() {
     },
     onPartners: (docs) => {
       if (docs.length) state.liveCollections.partners = docs;
+      renderAll();
+    },
+    onTeamMembers: (docs) => {
+      state.liveCollections.teamMembers = docs;
       renderAll();
     },
     onVideos: (docs) => {
@@ -1511,6 +1577,11 @@ function startAdminListeners() {
       state.liveCollections.partners = docs;
       renderAll();
     },
+    onTeamMembers: (docs) => {
+      markSynced('team_members');
+      state.liveCollections.teamMembers = docs;
+      renderAll();
+    },
     onVideos: (docs) => {
       markSynced('promo_videos');
       state.liveCollections.promoVideos = docs;
@@ -1591,6 +1662,7 @@ function initFirebaseAuth() {
         expenses: null,
         blogs: null,
         partners: null,
+        teamMembers: null,
         promoVideos: null
       };
       startPublicListeners();
@@ -1817,6 +1889,32 @@ async function performDeletePartner(partnerId) {
     persistLocal();
   }
   showToast('Business partner deleted');
+  renderAll();
+}
+
+async function performSaveTeamMember(memberPayload) {
+  const normalized = normalizeTeamMemberRecord(memberPayload);
+  if (state.isLiveAdmin) {
+    await saveTeamMemberAdmin(normalized);
+  } else {
+    if (!Array.isArray(state.data.teamMembers)) state.data.teamMembers = [];
+    const idx = state.data.teamMembers.findIndex((m) => (m.memberId || m.id) === normalized.memberId);
+    if (idx >= 0) state.data.teamMembers[idx] = normalized;
+    else state.data.teamMembers.push(normalized);
+    persistLocal();
+  }
+  showToast(`Team member "${normalized.name}" saved`);
+  renderAll();
+}
+
+async function performDeleteTeamMember(memberId) {
+  if (state.isLiveAdmin) {
+    await deleteTeamMemberAdmin(memberId);
+  } else {
+    state.data.teamMembers = (state.data.teamMembers || []).filter((m) => (m.memberId || m.id) !== memberId);
+    persistLocal();
+  }
+  showToast('Team member deleted');
   renderAll();
 }
 
@@ -2841,6 +2939,221 @@ function openPartnerEditorModal(existingPartner = null) {
   });
 }
 
+function openTeamMemberEditorModal(existingMember = null) {
+  const m = existingMember
+    ? normalizeTeamMemberRecord(existingMember)
+    : normalizeTeamMemberRecord({
+        memberId: `member_${Date.now()}`,
+        name: '',
+        designation: '',
+        designationUr: '',
+        bio: '',
+        bioUr: '',
+        photoData: '',
+        linkedinUrl: '',
+        facebookUrl: '',
+        otherSocialUrl: '',
+        active: true,
+        featured: true,
+        sortOrder: getTeamMembers().length + 1
+      });
+
+  let currentPhoto = m.photoData || '';
+
+  openAdminModal(`
+    <div class="modal-header">
+      <h3>${existingMember ? 'Edit Team Member' : 'Add Team Member'}</h3>
+      <button type="button" class="modal-close-btn" id="closeAdminModalBtn">&times;</button>
+    </div>
+
+    <div class="team-live-preview-card" id="teamModalLivePreview"></div>
+
+    <form id="teamEditorForm" style="display:flex;flex-direction:column;gap:12px;margin-top:12px;">
+      <div class="form-grid-2">
+        <label class="field-label">
+          Member Name (Full Name) *
+          <input type="text" id="teamNameInput" class="field-input" value="${esc(m.name)}" minlength="2" maxlength="100" required placeholder="e.g., Tariq Ahmed" />
+        </label>
+        <label class="field-label">
+          Designation / Job Title *
+          <input type="text" id="teamRoleInput" class="field-input" value="${esc(m.designation)}" minlength="2" maxlength="100" required placeholder="e.g., Founder & Project Director" />
+        </label>
+      </div>
+
+      <div class="form-grid-2">
+        <label class="field-label">
+          Urdu Designation (Optional)
+          <input type="text" id="teamRoleUrInput" class="field-input" dir="rtl" value="${esc(m.designationUr)}" maxlength="100" placeholder="اختیاری اردو عہدہ..." />
+        </label>
+        <label class="field-label">
+          Display Order (Sort)
+          <input type="number" id="teamSortInput" class="field-input" value="${esc(m.sortOrder)}" min="1" max="1000" />
+        </label>
+      </div>
+
+      <div class="form-grid-2" style="align-items:end;">
+        <label class="field-label">
+          Upload Profile Image (JPG / PNG / WebP)
+          <input type="file" id="teamPhotoUpload" accept="image/png,image/jpeg,image/webp" />
+        </label>
+        <label class="field-label">
+          Or Profile Image URL / Path
+          <div style="display:flex;gap:6px;">
+            <input type="text" id="teamPhotoUrlInput" class="field-input" value="${esc(currentPhoto)}" placeholder="https://... or assets/..." />
+            <button type="button" class="btn btn-outline btn-sm" id="clearTeamPhotoBtn">Clear</button>
+          </div>
+        </label>
+      </div>
+
+      <label class="field-label">
+        Short Bio (Brief Introduction)
+        <textarea id="teamBioInput" class="field-input" rows="2" maxlength="280" placeholder="e.g., Leading the vision, strategy and development of SkillConnect.">${esc(m.bio)}</textarea>
+      </label>
+
+      <label class="field-label">
+        Urdu Short Bio (Optional — shown when Urdu language selected)
+        <textarea id="teamBioUrInput" class="field-input" dir="rtl" rows="2" maxlength="280" placeholder="اختیاری اردو تعارف...">${esc(m.bioUr)}</textarea>
+      </label>
+
+      <div class="form-grid-2">
+        <label class="field-label">
+          LinkedIn URL (Optional)
+          <input type="url" id="teamLinkedinInput" class="field-input" value="${esc(m.linkedinUrl)}" maxlength="320" placeholder="https://www.linkedin.com/in/..." />
+        </label>
+        <label class="field-label">
+          Facebook URL (Optional)
+          <input type="url" id="teamFacebookInput" class="field-input" value="${esc(m.facebookUrl)}" maxlength="320" placeholder="https://www.facebook.com/..." />
+        </label>
+      </div>
+
+      <label class="field-label">
+        Other Social / Website URL (Optional)
+        <input type="url" id="teamOtherSocialInput" class="field-input" value="${esc(m.otherSocialUrl)}" maxlength="320" placeholder="https://..." />
+      </label>
+
+      <div class="form-grid-2">
+        <label class="field-label">
+          Status (Visibility Toggle)
+          <select id="teamActiveSelect" class="field-input">
+            <option value="true" ${m.active !== false ? 'selected' : ''}>Active (Published)</option>
+            <option value="false" ${m.active === false ? 'selected' : ''}>Inactive (Hidden)</option>
+          </select>
+        </label>
+        <label class="field-label">
+          Featured on Homepage
+          <select id="teamFeaturedSelect" class="field-input">
+            <option value="true" ${m.featured !== false ? 'selected' : ''}>Featured (Show on Homepage)</option>
+            <option value="false" ${m.featured === false ? 'selected' : ''}>Not Featured (Hide from Homepage)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="cancelTeamModalBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary">${existingMember ? 'Save Member Changes' : 'Add Team Member'}</button>
+      </div>
+    </form>
+  `);
+
+  const nameEl = document.getElementById('teamNameInput');
+  const roleEl = document.getElementById('teamRoleInput');
+  const bioEl = document.getElementById('teamBioInput');
+  const photoUrlEl = document.getElementById('teamPhotoUrlInput');
+  const linkedinEl = document.getElementById('teamLinkedinInput');
+  const facebookEl = document.getElementById('teamFacebookInput');
+  const otherEl = document.getElementById('teamOtherSocialInput');
+  const prevBox = document.getElementById('teamModalLivePreview');
+
+  const syncTeamPreview = () => {
+    const cleanName = nameEl.value.trim() || 'Team Member Name';
+    const cleanRole = roleEl.value.trim() || 'Founder & Project Director';
+    const cleanBio = bioEl.value.trim() || 'Leading the vision, strategy and development of SkillConnect.';
+    const safePhoto = sanitizeTeamPhotoUrl(currentPhoto);
+    const links = [
+      linkedinEl.value.trim() ? '<span class="team-admin-social-pill">in</span>' : '',
+      facebookEl.value.trim() ? '<span class="team-admin-social-pill">f</span>' : '',
+      otherEl.value.trim() ? '<span class="team-admin-social-pill">web</span>' : ''
+    ]
+      .filter(Boolean)
+      .join('');
+
+    prevBox.innerHTML = `
+      <div class="team-admin-avatar-wrap">
+        ${
+          safePhoto
+            ? `<img src="${esc(resolveAdminAssetUrl(safePhoto))}" alt="${esc(cleanName)}" />`
+            : `<span class="team-admin-monogram">${esc(getTeamInitials(cleanName))}</span>`
+        }
+      </div>
+      <strong>${esc(cleanName)}</strong>
+      <div class="team-prev-role">${esc(cleanRole)}</div>
+      <div class="team-prev-bio">${esc(cleanBio)}</div>
+      ${links ? `<div class="team-admin-social-pills">${links}</div>` : ''}
+    `;
+  };
+  syncTeamPreview();
+
+  [nameEl, roleEl, bioEl, linkedinEl, facebookEl, otherEl].forEach((el) =>
+    el?.addEventListener('input', syncTeamPreview)
+  );
+  photoUrlEl?.addEventListener('input', () => {
+    currentPhoto = photoUrlEl.value.trim();
+    syncTeamPreview();
+  });
+
+  document.getElementById('clearTeamPhotoBtn')?.addEventListener('click', () => {
+    currentPhoto = '';
+    photoUrlEl.value = '';
+    const uploadEl = document.getElementById('teamPhotoUpload');
+    if (uploadEl) uploadEl.value = '';
+    syncTeamPreview();
+  });
+
+  document.getElementById('teamPhotoUpload')?.addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      currentPhoto = await processTeamPhotoFileToDataUrl(file);
+      photoUrlEl.value = currentPhoto;
+      syncTeamPreview();
+      showToast('Profile photo cropped & optimized');
+    } catch (err) {
+      showToast(err.message || 'Could not process profile photo');
+    }
+  });
+
+  document.getElementById('closeAdminModalBtn')?.addEventListener('click', closeAdminModal);
+  document.getElementById('cancelTeamModalBtn')?.addEventListener('click', closeAdminModal);
+
+  document.getElementById('teamEditorForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const rawLinkedin = linkedinEl.value.trim();
+    const rawFacebook = facebookEl.value.trim();
+    const rawOther = otherEl.value.trim();
+    if ((rawLinkedin && !sanitizeTeamUrl(rawLinkedin)) || (rawFacebook && !sanitizeTeamUrl(rawFacebook)) || (rawOther && !sanitizeTeamUrl(rawOther))) {
+      showToast('Social profile URLs must start with https:// or http://');
+      return;
+    }
+
+    await performSaveTeamMember({
+      memberId: existingMember ? (existingMember.memberId || existingMember.id) : `member_${Date.now()}`,
+      name: nameEl.value.trim(),
+      designation: roleEl.value.trim(),
+      designationUr: document.getElementById('teamRoleUrInput').value.trim(),
+      bio: bioEl.value.trim(),
+      bioUr: document.getElementById('teamBioUrInput').value.trim(),
+      photoData: sanitizeTeamPhotoUrl(currentPhoto || photoUrlEl.value.trim()),
+      linkedinUrl: sanitizeTeamUrl(rawLinkedin),
+      facebookUrl: sanitizeTeamUrl(rawFacebook),
+      otherSocialUrl: sanitizeTeamUrl(rawOther),
+      active: document.getElementById('teamActiveSelect').value === 'true',
+      featured: document.getElementById('teamFeaturedSelect').value === 'true',
+      sortOrder: Math.max(1, Number(document.getElementById('teamSortInput').value) || 1)
+    });
+    closeAdminModal();
+  });
+}
+
 function formatDurationSeconds(sec) {
   const total = Math.max(0, Math.round(Number(sec) || 0));
   if (!total) return '';
@@ -3684,6 +3997,7 @@ function renderSidebarBadges() {
     .reduce((acc, c) => acc + Number(c.unreadCountAdmin || 0), 0);
   const blogsCount = getBlogs().filter((b) => b.status === 'PUBLISHED').length;
   const partnersCount = getPartners().filter((p) => p.active !== false).length;
+  const teamCount = getTeamMembers().filter((m) => m.active !== false && m.featured !== false).length;
   const videosCount = getPromoVideos().filter((v) => v.active !== false).length;
 
   const setBadge = (id, count) => {
@@ -3699,6 +4013,7 @@ function renderSidebarBadges() {
   setBadge('badgeSupportUnread', supportUnread);
   setBadge('badgeBlogsCount', blogsCount);
   setBadge('badgePartnersCount', partnersCount);
+  setBadge('badgeTeamCount', teamCount);
   setBadge('badgeVideosCount', videosCount);
 
   document.querySelectorAll('.admin-nav-btn[data-admin-section]').forEach((btn) => {
@@ -3720,6 +4035,7 @@ function renderAdminPane() {
   if (state.adminSection === 'categories') return renderAdminCategories(root);
   if (state.adminSection === 'blogs') return renderAdminBlogs(root);
   if (state.adminSection === 'partners') return renderAdminPartners(root);
+  if (state.adminSection === 'team') return renderAdminTeam(root);
   if (state.adminSection === 'videos') return renderAdminVideos(root);
   if (state.adminSection === 'support_inbox') return renderAdminSupportInbox(root);
   return renderAdminOperations(root);
@@ -5638,6 +5954,187 @@ function renderAdminPartners(root) {
   root.querySelectorAll('[data-delete-partner]').forEach((btn) =>
     btn.addEventListener('click', async () => {
       await performDeletePartner(btn.dataset.deletePartner);
+    })
+  );
+}
+
+function renderAdminTeam(root) {
+  const members = getTeamMembers();
+  const liveCount = members.filter((m) => m.active !== false && m.featured !== false).length;
+  const activeCount = members.filter((m) => m.active !== false).length;
+  const inactiveCount = members.length - activeCount;
+  const featuredCount = members.filter((m) => m.featured !== false).length;
+  const q = state.teamSearch.trim().toLowerCase();
+
+  const filtered = members.filter((m) => {
+    if (state.teamStatusFilter === 'LIVE' && (m.active === false || m.featured === false)) return false;
+    if (state.teamStatusFilter === 'ACTIVE' && m.active === false) return false;
+    if (state.teamStatusFilter === 'INACTIVE' && m.active !== false) return false;
+    if (state.teamStatusFilter === 'FEATURED' && m.featured === false) return false;
+    if (!q) return true;
+    return [m.name, m.designation, m.designationUr, m.bio, m.bioUr].join(' ').toLowerCase().includes(q);
+  });
+
+  root.innerHTML = `
+    <div class="pane-header">
+      <div>
+        <h2>Meet Our Team</h2>
+        <p>Add, edit, reorder, or toggle visibility for leadership and team member cards displayed below the Blog section on the landing page.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="../index.html#team" target="_blank" rel="noopener" class="btn btn-outline">Landing Section</a>
+        <button type="button" class="btn btn-primary" id="addTeamMemberBtn">+ Add Team Member</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid kpi-grid-corp">
+      <div class="kpi-card kpi-corp-emerald">
+        <span class="kpi-label">Total Members</span>
+        <span class="kpi-value">${members.length}</span>
+        <span class="kpi-sub">Stored team profiles</span>
+      </div>
+      <div class="kpi-card kpi-corp-mint">
+        <span class="kpi-label">Live on Homepage</span>
+        <span class="kpi-value">${liveCount}</span>
+        <span class="kpi-sub">Active &amp; Featured cards</span>
+      </div>
+      <div class="kpi-card kpi-corp-blue">
+        <span class="kpi-label">Featured</span>
+        <span class="kpi-value">${featuredCount}</span>
+        <span class="kpi-sub">Marked for homepage</span>
+      </div>
+      <div class="kpi-card kpi-corp-amber">
+        <span class="kpi-label">Inactive / Hidden</span>
+        <span class="kpi-value">${inactiveCount}</span>
+        <span class="kpi-sub">Hidden without deleting</span>
+      </div>
+    </div>
+
+    <div class="filter-toolbar">
+      <div class="chip-tabs">
+        <button type="button" class="chip-tab ${state.teamStatusFilter === 'ALL' ? 'active' : ''}" data-team-filter="ALL">All (${members.length})</button>
+        <button type="button" class="chip-tab ${state.teamStatusFilter === 'LIVE' ? 'active' : ''}" data-team-filter="LIVE">Live on Home (${liveCount})</button>
+        <button type="button" class="chip-tab ${state.teamStatusFilter === 'ACTIVE' ? 'active' : ''}" data-team-filter="ACTIVE">Active (${activeCount})</button>
+        <button type="button" class="chip-tab ${state.teamStatusFilter === 'INACTIVE' ? 'active' : ''}" data-team-filter="INACTIVE">Inactive (${inactiveCount})</button>
+        <button type="button" class="chip-tab ${state.teamStatusFilter === 'FEATURED' ? 'active' : ''}" data-team-filter="FEATURED">Featured (${featuredCount})</button>
+      </div>
+      <input type="search" id="adminTeamSearchInput" class="search-box" value="${esc(state.teamSearch)}" placeholder="Search member name, designation, or bio..." />
+    </div>
+
+    <div class="admin-card-grid">
+      ${
+        filtered.length
+          ? filtered
+              .map((m) => {
+                const safePhoto = sanitizeTeamPhotoUrl(m.photoData);
+                const socialLinks = [
+                  m.linkedinUrl
+                    ? `<a href="${esc(m.linkedinUrl)}" target="_blank" rel="noopener noreferrer" class="team-admin-social-pill">LinkedIn</a>`
+                    : '',
+                  m.facebookUrl
+                    ? `<a href="${esc(m.facebookUrl)}" target="_blank" rel="noopener noreferrer" class="team-admin-social-pill">Facebook</a>`
+                    : '',
+                  m.otherSocialUrl
+                    ? `<a href="${esc(m.otherSocialUrl)}" target="_blank" rel="noopener noreferrer" class="team-admin-social-pill">Website / Social</a>`
+                    : ''
+                ]
+                  .filter(Boolean)
+                  .join('');
+
+                return `
+                  <div class="admin-card">
+                    <div class="info-card-top">
+                      <span class="badge badge-blue">Order #${esc(m.sortOrder)}</span>
+                      <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                        <span class="badge ${m.active !== false ? 'badge-green' : 'badge-gray'}">${m.active !== false ? 'Active' : 'Inactive'}</span>
+                        <span class="badge ${m.featured !== false ? 'badge-blue' : 'badge-gray'}">${m.featured !== false ? 'Featured' : 'Unfeatured'}</span>
+                      </div>
+                    </div>
+
+                    <div class="team-admin-avatar-wrap">
+                      ${
+                        safePhoto
+                          ? `<img src="${esc(resolveAdminAssetUrl(safePhoto))}" alt="${esc(m.name)}" />`
+                          : `<span class="team-admin-monogram">${esc(getTeamInitials(m.name))}</span>`
+                      }
+                    </div>
+
+                    <div style="text-align:center;">
+                      <strong style="font-size:15px;display:block;color:#0f172a;">${esc(m.name)}</strong>
+                      <div style="font-size:12.5px;font-weight:700;color:#027245;margin-top:2px;">${esc(m.designation)}</div>
+                      ${
+                        m.designationUr
+                          ? `<div dir="rtl" style="font-size:12px;color:#027245;margin-top:2px;">${esc(m.designationUr)}</div>`
+                          : ''
+                      }
+                      <div style="font-size:12.5px;color:#475569;margin-top:6px;line-height:1.45;">${esc(m.bio || 'No bio added yet.')}</div>
+                      ${socialLinks ? `<div class="team-admin-social-pills">${socialLinks}</div>` : ''}
+                    </div>
+
+                    <div class="team-visibility-row" style="margin-top:6px;">
+                      <span>Public Visibility</span>
+                      <button type="button" class="team-toggle-btn ${m.active !== false ? 'is-on' : ''}" data-toggle-team-active="${esc(m.memberId)}">
+                        ${m.active !== false ? 'Published (Active)' : 'Hidden (Inactive)'}
+                      </button>
+                    </div>
+                    <div class="team-visibility-row">
+                      <span>Homepage Card</span>
+                      <button type="button" class="team-toggle-btn ${m.featured !== false ? 'is-on' : ''}" data-toggle-team-featured="${esc(m.memberId)}">
+                        ${m.featured !== false ? 'Featured: On' : 'Featured: Off'}
+                      </button>
+                    </div>
+
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:auto;">
+                      <button type="button" class="btn btn-outline btn-sm" data-edit-team="${esc(m.memberId)}">Edit</button>
+                      <button type="button" class="btn btn-danger btn-sm" data-delete-team="${esc(m.memberId)}">Delete</button>
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')
+          : '<div class="admin-card"><p style="margin:0;color:#64748b;">No team members added yet. Click "+ Add Team Member" to publish your leadership and team profiles.</p></div>'
+      }
+    </div>
+  `;
+
+  document.getElementById('addTeamMemberBtn')?.addEventListener('click', () => openTeamMemberEditorModal(null));
+
+  root.querySelectorAll('[data-team-filter]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      state.teamStatusFilter = btn.dataset.teamFilter;
+      renderAdminPane();
+    })
+  );
+
+  document.getElementById('adminTeamSearchInput')?.addEventListener('input', (e) => {
+    state.teamSearch = e.target.value;
+    renderAdminPane();
+  });
+
+  root.querySelectorAll('[data-edit-team]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const target = members.find((x) => x.memberId === btn.dataset.editTeam);
+      if (target) openTeamMemberEditorModal(target);
+    })
+  );
+
+  root.querySelectorAll('[data-toggle-team-active]').forEach((btn) =>
+    btn.addEventListener('click', async () => {
+      const target = members.find((x) => x.memberId === btn.dataset.toggleTeamActive);
+      if (target) await performSaveTeamMember({ ...target, active: target.active === false });
+    })
+  );
+
+  root.querySelectorAll('[data-toggle-team-featured]').forEach((btn) =>
+    btn.addEventListener('click', async () => {
+      const target = members.find((x) => x.memberId === btn.dataset.toggleTeamFeatured);
+      if (target) await performSaveTeamMember({ ...target, featured: target.featured === false });
+    })
+  );
+
+  root.querySelectorAll('[data-delete-team]').forEach((btn) =>
+    btn.addEventListener('click', async () => {
+      await performDeleteTeamMember(btn.dataset.deleteTeam);
     })
   );
 }

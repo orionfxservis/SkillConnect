@@ -1138,3 +1138,83 @@ test("Providers record immutable agreement_acceptances per document with SHA-256
   }
 });
 
+test("Public reads active team_members while only Super Admin can create, update, or delete team members", async () => {
+  const unauthDb = testEnv.unauthenticatedContext().firestore();
+  const clientDb = testEnv.authenticatedContext(CLIENT_UID).firestore();
+  const adminDb = testEnv.authenticatedContext(ADMIN_UID, {
+    email: "admin-skillconnect@orionfx.net",
+    email_verified: true,
+  }).firestore();
+  const ts = pastDate(2000);
+
+  await assertFails(
+    clientDb.collection("team_members").doc("member_1").set({
+      memberId: "member_1",
+      name: "Unauthorized Member",
+      designation: "Director",
+      bio: "Should fail",
+      photoData: "",
+      linkedinUrl: "",
+      facebookUrl: "",
+      otherSocialUrl: "",
+      active: true,
+      featured: true,
+      sortOrder: 1,
+      createdAt: ts,
+      updatedAt: ts,
+    })
+  );
+
+  await assertSucceeds(
+    adminDb.collection("team_members").doc("member_1").set({
+      memberId: "member_1",
+      name: "Tariq Ahmed",
+      designation: "Founder & Project Director",
+      designationUr: "بانی اور پروجیکٹ ڈائریکٹر",
+      bio: "Leading the vision, strategy and development of SkillConnect.",
+      bioUr: "اسکل کنیکٹ کے وژن، حکمتِ عملی اور ترقی کی قیادت۔",
+      photoData: "",
+      linkedinUrl: "https://www.linkedin.com/in/example",
+      facebookUrl: "https://www.facebook.com/example",
+      otherSocialUrl: "https://skillconnect.orionfx.net",
+      active: true,
+      featured: true,
+      sortOrder: 1,
+      createdAt: ts,
+      updatedAt: ts,
+    })
+  );
+
+  await assertSucceeds(
+    adminDb.collection("team_members").doc("member_hidden").set({
+      memberId: "member_hidden",
+      name: "Hidden Member",
+      designation: "Operations Lead",
+      bio: "Paused member profile",
+      photoData: "",
+      linkedinUrl: "",
+      facebookUrl: "",
+      otherSocialUrl: "",
+      active: false,
+      featured: false,
+      sortOrder: 2,
+      createdAt: ts,
+      updatedAt: ts,
+    })
+  );
+
+  await assertSucceeds(unauthDb.collection("team_members").where("active", "==", true).get());
+  await assertSucceeds(unauthDb.collection("team_members").doc("member_1").get());
+  await assertFails(unauthDb.collection("team_members").doc("member_hidden").get());
+
+  await assertSucceeds(adminDb.collection("team_members").get());
+  await assertSucceeds(
+    adminDb.collection("team_members").doc("member_1").update({
+      featured: false,
+      updatedAt: pastDate(1000),
+    })
+  );
+  await assertSucceeds(adminDb.collection("team_members").doc("member_hidden").delete());
+});
+
+

@@ -148,7 +148,7 @@ export async function signOutAdmin() {
 }
 
 /* ---------- Public Directory & Banner Listeners ---------- */
-export function subscribePublicDirectory({ onTechnicians, onCategories, onBanners, onBlogs, onPartners, onVideos, onError }) {
+export function subscribePublicDirectory({ onTechnicians, onCategories, onBanners, onBlogs, onPartners, onVideos, onTeamMembers, onError }) {
   const unsubs = [];
 
   unsubs.push(
@@ -205,6 +205,16 @@ export function subscribePublicDirectory({ onTechnicians, onCategories, onBanner
     );
   }
 
+  if (onTeamMembers) {
+    unsubs.push(
+      onSnapshot(
+        query(collection(db, 'team_members'), where('active', '==', true)),
+        (snap) => onTeamMembers(snap.docs.map((d) => ({ id: d.id, ...d.data() }))),
+        (err) => onError && onError('public_team_members', err)
+      )
+    );
+  }
+
   return () => unsubs.forEach((fn) => fn());
 }
 
@@ -224,6 +234,7 @@ export function subscribeAdminWorkspace({
   onBlogs,
   onPartners,
   onVideos,
+  onTeamMembers,
   onError
 }) {
   const unsubs = [];
@@ -263,6 +274,9 @@ export function subscribeAdminWorkspace({
   }
   if (onVideos) {
     bind('promo_videos', onVideos);
+  }
+  if (onTeamMembers) {
+    bind('team_members', onTeamMembers);
   }
 
   return () => unsubs.forEach((fn) => fn());
@@ -1043,6 +1057,51 @@ export async function seedDefaultPartnersAdmin(defaultPartners) {
   });
   await batch.commit();
   return missing.length;
+}
+
+/* ---------- Meet Our Team Management (Firestore) ---------- */
+function buildTeamMemberPayload(member) {
+  return {
+    name: String(member.name || 'Team Member').trim().slice(0, 100),
+    designation: String(member.designation || 'Team Member').trim().slice(0, 100),
+    designationUr: String(member.designationUr || '').trim().slice(0, 100),
+    bio: String(member.bio || '').trim().slice(0, 280),
+    bioUr: String(member.bioUr || '').trim().slice(0, 280),
+    photoData: String(member.photoData || '').trim().slice(0, 240000),
+    linkedinUrl: String(member.linkedinUrl || '').trim().slice(0, 320),
+    facebookUrl: String(member.facebookUrl || '').trim().slice(0, 320),
+    otherSocialUrl: String(member.otherSocialUrl || '').trim().slice(0, 320),
+    active: member.active !== false,
+    featured: member.featured !== false,
+    sortOrder: Math.max(1, Math.min(1000, Number(member.sortOrder) || 1)),
+    updatedAt: serverTimestamp()
+  };
+}
+
+export async function saveTeamMemberAdmin(member) {
+  const memberId =
+    String(member.memberId || member.id || `member_${Date.now()}`)
+      .trim()
+      .replace(/[^a-zA-Z0-9_-]/g, '_')
+      .slice(0, 80) || `member_${Date.now()}`;
+  const ref = doc(db, 'team_members', memberId);
+  const existing = await getDoc(ref);
+  const payload = buildTeamMemberPayload(member);
+
+  if (existing.exists()) {
+    await updateDoc(ref, payload);
+  } else {
+    await setDoc(ref, {
+      memberId,
+      ...payload,
+      createdAt: serverTimestamp()
+    });
+  }
+  return memberId;
+}
+
+export async function deleteTeamMemberAdmin(memberId) {
+  await deleteDoc(doc(db, 'team_members', memberId));
 }
 
 /* ---------- Promotional Videos Management (16:9 720p, Storage + Firestore) ---------- */

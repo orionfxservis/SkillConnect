@@ -364,6 +364,24 @@ service cloud.firestore {
              isValidTimestamp(data.updatedAt);
     }
 
+    function isValidTeamMember(data) {
+      return data.memberId is string && isValidId(data.memberId) &&
+             data.name is string && data.name.size() >= 2 && data.name.size() <= 100 &&
+             data.designation is string && data.designation.size() >= 2 && data.designation.size() <= 100 &&
+             (!('designationUr' in data) || (data.designationUr is string && data.designationUr.size() <= 100)) &&
+             data.bio is string && data.bio.size() <= 280 &&
+             (!('bioUr' in data) || (data.bioUr is string && data.bioUr.size() <= 280)) &&
+             data.photoData is string && data.photoData.size() <= 240000 &&
+             data.linkedinUrl is string && data.linkedinUrl.size() <= 320 &&
+             data.facebookUrl is string && data.facebookUrl.size() <= 320 &&
+             data.otherSocialUrl is string && data.otherSocialUrl.size() <= 320 &&
+             data.active is bool &&
+             data.featured is bool &&
+             data.sortOrder is int && data.sortOrder >= 1 && data.sortOrder <= 1000 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
     function isValidPromoVideo(data) {
       return data.videoId is string && isValidId(data.videoId) &&
              data.title is string && data.title.size() >= 2 && data.title.size() <= 140 &&
@@ -1244,6 +1262,41 @@ service cloud.firestore {
                        isValidAgreementAcceptance(incoming());
 
       allow update, delete: if false;
+    }
+
+    // --- 18. Meet Our Team Showcase (Public Read of Active, Admin Write/Delete) ---
+    match /team_members/{memberId} {
+      allow get: if isValidId(memberId) && (existing().active == true || isAdmin());
+      allow list: if isBootstrappedAdmin() || existing().active == true;
+
+      allow create: if isAdmin() &&
+                       isValidId(memberId) &&
+                       incoming().memberId == memberId &&
+                       incoming().keys().hasAll([
+                         'memberId', 'name', 'designation', 'bio', 'photoData',
+                         'linkedinUrl', 'facebookUrl', 'otherSocialUrl',
+                         'active', 'featured', 'sortOrder', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'memberId', 'name', 'designation', 'designationUr',
+                         'bio', 'bioUr', 'photoData', 'linkedinUrl', 'facebookUrl',
+                         'otherSocialUrl', 'active', 'featured', 'sortOrder',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidTeamMember(incoming());
+
+      allow update: if isAdmin() &&
+                       isValidId(memberId) &&
+                       isValidTeamMember(incoming()) &&
+                       incoming().memberId == existing().memberId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'name', 'designation', 'designationUr', 'bio', 'bioUr',
+                         'photoData', 'linkedinUrl', 'facebookUrl', 'otherSocialUrl',
+                         'active', 'featured', 'sortOrder', 'updatedAt'
+                       ]);
+
+      allow delete: if isAdmin() && isValidId(memberId);
     }
   }
 }

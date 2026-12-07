@@ -465,6 +465,33 @@
         "userId", "agreementType", "version", "language",
         "accepted", "acceptedAt", "documentHash", "acceptanceMethod"
       ]
+    },
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "Leadership and team member profile cards displayed in Meet Our Team and managed in the Laptop Admin Console.",
+      "type": "object",
+      "properties": {
+        "memberId": { "type": "string" },
+        "name": { "type": "string" },
+        "designation": { "type": "string" },
+        "designationUr": { "type": "string" },
+        "bio": { "type": "string" },
+        "bioUr": { "type": "string" },
+        "photoData": { "type": "string" },
+        "linkedinUrl": { "type": "string" },
+        "facebookUrl": { "type": "string" },
+        "otherSocialUrl": { "type": "string" },
+        "active": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "memberId", "name", "designation", "bio", "photoData",
+        "linkedinUrl", "facebookUrl", "otherSocialUrl",
+        "active", "featured", "sortOrder", "createdAt", "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -535,6 +562,10 @@
     "/agreement_acceptances/{acceptanceId}": {
       "schema": { "$ref": "AgreementAcceptance" },
       "description": "Immutable legal agreement acceptance audit records for Service Provider Agreement, Provider Code of Conduct, Terms & Conditions, and Privacy Policy."
+    },
+    "/team_members/{memberId}": {
+      "schema": { "$ref": "TeamMember" },
+      "description": "Public leadership & team profiles managed dynamically from the Laptop Admin Console."
     }
   }
 }
