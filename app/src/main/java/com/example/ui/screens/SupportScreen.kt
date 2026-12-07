@@ -32,6 +32,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.Chat
+import androidx.compose.material.icons.automirrored.rounded.HelpOutline
 import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Close
@@ -59,6 +60,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -122,8 +124,22 @@ fun SupportScreen(
   onRetryPending: (SupportConversation, String) -> Unit,
   onDismissPending: (String) -> Unit,
   onMarkActiveRead: () -> Unit,
+  preselectedCategory: SupportIssueCategory? = null,
+  onConsumePreselectedCategory: () -> Unit = {},
   modifier: Modifier = Modifier,
 ) {
+  var showNewTicketSheet by remember { mutableStateOf(false) }
+  var showHelpGuideSheet by remember { mutableStateOf(false) }
+  var sheetInitialCategory by remember { mutableStateOf(SupportIssueCategory.BOOKING_PROBLEM) }
+
+  LaunchedEffect(isSignedIn, preselectedCategory, activeConversation) {
+    if (isSignedIn && preselectedCategory != null && activeConversation == null) {
+      sheetInitialCategory = preselectedCategory
+      showNewTicketSheet = true
+      onConsumePreselectedCategory()
+    }
+  }
+
   if (isSignedIn && activeConversation != null) {
     SupportChatView(
       conversation = activeConversation,
@@ -141,7 +157,6 @@ fun SupportScreen(
     return
   }
 
-  var showNewTicketSheet by remember { mutableStateOf(false) }
   val conversations = (conversationsState as? UiState.Success)?.data ?: emptyList()
 
   Box(modifier = modifier.fillMaxSize().background(LightBackground)) {
@@ -175,6 +190,16 @@ fun SupportScreen(
               text = "Have a problem? Send us a message. Our support team is here to help.",
               style = MaterialTheme.typography.bodySmall,
               color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+          }
+          IconButton(
+            onClick = { showHelpGuideSheet = true },
+            modifier = Modifier.testTag("support_guide_button"),
+          ) {
+            Icon(
+              imageVector = Icons.AutoMirrored.Rounded.HelpOutline,
+              contentDescription = "Help & Support Guide (English & Urdu)",
+              tint = DeepTeal,
             )
           }
         }
@@ -238,7 +263,12 @@ fun SupportScreen(
 
             Button(
               onClick = {
-                if (isSignedIn) showNewTicketSheet = true else onSignInClick()
+                if (isSignedIn) {
+                  sheetInitialCategory = SupportIssueCategory.BOOKING_PROBLEM
+                  showNewTicketSheet = true
+                } else {
+                  onSignInClick()
+                }
               },
               shape = RoundedCornerShape(14.dp),
               colors = ButtonDefaults.buttonColors(containerColor = DeepTeal),
@@ -352,11 +382,21 @@ fun SupportScreen(
   if (showNewTicketSheet) {
     NewSupportConversationSheet(
       isBusy = isBusy,
+      initialCategory = sheetInitialCategory,
       onDismiss = { showNewTicketSheet = false },
       onSubmit = { category, subject, msgType, text, bytes, fileName, mime, dur ->
         showNewTicketSheet = false
         onStartNewConversation(category, subject, msgType, text, bytes, fileName, mime, dur)
       },
+    )
+  }
+
+  if (showHelpGuideSheet) {
+    SettingsDocumentSheet(
+      documentType = SettingsDocumentType.HELP_AND_SUPPORT,
+      isSignedIn = isSignedIn,
+      onOpenSupport = { showHelpGuideSheet = false },
+      onDismiss = { showHelpGuideSheet = false },
     )
   }
 }
@@ -455,6 +495,7 @@ private fun SupportConversationItemCard(
 @Composable
 private fun NewSupportConversationSheet(
   isBusy: Boolean,
+  initialCategory: SupportIssueCategory = SupportIssueCategory.BOOKING_PROBLEM,
   onDismiss: () -> Unit,
   onSubmit: (
     category: SupportIssueCategory,
@@ -472,7 +513,7 @@ private fun NewSupportConversationSheet(
   DisposableEffect(audioHelper) { onDispose { audioHelper.release() } }
   val recorderState by audioHelper.recorderState.collectAsStateWithLifecycle()
 
-  var selectedCategory by remember { mutableStateOf(SupportIssueCategory.BOOKING_PROBLEM) }
+  var selectedCategory by remember(initialCategory) { mutableStateOf(initialCategory) }
   var description by remember { mutableStateOf("") }
   var attachedBytes by remember { mutableStateOf<ByteArray?>(null) }
   var attachedName by remember { mutableStateOf("") }
@@ -565,6 +606,35 @@ private fun NewSupportConversationSheet(
                 selectedLabelColor = OnEmeraldContainer,
               ),
             modifier = Modifier.testTag("support_cat_${cat.name.lowercase()}"),
+          )
+        }
+      }
+
+      val categoryNote =
+        when (selectedCategory) {
+          SupportIssueCategory.UNSAFE_CONDITIONS ->
+            "Safety First (Section 10): If you face immediate physical danger, stop work and contact local emergency services first. Share location and booking details below for our safety review."
+          SupportIssueCategory.CUSTOMER_MISCONDUCT ->
+            "Provider Protection: Report harassment, threats, intimidation, or abusive conduct by a customer. Attach screenshots, photos, or a voice message to help our team investigate."
+          SupportIssueCategory.PAYMENT_DISPUTES ->
+            "Payment Dispute Support: Include agreed PKR charges, booking details, and any payment screenshots, receipts, or chat records for review."
+          SupportIssueCategory.ACCOUNT_APPEAL ->
+            "Right to Appeal (Sections 16 & 17): Explain your position regarding any restriction, suspension, or verification decision, and attach supporting documents or evidence."
+          else -> null
+        }
+
+      if (categoryNote != null) {
+        Surface(
+          shape = RoundedCornerShape(12.dp),
+          color = EmeraldContainer.copy(alpha = 0.55f),
+          border = BorderStroke(1.dp, DeepTeal.copy(alpha = 0.25f)),
+          modifier = Modifier.fillMaxWidth().testTag("support_category_guidance_card"),
+        ) {
+          Text(
+            text = categoryNote,
+            style = MaterialTheme.typography.bodySmall,
+            color = OnEmeraldContainer,
+            modifier = Modifier.padding(12.dp),
           )
         }
       }

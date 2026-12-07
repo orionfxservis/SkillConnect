@@ -173,8 +173,12 @@ class ProWizardState(
   var cnicPhotoData by mutableStateOf(existingVerify?.cnicPhotoData ?: "")
   var cnicBackPhotoData by mutableStateOf(existingVerify?.cnicBackPhotoData ?: "")
   var certificatePhotoData by mutableStateOf(existingVerify?.certificatePhotoData ?: "")
+  var serviceProviderAgreementAccepted by mutableStateOf(existingTech?.serviceProviderAgreementAccepted ?: false)
+  var codeOfConductAccepted by mutableStateOf(existingTech?.codeOfConductAccepted ?: false)
   var termsAccepted by mutableStateOf(existingTech?.termsAccepted ?: false)
+  var privacyPolicyAccepted by mutableStateOf(existingTech?.privacyPolicyAccepted ?: false)
   var verificationConsent by mutableStateOf(existingTech?.verificationConsent ?: false)
+  var selectedAgreementLang by mutableStateOf("en_ur")
 
   fun selectCategory(cat: ServiceCategory) {
     val previousSub = subcategory
@@ -275,7 +279,10 @@ class ProWizardState(
         }
       4 ->
         when {
-          !termsAccepted -> "Please accept Terms & Conditions to register."
+          !serviceProviderAgreementAccepted -> "Please read and accept the Service Provider Agreement."
+          !codeOfConductAccepted -> "Please read and accept the Provider Code of Conduct."
+          !termsAccepted -> "Please read and accept Terms & Conditions to register."
+          !privacyPolicyAccepted -> "Please read and accept the Privacy Policy."
           !verificationConsent -> "Please confirm identity verification consent."
           else -> null
         }
@@ -331,6 +338,12 @@ class ProWizardState(
       availableNow = availableNow,
       listed = listed,
       termsAccepted = termsAccepted,
+      serviceProviderAgreementAccepted = serviceProviderAgreementAccepted,
+      codeOfConductAccepted = codeOfConductAccepted,
+      privacyPolicyAccepted = privacyPolicyAccepted,
+      providerAgreementVersion = SkillConnectPlatformInfo.PROVIDER_AGREEMENT_VERSION,
+      codeOfConductVersion = SkillConnectPlatformInfo.PROVIDER_CODE_OF_CONDUCT_VERSION,
+      acceptedDocLanguage = selectedAgreementLang,
       verificationConsent = verificationConsent,
       profilePhotoData = profilePhotoData,
       portfolioImages = portfolioImages,

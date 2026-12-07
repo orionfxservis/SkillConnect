@@ -60,7 +60,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.TextButton
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.TermsConsentTracker
@@ -84,13 +88,31 @@ object SkillConnectPlatformInfo {
     "https://orionfxservis.github.io/SkillConnect/terms-and-conditions.html"
   const val HOSTED_TERMS_SERVICE_URL =
     "https://orionfxservis.github.io/SkillConnect/terms-of-service.html"
+  const val HOSTED_SERVICE_PROVIDER_AGREEMENT_URL =
+    "https://orionfxservis.github.io/SkillConnect/service-provider-agreement.html"
+  const val HOSTED_SERVICE_PROVIDER_AGREEMENT_UR_URL =
+    "https://orionfxservis.github.io/SkillConnect/service-provider-agreement-ur.html"
+  const val HOSTED_PROVIDER_CODE_OF_CONDUCT_URL =
+    "https://orionfxservis.github.io/SkillConnect/provider-code-of-conduct.html"
+  const val HOSTED_PROVIDER_CODE_OF_CONDUCT_UR_URL =
+    "https://orionfxservis.github.io/SkillConnect/provider-code-of-conduct-ur.html"
+  const val HOSTED_HELP_AND_SUPPORT_URL =
+    "https://orionfxservis.github.io/SkillConnect/help-and-support.html"
+  const val HOSTED_HELP_AND_SUPPORT_UR_URL =
+    "https://orionfxservis.github.io/SkillConnect/help-and-support-ur.html"
   const val CURRENT_TERMS_VERSION = TermsConsentTracker.CURRENT_TERMS_VERSION
+  const val PROVIDER_AGREEMENT_VERSION = "1.0"
+  const val PROVIDER_CODE_OF_CONDUCT_VERSION = "1.0"
+  const val PRIVACY_POLICY_VERSION = "2026-11-29"
 }
 
 enum class SettingsDocumentType {
   PRIVACY_POLICY,
   TERMS_CONDITIONS,
   TERMS_SERVICE,
+  SERVICE_PROVIDER_AGREEMENT,
+  PROVIDER_CODE_OF_CONDUCT,
+  HELP_AND_SUPPORT,
   DELETE_ACCOUNT,
   ABOUT,
 }
@@ -125,8 +147,19 @@ data class SkillConnectDocument(
 )
 
 object SkillConnectDocuments {
-  fun getDocument(type: SettingsDocumentType): SkillConnectDocument =
-    when (type) {
+  fun getDocument(type: SettingsDocumentType, language: String = "en"): SkillConnectDocument {
+    if (language == "ur") {
+      when (type) {
+        SettingsDocumentType.SERVICE_PROVIDER_AGREEMENT ->
+          return getUrduServiceProviderAgreement()
+        SettingsDocumentType.PROVIDER_CODE_OF_CONDUCT ->
+          return getUrduProviderCodeOfConduct()
+        SettingsDocumentType.HELP_AND_SUPPORT ->
+          return getUrduHelpAndSupport()
+        else -> Unit
+      }
+    }
+    return when (type) {
       SettingsDocumentType.PRIVACY_POLICY ->
         SkillConnectDocument(
           type = SettingsDocumentType.PRIVACY_POLICY,
@@ -1155,6 +1188,846 @@ object SkillConnectDocuments {
           footerNote = "© 2026 SkillConnect – Orion Fx. All rights reserved.",
         )
 
+      SettingsDocumentType.SERVICE_PROVIDER_AGREEMENT ->
+        SkillConnectDocument(
+          type = SettingsDocumentType.SERVICE_PROVIDER_AGREEMENT,
+          title = "Service Provider Agreement",
+          subtitle = "Independent Technicians, Skilled Workers & Professionals",
+          lastUpdated = "Version ${SkillConnectPlatformInfo.PROVIDER_AGREEMENT_VERSION} • Jurisdiction: Pakistan",
+          summaryBanner =
+            "This Service Provider Agreement establishes the terms governing registration and use of SkillConnect (operated by Orion FX / SkillConnect) by independent service providers in Pakistan.",
+          metadataRows =
+            listOf(
+              "Version" to SkillConnectPlatformInfo.PROVIDER_AGREEMENT_VERSION,
+              "Platform" to SkillConnectPlatformInfo.APP_NAME,
+              "Platform Operator" to "Orion FX / SkillConnect",
+              "Jurisdiction" to "Pakistan",
+            ),
+          hostedUrl = SkillConnectPlatformInfo.HOSTED_SERVICE_PROVIDER_AGREEMENT_URL,
+          hostedActionLabel = "Open Hosted Service Provider Agreement",
+          sections =
+            listOf(
+              DocumentSection(
+                heading = "1. Introduction and Acceptance",
+                paragraphs =
+                  listOf(
+                    "This Service Provider Agreement (\"Agreement\") establishes the terms and conditions governing registration and use of the SkillConnect platform by technicians, skilled workers, independent professionals and other service providers (\"Service Provider\", \"Provider\", \"you\" or \"your\").",
+                    "SkillConnect is a digital platform operated by Orion FX to help customers discover and connect with independent service providers offering different services.",
+                    "By registering as a service provider, selecting the acceptance checkbox and submitting your registration, you confirm that you have read, understood and agreed to this Agreement, together with the applicable Terms & Conditions, Privacy Policy and other relevant platform policies.",
+                    "If you do not agree with this Agreement, you must not complete provider registration or use the platform as a registered service provider.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "2. Eligibility and Registration",
+                paragraphs = listOf("To register as a service provider on SkillConnect:"),
+                bullets =
+                  listOf(
+                    "You must be at least 18 years old, unless a different age is legally permitted for the particular activity.",
+                    "You must provide accurate, genuine and complete registration information.",
+                    "You must provide a valid mobile number and email address where required.",
+                    "You must select the service categories relevant to your actual skills and experience.",
+                    "You must provide genuine qualifications, experience and professional information.",
+                    "You must provide valid identity, professional registration, licence or other documents when reasonably requested and legally permitted.",
+                    "You must not register using another person's identity or documents without lawful authority.",
+                  ),
+                closingParagraphs =
+                  listOf(
+                    "SkillConnect may review submitted information and request additional details before approving a provider account.",
+                    "Registration approval is subject to the platform's verification and account policies. Submission of an application does not guarantee approval or public listing.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "3. Independent Service Provider Relationship",
+                paragraphs =
+                  listOf(
+                    "SkillConnect is a technology platform that facilitates connections between customers and independent service providers.",
+                    "Unless a separate written agreement expressly states otherwise, registration does not create an employment, partnership, joint venture, agency, franchise or employer-employee relationship between SkillConnect / Orion FX and the Service Provider.",
+                    "The Service Provider:",
+                  ),
+                bullets =
+                  listOf(
+                    "Operates independently and is responsible for their own services.",
+                    "Is not automatically an employee, agent or representative of SkillConnect.",
+                    "Is not authorised to make commitments, promises or agreements on behalf of SkillConnect.",
+                    "May decide whether to accept or decline service requests.",
+                    "Is responsible for the work they personally undertake.",
+                    "Is responsible for their own tools, equipment, transport and business resources, unless otherwise agreed.",
+                    "Is responsible for their applicable taxes, permits, licences and legal obligations.",
+                  ),
+                closingParagraphs =
+                  listOf(
+                    "SkillConnect does not guarantee employment, fixed working hours, a minimum number of bookings, customers, income or continuous work opportunities.",
+                    "The actual working relationship and applicable law will determine the legal status of the parties; the wording of this Agreement alone does not override any mandatory legal rights.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "4. Service Provider Rights",
+                paragraphs =
+                  listOf(
+                    "SkillConnect recognises that registered service providers should be treated fairly and respectfully.",
+                    "Subject to platform policies and applicable law, service providers have the right to:",
+                  ),
+                bullets =
+                  listOf(
+                    "Create and maintain an accurate professional profile.",
+                    "Display their skills, experience, qualifications and relevant service information.",
+                    "Receive booking requests and enquiries through available platform features.",
+                    "Review service requirements before accepting a booking.",
+                    "Decide whether to accept or decline a new service request.",
+                    "Discuss and agree on service charges with customers before starting work.",
+                    "Refuse work that is unsafe, unlawful, outside their qualifications or beyond their professional competence.",
+                    "Receive respectful treatment from customers.",
+                    "Protect their personal information and control location-sharing permissions as provided by platform settings.",
+                    "Report harassment, threats, fraud, non-payment, unsafe working conditions or other misconduct.",
+                    "Request clarification or review of account restrictions or complaints, subject to platform procedures.",
+                    "Contact SkillConnect support for platform-related assistance.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "5. Service Provider Responsibilities",
+                paragraphs = listOf("Every Service Provider agrees to:"),
+                bullets =
+                  listOf(
+                    "Maintain accurate and updated profile information.",
+                    "Provide services honestly and professionally.",
+                    "Accept only work within their actual skills, experience and qualifications.",
+                    "Maintain all legally required licences, permits, registrations and certifications.",
+                    "Follow applicable laws, safety requirements and professional standards.",
+                    "Use suitable tools, equipment and protective measures for the work undertaken.",
+                    "Communicate clearly and respectfully with customers.",
+                    "Provide accurate quotations and disclose applicable charges before work begins.",
+                    "Obtain customer approval for additional work or additional costs.",
+                    "Complete accepted bookings responsibly and communicate delays or changes promptly.",
+                    "Protect customer property and personal information.",
+                    "Avoid fraud, harassment, threats, discrimination, abusive behaviour and misleading claims.",
+                    "Avoid using the platform for unlawful, prohibited or unauthorised activities.",
+                    "Notify SkillConnect if their professional licence, registration or eligibility is suspended, cancelled or otherwise affected where relevant to their listed services.",
+                  ),
+                closingParagraphs =
+                  listOf(
+                    "A Service Provider must not claim qualifications, experience or professional status that they do not possess."
+                  ),
+              ),
+              DocumentSection(
+                heading = "6. Customer Communication and Service Arrangements",
+                paragraphs =
+                  listOf(
+                    "The Service Provider must discuss important service details with the customer before commencing work, including:"
+                  ),
+                bullets =
+                  listOf(
+                    "Nature and scope of the required service.",
+                    "Expected work duration, where reasonably known.",
+                    "Labour charges and visit fees.",
+                    "Materials, parts and additional expenses.",
+                    "Payment method and payment timing.",
+                    "Any relevant warranty or limitations offered by the provider.",
+                    "Special requirements, access arrangements and safety concerns.",
+                  ),
+                closingParagraphs =
+                  listOf(
+                    "Any additional work or charges must be communicated and agreed upon by the customer before proceeding.",
+                    "Service Providers must not demand unauthorised charges, misrepresent prices or use misleading statements to obtain bookings.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "7. Bookings, Acceptance and Cancellations",
+                paragraphs =
+                  listOf(
+                    "A service request or booking enquiry is not necessarily a confirmed booking.",
+                    "A booking should be treated as accepted only when the relevant confirmation is recorded or communicated through the platform's booking process.",
+                    "Once a Service Provider accepts a booking, they should make reasonable efforts to fulfil the agreed commitment.",
+                    "If a provider cannot attend or complete the service, they should notify the customer as soon as reasonably possible and follow the applicable cancellation procedure.",
+                    "Repeated unjustified cancellations, false availability, deliberate no-shows or misuse of the booking system may result in account review or restrictions.",
+                    "Customers are also expected to honour accepted arrangements and communicate cancellations or changes promptly.",
+                    "Any cancellation charges, refund rules or other booking-related conditions will be governed by the applicable platform policies and the agreement between the customer and provider, subject to applicable law.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "8. Service Charges, Platform Fees and Payments",
+                paragraphs =
+                  listOf(
+                    "The Service Provider is responsible for discussing and agreeing on service charges with the customer unless a specific pricing arrangement is expressly provided through the platform.",
+                    "The Service Provider must clearly disclose labour charges, visit fees, material costs, transport costs and other applicable charges before starting the work.",
+                    "SkillConnect may introduce subscription plans, platform charges, promotional fees or other commercial arrangements. Any applicable provider fees, limits, payment deadlines and plan benefits will be communicated through the platform or a separate pricing policy.",
+                    "The provider agrees to pay properly disclosed and applicable platform charges according to the relevant plan and payment terms.",
+                    "SkillConnect will not represent a provider's private income, customer payment or service charge as a guaranteed platform payment unless the platform expressly offers such a payment arrangement.",
+                    "Where a payment is collected or processed by SkillConnect, the applicable payment terms, deductions, settlement arrangements and refund rules will be disclosed separately.",
+                    "Providers must not use misleading payment claims, fraudulent payment evidence or unauthorised methods to bypass platform payment procedures.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "9. Worker Safety and Right to Refuse Unsafe Work",
+                paragraphs =
+                  listOf(
+                    "SkillConnect recognises the importance of the personal safety and dignity of independent service providers.",
+                    "A Service Provider may refuse or discontinue a service where:",
+                  ),
+                bullets =
+                  listOf(
+                    "The location appears unsafe or presents a serious risk.",
+                    "The customer threatens, harasses or abuses the provider.",
+                    "The requested work is unlawful.",
+                    "The work is outside the provider's qualifications or competence.",
+                    "Required safety equipment or reasonable safety conditions are unavailable.",
+                    "The customer requests work that presents an unreasonable danger to people or property.",
+                  ),
+                closingParagraphs =
+                  listOf(
+                    "Where reasonably possible, the provider should communicate the reason for refusing or stopping the work and notify SkillConnect if support is required.",
+                    "Service Providers should take appropriate safety precautions, use suitable protective equipment and avoid undertaking work beyond their competence.",
+                    "SkillConnect may review reported safety incidents and take appropriate platform action. However, SkillConnect is not an emergency response service and cannot guarantee the physical safety of users at service locations.",
+                    "In an emergency, users should contact the relevant emergency authorities directly.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "10. Customer Conduct and Protection of Service Providers",
+                paragraphs =
+                  listOf(
+                    "SkillConnect expects customers to treat service providers respectfully and lawfully.",
+                    "Customers must not:",
+                  ),
+                bullets =
+                  listOf(
+                    "Threaten, harass, intimidate or physically harm service providers.",
+                    "Demand illegal, unsafe or unauthorised work.",
+                    "Refuse agreed payment for services properly provided.",
+                    "Provide misleading service requirements or deliberately conceal serious safety risks.",
+                    "Discriminate against service providers unlawfully.",
+                    "Misuse provider contact information, photographs, documents or location information.",
+                    "Make false or malicious complaints.",
+                  ),
+                closingParagraphs =
+                  listOf(
+                    "Service Providers are encouraged to report such incidents through the platform's support channels and retain relevant evidence where safe and lawful to do so.",
+                    "SkillConnect may investigate reported incidents and take appropriate action under its policies.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "11. Verification and Professional Qualifications",
+                paragraphs =
+                  listOf(
+                    "SkillConnect may request and review identity documents, qualifications, licences, professional registrations, experience records and other relevant information.",
+                    "The Service Provider authorises SkillConnect to conduct reasonable verification checks using information and sources lawfully available for that purpose.",
+                    "The provider must ensure that all submitted documents and information are genuine and current.",
+                    "Any verification status or badge displayed by SkillConnect represents only the specific checks actually completed. It is not a guarantee of the provider's complete identity, qualifications, professional competence, conduct, financial position or service quality.",
+                    "The Service Provider remains responsible for maintaining all legally required professional qualifications, registrations and licences.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "12. Special Requirements for Regulated Services",
+                paragraphs =
+                  listOf(
+                    "Service Providers operating in regulated professions must comply with the laws and professional requirements applicable to their field.",
+                    "Examples include:",
+                  ),
+                bullets =
+                  listOf(
+                    "Doctors and healthcare professionals: Required professional qualifications and valid registration with the relevant regulatory authority, including PMDC registration where applicable.",
+                    "Lawyers and advocates: Applicable Bar Council enrolment and practising requirements.",
+                    "Electrical, construction and technical professionals: Relevant permits, certifications and safety requirements where legally required.",
+                    "Other regulated services: Any applicable registration, licence or professional approval required by law.",
+                  ),
+                closingParagraphs =
+                  listOf(
+                    "SkillConnect may restrict, reject or remove a professional listing if required credentials are missing, expired, invalid or reasonably suspected to be false.",
+                    "Providers must not offer regulated professional services beyond their lawful scope of practice.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "13. Privacy, Personal Information and Location",
+                paragraphs =
+                  listOf(
+                    "The Service Provider agrees that registration and use of SkillConnect may involve the collection and processing of relevant personal, contact, profile, verification and location information in accordance with the Privacy Policy and applicable law.",
+                    "SkillConnect will use such information for legitimate platform purposes, including account administration, verification, service discovery, booking functionality, security and support.",
+                    "The Service Provider must:",
+                  ),
+                bullets =
+                  listOf(
+                    "Keep login credentials and verification codes confidential.",
+                    "Not share account access with unauthorised individuals.",
+                    "Provide location permissions only as needed for platform features.",
+                    "Avoid publicly sharing sensitive personal information.",
+                    "Not collect, use, disclose or misuse customers' personal information for unauthorised purposes.",
+                    "Report suspected account compromise or privacy incidents promptly.",
+                  ),
+                closingParagraphs =
+                  listOf(
+                    "Exact live location should not be publicly disclosed without appropriate authorisation. Location visibility and sharing must follow platform privacy settings and policies.",
+                    "Further details are provided in the SkillConnect Privacy Policy.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "14. Customer Property and Professional Conduct",
+                paragraphs =
+                  listOf(
+                    "Service Providers must take reasonable care of customer property, premises, equipment and belongings while performing a service.",
+                    "Providers must not remove, damage, misuse or retain customer property without lawful authority.",
+                    "Any keys, access cards, documents or other property received from customers must be handled responsibly and returned as agreed.",
+                    "Providers must not request or accept unlawful benefits, bribes or unauthorised commissions connected with platform bookings.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "15. Complaints, Investigations and Disputes",
+                paragraphs =
+                  listOf(
+                    "Customers and Service Providers may submit complaints through the support channels made available by SkillConnect.",
+                    "SkillConnect may:",
+                  ),
+                bullets =
+                  listOf(
+                    "Review the complaint and available information.",
+                    "Request explanations or supporting evidence from the relevant parties.",
+                    "Review booking records, messages and relevant platform activity, subject to privacy rules and applicable law.",
+                    "Facilitate communication between the parties where appropriate.",
+                    "Take proportionate platform action where a policy violation is established or reasonably suspected.",
+                  ),
+                closingParagraphs =
+                  listOf(
+                    "Both customers and providers are expected to cooperate honestly with reasonable investigations.",
+                    "SkillConnect does not guarantee that every disagreement, payment dispute, workmanship complaint or personal dispute can be resolved.",
+                    "The parties remain responsible for their own agreements and obligations. Nothing in this Agreement prevents either party from exercising legal rights or seeking remedies available under applicable law.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "16. Account Restrictions, Suspension and Removal",
+                paragraphs =
+                  listOf(
+                    "SkillConnect may restrict, suspend or terminate a provider account where there are reasonable grounds to believe that the provider has:"
+                  ),
+                bullets =
+                  listOf(
+                    "Submitted false or fraudulent information.",
+                    "Used another person's identity or documents unlawfully.",
+                    "Provided misleading qualifications or expired professional credentials.",
+                    "Engaged in fraud, harassment, threats, violence or serious misconduct.",
+                    "Repeatedly violated accepted booking commitments or platform policies.",
+                    "Misused customer information or platform features.",
+                    "Engaged in unlawful or prohibited activities.",
+                    "Created a serious safety, privacy or security risk.",
+                    "Failed to comply with applicable platform fees or account obligations after appropriate notice, where relevant.",
+                  ),
+                closingParagraphs =
+                  listOf(
+                    "Where reasonably practicable, SkillConnect will communicate the reason for an account restriction and provide an opportunity to respond or request a review.",
+                    "Immediate temporary restrictions may be applied where reasonably necessary to address serious safety, fraud, privacy, security or legal concerns.",
+                    "Account action will be subject to applicable law and the platform's review procedures.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "17. Account Closure and Termination",
+                paragraphs =
+                  listOf(
+                    "A Service Provider may request account closure through the available account settings or support channels, subject to identity verification and applicable procedures.",
+                    "Before closure, outstanding bookings, payment matters, complaints and other obligations should be addressed where reasonably possible.",
+                    "SkillConnect may terminate or discontinue a provider account in accordance with this Agreement, applicable policies and law.",
+                    "Termination does not automatically remove obligations, liabilities or payment matters that arose before termination.",
+                    "Certain information may be retained after account closure where required or permitted by applicable law, legitimate recordkeeping needs or dispute-resolution requirements, in accordance with the Privacy Policy.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "18. Platform Availability and Technical Limitations",
+                paragraphs =
+                  listOf(
+                    "SkillConnect aims to maintain a useful and reliable platform but does not guarantee uninterrupted availability, error-free operation or continuous access to every feature.",
+                    "The platform may be updated, modified, temporarily suspended or discontinued for maintenance, security, technical, business or legal reasons.",
+                    "SkillConnect is not responsible for failures caused by internet connectivity, mobile devices, third-party services, payment providers or circumstances beyond its reasonable control, subject to applicable law.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "19. Indemnity and Allocation of Responsibility",
+                paragraphs =
+                  listOf(
+                    "To the extent permitted by applicable law, the Service Provider is responsible for losses, claims or liabilities arising from the provider's own unlawful conduct, fraud, negligence, breach of this Agreement, unauthorised activities or failure to fulfil their professional obligations.",
+                    "The Service Provider agrees to cooperate in resolving such claims and, where legally appropriate, to indemnify SkillConnect / Orion FX against reasonable direct losses and expenses arising from the provider's established breach or misconduct.",
+                    "SkillConnect remains responsible for its own acts, omissions and obligations to the extent required by applicable law.",
+                    "Nothing in this Agreement requires a Service Provider to indemnify SkillConnect for losses caused by SkillConnect's own negligence, wilful misconduct, unlawful conduct or breach of a legal duty.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "20. Intellectual Property and Platform Use",
+                paragraphs =
+                  listOf(
+                    "SkillConnect's name, logo, branding, software, website, application design and other platform materials are owned by or licensed to their respective rights holders.",
+                    "The Service Provider receives a limited, non-exclusive, non-transferable permission to use the platform for legitimate service-provider activities in accordance with applicable policies.",
+                    "Providers retain ownership of their original professional content, photographs and materials, subject to rights belonging to other parties.",
+                    "By submitting profile information, photographs or service descriptions, the provider grants SkillConnect permission to display and use that material for operating, presenting and promoting the provider's listing and platform services, in accordance with the Privacy Policy and any permissions or settings selected by the provider.",
+                    "The provider must not upload material that infringes another person's intellectual property, privacy or legal rights.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "21. Changes to This Agreement",
+                paragraphs =
+                  listOf(
+                    "SkillConnect may update this Agreement when necessary due to changes in platform functionality, business practices, security requirements or applicable law.",
+                    "Material changes will be communicated through the platform or another appropriate communication channel.",
+                    "Where renewed acceptance is required, providers must review and accept the updated Agreement before continuing to use the affected provider features.",
+                    "The accepted version and acceptance date may be recorded for account and compliance purposes.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "22. Governing Law and Dispute Resolution",
+                paragraphs =
+                  listOf(
+                    "This Agreement is governed by the applicable laws of Pakistan.",
+                    "The parties should first attempt to resolve disputes through good-faith communication and the available SkillConnect complaint procedure.",
+                    "Where a dispute cannot be resolved, either party may pursue remedies before a competent court or other lawful forum having jurisdiction under applicable Pakistani law.",
+                    "Nothing in this Agreement removes any mandatory legal rights available to either party.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "23. General Provisions",
+                paragraphs =
+                  listOf(
+                    "If any provision of this Agreement is held invalid or unenforceable, the remaining provisions will continue to apply to the extent legally permitted.",
+                    "A failure by SkillConnect to enforce a provision on one occasion does not automatically waive its right to enforce that provision later.",
+                    "This Agreement, together with the applicable Terms & Conditions, Privacy Policy and other incorporated platform policies, forms the contractual framework governing provider use of SkillConnect.",
+                    "Where a separate signed agreement expressly addresses a specific matter, that agreement will govern that matter to the extent of any inconsistency, subject to applicable law.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "24. Electronic Acceptance and Provider Declaration",
+                paragraphs =
+                  listOf(
+                    "By selecting the acceptance checkbox and submitting provider registration, I confirm that:"
+                  ),
+                bullets =
+                  listOf(
+                    "I have read and understood this Service Provider Agreement.",
+                    "The information and documents I have submitted are accurate and genuine to the best of my knowledge.",
+                    "I understand that I am registering as an independent service provider and not automatically becoming an employee of SkillConnect or Orion FX.",
+                    "I understand my responsibilities concerning professional qualifications, customer dealings, service charges, safety and accepted bookings.",
+                    "I agree to follow the applicable SkillConnect policies and this Agreement.",
+                    "I understand that SkillConnect does not guarantee employment, customers, bookings or income.",
+                    "I understand that my acceptance may be electronically recorded with the agreement version and date.",
+                  ),
+                closingParagraphs =
+                  listOf(
+                    "SkillConnect – Connecting Skills with Opportunities.",
+                    "Platform Support: Use the Help & Support section in the application or the official support contact published by SkillConnect.",
+                  ),
+              ),
+            ),
+          footerNote = "End of Service Provider Agreement (Version 1.0) • © 2026 SkillConnect – Orion FX.",
+        )
+
+      SettingsDocumentType.PROVIDER_CODE_OF_CONDUCT ->
+        SkillConnectDocument(
+          type = SettingsDocumentType.PROVIDER_CODE_OF_CONDUCT,
+          title = "Provider Code of Conduct",
+          subtitle = "Standards of Professional Behaviour, Honesty, Safety & Responsibility",
+          lastUpdated = "Version ${SkillConnectPlatformInfo.PROVIDER_AGREEMENT_VERSION} • Islamic Republic of Pakistan",
+          summaryBanner =
+            "The Provider Code of Conduct establishes the minimum standards of professional behaviour, honesty, safety, responsibility and respect expected from every service provider registered with SkillConnect.",
+          metadataRows =
+            listOf(
+              "Version" to SkillConnectPlatformInfo.PROVIDER_AGREEMENT_VERSION,
+              "Applicable to" to
+                "All registered service providers, technicians, skilled workers, professionals and businesses using SkillConnect",
+              "Platform operated by" to "Orion FX",
+              "Jurisdiction" to "Islamic Republic of Pakistan",
+            ),
+          hostedUrl = SkillConnectPlatformInfo.HOSTED_PROVIDER_CODE_OF_CONDUCT_URL,
+          hostedActionLabel = "Open Hosted Provider Code of Conduct",
+          sections =
+            listOf(
+              DocumentSection(
+                heading = "1. Purpose of This Code",
+                paragraphs =
+                  listOf(
+                    "The Provider Code of Conduct establishes the minimum standards of professional behaviour, honesty, safety, responsibility and respect expected from every service provider registered with SkillConnect.",
+                    "Its purpose is to:",
+                  ),
+                bullets =
+                  listOf(
+                    "Protect customers and service providers.",
+                    "Promote professional, reliable and respectful services.",
+                    "Maintain trust and transparency across the platform.",
+                    "Prevent fraud, harassment, discrimination, misconduct and unsafe practices.",
+                    "Establish clear responsibilities for providers using SkillConnect.",
+                  ),
+                closingParagraphs =
+                  listOf("Every provider must read, understand and follow this Code while using the platform."),
+              ),
+              DocumentSection(
+                heading = "2. Professional Behaviour and Respect",
+                paragraphs = listOf("Every provider must:"),
+                bullets =
+                  listOf(
+                    "Treat customers, their families, colleagues and other individuals with courtesy, dignity and respect.",
+                    "Communicate professionally and avoid abusive, threatening, insulting or inappropriate language.",
+                    "Behave honestly and responsibly during calls, messages, visits and service delivery.",
+                    "Respect customers' homes, workplaces, privacy, belongings and personal boundaries.",
+                    "Avoid arguments, intimidation, harassment, discrimination or unwanted personal advances.",
+                    "Maintain professional boundaries and avoid conduct that may make customers feel uncomfortable or unsafe.",
+                    "Respect other service providers and never deliberately damage their reputation through false statements.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "3. Honest Registration and Accurate Information",
+                paragraphs = listOf("Providers must:"),
+                bullets =
+                  listOf(
+                    "Submit their correct name, contact details, address or service location, experience and professional information.",
+                    "Provide genuine photographs and accurate descriptions of their services.",
+                    "Never submit fake identity documents, certificates, licences, qualifications or experience records.",
+                    "Never use another person's identity, account or professional credentials.",
+                    "Immediately inform SkillConnect if their phone number, business details, qualifications or other important profile information changes.",
+                    "Keep their profile updated and ensure that listed services match their actual skills and capabilities.",
+                    "Not claim to be verified, certified, licensed or professionally qualified unless the relevant status has been genuinely established.",
+                  ),
+                closingParagraphs =
+                  listOf(
+                    "False, misleading or fraudulent registration information may result in verification failure, suspension or account termination."
+                  ),
+              ),
+              DocumentSection(
+                heading = "4. Skills, Qualifications and Professional Licensing",
+                paragraphs = listOf("Every provider must:"),
+                bullets =
+                  listOf(
+                    "Accept only work that they are competent and qualified to perform.",
+                    "Maintain any legally required licence, registration, certification or professional authorisation.",
+                    "Never claim expertise or qualifications they do not possess.",
+                    "Follow applicable laws, technical standards, safety requirements and professional regulations in Pakistan.",
+                    "Inform customers honestly when a task requires a specialist, additional expertise or a legally authorised professional.",
+                    "Avoid performing work beyond their training or professional competence.",
+                  ),
+                subSections =
+                  listOf(
+                    DocumentSubSection(
+                      heading = "Special requirements for regulated services:",
+                      bullets =
+                        listOf(
+                          "Doctors and healthcare professionals must hold valid qualifications and applicable PMDC registration or other legally required authorisation.",
+                          "Lawyers and advocates must hold valid enrolment with the relevant Bar Council and comply with applicable professional rules.",
+                          "Electrical, solar, gas, lift, construction and other regulated technical work must be performed by appropriately qualified or authorised persons where required by law.",
+                        ),
+                    )
+                  ),
+                closingParagraphs =
+                  listOf(
+                    "Providers must not offer services that they are legally prohibited or unqualified to perform.",
+                    "SkillConnect may request supporting documents and may restrict or suspend a provider if required credentials cannot be verified.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "5. Service Quality and Professional Responsibility",
+                paragraphs = listOf("Providers must:"),
+                bullets =
+                  listOf(
+                    "Deliver services with reasonable care, skill and professional attention.",
+                    "Complete agreed work according to the scope, price and timeline accepted with the customer.",
+                    "Use suitable tools, materials and equipment for the task.",
+                    "Explain the nature of the work, expected results, limitations and possible additional costs before proceeding.",
+                    "Inform the customer if a delay, technical problem or unexpected issue occurs.",
+                    "Avoid unnecessary repairs, false diagnoses, unnecessary replacements or inflated material costs.",
+                    "Never deliberately damage customer property or misuse supplied materials.",
+                    "Correct or address legitimate workmanship concerns in a fair and reasonable manner, subject to the agreed service terms and applicable law.",
+                  ),
+                closingParagraphs =
+                  listOf("Providers must not promise results that they cannot reasonably deliver."),
+              ),
+              DocumentSection(
+                heading = "6. Booking Acceptance and Customer Communication",
+                paragraphs = listOf("Providers must:"),
+                bullets =
+                  listOf(
+                    "Accept bookings only when they are available and capable of completing the requested service.",
+                    "Review the customer's service request and location before accepting a booking.",
+                    "Confirm the service scope, estimated charges, visit arrangements and expected completion time directly with the customer.",
+                    "Respond to customer calls and messages in a reasonable time.",
+                    "Notify customers promptly if they cannot attend or complete an accepted booking.",
+                    "Avoid accepting multiple bookings that cannot reasonably be fulfilled.",
+                    "Never falsely mark a booking as completed, accepted or attended.",
+                    "Keep booking-related communication truthful and relevant.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "7. Pricing, Charges and Payments",
+                paragraphs = listOf("Providers must:"),
+                bullets =
+                  listOf(
+                    "Communicate service charges clearly before starting work.",
+                    "Explain labour charges, visit fees, materials, transportation and other applicable costs separately where appropriate.",
+                    "Obtain the customer's agreement before carrying out additional work or increasing the agreed price.",
+                    "Never demand hidden charges, unauthorised payments, tips or personal benefits.",
+                    "Issue a receipt or written payment confirmation when reasonably requested or required by law.",
+                    "Never misrepresent SkillConnect subscription fees or platform charges to customers.",
+                    "Follow the payment arrangements agreed with the customer and any applicable SkillConnect payment policy.",
+                  ),
+                subSections =
+                  listOf(
+                    DocumentSubSection(
+                      heading = "SkillConnect provider plans:",
+                      bullets =
+                        listOf(
+                          "Under the Free plan, a provider is entitled to up to five confirmed bookings per applicable monthly period, subject to the platform's current plan rules.",
+                          "The Charged/Paid plan provides unlimited confirmed bookings according to its applicable terms and published price.",
+                          "Subscription charges, plan limits, introductory offers and any future changes will be communicated through official SkillConnect channels.",
+                          "Providers must not attempt to manipulate bookings, accounts or activity to bypass plan limits or applicable fees.",
+                        ),
+                    )
+                  ),
+                closingParagraphs =
+                  listOf(
+                    "SkillConnect may update its plans and charges with appropriate notice, subject to applicable law and the relevant platform terms."
+                  ),
+              ),
+              DocumentSection(
+                heading = "8. Attendance, Punctuality and Cancellations",
+                paragraphs = listOf("Providers must:"),
+                bullets =
+                  listOf(
+                    "Arrive at the agreed location at the confirmed time or notify the customer of a reasonable delay.",
+                    "Keep their contact number reachable around the agreed appointment.",
+                    "Cancel or reschedule as early as possible if they cannot attend.",
+                    "Give a genuine reason for cancellation when requested.",
+                    "Avoid repeatedly accepting and cancelling bookings without reasonable cause.",
+                    "Never mark themselves as present or completed when they did not attend or perform the service.",
+                    "Respect the customer's right to cancel or reschedule under the agreed booking terms.",
+                  ),
+                closingParagraphs =
+                  listOf("Repeated unexplained cancellations or failure to attend may affect a provider's platform status."),
+              ),
+              DocumentSection(
+                heading = "9. Customer Safety, Property and Privacy",
+                paragraphs = listOf("Providers must:"),
+                bullets =
+                  listOf(
+                    "Respect the privacy and personal space of customers and household members.",
+                    "Use customer addresses and contact details only for legitimate booking-related purposes.",
+                    "Never share, sell, publish or misuse customer information.",
+                    "Never photograph, record, livestream or publish a customer's home, family, documents or belongings without proper permission.",
+                    "Never enter restricted rooms or areas without permission.",
+                    "Never take, borrow, remove or use customer property without clear consent.",
+                    "Keep customer keys, access cards, documents and other property secure and return them promptly.",
+                    "Avoid bringing unauthorised individuals to a customer's property.",
+                    "Immediately report suspected theft, property damage, safety incidents or serious misconduct through appropriate channels.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "10. Provider Safety and Right to Refuse Unsafe Work",
+                paragraphs =
+                  listOf(
+                    "SkillConnect recognises that providers also have the right to a safe and respectful working environment.",
+                    "Providers may refuse, pause or leave a job when:",
+                  ),
+                bullets =
+                  listOf(
+                    "The location appears dangerous or threatening.",
+                    "The customer behaves abusively, threatens or harasses them.",
+                    "The work involves an unreasonable risk to life, health or safety.",
+                    "The customer requests illegal, fraudulent or professionally prohibited work.",
+                    "Necessary safety equipment, protective measures or working conditions are not available.",
+                    "The agreed scope of work changes substantially without mutual agreement.",
+                    "They reasonably believe that the work is beyond their competence or legal authorisation.",
+                  ),
+                closingParagraphs =
+                  listOf(
+                    "Providers should communicate the reason where it is safe to do so and report serious incidents to SkillConnect.",
+                    "No provider should be penalised merely for refusing genuinely unsafe, unlawful or professionally inappropriate work, subject to a fair review of the circumstances.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "11. Prohibited Conduct",
+                paragraphs = listOf("The following conduct is strictly prohibited:"),
+                bullets =
+                  listOf(
+                    "Fraud, theft, deception, forgery or misrepresentation.",
+                    "Threats, physical violence, intimidation or harassment.",
+                    "Sexual harassment, unwanted touching, inappropriate comments or exploitation.",
+                    "Discrimination based on gender, religion, ethnicity, disability, age or other protected characteristics.",
+                    "Carrying out illegal activities or knowingly assisting a customer in unlawful conduct.",
+                    "Demanding bribes, unauthorised commissions or personal favours.",
+                    "Using fake reviews, fake bookings, misleading ratings or manipulated feedback.",
+                    "Creating multiple accounts to avoid restrictions or misuse platform benefits.",
+                    "Sharing account passwords, verification codes or account access with unauthorised persons.",
+                    "Misusing customer information, location data, photographs or documents.",
+                    "Advertising false qualifications, fake business details or services that are not actually available.",
+                    "Damaging, sabotaging or deliberately spreading false information about other providers or SkillConnect.",
+                    "Using SkillConnect to promote scams, prohibited products, unlawful services or offensive content.",
+                    "Circumventing platform rules, subscription limits or security controls.",
+                    "Any conduct that creates a serious risk to customers, providers or the public.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "12. Location Sharing and Account Security",
+                paragraphs = listOf("Providers must:"),
+                bullets =
+                  listOf(
+                    "Provide accurate service-area and location information.",
+                    "Enable location access only through the platform's authorised features and permissions.",
+                    "Never manipulate GPS information to mislead customers about availability or distance.",
+                    "Keep login credentials, passwords and verification codes confidential.",
+                    "Immediately report suspected unauthorised account access.",
+                    "Not allow another person to operate under their verified identity without SkillConnect's written approval and any required customer consent.",
+                  ),
+                closingParagraphs =
+                  listOf(
+                    "Location sharing should be handled in accordance with the platform's privacy settings and Privacy Policy. Providers should not disclose private customer or provider location information to unauthorised persons."
+                  ),
+              ),
+              DocumentSection(
+                heading = "13. Reviews, Ratings and Complaints",
+                paragraphs = listOf("Providers must:"),
+                bullets =
+                  listOf(
+                    "Treat customer feedback professionally.",
+                    "Never threaten, pressure or bribe customers to give positive reviews.",
+                    "Never create fake reviews or ask others to submit dishonest feedback.",
+                    "Not retaliate against customers for making genuine complaints.",
+                    "Respond honestly and respectfully when a complaint is raised.",
+                    "Provide relevant evidence or explanations when SkillConnect requests them during an investigation.",
+                    "Report false accusations, abusive behaviour, payment disputes or safety concerns through official support channels.",
+                  ),
+                closingParagraphs =
+                  listOf(
+                    "Providers have the right to present their side of a complaint and submit relevant evidence before a final platform decision, subject to urgent safety measures where necessary."
+                  ),
+              ),
+              DocumentSection(
+                heading = "14. Direct Arrangements and Platform Integrity",
+                paragraphs = listOf("Providers must:"),
+                bullets =
+                  listOf(
+                    "Use SkillConnect honestly and in accordance with its booking and subscription policies.",
+                    "Not manipulate booking records, customer requests or platform activity.",
+                    "Not falsely claim that SkillConnect guarantees employment, a minimum income or a fixed number of customers.",
+                    "Not use SkillConnect's name, logo or branding in misleading advertisements or unauthorised promotions.",
+                    "Not falsely represent themselves as SkillConnect employees, agents or official representatives.",
+                    "Respect any applicable booking, payment, customer protection and platform communication requirements.",
+                  ),
+                closingParagraphs =
+                  listOf(
+                    "Customers and providers may discuss service details and payment arrangements as permitted by the platform's current policies. Nothing in this Code creates a right to bypass an applicable platform fee, booking rule or contractual obligation."
+                  ),
+              ),
+              DocumentSection(
+                heading = "15. Cooperation with Verification and Investigations",
+                paragraphs = listOf("Providers must:"),
+                bullets =
+                  listOf(
+                    "Cooperate reasonably with identity, qualification and account verification.",
+                    "Supply genuine and relevant documents when requested.",
+                    "Respond honestly to complaints and investigation requests.",
+                    "Preserve relevant booking records, receipts, messages and other evidence.",
+                    "Never destroy, alter or fabricate evidence to influence an investigation.",
+                    "Report serious safety incidents, suspected fraud or unlawful activity promptly.",
+                  ),
+                closingParagraphs =
+                  listOf(
+                    "SkillConnect will handle reports and investigations fairly, while taking reasonable steps to protect the privacy and safety of all parties."
+                  ),
+              ),
+              DocumentSection(
+                heading = "16. Enforcement and Disciplinary Action",
+                paragraphs =
+                  listOf(
+                    "If a provider violates this Code, SkillConnect may take proportionate action depending on the seriousness, evidence, history and circumstances of the incident."
+                  ),
+                subSections =
+                  listOf(
+                    DocumentSubSection(
+                      heading = "Possible actions include:",
+                      bullets =
+                        listOf(
+                          "Advice or a formal warning.",
+                          "Request for correction or additional information.",
+                          "Temporary restriction of certain platform features.",
+                          "Temporary suspension of the provider account.",
+                          "Removal or hiding of a provider profile from search results.",
+                          "Cancellation or restriction of affected bookings where reasonably necessary.",
+                          "Permanent account termination in serious or repeated cases.",
+                          "Referral to relevant authorities where required or appropriate under applicable law.",
+                        ),
+                    )
+                  ),
+                closingParagraphs =
+                  listOf(
+                    "Serious misconduct, fraud, threats, violence, exploitation, forged credentials or risks to personal safety may justify immediate protective action.",
+                    "Where reasonably practicable, the provider will be informed of the reason for action and given an opportunity to respond or appeal. Urgent restrictions may be applied first where necessary to protect people, evidence or property.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "17. Provider Rights and Fair Treatment",
+                paragraphs =
+                  listOf(
+                    "SkillConnect expects providers to follow this Code and also recognises their right to fair treatment.",
+                    "Providers have the right to:",
+                  ),
+                bullets =
+                  listOf(
+                    "Be treated respectfully by customers and SkillConnect.",
+                    "Receive clear information about applicable platform rules, plan limits and charges.",
+                    "Refuse unlawful, unsafe or professionally inappropriate work.",
+                    "Communicate concerns and report harassment, threats, fraud or misconduct.",
+                    "Submit evidence and explain their position in complaints or investigations.",
+                    "Request a review of an account restriction or suspension through the available support process.",
+                    "Have their personal information handled in accordance with the Privacy Policy and applicable law.",
+                    "Receive payment for work according to the arrangements agreed with the customer and applicable law.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "18. Independent Service Provider Status",
+                paragraphs =
+                  listOf(
+                    "Unless a separate written agreement or applicable law establishes otherwise, registration with SkillConnect does not by itself make a provider an employee, partner, agent or representative of Orion FX or SkillConnect.",
+                    "Providers generally remain responsible for:",
+                  ),
+                bullets =
+                  listOf(
+                    "Their professional decisions and service delivery.",
+                    "Their tools, equipment and work arrangements.",
+                    "Applicable taxes, licences, insurance and legal obligations.",
+                    "Their dealings with customers and compliance with relevant laws.",
+                  ),
+                closingParagraphs =
+                  listOf("This section does not remove any rights or responsibilities that may arise under applicable Pakistani law."),
+              ),
+              DocumentSection(
+                heading = "19. Reporting Violations and Seeking Support",
+                paragraphs =
+                  listOf(
+                    "Providers should report serious violations, unsafe conditions, fraud, harassment, threats, suspicious activity or other policy concerns through SkillConnect's official Help & Support facility or the officially published support contact.",
+                    "Reports should include relevant details and supporting evidence where available. In an emergency involving immediate danger, providers should contact the appropriate local emergency services or law-enforcement authorities first.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "20. Changes to This Code",
+                paragraphs =
+                  listOf(
+                    "SkillConnect may revise this Code to improve safety, service quality, legal compliance and platform operations.",
+                    "Material changes will be communicated through appropriate platform channels. Providers may be required to review and accept the updated version before continuing to use relevant provider features.",
+                    "The latest published version will apply from its stated effective date, subject to applicable law.",
+                  ),
+              ),
+              DocumentSection(
+                heading = "21. Provider Declaration and Acceptance",
+                paragraphs =
+                  listOf(
+                    "By registering as a provider, ticking the acceptance checkbox or continuing to use provider features after being asked to accept this Code, the provider confirms that:"
+                  ),
+                bullets =
+                  listOf(
+                    "They have read and understood the Provider Code of Conduct.",
+                    "They agree to comply with its requirements.",
+                    "They have provided genuine registration and professional information.",
+                    "They will treat customers and other individuals respectfully.",
+                    "They will perform only work that they are qualified and legally authorised to undertake.",
+                    "They will follow applicable safety, privacy, booking and payment rules.",
+                    "They understand that violations may result in warnings, restrictions, suspension or termination, subject to applicable policies and law.",
+                  ),
+                closingParagraphs =
+                  listOf(
+                    "SkillConnect — Operated by Orion FX",
+                    "Document: Provider Code of Conduct • Version: 1.0 • Language: English",
+                  ),
+              ),
+            ),
+          footerNote = "End of Provider Code of Conduct (Version 1.0 – English) • © 2026 SkillConnect – Orion FX.",
+        )
+
       SettingsDocumentType.DELETE_ACCOUNT ->
         SkillConnectDocument(
           type = SettingsDocumentType.DELETE_ACCOUNT,
@@ -1183,6 +2056,8 @@ object SkillConnectDocuments {
               ),
             ),
         )
+
+      SettingsDocumentType.HELP_AND_SUPPORT -> getEnglishHelpAndSupport()
 
       SettingsDocumentType.ABOUT ->
         SkillConnectDocument(
@@ -1224,6 +2099,990 @@ object SkillConnectDocuments {
           footerNote = "© 2026 SkillConnect – Orion Fx. All rights reserved.",
         )
     }
+  }
+
+  private fun getEnglishHelpAndSupport(): SkillConnectDocument =
+    SkillConnectDocument(
+      type = SettingsDocumentType.HELP_AND_SUPPORT,
+      title = "Help & Support",
+      subtitle = "Integrated In-App Support & User Assistance Guide (English)",
+      lastUpdated = "English & اردو Available",
+      summaryBanner =
+        "Help & Support is an integrated support feature within the SkillConnect application, designed to help customers and service providers resolve technical issues, report problems, and receive assistance with their accounts and platform activities.",
+      metadataRows =
+        listOf(
+          "Platform" to SkillConnectPlatformInfo.APP_NAME,
+          "Platform Operator" to "Orion FX / SkillConnect",
+          "In-App Channel" to "Support Icon (Text & Voice Messages)",
+          "Support Email" to SkillConnectPlatformInfo.SUPPORT_EMAIL,
+        ),
+      hostedUrl = SkillConnectPlatformInfo.HOSTED_HELP_AND_SUPPORT_URL,
+      hostedActionLabel = "Open Hosted Help & Support Page",
+      sections =
+        listOf(
+          DocumentSection(
+            heading = "Overview",
+            paragraphs =
+              listOf(
+                "Help & Support is an integrated support feature within the SkillConnect application, designed to help customers and service providers resolve technical issues, report problems, and receive assistance with their accounts and platform activities.",
+                "Users can access Help & Support through the dedicated Support icon in the application. It provides a convenient communication channel for submitting queries, reporting issues, and requesting assistance whenever needed.",
+              ),
+          ),
+          DocumentSection(
+            heading = "Key Support Services:",
+            numberedItems =
+              listOf(
+                "Account & Registration Assistance: Help with account creation, login, email or mobile verification, profile updates, and account-related issues.",
+                "Booking & Service Issues: Assistance with booking requests, booking confirmations, cancellations, service delays, and disputes.",
+                "Payment & Subscription Support: Help with payment-related queries, transaction issues, subscription plans, and account upgrades.",
+                "Technical Support: Assistance with application errors, loading problems, location services, notifications, and other technical difficulties.",
+                "Profile & Verification Support: Guidance regarding profile information, document submission, professional verification, and approval status.",
+                "Complaints & Dispute Resolution: A channel for reporting inappropriate behaviour, suspected fraud, service-related complaints, or other platform violations.",
+                "Safety & Privacy Concerns: Users can report concerns involving personal information, account security, harassment, or unsafe interactions.",
+              ),
+          ),
+          DocumentSection(
+            heading = "How It Works",
+            paragraphs =
+              listOf(
+                "Users can submit their support requests by typing a message or, where available, recording a voice message. They should provide a clear description of the issue and relevant details so the support team can investigate and respond appropriately.",
+                "Each submitted request should be recorded and tracked through the support system. Users may receive updates regarding their complaint or support request through the application.",
+              ),
+            closingParagraphs =
+              listOf(
+                "Important Notice: SkillConnect aims to provide timely assistance and facilitate communication between users and its support team. However, Help & Support is not an emergency response service. In an emergency or situation involving immediate danger, users should contact the relevant local emergency services or authorities."
+              ),
+          ),
+        ),
+      footerNote = "© 2026 SkillConnect – Orion FX. All rights reserved.",
+    )
+
+  private fun getUrduHelpAndSupport(): SkillConnectDocument =
+    SkillConnectDocument(
+      type = SettingsDocumentType.HELP_AND_SUPPORT,
+      title = "مدد اور معاونت (Help & Support)",
+      subtitle = "اسکل کنیکٹ ایپلی کیشن میں مربوط سپورٹ سسٹم (اردو)",
+      lastUpdated = "انگریزی اور اردو دستیاب",
+      summaryBanner =
+        "مدد اور معاونت SkillConnect ایپلی کیشن میں شامل ایک مربوط سپورٹ سسٹم ہے، جس کا مقصد صارفین اور سروس فراہم کرنے والے افراد کو تکنیکی مسائل حل کرنے، شکایات درج کروانے اور اکاؤنٹ یا ایپلی کیشن سے متعلق ضروری رہنمائی فراہم کرنا ہے۔",
+      metadataRows =
+        listOf(
+          "پلیٹ فارم" to SkillConnectPlatformInfo.APP_NAME,
+          "پلیٹ فارم کا منتظم" to "Orion FX / SkillConnect",
+          "ایپ میں سہولت" to "Support آئیکن (تحریری اور وائس میسج)",
+          "سپورٹ ای میل" to SkillConnectPlatformInfo.SUPPORT_EMAIL,
+        ),
+      hostedUrl = SkillConnectPlatformInfo.HOSTED_HELP_AND_SUPPORT_UR_URL,
+      hostedActionLabel = "مکمل اردو مدد اور معاونت صفحہ کھولیں",
+      sections =
+        listOf(
+          DocumentSection(
+            heading = "تعارف",
+            paragraphs =
+              listOf(
+                "مدد اور معاونت SkillConnect ایپلی کیشن میں شامل ایک مربوط سپورٹ سسٹم ہے، جس کا مقصد صارفین اور سروس فراہم کرنے والے افراد کو تکنیکی مسائل حل کرنے، شکایات درج کروانے اور اکاؤنٹ یا ایپلی کیشن سے متعلق ضروری رہنمائی فراہم کرنا ہے۔",
+                "صارفین ایپلی کیشن میں موجود مخصوص Support آئیکن کے ذریعے اس سہولت تک رسائی حاصل کر سکتے ہیں۔ اس کے ذریعے صارفین اپنے مسائل، سوالات اور شکایات آسانی سے سپورٹ ٹیم تک پہنچا سکتے ہیں۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "اہم معاونتی سہولیات:",
+            numberedItems =
+              listOf(
+                "اکاؤنٹ اور رجسٹریشن میں معاونت: نیا اکاؤنٹ بنانے، لاگ اِن کرنے، ای میل یا موبائل نمبر کی تصدیق، پروفائل اپ ڈیٹ کرنے اور اکاؤنٹ سے متعلق مسائل میں رہنمائی۔",
+                "بکنگ اور سروس سے متعلق مسائل: بکنگ کی درخواست، تصدیق، منسوخی، سروس میں تاخیر اور دیگر متعلقہ مسائل کے حل میں معاونت۔",
+                "ادائیگی اور سبسکرپشن سپورٹ: ادائیگی، ٹرانزیکشن، سبسکرپشن پلان اور اکاؤنٹ اپ گریڈ سے متعلق سوالات اور مسائل میں مدد۔",
+                "تکنیکی معاونت: ایپلی کیشن میں خرابی، لوڈنگ کے مسائل، لوکیشن سروسز، نوٹیفکیشنز اور دیگر تکنیکی مشکلات کے حل میں معاونت۔",
+                "پروفائل اور تصدیق سے متعلق معاونت: پروفائل کی معلومات، دستاویزات جمع کروانے، پیشہ ورانہ تصدیق اور منظوری کی صورتحال کے بارے میں رہنمائی۔",
+                "شکایات اور تنازعات کا حل: نامناسب رویے، ممکنہ دھوکہ دہی، سروس سے متعلق شکایات یا پلیٹ فارم کے قواعد کی خلاف ورزی کی رپورٹ درج کروانے کی سہولت۔",
+                "حفاظت اور رازداری سے متعلق مسائل: ذاتی معلومات کے تحفظ، اکاؤنٹ سیکیورٹی، ہراسانی یا غیر محفوظ رابطوں سے متعلق خدشات رپورٹ کرنے کی سہولت۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "یہ سہولت کیسے کام کرتی ہے؟",
+            paragraphs =
+              listOf(
+                "صارفین اپنے مسائل بیان کرنے کے لیے تحریری پیغام بھیج سکتے ہیں یا جہاں یہ سہولت دستیاب ہو، وائس میسج ریکارڈ کر کے بھیج سکتے ہیں۔ بہتر معاونت کے لیے مسئلے کی واضح تفصیل اور متعلقہ معلومات فراہم کرنا ضروری ہے تاکہ سپورٹ ٹیم معاملے کا جائزہ لے کر مناسب جواب دے سکے۔",
+                "ہر موصول ہونے والی درخواست کو سپورٹ سسٹم میں ریکارڈ کیا جانا چاہیے تاکہ اس کی پیش رفت کو ٹریک کیا جا سکے۔ صارفین کو اپنی درخواست یا شکایت کی صورتحال سے متعلق اپ ڈیٹس ایپلی کیشن کے ذریعے فراہم کی جا سکتی ہیں۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "اہم اطلاع: SkillConnect صارفین کو بروقت معاونت فراہم کرنے اور سپورٹ ٹیم سے رابطے کا مؤثر ذریعہ مہیا کرنے کی کوشش کرتا ہے۔ تاہم، Help & Support کسی ہنگامی صورتحال سے نمٹنے والی سروس نہیں ہے۔ فوری خطرے یا ایمرجنسی کی صورت میں صارفین متعلقہ مقامی ایمرجنسی سروسز یا سرکاری اداروں سے براہِ راست رابطہ کریں۔"
+              ),
+          ),
+        ),
+      footerNote = "© 2026 SkillConnect – Orion FX. جملہ حقوق محفوظ ہیں۔",
+    )
+
+  private fun getUrduProviderCodeOfConduct(): SkillConnectDocument =
+    SkillConnectDocument(
+      type = SettingsDocumentType.PROVIDER_CODE_OF_CONDUCT,
+      title = "سروس فراہم کرنے والوں کے لیے ضابطۂ اخلاق",
+      subtitle = "ورژن 1.0 • اسکل کنیکٹ (پاکستان)",
+      lastUpdated = "ورژن: ${SkillConnectPlatformInfo.PROVIDER_CODE_OF_CONDUCT_VERSION} • قانونی دائرۂ اختیار: اسلامی جمہوریہ پاکستان",
+      summaryBanner =
+        "حصہ دوم: اردو ورژن — سروس فراہم کرنے والوں کے لیے یہ ضابطۂ اخلاق ان بنیادی اصولوں اور معیارات کا تعین کرتا ہے جن پر اسکل کنیکٹ کے ہر رجسٹرڈ سروس فراہم کنندہ کے لیے عمل کرنا ضروری ہے۔",
+      metadataRows =
+        listOf(
+          "ورژن" to SkillConnectPlatformInfo.PROVIDER_CODE_OF_CONDUCT_VERSION,
+          "اطلاق" to
+            "اسکل کنیکٹ پر رجسٹرڈ تمام سروس فراہم کنندگان، ٹیکنیشنز، ہنرمند افراد، ماہرین اور کاروباری اداروں پر",
+          "پلیٹ فارم کا منتظم" to "Orion FX",
+          "قانونی دائرۂ اختیار" to "اسلامی جمہوریہ پاکستان",
+        ),
+      hostedUrl = SkillConnectPlatformInfo.HOSTED_PROVIDER_CODE_OF_CONDUCT_UR_URL,
+      hostedActionLabel = "مکمل اردو ضابطۂ اخلاق ویب پر کھولیں",
+      sections =
+        listOf(
+          DocumentSection(
+            heading = "1۔ ضابطۂ اخلاق کا مقصد",
+            paragraphs =
+              listOf(
+                "سروس فراہم کرنے والوں کے لیے یہ ضابطۂ اخلاق ان بنیادی اصولوں اور معیارات کا تعین کرتا ہے جن پر اسکل کنیکٹ کے ہر رجسٹرڈ سروس فراہم کنندہ کے لیے عمل کرنا ضروری ہے۔",
+                "اس ضابطے کا مقصد:",
+              ),
+            bullets =
+              listOf(
+                "صارفین اور سروس فراہم کرنے والوں دونوں کا تحفظ کرنا۔",
+                "پیشہ ورانہ، قابلِ اعتماد اور معیاری خدمات کو فروغ دینا۔",
+                "پلیٹ فارم پر اعتماد، دیانت داری اور شفافیت برقرار رکھنا۔",
+                "دھوکہ دہی، ہراسانی، امتیازی سلوک، بدتمیزی اور غیر محفوظ سرگرمیوں کی روک تھام کرنا۔",
+                "اسکل کنیکٹ استعمال کرنے والے سروس فراہم کنندگان کی ذمہ داریاں واضح کرنا۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "ہر سروس فراہم کنندہ کے لیے ضروری ہے کہ وہ اس ضابطۂ اخلاق کو پڑھے، سمجھے اور پلیٹ فارم استعمال کرتے ہوئے اس پر عمل کرے۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "2۔ پیشہ ورانہ رویہ اور باہمی احترام",
+            paragraphs = listOf("ہر سروس فراہم کنندہ کے لیے لازم ہے کہ وہ:"),
+            bullets =
+              listOf(
+                "صارفین، ان کے اہلِ خانہ، ساتھیوں اور دیگر افراد کے ساتھ عزت، شائستگی اور احترام سے پیش آئے۔",
+                "گفتگو میں پیشہ ورانہ انداز اختیار کرے اور گالی گلوچ، دھمکی آمیز، توہین آمیز یا نامناسب زبان استعمال نہ کرے۔",
+                "فون کال، پیغامات، ملاقات اور کام کے دوران دیانت داری اور ذمہ داری کا مظاہرہ کرے۔",
+                "صارفین کے گھروں، دفاتر، ذاتی معاملات، سامان اور نجی حدود کا احترام کرے۔",
+                "کسی بھی قسم کی بحث، دھونس، ہراسانی، امتیازی سلوک یا ناپسندیدہ ذاتی پیش قدمی سے گریز کرے۔",
+                "ایسا کوئی رویہ اختیار نہ کرے جس سے صارف خود کو غیر محفوظ یا غیر آرام دہ محسوس کرے۔",
+                "دوسرے سروس فراہم کنندگان کا احترام کرے اور ان کی ساکھ خراب کرنے کے لیے جھوٹے الزامات یا غلط معلومات نہ پھیلائے۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "3۔ رجسٹریشن اور درست معلومات کی فراہمی",
+            paragraphs = listOf("سروس فراہم کنندگان کے لیے ضروری ہے کہ وہ:"),
+            bullets =
+              listOf(
+                "اپنا درست نام، رابطہ نمبر، پتہ یا سروس کا علاقہ، تجربہ اور پیشہ ورانہ معلومات فراہم کریں۔",
+                "اپنی اصل تصاویر اور خدمات کی درست تفصیلات درج کریں۔",
+                "جعلی شناختی دستاویزات، سرٹیفکیٹس، لائسنس، تعلیمی اسناد یا تجربے کے ثبوت جمع نہ کروائیں۔",
+                "کسی دوسرے شخص کی شناخت، اکاؤنٹ یا پیشہ ورانہ اسناد استعمال نہ کریں۔",
+                "اپنے فون نمبر، کاروباری تفصیلات، قابلیت یا دیگر اہم معلومات میں تبدیلی کی صورت میں اسکل کنیکٹ کو فوری طور پر مطلع کریں۔",
+                "اپنے پروفائل کو تازہ ترین رکھیں اور صرف وہی خدمات درج کریں جو حقیقتاً فراہم کر سکتے ہوں۔",
+                "خود کو تصدیق شدہ، سند یافتہ، لائسنس یافتہ یا مستند ماہر صرف اسی صورت میں ظاہر کریں جب متعلقہ حیثیت کی حقیقی تصدیق موجود ہو۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "غلط، گمراہ کن یا جعلی معلومات فراہم کرنے کی صورت میں رجسٹریشن مسترد، اکاؤنٹ معطل یا مستقل طور پر ختم کیا جا سکتا ہے۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "4۔ مہارت، قابلیت اور پیشہ ورانہ لائسنس",
+            paragraphs = listOf("ہر سروس فراہم کنندہ کے لیے ضروری ہے کہ وہ:"),
+            bullets =
+              listOf(
+                "صرف وہی کام قبول کرے جسے انجام دینے کی مہارت اور قابلیت رکھتا ہو۔",
+                "جہاں قانون کے تحت ضروری ہو، متعلقہ لائسنس، رجسٹریشن، سرٹیفکیٹ یا پیشہ ورانہ اجازت نامہ برقرار رکھے۔",
+                "ایسی مہارت یا قابلیت کا دعویٰ نہ کرے جو اس کے پاس موجود نہ ہو۔",
+                "پاکستان کے نافذ العمل قوانین، تکنیکی معیار، حفاظتی اصولوں اور پیشہ ورانہ ضوابط کی پابندی کرے۔",
+                "اگر کسی کام کے لیے خصوصی مہارت یا قانونی طور پر مجاز ماہر کی ضرورت ہو تو صارف کو واضح طور پر آگاہ کرے۔",
+                "اپنی تربیت اور پیشہ ورانہ صلاحیت سے باہر کام کرنے سے گریز کرے۔",
+              ),
+            subSections =
+              listOf(
+                DocumentSubSection(
+                  heading = "خصوصی پیشہ ورانہ شعبوں کے لیے تقاضے:",
+                  bullets =
+                    listOf(
+                      "ڈاکٹرز اور طبی خدمات فراہم کرنے والے افراد کے پاس متعلقہ تسلیم شدہ قابلیت اور جہاں لازم ہو، پاکستان میڈیکل اینڈ ڈینٹل کونسل (PMDC) کی مؤثر رجسٹریشن یا دیگر قانونی اجازت موجود ہونی چاہیے۔",
+                      "وکلاء اور ایڈووکیٹس کے پاس متعلقہ بار کونسل کی مؤثر انرولمنٹ ہونی چاہیے اور انہیں پیشہ ورانہ ضوابط کی پابندی کرنا ہوگی۔",
+                      "بجلی، سولر، گیس، لفٹ، تعمیرات اور دیگر ضابطہ بند تکنیکی کام وہاں مناسب طور پر اہل یا مجاز افراد ہی انجام دیں جہاں قانون اس کا تقاضا کرتا ہو۔",
+                    ),
+                ),
+              ),
+            closingParagraphs =
+              listOf(
+                "کوئی بھی فراہم کنندہ ایسی خدمات پیش نہ کرے جنہیں فراہم کرنے کی قانونی اجازت یا مطلوبہ قابلیت اس کے پاس موجود نہ ہو۔",
+                "اسکل کنیکٹ متعلقہ دستاویزات طلب کر سکتا ہے اور مطلوبہ قابلیت کی تصدیق نہ ہونے کی صورت میں سروس فراہم کنندہ کا اکاؤنٹ محدود یا معطل کر سکتا ہے۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "5۔ خدمات کا معیار اور پیشہ ورانہ ذمہ داری",
+            paragraphs = listOf("سروس فراہم کنندگان کے لیے ضروری ہے کہ وہ:"),
+            bullets =
+              listOf(
+                "مناسب احتیاط، مہارت اور پیشہ ورانہ توجہ کے ساتھ خدمات فراہم کریں۔",
+                "صارف کے ساتھ طے شدہ کام، قیمت اور وقت کے مطابق سروس مکمل کریں۔",
+                "کام کے لیے مناسب اوزار، سامان اور آلات استعمال کریں۔",
+                "کام شروع کرنے سے پہلے اس کی نوعیت، متوقع نتیجہ، ممکنہ حدود اور اضافی اخراجات کی وضاحت کریں۔",
+                "کسی تاخیر، تکنیکی مسئلے یا غیر متوقع صورتِ حال کی اطلاع صارف کو دیں۔",
+                "غیر ضروری مرمت، غلط تشخیص، بلاوجہ سامان کی تبدیلی یا مواد کی قیمت میں غیر مناسب اضافہ نہ کریں۔",
+                "جان بوجھ کر صارف کی املاک کو نقصان نہ پہنچائیں اور فراہم کردہ سامان کا غلط استعمال نہ کریں۔",
+                "کام کے معیار سے متعلق جائز شکایات کا طے شدہ سروس شرائط اور نافذ العمل قانون کے مطابق مناسب اور منصفانہ حل فراہم کریں۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "سروس فراہم کنندہ ایسا نتیجہ دینے کا وعدہ نہ کرے جسے پورا کرنا اس کے لیے حقیقتاً ممکن نہ ہو۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "6۔ بکنگ کی منظوری اور صارف سے رابطہ",
+            paragraphs = listOf("سروس فراہم کنندگان کے لیے ضروری ہے کہ وہ:"),
+            bullets =
+              listOf(
+                "صرف اسی وقت بکنگ قبول کریں جب وہ دستیاب ہوں اور مطلوبہ کام انجام دینے کی صلاحیت رکھتے ہوں۔",
+                "بکنگ قبول کرنے سے پہلے صارف کی درخواست اور سروس کے مقام کا جائزہ لیں۔",
+                "کام کی نوعیت، متوقع اخراجات، وزٹ کے انتظامات اور تکمیل کے وقت کی صارف سے تصدیق کریں۔",
+                "صارف کی کالز اور پیغامات کا مناسب وقت میں جواب دیں۔",
+                "اگر وہ قبول شدہ بکنگ پر نہیں پہنچ سکتے یا کام مکمل نہیں کر سکتے تو صارف کو بروقت اطلاع دیں۔",
+                "ایک وقت میں اتنی بکنگ قبول نہ کریں جنہیں حقیقتاً مکمل کرنا ممکن نہ ہو۔",
+                "کسی ایسی بکنگ کو مکمل، قبول شدہ یا وزٹ شدہ ظاہر نہ کریں جو حقیقت میں مکمل یا انجام نہ دی گئی ہو۔",
+                "بکنگ سے متعلق گفتگو میں درست اور متعلقہ معلومات فراہم کریں۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "7۔ قیمت، اخراجات اور ادائیگیاں",
+            paragraphs = listOf("سروس فراہم کنندگان کے لیے ضروری ہے کہ وہ:"),
+            bullets =
+              listOf(
+                "کام شروع کرنے سے پہلے سروس کے اخراجات واضح کریں۔",
+                "جہاں مناسب ہو، مزدوری، وزٹ فیس، سامان، سفری اخراجات اور دیگر قابلِ اطلاق اخراجات الگ الگ بتائیں۔",
+                "اضافی کام کرنے یا طے شدہ قیمت میں اضافہ کرنے سے پہلے صارف کی رضامندی حاصل کریں۔",
+                "پوشیدہ اخراجات، غیر مجاز ادائیگی، زبردستی ٹِپ یا ذاتی فائدے کا مطالبہ نہ کریں۔",
+                "مناسب درخواست یا قانونی تقاضے کے مطابق رسید یا تحریری ادائیگی کی تصدیق فراہم کریں۔",
+                "صارفین کو اسکل کنیکٹ کی سبسکرپشن فیس یا پلیٹ فارم چارجز کے بارے میں غلط معلومات نہ دیں۔",
+                "صارف کے ساتھ طے شدہ ادائیگی کے طریقۂ کار اور اسکل کنیکٹ کی قابلِ اطلاق ادائیگی پالیسی کی پابندی کریں۔",
+              ),
+            subSections =
+              listOf(
+                DocumentSubSection(
+                  heading = "اسکل کنیکٹ کے سروس فراہم کنندگان کے پلان:",
+                  bullets =
+                    listOf(
+                      "فری پلان کے تحت سروس فراہم کنندہ کو متعلقہ ماہانہ مدت میں زیادہ سے زیادہ پانچ تصدیق شدہ بکنگز کی سہولت حاصل ہوگی، جو پلیٹ فارم کے موجودہ پلان کے قواعد سے مشروط ہے۔",
+                      "چارجڈ/پیڈ پلان کے تحت شائع شدہ قیمت اور متعلقہ شرائط کے مطابق غیر محدود تصدیق شدہ بکنگز کی سہولت فراہم کی جائے گی۔",
+                      "سبسکرپشن فیس، پلان کی حدود، ابتدائی رعایتی پیشکشوں اور مستقبل کی تبدیلیوں کے بارے میں سرکاری اسکل کنیکٹ ذرائع سے اطلاع دی جائے گی۔",
+                    ),
+                ),
+              ),
+            closingParagraphs =
+              listOf(
+                "سروس فراہم کنندہ بکنگز، اکاؤنٹس یا سرگرمی میں ردوبدل کرکے پلان کی حدود یا قابلِ اطلاق فیس سے بچنے کی کوشش نہیں کرے گا۔",
+                "اسکل کنیکٹ قابلِ اطلاق قانون اور پلیٹ فارم کی متعلقہ شرائط کے مطابق مناسب پیشگی اطلاع دے کر اپنے پلانز اور فیس میں تبدیلی کر سکتا ہے۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "8۔ وقت کی پابندی، حاضری اور بکنگ منسوخی",
+            paragraphs = listOf("سروس فراہم کنندگان کے لیے ضروری ہے کہ وہ:"),
+            bullets =
+              listOf(
+                "طے شدہ وقت پر صارف کے مقام پر پہنچیں یا مناسب تاخیر کی صورت میں صارف کو اطلاع دیں۔",
+                "طے شدہ ملاقات کے وقت اپنا رابطہ نمبر قابلِ رسائی رکھیں۔",
+                "حاضر نہ ہو سکنے کی صورت میں جلد از جلد بکنگ منسوخ یا دوبارہ طے کریں۔",
+                "درخواست کیے جانے پر منسوخی کی حقیقی وجہ بتائیں۔",
+                "بلاجواز بار بار بکنگ قبول کرکے منسوخ نہ کریں۔",
+                "ایسی بکنگ کو حاضری یا مکمل شدہ ظاہر نہ کریں جس میں وہ حاضر نہ ہوئے ہوں یا کام انجام نہ دیا ہو۔",
+                "طے شدہ بکنگ شرائط کے مطابق صارف کے منسوخی یا دوبارہ وقت مقرر کرنے کے حق کا احترام کریں۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "بغیر وجہ بار بار بکنگ منسوخ کرنے یا حاضر نہ ہونے سے سروس فراہم کنندہ کی پلیٹ فارم پر حیثیت متاثر ہو سکتی ہے۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "9۔ صارف کی حفاظت، املاک اور رازداری",
+            paragraphs = listOf("سروس فراہم کنندگان کے لیے ضروری ہے کہ وہ:"),
+            bullets =
+              listOf(
+                "صارفین اور ان کے اہلِ خانہ کی ذاتی زندگی اور نجی حدود کا احترام کریں۔",
+                "صارف کے پتے اور رابطہ معلومات صرف جائز بکنگ سے متعلق مقاصد کے لیے استعمال کریں۔",
+                "صارف کی ذاتی معلومات کسی غیر مجاز شخص کو فراہم، فروخت، شائع یا غلط استعمال نہ کریں۔",
+                "صارف کے گھر، اہلِ خانہ، دستاویزات یا سامان کی تصویر، ویڈیو یا براہِ راست نشریات مناسب اجازت کے بغیر نہ بنائیں یا شائع کریں۔",
+                "اجازت کے بغیر کسی محدود یا نجی کمرے یا جگہ میں داخل نہ ہوں۔",
+                "صارف کی اجازت کے بغیر اس کا سامان نہ لیں، نہ ادھار استعمال کریں اور نہ ہی وہاں سے لے جائیں۔",
+                "صارف کی چابیاں، رسائی کارڈ، دستاویزات اور دیگر املاک محفوظ رکھیں اور بروقت واپس کریں۔",
+                "صارف کی اجازت کے بغیر کسی غیر متعلقہ یا غیر مجاز شخص کو اس کے گھر یا دفتر نہ لے جائیں۔",
+                "چوری، املاک کو نقصان، حفاظتی حادثے یا سنگین بدسلوکی کے شبہ کی صورت میں مناسب ذرائع سے فوری اطلاع دیں۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "10۔ سروس فراہم کنندہ کی حفاظت اور غیر محفوظ کام سے انکار کا حق",
+            paragraphs =
+              listOf(
+                "اسکل کنیکٹ اس بات کو تسلیم کرتا ہے کہ سروس فراہم کنندگان کو بھی محفوظ اور باعزت ماحول میں کام کرنے کا حق حاصل ہے۔",
+                "سروس فراہم کنندہ درج ذیل حالات میں کام کرنے سے انکار، کام روکنے یا مقام چھوڑنے کا حق رکھتا ہے:",
+              ),
+            bullets =
+              listOf(
+                "کام کی جگہ خطرناک یا دھمکی آمیز محسوس ہو۔",
+                "صارف بدتمیزی کرے، دھمکائے یا ہراساں کرے۔",
+                "کام میں جان، صحت یا حفاظت کو غیر معمولی خطرہ لاحق ہو۔",
+                "صارف غیر قانونی، دھوکہ دہی پر مبنی یا پیشہ ورانہ طور پر ممنوع کام کا مطالبہ کرے۔",
+                "ضروری حفاظتی آلات، حفاظتی اقدامات یا مناسب کام کرنے کے حالات موجود نہ ہوں۔",
+                "باہمی رضامندی کے بغیر کام کی طے شدہ نوعیت میں نمایاں تبدیلی کر دی جائے۔",
+                "سروس فراہم کنندہ معقول طور پر سمجھے کہ کام اس کی مہارت یا قانونی اجازت سے باہر ہے۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "اگر محفوظ ہو تو سروس فراہم کنندہ کو صارف کو وجہ بتانی چاہیے اور سنگین واقعے کی اطلاع اسکل کنیکٹ کو دینی چاہیے۔",
+                "صرف حقیقی طور پر غیر محفوظ، غیر قانونی یا پیشہ ورانہ طور پر نامناسب کام سے انکار کرنے پر کسی سروس فراہم کنندہ کو سزا نہیں دی جانی چاہیے، تاہم حالات کا منصفانہ جائزہ لیا جا سکتا ہے۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "11۔ ممنوعہ سرگرمیاں اور غیر مناسب رویہ",
+            paragraphs = listOf("درج ذیل سرگرمیاں سختی سے ممنوع ہیں:"),
+            bullets =
+              listOf(
+                "دھوکہ دہی، چوری، جعل سازی، غلط بیانی یا فراڈ۔",
+                "دھمکیاں دینا، جسمانی تشدد، خوف زدہ کرنا یا ہراساں کرنا۔",
+                "جنسی ہراسانی، ناپسندیدہ جسمانی لمس، نامناسب گفتگو یا کسی کا استحصال کرنا۔",
+                "جنس، مذہب، نسل، معذوری، عمر یا دیگر قانونی طور پر محفوظ بنیادوں پر امتیازی سلوک کرنا۔",
+                "غیر قانونی سرگرمیوں میں ملوث ہونا یا جان بوجھ کر کسی صارف کو غیر قانونی کام میں مدد فراہم کرنا۔",
+                "رشوت، غیر مجاز کمیشن یا ذاتی فائدے کا مطالبہ کرنا۔",
+                "جعلی ریویوز، جعلی بکنگز، گمراہ کن ریٹنگز یا تبدیل شدہ فیڈبیک استعمال کرنا۔",
+                "پابندیوں سے بچنے یا پلیٹ فارم کی سہولتوں کا غلط استعمال کرنے کے لیے متعدد اکاؤنٹس بنانا۔",
+                "اپنے اکاؤنٹ کا پاس ورڈ، تصدیقی کوڈ یا رسائی کسی غیر مجاز شخص کو دینا۔",
+                "صارف کی معلومات، مقام، تصاویر یا دستاویزات کا غلط استعمال کرنا۔",
+                "جعلی قابلیت، غلط کاروباری تفصیلات یا ایسی خدمات کی تشہیر کرنا جو حقیقت میں دستیاب نہ ہوں۔",
+                "دوسرے سروس فراہم کنندگان یا اسکل کنیکٹ کو نقصان پہنچانا، ان کے خلاف سازش کرنا یا جان بوجھ کر جھوٹی معلومات پھیلانا۔",
+                "اسکل کنیکٹ کو دھوکہ دہی، ممنوعہ مصنوعات، غیر قانونی خدمات یا توہین آمیز مواد کی تشہیر کے لیے استعمال کرنا۔",
+                "پلیٹ فارم کے قواعد، سبسکرپشن کی حدود یا حفاظتی نظام سے بچنے کی کوشش کرنا۔",
+                "ایسا کوئی بھی عمل کرنا جس سے صارفین، سروس فراہم کنندگان یا عوام کی حفاظت کو سنگین خطرہ لاحق ہو۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "12۔ لوکیشن شیئرنگ اور اکاؤنٹ کی حفاظت",
+            paragraphs = listOf("سروس فراہم کنندگان کے لیے ضروری ہے کہ وہ:"),
+            bullets =
+              listOf(
+                "اپنے سروس ایریا اور مقام کی درست معلومات فراہم کریں۔",
+                "لوکیشن کی اجازت صرف پلیٹ فارم کی مجاز سہولتوں اور اجازت کے ذریعے فعال کریں۔",
+                "صارفین کو دستیابی یا فاصلے کے بارے میں گمراہ کرنے کے لیے GPS معلومات میں جعل سازی نہ کریں۔",
+                "اپنے لاگ اِن کی تفصیلات، پاس ورڈ اور تصدیقی کوڈ خفیہ رکھیں۔",
+                "اکاؤنٹ تک غیر مجاز رسائی کے شبہ کی صورت میں فوری اطلاع دیں۔",
+                "اسکل کنیکٹ کی تحریری منظوری اور جہاں ضروری ہو صارف کی رضامندی کے بغیر کسی دوسرے شخص کو اپنی تصدیق شدہ شناخت کے تحت کام نہ کرنے دیں۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "لوکیشن شیئرنگ پلیٹ فارم کی پرائیویسی سیٹنگز اور پرائیویسی پالیسی کے مطابق ہونی چاہیے۔ سروس فراہم کنندگان صارفین یا دوسرے فراہم کنندگان کے نجی مقام کی معلومات غیر مجاز افراد کو فراہم نہ کریں۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "13۔ ریویوز، ریٹنگز اور شکایات",
+            paragraphs = listOf("سروس فراہم کنندگان کے لیے ضروری ہے کہ وہ:"),
+            bullets =
+              listOf(
+                "صارفین کی رائے اور فیڈبیک کو پیشہ ورانہ انداز میں قبول کریں۔",
+                "مثبت ریویو حاصل کرنے کے لیے صارف کو دھمکی نہ دیں، دباؤ نہ ڈالیں اور نہ ہی رشوت یا فائدے کی پیشکش کریں۔",
+                "جعلی ریویوز نہ بنائیں اور نہ ہی دوسروں سے غلط معلومات پر مبنی ریویوز لکھوائیں۔",
+                "حقیقی شکایت کرنے پر صارف کے خلاف انتقامی کارروائی نہ کریں۔",
+                "شکایت موصول ہونے پر دیانت داری اور احترام کے ساتھ جواب دیں۔",
+                "تحقیقات کے دوران اسکل کنیکٹ کی درخواست پر متعلقہ ثبوت یا وضاحت فراہم کریں۔",
+                "جھوٹے الزامات، بدتمیزی، ادائیگی کے تنازعات یا حفاظتی خدشات کی اطلاع سرکاری سپورٹ ذرائع سے دیں۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "سروس فراہم کنندہ کو شکایت کے بارے میں اپنا مؤقف پیش کرنے اور متعلقہ ثبوت جمع کروانے کا حق حاصل ہوگا، تاہم فوری حفاظتی اقدامات کی ضرورت کی صورت میں پہلے عارضی کارروائی کی جا سکتی ہے۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "14۔ براہِ راست معاملات اور پلیٹ فارم کے اصولوں کی پابندی",
+            paragraphs = listOf("سروس فراہم کنندگان کے لیے ضروری ہے کہ وہ:"),
+            bullets =
+              listOf(
+                "اسکل کنیکٹ کو دیانت داری سے اور اس کی بکنگ و سبسکرپشن پالیسی کے مطابق استعمال کریں۔",
+                "بکنگ ریکارڈ، صارف کی درخواست یا پلیٹ فارم کی سرگرمی میں ردوبدل نہ کریں۔",
+                "یہ جھوٹا دعویٰ نہ کریں کہ اسکل کنیکٹ ملازمت، کم از کم آمدنی یا صارفین کی مقررہ تعداد کی ضمانت دیتا ہے۔",
+                "اسکل کنیکٹ کا نام، لوگو یا برانڈنگ گمراہ کن اشتہارات یا غیر مجاز تشہیر کے لیے استعمال نہ کریں۔",
+                "خود کو اسکل کنیکٹ یا Orion FX کا ملازم، ایجنٹ یا سرکاری نمائندہ ظاہر نہ کریں، جب تک باقاعدہ تحریری اجازت موجود نہ ہو۔",
+                "بکنگ، ادائیگی، صارفین کے تحفظ اور پلیٹ فارم پر رابطے کے قابلِ اطلاق تقاضوں کی پابندی کریں۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "صارف اور سروس فراہم کنندہ پلیٹ فارم کی موجودہ پالیسی کے مطابق خدمات اور ادائیگی کے معاملات پر بات چیت کر سکتے ہیں۔ تاہم اس ضابطے کی کوئی شق پلیٹ فارم کی قابلِ اطلاق فیس، بکنگ کے قواعد یا معاہداتی ذمہ داریوں سے بچنے کا حق فراہم نہیں کرتی۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "15۔ تصدیق اور تحقیقات میں تعاون",
+            paragraphs = listOf("سروس فراہم کنندگان کے لیے ضروری ہے کہ وہ:"),
+            bullets =
+              listOf(
+                "شناخت، قابلیت اور اکاؤنٹ کی تصدیق کے عمل میں مناسب تعاون کریں۔",
+                "درخواست کیے جانے پر اصل اور متعلقہ دستاویزات فراہم کریں۔",
+                "شکایات اور تحقیقات کے دوران درست معلومات فراہم کریں۔",
+                "بکنگ ریکارڈ، رسیدیں، پیغامات اور دیگر متعلقہ ثبوت محفوظ رکھیں۔",
+                "کسی تحقیقات پر اثر انداز ہونے کے لیے ثبوت ضائع، تبدیل یا جعلی تیار نہ کریں۔",
+                "سنگین حفاظتی واقعے، مشتبہ فراڈ یا غیر قانونی سرگرمی کی اطلاع فوری دیں۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "اسکل کنیکٹ تمام فریقین کی رازداری اور حفاظت کے لیے مناسب اقدامات کرتے ہوئے شکایات اور تحقیقات کو منصفانہ انداز میں دیکھنے کی کوشش کرے گا۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "16۔ ضابطے کی خلاف ورزی اور تادیبی کارروائی",
+            paragraphs =
+              listOf(
+                "اگر کوئی سروس فراہم کنندہ اس ضابطۂ اخلاق کی خلاف ورزی کرتا ہے تو اسکل کنیکٹ خلاف ورزی کی نوعیت، سنگینی، دستیاب ثبوت، سابقہ ریکارڈ اور حالات کے مطابق مناسب کارروائی کر سکتا ہے۔",
+                "ممکنہ کارروائیوں میں شامل ہیں:",
+              ),
+            bullets =
+              listOf(
+                "رہنمائی یا باضابطہ تنبیہ۔",
+                "اصلاح یا اضافی معلومات فراہم کرنے کی درخواست۔",
+                "پلیٹ فارم کی بعض سہولتوں پر عارضی پابندی۔",
+                "سروس فراہم کنندہ کا اکاؤنٹ عارضی طور پر معطل کرنا۔",
+                "سرچ نتائج سے پروفائل کو عارضی یا مستقل طور پر ہٹانا۔",
+                "ضرورت کے مطابق متاثرہ بکنگز منسوخ یا محدود کرنا۔",
+                "سنگین یا بار بار خلاف ورزی کی صورت میں اکاؤنٹ مستقل طور پر ختم کرنا۔",
+                "نافذ العمل قانون کے مطابق ضرورت یا مناسب جواز ہونے پر متعلقہ حکام کو معاملہ بھیجنا۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "سنگین بدعنوانی، فراڈ، دھمکی، تشدد، استحصال، جعلی اسناد یا انسانی حفاظت کو خطرے کی صورت میں فوری حفاظتی کارروائی کی جا سکتی ہے۔",
+                "جہاں عملی طور پر ممکن ہو، سروس فراہم کنندہ کو کارروائی کی وجہ بتائی جائے گی اور اسے اپنا مؤقف پیش کرنے یا اپیل کرنے کا موقع دیا جائے گا۔ تاہم لوگوں، ثبوت یا املاک کے تحفظ کے لیے ضروری ہونے پر فوری پابندی پہلے بھی لگائی جا سکتی ہے۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "17۔ سروس فراہم کنندگان کے حقوق اور منصفانہ برتاؤ",
+            paragraphs =
+              listOf(
+                "اسکل کنیکٹ سروس فراہم کنندگان سے اس ضابطے کی پابندی کی توقع رکھتا ہے اور ساتھ ہی ان کے منصفانہ حقوق کو بھی تسلیم کرتا ہے۔",
+                "سروس فراہم کنندگان کو یہ حقوق حاصل ہیں:",
+              ),
+            bullets =
+              listOf(
+                "صارفین اور اسکل کنیکٹ کی جانب سے عزت اور احترام کے ساتھ پیش آنے کا حق۔",
+                "پلیٹ فارم کے قواعد، پلان کی حدود اور اخراجات کے بارے میں واضح معلومات حاصل کرنے کا حق۔",
+                "غیر قانونی، غیر محفوظ یا پیشہ ورانہ طور پر نامناسب کام سے انکار کرنے کا حق۔",
+                "مسائل، ہراسانی، دھمکی، فراڈ یا بدسلوکی کی اطلاع دینے کا حق۔",
+                "شکایت یا تحقیقات کے دوران اپنا مؤقف اور ثبوت پیش کرنے کا حق۔",
+                "دستیاب سپورٹ طریقۂ کار کے ذریعے اکاؤنٹ کی پابندی یا معطلی پر نظرثانی کی درخواست دینے کا حق۔",
+                "پرائیویسی پالیسی اور نافذ العمل قانون کے مطابق اپنی ذاتی معلومات کے تحفظ کا حق۔",
+                "صارف کے ساتھ طے شدہ انتظامات اور قابلِ اطلاق قانون کے مطابق اپنے کام کی ادائیگی حاصل کرنے کا حق۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "18۔ آزاد سروس فراہم کنندہ کی حیثیت",
+            paragraphs =
+              listOf(
+                "جب تک کوئی علیحدہ تحریری معاہدہ یا نافذ العمل قانون اس کے برعکس تقاضا نہ کرے، صرف اسکل کنیکٹ پر رجسٹریشن کی بنیاد پر سروس فراہم کنندہ کو Orion FX یا اسکل کنیکٹ کا ملازم، شراکت دار، ایجنٹ یا نمائندہ تصور نہیں کیا جائے گا۔",
+                "سروس فراہم کنندہ عمومی طور پر درج ذیل معاملات کا خود ذمہ دار ہوگا:",
+              ),
+            bullets =
+              listOf(
+                "اپنی پیشہ ورانہ رائے، فیصلوں اور خدمات کی فراہمی۔",
+                "اپنے اوزار، آلات اور کام کے انتظامات۔",
+                "قابلِ اطلاق ٹیکس، لائسنس، انشورنس اور قانونی ذمہ داریاں۔",
+                "صارفین کے ساتھ اپنے معاملات اور متعلقہ قوانین کی پابندی۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "اس شق کا مقصد پاکستان کے نافذ العمل قانون کے تحت پیدا ہونے والے کسی حق یا ذمہ داری کو ختم کرنا نہیں ہے۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "19۔ خلاف ورزی کی اطلاع اور مدد حاصل کرنا",
+            paragraphs =
+              listOf(
+                "سروس فراہم کنندگان کو سنگین خلاف ورزی، غیر محفوظ حالات، فراڈ، ہراسانی، دھمکی، مشکوک سرگرمی یا پالیسی سے متعلق دیگر مسائل کی اطلاع اسکل کنیکٹ کے سرکاری ہیلپ اینڈ سپورٹ فیچر یا شائع شدہ سرکاری رابطہ ذرائع کے ذریعے دینی چاہیے۔",
+                "جہاں ممکن ہو، اطلاع کے ساتھ متعلقہ تفصیلات اور ثبوت بھی فراہم کیے جائیں۔ اگر کسی ہنگامی صورتِ حال میں فوری جان یا سلامتی کو خطرہ ہو تو پہلے متعلقہ مقامی ہنگامی امدادی ادارے یا قانون نافذ کرنے والے ادارے سے رابطہ کیا جائے۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "20۔ ضابطۂ اخلاق میں تبدیلی",
+            paragraphs =
+              listOf(
+                "اسکل کنیکٹ حفاظت، خدمات کے معیار، قانونی تقاضوں اور پلیٹ فارم کے انتظامی امور کو بہتر بنانے کے لیے اس ضابطۂ اخلاق میں تبدیلی کر سکتا ہے۔",
+                "اہم تبدیلیوں کے بارے میں پلیٹ فارم کے مناسب ذرائع سے اطلاع دی جائے گی۔ سروس فراہم کنندگان سے متعلقہ سہولتیں استعمال جاری رکھنے سے پہلے تازہ ترین ضابطے کو پڑھنے اور قبول کرنے کا تقاضا کیا جا سکتا ہے۔",
+                "تازہ ترین شائع شدہ ورژن اپنی مقررہ مؤثر تاریخ سے نافذ ہوگا، بشرطیکہ وہ نافذ العمل قانون کے مطابق ہو۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "21۔ سروس فراہم کنندہ کا اقرار اور منظوری",
+            paragraphs =
+              listOf(
+                "اسکل کنیکٹ پر سروس فراہم کنندہ کے طور پر رجسٹریشن مکمل کرنے، منظوری کے چیک باکس پر نشان لگانے یا اس ضابطے کی منظوری طلب کیے جانے کے بعد متعلقہ فراہم کنندہ کی جانب سے فراہم کنندہ کی سہولتوں کا استعمال جاری رکھنے سے یہ تصدیق ہوگی کہ:",
+              ),
+            bullets =
+              listOf(
+                "اس نے سروس فراہم کنندگان کا ضابطۂ اخلاق پڑھ اور سمجھ لیا ہے۔",
+                "وہ اس کی تمام قابلِ اطلاق شرائط پر عمل کرنے سے اتفاق کرتا ہے۔",
+                "اس نے رجسٹریشن اور پیشہ ورانہ قابلیت سے متعلق درست معلومات فراہم کی ہیں۔",
+                "وہ صارفین اور دیگر افراد کے ساتھ عزت اور احترام سے پیش آئے گا۔",
+                "وہ صرف وہی کام انجام دے گا جس کے لیے وہ اہل اور قانونی طور پر مجاز ہے۔",
+                "وہ حفاظت، رازداری، بکنگ اور ادائیگی کے قابلِ اطلاق قواعد کی پابندی کرے گا۔",
+                "وہ سمجھتا ہے کہ خلاف ورزی کی صورت میں متعلقہ پالیسیوں اور قانون کے مطابق تنبیہ، پابندی، معطلی یا اکاؤنٹ ختم کیا جا سکتا ہے۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "اسکل کنیکٹ — زیرِ انتظام Orion FX | دستاویز: سروس فراہم کرنے والوں کے لیے ضابطۂ اخلاق | ورژن: 1.0 | زبان: اردو",
+              ),
+          ),
+        ),
+      footerNote = "سروس فراہم کرنے والوں کے لیے ضابطۂ اخلاق کا اختتام (ورژن: 1.0 – اردو) • © 2026 SkillConnect – Orion FX.",
+    )
+
+  private fun getUrduServiceProviderAgreement(): SkillConnectDocument =
+    SkillConnectDocument(
+      type = SettingsDocumentType.SERVICE_PROVIDER_AGREEMENT,
+      title = "سروس فراہم کرنے والوں کا معاہدہ",
+      subtitle = "ورژن 1.0 • اسکل کنیکٹ (پاکستان)",
+      lastUpdated = "ورژن: ${SkillConnectPlatformInfo.PROVIDER_AGREEMENT_VERSION} • قانونی دائرہ اختیار: پاکستان",
+      summaryBanner =
+        "یہ سروس فراہم کرنے والوں کا معاہدہ اسکل کنیکٹ (آپریٹر: اورین ایف ایکس / اسکل کنیکٹ) پر ٹیکنیشنز، ہنرمند کارکنوں، آزاد پیشہ ور ماہرین اور دیگر سروس فراہم کرنے والوں کی رجسٹریشن اور پلیٹ فارم کے استعمال کی شرائط متعین کرتا ہے۔",
+      metadataRows =
+        listOf(
+          "ورژن" to SkillConnectPlatformInfo.PROVIDER_AGREEMENT_VERSION,
+          "پلیٹ فارم" to "اسکل کنیکٹ",
+          "پلیٹ فارم آپریٹر" to "اورین ایف ایکس / اسکل کنیکٹ",
+          "قانونی دائرہ اختیار" to "پاکستان",
+        ),
+      hostedUrl = SkillConnectPlatformInfo.HOSTED_SERVICE_PROVIDER_AGREEMENT_UR_URL,
+      hostedActionLabel = "مکمل اردو معاہدہ ویب پر کھولیں",
+      sections =
+        listOf(
+          DocumentSection(
+            heading = "1۔ تعارف اور معاہدے کی منظوری",
+            paragraphs =
+              listOf(
+                "یہ سروس فراہم کرنے والوں کا معاہدہ (\"معاہدہ\") اسکل کنیکٹ پلیٹ فارم پر ٹیکنیشنز، ہنرمند کارکنوں، آزادانہ پیشہ ور ماہرین اور دیگر سروس فراہم کرنے والوں (\"سروس فراہم کرنے والا\"، \"فراہم کنندہ\" یا \"آپ\") کی رجسٹریشن اور پلیٹ فارم کے استعمال کی شرائط متعین کرتا ہے۔",
+                "اسکل کنیکٹ ایک ڈیجیٹل پلیٹ فارم ہے جسے اورین ایف ایکس چلاتا ہے۔ اس کا مقصد گاہکوں کو مختلف خدمات فراہم کرنے والے آزادانہ ماہرین اور ہنرمند افراد سے منسلک کرنا ہے۔",
+                "سروس فراہم کرنے والے کی حیثیت سے رجسٹریشن کرتے وقت، منظوری کے چیک باکس کو منتخب کرکے اور رجسٹریشن جمع کروانے سے آپ تصدیق کرتے ہیں کہ آپ نے یہ معاہدہ، قابلِ اطلاق شرائط و ضوابط، پرائیویسی پالیسی اور پلیٹ فارم کی دیگر متعلقہ پالیسیوں کو پڑھ اور سمجھ لیا ہے اور ان سے اتفاق کرتے ہیں۔",
+                "اگر آپ اس معاہدے سے اتفاق نہیں کرتے تو آپ کو سروس فراہم کرنے والے کی رجسٹریشن مکمل نہیں کرنی چاہیے اور نہ ہی رجسٹرڈ سروس فراہم کرنے والے کی حیثیت سے پلیٹ فارم استعمال کرنا چاہیے۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "2۔ اہلیت اور رجسٹریشن",
+            paragraphs = listOf("اسکل کنیکٹ پر سروس فراہم کرنے والے کی حیثیت سے رجسٹریشن کے لیے:"),
+            bullets =
+              listOf(
+                "آپ کی عمر کم از کم 18 سال ہونی چاہیے، سوائے ان سرگرمیوں کے جہاں قانون کسی مختلف عمر کی اجازت دیتا ہو۔",
+                "آپ کو درست، حقیقی اور مکمل رجسٹریشن معلومات فراہم کرنا ہوں گی۔",
+                "جہاں ضروری ہو، درست موبائل نمبر اور ای میل ایڈریس فراہم کرنا ہوگا۔",
+                "آپ کو صرف وہی سروس کیٹیگریز منتخب کرنی ہوں گی جن میں آپ حقیقی مہارت اور تجربہ رکھتے ہیں۔",
+                "اپنی قابلیت، تجربے اور پیشہ ورانہ معلومات درست طور پر فراہم کرنا ہوں گی۔",
+                "جہاں معقول طور پر ضروری اور قانوناً جائز ہو، شناختی دستاویزات، پیشہ ورانہ رجسٹریشن، لائسنس یا دیگر متعلقہ دستاویزات فراہم کرنا ہوں گی۔",
+                "کسی دوسرے شخص کی شناخت یا دستاویزات بغیر قانونی اجازت استعمال کرکے رجسٹریشن نہیں کروائی جا سکتی۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "اسکل کنیکٹ اکاؤنٹ منظور کرنے سے پہلے فراہم کردہ معلومات کا جائزہ لے سکتا ہے اور مزید تفصیلات طلب کر سکتا ہے۔",
+                "رجسٹریشن کی منظوری پلیٹ فارم کی تصدیقی اور اکاؤنٹ پالیسیوں کے تابع ہوگی۔ صرف درخواست جمع کروانے سے اکاؤنٹ کی منظوری یا پروفائل کی عوامی نمائش کی ضمانت نہیں ملتی۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "3۔ آزادانہ سروس فراہم کرنے والے کی حیثیت",
+            paragraphs =
+              listOf(
+                "اسکل کنیکٹ ایک ٹیکنالوجی پلیٹ فارم ہے جو گاہکوں کو آزادانہ سروس فراہم کرنے والے افراد سے منسلک کرنے میں مدد دیتا ہے۔",
+                "کسی الگ تحریری معاہدے میں واضح طور پر کچھ اور طے نہ کیا گیا ہو تو رجسٹریشن سے اسکل کنیکٹ / اورین ایف ایکس اور سروس فراہم کرنے والے کے درمیان ملازمت، شراکت داری، مشترکہ کاروبار، ایجنسی، فرنچائز یا آجر اور ملازم کا تعلق قائم نہیں ہوتا۔",
+                "سروس فراہم کرنے والا:",
+              ),
+            bullets =
+              listOf(
+                "آزادانہ طور پر کام کرتا ہے اور اپنی خدمات کا خود ذمہ دار ہوتا ہے۔",
+                "خود بخود اسکل کنیکٹ کا ملازم، ایجنٹ یا نمائندہ نہیں بنتا۔",
+                "اسکل کنیکٹ کی جانب سے کوئی وعدہ، ضمانت یا معاہدہ کرنے کا مجاز نہیں ہوتا۔",
+                "کسی نئی سروس کی درخواست کو قبول یا مسترد کرنے کا فیصلہ خود کر سکتا ہے۔",
+                "اپنے ذمے لیے گئے کام کا خود ذمہ دار ہوتا ہے۔",
+                "اپنے اوزار، آلات، ٹرانسپورٹ اور کاروباری وسائل کا خود انتظام کرتا ہے، سوائے اس کے کہ الگ سے کچھ طے کیا گیا ہو۔",
+                "اپنے قابلِ اطلاق ٹیکس، اجازت ناموں، لائسنس اور قانونی ذمہ داریوں کا خود ذمہ دار ہوتا ہے۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "اسکل کنیکٹ ملازمت، مقررہ اوقاتِ کار، کم از کم بکنگ، گاہکوں، آمدنی یا مسلسل کام کے مواقع کی ضمانت نہیں دیتا۔",
+                "فریقین کی قانونی حیثیت کا تعین اصل کام کے طریقہ کار اور قابلِ اطلاق قانون کے مطابق ہوگا۔ صرف اس معاہدے میں استعمال ہونے والی عبارت کسی بھی لازمی قانونی حق کو ختم نہیں کرتی۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "4۔ سروس فراہم کرنے والوں کے حقوق",
+            paragraphs =
+              listOf(
+                "اسکل کنیکٹ تسلیم کرتا ہے کہ رجسٹرڈ سروس فراہم کرنے والوں کے ساتھ منصفانہ اور عزت کا برتاؤ ہونا چاہیے۔",
+                "پلیٹ فارم کی پالیسیوں اور قابلِ اطلاق قوانین کے مطابق سروس فراہم کرنے والوں کو درج ذیل حقوق حاصل ہوں گے:",
+              ),
+            bullets =
+              listOf(
+                "اپنی درست پیشہ ورانہ پروفائل بنانے اور برقرار رکھنے کا حق۔",
+                "اپنی مہارت، تجربہ، قابلیت اور متعلقہ خدمات کی تفصیلات ظاہر کرنے کا حق۔",
+                "پلیٹ فارم پر دستیاب سہولیات کے ذریعے بکنگ کی درخواستیں اور پوچھ گچھ موصول کرنے کا حق۔",
+                "بکنگ قبول کرنے سے پہلے کام کی ضروریات کا جائزہ لینے کا حق۔",
+                "نئی سروس کی درخواست قبول یا مسترد کرنے کا حق۔",
+                "کام شروع کرنے سے پہلے گاہک کے ساتھ سروس چارجز طے کرنے کا حق۔",
+                "غیر محفوظ، غیر قانونی، اپنی قابلیت سے باہر یا اپنی مہارت سے زیادہ کام سے انکار کرنے کا حق۔",
+                "گاہکوں کی جانب سے عزت اور مناسب رویہ حاصل کرنے کا حق۔",
+                "اپنی ذاتی معلومات کی حفاظت اور پلیٹ فارم کی سہولیات کے مطابق لوکیشن شیئرنگ کنٹرول کرنے کا حق۔",
+                "ہراسانی، دھمکی، فراڈ، عدم ادائیگی، غیر محفوظ حالات یا دیگر غلط رویے کی شکایت درج کروانے کا حق۔",
+                "اکاؤنٹ پر پابندی یا شکایت کے فیصلے پر وضاحت یا نظرثانی کی درخواست دینے کا حق۔",
+                "پلیٹ فارم سے متعلق مدد کے لیے اسکل کنیکٹ سپورٹ سے رابطہ کرنے کا حق۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "5۔ سروس فراہم کرنے والوں کی ذمہ داریاں",
+            paragraphs = listOf("ہر سروس فراہم کرنے والا درج ذیل امور کی پابندی کرنے پر اتفاق کرتا ہے:"),
+            bullets =
+              listOf(
+                "اپنی پروفائل کی معلومات درست اور تازہ رکھنا۔",
+                "دیانت داری اور پیشہ ورانہ انداز میں خدمات فراہم کرنا۔",
+                "صرف اپنی حقیقی مہارت، تجربے اور قابلیت کے مطابق کام قبول کرنا۔",
+                "قانون کے مطابق ضروری لائسنس، اجازت نامے، رجسٹریشن اور سرٹیفکیٹس برقرار رکھنا۔",
+                "قابلِ اطلاق قوانین، حفاظتی تقاضوں اور پیشہ ورانہ اصولوں کی پابندی کرنا۔",
+                "کام کے لیے مناسب اوزار، آلات اور حفاظتی سامان استعمال کرنا۔",
+                "گاہکوں کے ساتھ واضح اور احترام سے بات چیت کرنا۔",
+                "کام شروع کرنے سے پہلے درست قیمت اور تمام قابلِ اطلاق اخراجات بتانا۔",
+                "اضافی کام یا اضافی اخراجات سے پہلے گاہک کی منظوری حاصل کرنا۔",
+                "قبول کی گئی بکنگ ذمہ داری سے مکمل کرنا اور تاخیر یا تبدیلی کی بروقت اطلاع دینا۔",
+                "گاہک کی جائیداد اور ذاتی معلومات کی حفاظت کرنا۔",
+                "فراڈ، ہراسانی، دھمکی، امتیازی سلوک، بدتمیزی اور غلط بیانی سے گریز کرنا۔",
+                "پلیٹ فارم کو غیر قانونی، ممنوعہ یا غیر مجاز سرگرمیوں کے لیے استعمال نہ کرنا۔",
+                "جہاں متعلقہ خدمات کے لیے ضروری ہو، اپنے لائسنس، رجسٹریشن یا پیشہ ورانہ اہلیت کی معطلی، منسوخی یا تبدیلی کی اطلاع دینا۔",
+              ),
+            closingParagraphs =
+              listOf("سروس فراہم کرنے والا ایسی قابلیت، تجربے یا پیشہ ورانہ حیثیت کا دعویٰ نہیں کر سکتا جو حقیقت میں اس کے پاس موجود نہ ہو۔"),
+          ),
+          DocumentSection(
+            heading = "6۔ گاہک سے رابطہ اور سروس کی شرائط",
+            paragraphs =
+              listOf("سروس فراہم کرنے والے کو کام شروع کرنے سے پہلے گاہک کے ساتھ اہم تفصیلات طے کرنی چاہئیں، جن میں شامل ہیں:"),
+            bullets =
+              listOf(
+                "مطلوبہ سروس اور کام کی نوعیت۔",
+                "کام مکمل ہونے کا متوقع وقت، جہاں معقول طور پر معلوم ہو۔",
+                "مزدوری اور وزٹ فیس۔",
+                "سامان، پرزہ جات اور اضافی اخراجات۔",
+                "ادائیگی کا طریقہ اور وقت۔",
+                "فراہم کنندہ کی جانب سے پیش کی گئی کسی وارنٹی یا اس کی حدود۔",
+                "کام کی جگہ تک رسائی اور حفاظتی تقاضے۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "کسی بھی اضافی کام یا اخراجات سے پہلے گاہک کو آگاہ کرنا اور اس کی منظوری حاصل کرنا ضروری ہوگا۔",
+                "سروس فراہم کرنے والا بکنگ حاصل کرنے کے لیے غیر مجاز چارجز کا مطالبہ نہیں کرے گا، قیمتوں کے بارے میں غلط بیانی نہیں کرے گا اور گمراہ کن معلومات استعمال نہیں کرے گا۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "7۔ بکنگ، قبولیت اور منسوخی",
+            paragraphs =
+              listOf(
+                "سروس کی درخواست یا بکنگ کی ابتدائی پوچھ گچھ لازمی طور پر تصدیق شدہ بکنگ نہیں ہوتی۔",
+                "بکنگ اسی وقت قبول شدہ سمجھی جائے گی جب پلیٹ فارم کے بکنگ طریقہ کار کے مطابق اس کی متعلقہ تصدیق ریکارڈ یا فراہم کی جائے۔",
+                "سروس فراہم کرنے والے کی جانب سے بکنگ قبول کیے جانے کے بعد اسے طے شدہ ذمہ داری پوری کرنے کی معقول کوشش کرنی چاہیے۔",
+                "اگر سروس فراہم کرنے والا کسی وجہ سے کام کے لیے حاضر نہیں ہو سکتا یا سروس مکمل نہیں کر سکتا تو اسے جلد از جلد گاہک کو اطلاع دینی چاہیے اور قابلِ اطلاق منسوخی کے طریقہ کار پر عمل کرنا چاہیے۔",
+                "بغیر معقول وجہ بار بار بکنگ منسوخ کرنا، غلط دستیابی ظاہر کرنا، جان بوجھ کر کام پر حاضر نہ ہونا یا بکنگ سسٹم کا غلط استعمال اکاؤنٹ کے جائزے یا پابندی کا سبب بن سکتا ہے۔",
+                "گاہک بھی قبول شدہ انتظامات کی پابندی کریں گے اور کسی تبدیلی یا منسوخی کی صورت میں بروقت اطلاع دیں گے۔",
+                "منسوخی کی فیس، رقم کی واپسی یا بکنگ سے متعلق دیگر شرائط پلیٹ فارم کی متعلقہ پالیسیوں اور گاہک و سروس فراہم کرنے والے کے درمیان طے شدہ معاہدے کے مطابق ہوں گی، بشرطیکہ وہ قابلِ اطلاق قانون کے مطابق ہوں۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "8۔ سروس چارجز، پلیٹ فارم فیس اور ادائیگیاں",
+            paragraphs =
+              listOf(
+                "سروس فراہم کرنے والا گاہک کے ساتھ سروس کی قیمت اور معاوضہ طے کرنے کا خود ذمہ دار ہوگا، سوائے اس صورت میں جب پلیٹ فارم کی جانب سے کسی مخصوص قیمت یا ادائیگی کا طریقہ واضح طور پر فراہم کیا گیا ہو۔",
+                "کام شروع کرنے سے پہلے مزدوری، وزٹ فیس، سامان، ٹرانسپورٹ اور دیگر قابلِ اطلاق اخراجات واضح کرنا ضروری ہوگا۔",
+                "اسکل کنیکٹ سبسکرپشن پلانز، پلیٹ فارم چارجز، تشہیری فیس یا دیگر تجارتی سہولیات متعارف کروا سکتا ہے۔ فراہم کنندہ پر لاگو ہونے والی فیس، حدود، ادائیگی کی آخری تاریخ اور پلان کی سہولیات پلیٹ فارم یا علیحدہ قیمتوں کی پالیسی کے ذریعے واضح کی جائیں گی۔",
+                "سروس فراہم کرنے والا مناسب طور پر ظاہر کی گئی اور قابلِ اطلاق پلیٹ فارم فیس متعلقہ پلان اور ادائیگی کی شرائط کے مطابق ادا کرنے پر اتفاق کرتا ہے۔",
+                "جب تک اسکل کنیکٹ کسی مخصوص ادائیگی کی سہولت واضح طور پر فراہم نہ کرے، پلیٹ فارم کسی سروس فراہم کرنے والے کی ذاتی آمدنی، گاہک کی ادائیگی یا سروس چارجز کو اپنی جانب سے یقینی ادائیگی ظاہر نہیں کرے گا۔",
+                "اگر اسکل کنیکٹ کسی ادائیگی کو وصول یا پراسیس کرتا ہے تو متعلقہ ادائیگی کی شرائط، کٹوتیوں، رقم کی منتقلی اور ریفنڈ کے اصول علیحدہ طور پر واضح کیے جائیں گے۔",
+                "سروس فراہم کرنے والے گمراہ کن ادائیگی کے دعوے، جعلی ادائیگی کے ثبوت یا پلیٹ فارم کے ادائیگی کے طریقہ کار کو غیر مجاز طور پر بائی پاس کرنے کے طریقے استعمال نہیں کریں گے۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "9۔ کارکنوں کا تحفظ اور غیر محفوظ کام سے انکار کا حق",
+            paragraphs =
+              listOf(
+                "اسکل کنیکٹ آزادانہ طور پر کام کرنے والے سروس فراہم کرنے والوں کی ذاتی حفاظت اور عزت کی اہمیت کو تسلیم کرتا ہے۔",
+                "سروس فراہم کرنے والا درج ذیل صورتوں میں کام کرنے سے انکار یا جاری کام روک سکتا ہے:",
+              ),
+            bullets =
+              listOf(
+                "کام کی جگہ غیر محفوظ ہو یا وہاں سنگین خطرہ موجود ہو۔",
+                "گاہک کی جانب سے دھمکی، ہراسانی یا بدسلوکی کی جائے۔",
+                "مطلوبہ کام غیر قانونی ہو۔",
+                "کام اس کی قابلیت یا پیشہ ورانہ مہارت سے باہر ہو۔",
+                "ضروری حفاظتی سامان یا مناسب حفاظتی حالات دستیاب نہ ہوں۔",
+                "گاہک ایسا کام کرنے کا مطالبہ کرے جس سے لوگوں یا جائیداد کو غیر معقول خطرہ ہو۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "جہاں ممکن ہو، سروس فراہم کرنے والے کو کام سے انکار یا روکنے کی وجہ بتانی چاہیے اور ضرورت پڑنے پر اسکل کنیکٹ کو اطلاع دینی چاہیے۔",
+                "سروس فراہم کرنے والوں کو مناسب حفاظتی اقدامات کرنے، ضروری حفاظتی سامان استعمال کرنے اور اپنی قابلیت سے باہر کام کرنے سے گریز کرنے کی ترغیب دی جاتی ہے۔",
+                "اسکل کنیکٹ حفاظتی واقعات کی موصول ہونے والی شکایات کا جائزہ لے سکتا ہے اور پلیٹ فارم کے مطابق مناسب کارروائی کر سکتا ہے۔ تاہم اسکل کنیکٹ ہنگامی امدادی ادارہ نہیں ہے اور کسی صارف کی جسمانی حفاظت کی مکمل ضمانت نہیں دے سکتا۔",
+                "ہنگامی صورتِ حال میں متعلقہ ہنگامی اداروں سے براہِ راست رابطہ کریں۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "10۔ گاہکوں کا رویہ اور سروس فراہم کرنے والوں کا تحفظ",
+            paragraphs =
+              listOf(
+                "اسکل کنیکٹ گاہکوں سے توقع کرتا ہے کہ وہ سروس فراہم کرنے والوں کے ساتھ عزت اور قانون کے مطابق برتاؤ کریں گے۔",
+                "گاہک درج ذیل کام نہیں کر سکتے:",
+              ),
+            bullets =
+              listOf(
+                "سروس فراہم کرنے والے کو دھمکانا، ہراساں کرنا یا جسمانی نقصان پہنچانا۔",
+                "غیر قانونی، غیر محفوظ یا غیر مجاز کام کا مطالبہ کرنا۔",
+                "مناسب طور پر فراہم کی گئی طے شدہ سروس کی ادائیگی سے انکار کرنا۔",
+                "سروس کی ضروریات کے بارے میں غلط معلومات دینا یا اہم حفاظتی خطرات جان بوجھ کر چھپانا۔",
+                "سروس فراہم کرنے والے کے ساتھ غیر قانونی امتیازی سلوک کرنا۔",
+                "فراہم کنندہ کے رابطے، تصاویر، دستاویزات یا لوکیشن معلومات کا غلط استعمال کرنا۔",
+                "جھوٹی یا بدنیتی پر مبنی شکایات درج کروانا۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "سروس فراہم کرنے والوں کو چاہیے کہ وہ ایسے واقعات کی اطلاع پلیٹ فارم کے سپورٹ ذرائع سے دیں اور جہاں محفوظ اور قانونی طور پر ممکن ہو متعلقہ ثبوت محفوظ رکھیں۔",
+                "اسکل کنیکٹ موصول ہونے والی شکایات کا جائزہ لے سکتا ہے اور اپنی پالیسیوں کے مطابق مناسب کارروائی کر سکتا ہے۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "11۔ تصدیق اور پیشہ ورانہ قابلیت",
+            paragraphs =
+              listOf(
+                "اسکل کنیکٹ شناختی دستاویزات، قابلیت، لائسنس، پیشہ ورانہ رجسٹریشن، تجربے کے ریکارڈ اور دیگر متعلقہ معلومات طلب اور جانچ سکتا ہے۔",
+                "سروس فراہم کرنے والا اسکل کنیکٹ کو اس مقصد کے لیے قانوناً دستیاب معلومات اور ذرائع کے ذریعے مناسب تصدیقی اقدامات کرنے کی اجازت دیتا ہے۔",
+                "فراہم کنندہ اس بات کو یقینی بنائے گا کہ اس کی فراہم کردہ تمام دستاویزات اور معلومات حقیقی اور تازہ ہوں۔",
+                "اسکل کنیکٹ کی جانب سے دکھایا جانے والا کوئی تصدیقی نشان صرف ان مخصوص جانچ پڑتال کی نمائندگی کرے گا جو حقیقتاً مکمل کی گئی ہوں۔ اسے کسی فرد کی مکمل شناخت، قابلیت، پیشہ ورانہ مہارت، رویے، مالی حیثیت یا سروس کے معیار کی ضمانت نہیں سمجھا جائے گا۔",
+                "تمام ضروری پیشہ ورانہ قابلیت، رجسٹریشن اور لائسنس برقرار رکھنا سروس فراہم کرنے والے کی اپنی ذمہ داری ہوگی۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "12۔ ضابطہ شدہ پیشہ ورانہ خدمات کے خصوصی تقاضے",
+            paragraphs =
+              listOf(
+                "ضابطہ شدہ پیشوں میں کام کرنے والے سروس فراہم کرنے والوں کو اپنے شعبے سے متعلق قابلِ اطلاق قوانین اور پیشہ ورانہ تقاضوں کی پابندی کرنا ہوگی۔",
+                "مثالیں:",
+              ),
+            bullets =
+              listOf(
+                "ڈاکٹرز اور طبی ماہرین: پاکستان میں جہاں ضروری ہو، متعلقہ پیشہ ورانہ قابلیت اور پاکستان میڈیکل اینڈ ڈینٹل کونسل (PMDC) کی درست رجسٹریشن۔",
+                "وکلاء اور ایڈووکیٹس: متعلقہ بار کونسل کی انرولمنٹ اور پریکٹس کے قانونی تقاضے۔",
+                "الیکٹریکل، تعمیراتی اور تکنیکی ماہرین: جہاں قانوناً ضروری ہو متعلقہ اجازت نامے، سرٹیفکیٹس اور حفاظتی تقاضے۔",
+                "دیگر ضابطہ شدہ خدمات: قانون کے مطابق ضروری رجسٹریشن، لائسنس یا پیشہ ورانہ منظوری۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "اگر ضروری دستاویزات موجود نہ ہوں، ان کی مدت ختم ہو چکی ہو، وہ غیر معتبر ہوں یا ان کے جعلی ہونے کا معقول شبہ ہو تو اسکل کنیکٹ پروفائل کو محدود، مسترد یا ہٹا سکتا ہے۔",
+                "سروس فراہم کرنے والے اپنی قانونی اجازت اور پیشہ ورانہ دائرہ کار سے باہر خدمات پیش نہیں کریں گے۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "13۔ رازداری، ذاتی معلومات اور لوکیشن",
+            paragraphs =
+              listOf(
+                "سروس فراہم کرنے والا اس بات سے اتفاق کرتا ہے کہ اسکل کنیکٹ پر رجسٹریشن اور استعمال کے دوران متعلقہ ذاتی معلومات، رابطے کی تفصیلات، پروفائل، تصدیقی دستاویزات اور لوکیشن معلومات ہماری پرائیویسی پالیسی اور قابلِ اطلاق قوانین کے مطابق جمع اور استعمال کی جا سکتی ہیں۔",
+                "اسکل کنیکٹ ایسی معلومات کو جائز پلیٹ فارم مقاصد کے لیے استعمال کرے گا، جن میں اکاؤنٹ کا انتظام، تصدیق، سروس کی تلاش، بکنگ کی سہولیات، سیکیورٹی اور سپورٹ شامل ہیں۔",
+                "سروس فراہم کرنے والے کو چاہیے کہ:",
+              ),
+            bullets =
+              listOf(
+                "اپنے لاگ اِن کی تفصیلات اور تصدیقی کوڈ خفیہ رکھے۔",
+                "غیر مجاز افراد کے ساتھ اپنے اکاؤنٹ کی رسائی شیئر نہ کرے۔",
+                "پلیٹ فارم کی سہولیات کے لیے ضرورت کے مطابق لوکیشن کی اجازت دے۔",
+                "حساس ذاتی معلومات عوامی طور پر شیئر کرنے سے گریز کرے۔",
+                "گاہکوں کی ذاتی معلومات کو غیر مجاز مقاصد کے لیے جمع، استعمال یا ظاہر نہ کرے۔",
+                "اکاؤنٹ کے غیر مجاز استعمال یا معلومات کے افشا ہونے کی صورت میں فوری اطلاع دے۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "مناسب اجازت کے بغیر درست اور براہِ راست لوکیشن عوامی طور پر ظاہر نہیں کی جانی چاہیے۔ لوکیشن کی نمائش اور شیئرنگ پلیٹ فارم کی پرائیویسی سیٹنگز اور پالیسیوں کے مطابق ہوگی۔",
+                "مزید تفصیلات اسکل کنیکٹ کی پرائیویسی پالیسی میں موجود ہیں۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "14۔ گاہک کی جائیداد اور پیشہ ورانہ رویہ",
+            paragraphs =
+              listOf(
+                "سروس فراہم کرنے والے کو کام کے دوران گاہک کی جائیداد، جگہ، آلات اور دیگر سامان کا مناسب خیال رکھنا ہوگا۔",
+                "بغیر قانونی اجازت گاہک کی کسی چیز کو لے جانا، نقصان پہنچانا، غلط استعمال کرنا یا اپنے پاس رکھنا منع ہوگا۔",
+                "گاہک کی جانب سے دی گئی چابیاں، رسائی کارڈز، دستاویزات یا دیگر سامان ذمہ داری سے سنبھالنا اور طے شدہ طریقے سے واپس کرنا ضروری ہوگا۔",
+                "سروس فراہم کرنے والے پلیٹ فارم کی بکنگ سے متعلق کسی غیر قانونی فائدے، رشوت یا غیر مجاز کمیشن کا مطالبہ یا قبول نہیں کریں گے۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "15۔ شکایات، تحقیقات اور تنازعات",
+            paragraphs =
+              listOf(
+                "گاہک اور سروس فراہم کرنے والے اسکل کنیکٹ کے دستیاب سپورٹ ذرائع کے ذریعے شکایات درج کروا سکتے ہیں۔",
+                "اسکل کنیکٹ درج ذیل اقدامات کر سکتا ہے:",
+              ),
+            bullets =
+              listOf(
+                "شکایت اور دستیاب معلومات کا جائزہ لینا۔",
+                "متعلقہ فریقین سے وضاحت یا ثبوت طلب کرنا۔",
+                "پرائیویسی قواعد اور قابلِ اطلاق قانون کے مطابق بکنگ ریکارڈ، پیغامات اور متعلقہ پلیٹ فارم سرگرمی کا جائزہ لینا۔",
+                "جہاں مناسب ہو فریقین کے درمیان رابطے میں مدد کرنا۔",
+                "پالیسی کی خلاف ورزی ثابت ہونے یا معقول طور پر مشتبہ ہونے پر مناسب پلیٹ فارم کارروائی کرنا۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "تمام گاہکوں اور سروس فراہم کرنے والوں سے توقع کی جاتی ہے کہ وہ جائز تحقیقات میں دیانت داری سے تعاون کریں گے۔",
+                "اسکل کنیکٹ اس بات کی ضمانت نہیں دیتا کہ ہر اختلاف، ادائیگی کا تنازع، کام کے معیار کی شکایت یا ذاتی معاملہ لازماً حل ہو جائے گا۔",
+                "تمام فریق اپنے معاہدوں اور ذمہ داریوں کے خود ذمہ دار رہیں گے۔ اس معاہدے کی کوئی بات کسی فریق کے قانونی حقوق یا قابلِ اطلاق قانون کے تحت چارہ جوئی کے حق کو ختم نہیں کرتی۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "16۔ اکاؤنٹ پر پابندی، معطلی اور خاتمہ",
+            paragraphs =
+              listOf("اگر اسکل کنیکٹ کے پاس معقول وجوہات ہوں کہ سروس فراہم کرنے والے نے درج ذیل میں سے کوئی عمل کیا ہے تو اس کا اکاؤنٹ محدود، معطل یا ختم کیا جا سکتا ہے:"),
+            bullets =
+              listOf(
+                "غلط یا جعلی معلومات فراہم کرنا۔",
+                "کسی دوسرے شخص کی شناخت یا دستاویزات کا غیر قانونی استعمال کرنا۔",
+                "جعلی قابلیت یا غیر مؤثر پیشہ ورانہ دستاویزات ظاہر کرنا۔",
+                "فراڈ، ہراسانی، دھمکی، تشدد یا سنگین بدسلوکی کرنا۔",
+                "بار بار قبول شدہ بکنگ یا پلیٹ فارم پالیسیوں کی خلاف ورزی کرنا۔",
+                "گاہکوں کی معلومات یا پلیٹ فارم سہولیات کا غلط استعمال کرنا۔",
+                "غیر قانونی یا ممنوعہ سرگرمیوں میں ملوث ہونا۔",
+                "سنگین حفاظتی، رازداری یا سیکیورٹی خطرہ پیدا کرنا۔",
+                "مناسب اطلاع کے باوجود قابلِ اطلاق پلیٹ فارم فیس یا اکاؤنٹ کی ذمہ داری پوری نہ کرنا، جہاں متعلقہ ہو۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "جہاں معقول طور پر ممکن ہو، اسکل کنیکٹ اکاؤنٹ پر پابندی کی وجہ بتائے گا اور وضاحت یا نظرثانی کی درخواست دینے کا موقع فراہم کرے گا۔",
+                "سنگین حفاظتی، فراڈ، رازداری، سیکیورٹی یا قانونی خدشات کی صورت میں فوری عارضی پابندی لگائی جا سکتی ہے۔",
+                "اکاؤنٹ کے متعلق تمام کارروائیاں قابلِ اطلاق قانون اور پلیٹ فارم کے جائزہ لینے کے طریقہ کار کے تابع ہوں گی۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "17۔ اکاؤنٹ بند کرنا اور معاہدے کا خاتمہ",
+            paragraphs =
+              listOf(
+                "سروس فراہم کرنے والا دستیاب اکاؤنٹ سیٹنگز یا سپورٹ ذرائع کے ذریعے اکاؤنٹ بند کرنے کی درخواست دے سکتا ہے، بشرطیکہ شناخت کی تصدیق اور متعلقہ طریقہ کار مکمل کیا جائے۔",
+                "اکاؤنٹ بند کرنے سے پہلے زیرِ التوا بکنگ، ادائیگیوں، شکایات اور دیگر ذمہ داریوں کو جہاں معقول طور پر ممکن ہو نمٹانا چاہیے۔",
+                "اسکل کنیکٹ اس معاہدے، قابلِ اطلاق پالیسیوں اور قانون کے مطابق کسی سروس فراہم کرنے والے کا اکاؤنٹ ختم کر سکتا ہے۔",
+                "اکاؤنٹ بند ہونے سے پہلے پیدا ہونے والی ذمہ داریاں، واجب الادا ادائیگیاں یا قانونی معاملات خود بخود ختم نہیں ہوں گے۔",
+                "اکاؤنٹ بند ہونے کے بعد بھی کچھ معلومات قابلِ اطلاق قانون، جائز ریکارڈ رکھنے کی ضرورت یا تنازعات کے حل کے لیے پرائیویسی پالیسی کے مطابق محفوظ رکھی جا سکتی ہیں۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "18۔ پلیٹ فارم کی دستیابی اور تکنیکی حدود",
+            paragraphs =
+              listOf(
+                "اسکل کنیکٹ ایک مفید اور قابلِ اعتماد پلیٹ فارم فراہم کرنے کی کوشش کرتا ہے، تاہم ہر وقت بلا تعطل دستیابی، غلطی سے پاک آپریشن یا تمام سہولیات کی مسلسل فراہمی کی ضمانت نہیں دیتا۔",
+                "تکنیکی دیکھ بھال، سیکیورٹی، کاروباری یا قانونی وجوہات کی بنا پر پلیٹ فارم کو اپ ڈیٹ، تبدیل، عارضی طور پر بند یا ختم کیا جا سکتا ہے۔",
+                "قابلِ اطلاق قانون کے تابع، انٹرنیٹ کنکشن، موبائل ڈیوائسز، تھرڈ پارٹی سروسز، ادائیگی فراہم کرنے والوں یا اسکل کنیکٹ کے معقول اختیار سے باہر حالات کی وجہ سے پیدا ہونے والی خرابیوں کا ذمہ دار اسکل کنیکٹ نہیں ہوگا۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "19۔ تلافی اور ذمہ داریوں کی تقسیم",
+            paragraphs =
+              listOf(
+                "قابلِ اطلاق قانون کی اجازت کی حد تک، سروس فراہم کرنے والا اپنے غیر قانونی عمل، فراڈ، غفلت، اس معاہدے کی خلاف ورزی، غیر مجاز سرگرمی یا پیشہ ورانہ ذمہ داری پوری نہ کرنے کے نتیجے میں پیدا ہونے والے نقصانات، دعووں یا ذمہ داریوں کا خود ذمہ دار ہوگا۔",
+                "سروس فراہم کرنے والا ایسے دعووں کے حل میں تعاون کرے گا اور جہاں قانوناً مناسب ہو، اپنی ثابت شدہ خلاف ورزی یا بدعملی کے نتیجے میں اسکل کنیکٹ / اورین ایف ایکس کو ہونے والے معقول براہِ راست نقصان اور اخراجات کی تلافی کرے گا۔",
+                "اسکل کنیکٹ اپنی غلطی، کوتاہی اور ان ذمہ داریوں کا خود ذمہ دار رہے گا جن کی ادائیگی یا تکمیل قابلِ اطلاق قانون کے تحت ضروری ہو۔",
+                "اس معاہدے کی کوئی بات سروس فراہم کرنے والے کو اس بات کا پابند نہیں کرتی کہ وہ اسکل کنیکٹ کی اپنی غفلت، دانستہ بدعملی، غیر قانونی عمل یا قانونی ذمہ داری کی خلاف ورزی سے ہونے والے نقصان کی تلافی کرے۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "20۔ دانشورانہ ملکیت اور پلیٹ فارم کا استعمال",
+            paragraphs =
+              listOf(
+                "اسکل کنیکٹ کا نام، لوگو، برانڈنگ، سافٹ ویئر، ویب سائٹ، ایپلیکیشن ڈیزائن اور دیگر پلیٹ فارم مواد متعلقہ مالکان کی ملکیت یا لائسنس کے تحت ہیں۔",
+                "سروس فراہم کرنے والے کو پلیٹ فارم کو جائز سروس فراہم کرنے کے مقاصد کے لیے استعمال کرنے کی محدود، غیر خصوصی اور ناقابلِ منتقلی اجازت دی جاتی ہے، بشرطیکہ وہ متعلقہ پالیسیوں کی پابندی کرے۔",
+                "سروس فراہم کرنے والے اپنی اصل پیشہ ورانہ تحریروں، تصاویر اور مواد کی ملکیت برقرار رکھیں گے، بشرطیکہ ان پر کسی دوسرے فریق کا حق نہ ہو۔",
+                "پروفائل کی معلومات، تصاویر یا سروس کی تفصیلات فراہم کرنے سے سروس فراہم کرنے والا اسکل کنیکٹ کو ان مواد کو پروفائل کی نمائش، پلیٹ فارم چلانے اور سروس فراہم کرنے والے کی لسٹنگ کی تشہیر کے لیے استعمال کرنے کی اجازت دیتا ہے، بشرطیکہ یہ استعمال پرائیویسی پالیسی اور فراہم کنندہ کی منتخب کردہ اجازتوں اور سیٹنگز کے مطابق ہو۔",
+                "سروس فراہم کرنے والا ایسا مواد اپ لوڈ نہیں کرے گا جو کسی دوسرے شخص کے دانشورانہ ملکیت، رازداری یا قانونی حقوق کی خلاف ورزی کرتا ہو۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "21۔ معاہدے میں تبدیلیاں",
+            paragraphs =
+              listOf(
+                "اسکل کنیکٹ پلیٹ فارم کی سہولیات، کاروباری طریقہ کار، سیکیورٹی تقاضوں یا قابلِ اطلاق قانون میں تبدیلی کی وجہ سے اس معاہدے کو اپ ڈیٹ کر سکتا ہے۔",
+                "اہم تبدیلیوں کی اطلاع پلیٹ فارم یا کسی مناسب رابطے کے ذریعے دی جائے گی۔",
+                "جہاں نئی منظوری ضروری ہو، سروس فراہم کرنے والے کو متعلقہ سہولیات استعمال جاری رکھنے سے پہلے اپ ڈیٹ شدہ معاہدہ پڑھ کر قبول کرنا ہوگا۔",
+                "منظور شدہ معاہدے کا ورژن اور منظوری کی تاریخ اکاؤنٹ اور ریکارڈ کے مقاصد کے لیے محفوظ کی جا سکتی ہے۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "22۔ قابلِ اطلاق قانون اور تنازعات کا حل",
+            paragraphs =
+              listOf(
+                "یہ معاہدہ پاکستان کے قابلِ اطلاق قوانین کے تحت ہوگا۔",
+                "کسی تنازع کی صورت میں فریقین کو پہلے باہمی اچھے رویے، بات چیت اور اسکل کنیکٹ کے دستیاب شکایتی طریقہ کار کے ذریعے معاملہ حل کرنے کی کوشش کرنی چاہیے۔",
+                "اگر تنازع حل نہ ہو سکے تو کوئی بھی فریق پاکستان کے قابلِ اطلاق قوانین کے تحت اختیار رکھنے والی مجاز عدالت یا قانونی فورم سے رجوع کر سکتا ہے۔",
+                "اس معاہدے کی کوئی بات کسی فریق کے لازمی قانونی حقوق کو ختم نہیں کرتی۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "23۔ عمومی شرائط",
+            paragraphs =
+              listOf(
+                "اگر اس معاہدے کی کوئی شق غیر مؤثر یا ناقابلِ نفاذ قرار دی جائے تو باقی شقیں قانون کی اجازت کی حد تک نافذ العمل رہیں گی۔",
+                "کسی موقع پر اسکل کنیکٹ کی جانب سے کسی شق پر عمل درآمد نہ کروانے کا مطلب یہ نہیں ہوگا کہ مستقبل میں اس شق پر عمل درآمد کا حق ختم ہو گیا ہے۔",
+                "یہ معاہدہ، قابلِ اطلاق شرائط و ضوابط، پرائیویسی پالیسی اور پلیٹ فارم کی دیگر شامل کردہ پالیسیوں کے ساتھ مل کر اسکل کنیکٹ کے سروس فراہم کرنے والوں کے استعمال کا معاہداتی فریم ورک تشکیل دیتا ہے۔",
+                "اگر کسی مخصوص معاملے کے لیے الگ دستخط شدہ معاہدے میں واضح طور پر کوئی مختلف شرط طے کی گئی ہو تو قابلِ اطلاق قانون کے تابع اس مخصوص معاملے میں وہ معاہدہ نافذ ہوگا۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "24۔ الیکٹرانک منظوری اور سروس فراہم کرنے والے کا اقرار",
+            paragraphs =
+              listOf("رجسٹریشن کے دوران منظوری کے چیک باکس کو منتخب کرکے درخواست جمع کروانے سے میں تصدیق کرتا / کرتی ہوں کہ:"),
+            bullets =
+              listOf(
+                "میں نے سروس فراہم کرنے والوں کا یہ معاہدہ پڑھ اور سمجھ لیا ہے۔",
+                "میری فراہم کردہ معلومات اور دستاویزات میرے علم کے مطابق درست اور حقیقی ہیں۔",
+                "میں سمجھتا / سمجھتی ہوں کہ میں ایک آزادانہ سروس فراہم کرنے والے کی حیثیت سے رجسٹر ہو رہا / رہی ہوں اور اس سے خود بخود اسکل کنیکٹ یا اورین ایف ایکس کا ملازم نہیں بن رہا / رہی۔",
+                "میں اپنی پیشہ ورانہ قابلیت، گاہکوں سے معاملات، سروس چارجز، حفاظت اور قبول شدہ بکنگ سے متعلق اپنی ذمہ داریوں کو سمجھتا / سمجھتی ہوں۔",
+                "میں اسکل کنیکٹ کی قابلِ اطلاق پالیسیوں اور اس معاہدے کی پابندی کرنے پر اتفاق کرتا / کرتی ہوں۔",
+                "میں سمجھتا / سمجھتی ہوں کہ اسکل کنیکٹ ملازمت، گاہکوں، بکنگ یا آمدنی کی ضمانت نہیں دیتا۔",
+                "میں سمجھتا / سمجھتی ہوں کہ میری منظوری کا ریکارڈ معاہدے کے ورژن اور تاریخ کے ساتھ الیکٹرانک طور پر محفوظ کیا جا سکتا ہے۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "اسکل کنیکٹ — ہنر کو مواقع سے جوڑنے کا ذریعہ۔",
+                "پلیٹ فارم سپورٹ: ایپلیکیشن میں موجود Help & Support سیکشن یا اسکل کنیکٹ کے شائع کردہ آفیشل سپورٹ رابطے کے ذریعے رابطہ کریں۔",
+              ),
+          ),
+        ),
+      footerNote = "سروس فراہم کرنے والوں کے معاہدے کا اختتام (ورژن 1.0 – اردو) • © 2026 SkillConnect – Orion FX.",
+    )
+
+  private fun canonicalDocumentText(doc: SkillConnectDocument): String = buildString {
+    append(doc.type.name).append('\n')
+    append(doc.title).append('\n')
+    append(doc.lastUpdated).append('\n')
+    doc.sections.forEach { section ->
+      append(section.heading).append('\n')
+      section.paragraphs.forEach { append(it).append('\n') }
+      section.bullets.forEach { append(it).append('\n') }
+      section.numberedItems.forEach { append(it).append('\n') }
+      section.subSections.forEach { sub ->
+        append(sub.heading).append('\n')
+        sub.paragraphs.forEach { append(it).append('\n') }
+        sub.bullets.forEach { append(it).append('\n') }
+        if (!sub.highlightNote.isNullOrBlank()) append(sub.highlightNote).append('\n')
+      }
+      section.closingParagraphs.forEach { append(it).append('\n') }
+    }
+  }
+
+  fun documentHashSha256(type: SettingsDocumentType, language: String = "en"): String {
+    val canonical =
+      if (language == "en_ur" &&
+        (type == SettingsDocumentType.SERVICE_PROVIDER_AGREEMENT ||
+          type == SettingsDocumentType.PROVIDER_CODE_OF_CONDUCT)
+      ) {
+        canonicalDocumentText(getDocument(type, "en")) +
+          "\n---UR---\n" +
+          canonicalDocumentText(getDocument(type, "ur"))
+      } else {
+        canonicalDocumentText(getDocument(type, language))
+      }
+    val digest =
+      java.security.MessageDigest.getInstance("SHA-256")
+        .digest(canonical.toByteArray(Charsets.UTF_8))
+    return digest.joinToString("") { "%02x".format(it) }
+  }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -1240,9 +3099,19 @@ fun SettingsDocumentSheet(
   onSwitchDocument: ((SettingsDocumentType) -> Unit)? = null,
   onOpenSupport: () -> Unit = {},
   onConfirmDeleteAccount: () -> Unit = {},
+  initialLanguage: String = "en",
   onDismiss: () -> Unit,
 ) {
-  val doc = remember(documentType) { SkillConnectDocuments.getDocument(documentType) }
+  val supportsUrdu =
+    documentType == SettingsDocumentType.SERVICE_PROVIDER_AGREEMENT ||
+      documentType == SettingsDocumentType.PROVIDER_CODE_OF_CONDUCT ||
+      documentType == SettingsDocumentType.HELP_AND_SUPPORT
+  var selectedLanguage by
+    remember(documentType, initialLanguage) {
+      mutableStateOf(if (supportsUrdu && initialLanguage == "ur") "ur" else "en")
+    }
+  val activeLang = if (supportsUrdu) selectedLanguage else "en"
+  val doc = remember(documentType, activeLang) { SkillConnectDocuments.getDocument(documentType, activeLang) }
   val isDelete = documentType == SettingsDocumentType.DELETE_ACCOUNT
   var deleteConfirmInput by remember(documentType) { mutableStateOf("") }
   val uriHandler = LocalUriHandler.current
@@ -1252,6 +3121,9 @@ fun SettingsDocumentSheet(
       SettingsDocumentType.PRIVACY_POLICY -> Icons.Rounded.VerifiedUser
       SettingsDocumentType.TERMS_CONDITIONS -> Icons.Rounded.Description
       SettingsDocumentType.TERMS_SERVICE -> Icons.Rounded.Assignment
+      SettingsDocumentType.SERVICE_PROVIDER_AGREEMENT -> Icons.Rounded.Assignment
+      SettingsDocumentType.PROVIDER_CODE_OF_CONDUCT -> Icons.Rounded.VerifiedUser
+      SettingsDocumentType.HELP_AND_SUPPORT -> Icons.AutoMirrored.Rounded.HelpOutline
       SettingsDocumentType.DELETE_ACCOUNT -> Icons.Rounded.PersonRemove
       SettingsDocumentType.ABOUT -> Icons.Rounded.Info
     }
@@ -1321,6 +3193,30 @@ fun SettingsDocumentSheet(
 
       HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
+      if (supportsUrdu) {
+        Row(
+          modifier = Modifier.fillMaxWidth(),
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+          verticalAlignment = Alignment.CenterVertically,
+        ) {
+          FilterChip(
+            selected = activeLang == "en",
+            onClick = { selectedLanguage = "en" },
+            label = { Text("English", fontWeight = FontWeight.SemiBold) },
+            modifier = Modifier.testTag("doc_lang_en_chip"),
+          )
+          FilterChip(
+            selected = activeLang == "ur",
+            onClick = { selectedLanguage = "ur" },
+            label = { Text("اردو (Urdu)", fontWeight = FontWeight.SemiBold) },
+            modifier = Modifier.testTag("doc_lang_ur_chip"),
+          )
+        }
+      }
+
+      val docLayoutDirection =
+        if (activeLang == "ur") LayoutDirection.Rtl else LayoutDirection.Ltr
+      CompositionLocalProvider(LocalLayoutDirection provides docLayoutDirection) {
       LazyColumn(
         modifier = Modifier.fillMaxWidth().heightIn(max = 540.dp),
         contentPadding = PaddingValues(bottom = 12.dp),
@@ -1477,7 +3373,7 @@ fun SettingsDocumentSheet(
           DocumentSectionCard(section = section)
         }
 
-        if (documentType == SettingsDocumentType.ABOUT) {
+        if (documentType == SettingsDocumentType.ABOUT || documentType == SettingsDocumentType.HELP_AND_SUPPORT) {
           item {
             OutlinedButton(
               onClick = {
@@ -1496,7 +3392,10 @@ fun SettingsDocumentSheet(
                 modifier = Modifier.size(18.dp),
               )
               Spacer(modifier = Modifier.width(8.dp))
-              Text("Contact SkillConnect Support")
+              Text(
+                if (activeLang == "ur") "سپورٹ چیٹ کھولیں (Support Chat)"
+                else "Open In-App Support Chat"
+              )
             }
           }
         }
@@ -1533,6 +3432,7 @@ fun SettingsDocumentSheet(
             )
           }
         }
+      }
       }
     }
   }
@@ -1921,6 +3821,189 @@ fun TermsUpdateAcceptanceDialog(
     SettingsDocumentSheet(
       documentType = docType,
       isSignedIn = true,
+      onSwitchDocument = { docSheetToInspect = it },
+      onDismiss = { docSheetToInspect = null },
+    )
+  }
+}
+
+@Composable
+fun ProviderPolicyUpdateDialog(
+  needsAgreement: Boolean,
+  needsCodeOfConduct: Boolean,
+  agreementVersion: String = SkillConnectPlatformInfo.PROVIDER_AGREEMENT_VERSION,
+  codeOfConductVersion: String = SkillConnectPlatformInfo.PROVIDER_CODE_OF_CONDUCT_VERSION,
+  isBusy: Boolean,
+  onAcceptPolicies: (acceptAgreement: Boolean, acceptConduct: Boolean, language: String) -> Unit,
+  onDismiss: () -> Unit,
+) {
+  var agreeChecked by remember(needsAgreement, agreementVersion) { mutableStateOf(false) }
+  var conductChecked by remember(needsCodeOfConduct, codeOfConductVersion) { mutableStateOf(false) }
+  var docSheetToInspect by remember { mutableStateOf<SettingsDocumentType?>(null) }
+  var docInitialLang by remember { mutableStateOf("en") }
+  var recordedLanguage by remember { mutableStateOf("en_ur") }
+
+  val canConfirm =
+    !isBusy &&
+      (!needsAgreement || agreeChecked) &&
+      (!needsCodeOfConduct || conductChecked)
+
+  AlertDialog(
+    onDismissRequest = onDismiss,
+    title = {
+      Text(
+        text = "Provider Policy Update Required",
+        fontWeight = FontWeight.Bold,
+      )
+    },
+    text = {
+      Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text(
+          text =
+            "Before continuing to use Service Provider features, please review and separately accept our updated provider legal policies (English & Urdu available).",
+          style = MaterialTheme.typography.bodySmall,
+          lineHeight = 18.sp,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+
+        if (needsAgreement) {
+          Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(
+              modifier =
+                Modifier.fillMaxWidth()
+                  .clip(RoundedCornerShape(10.dp))
+                  .clickable { agreeChecked = !agreeChecked }
+                  .padding(vertical = 2.dp),
+              verticalAlignment = Alignment.Top,
+            ) {
+              Checkbox(
+                checked = agreeChecked,
+                onCheckedChange = { agreeChecked = it },
+                modifier = Modifier.testTag("policy_dialog_agreement_checkbox"),
+              )
+              Text(
+                text =
+                  "I have read and agree to the Service Provider Agreement (Version $agreementVersion).",
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.weight(1f).padding(top = 8.dp),
+              )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+              OutlinedButton(
+                onClick = {
+                  docInitialLang = "en"
+                  recordedLanguage = "en"
+                  docSheetToInspect = SettingsDocumentType.SERVICE_PROVIDER_AGREEMENT
+                },
+                shape = RoundedCornerShape(10.dp),
+                modifier = Modifier.weight(1f),
+              ) {
+                Text("Read Agreement (EN)", fontSize = 11.sp)
+              }
+              OutlinedButton(
+                onClick = {
+                  docInitialLang = "ur"
+                  recordedLanguage = "ur"
+                  docSheetToInspect = SettingsDocumentType.SERVICE_PROVIDER_AGREEMENT
+                },
+                shape = RoundedCornerShape(10.dp),
+                modifier = Modifier.weight(1f),
+              ) {
+                Text("اردو معاہدہ", fontSize = 11.sp)
+              }
+            }
+          }
+        }
+
+        if (needsCodeOfConduct) {
+          Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(
+              modifier =
+                Modifier.fillMaxWidth()
+                  .clip(RoundedCornerShape(10.dp))
+                  .clickable { conductChecked = !conductChecked }
+                  .padding(vertical = 2.dp),
+              verticalAlignment = Alignment.Top,
+            ) {
+              Checkbox(
+                checked = conductChecked,
+                onCheckedChange = { conductChecked = it },
+                modifier = Modifier.testTag("policy_dialog_conduct_checkbox"),
+              )
+              Text(
+                text =
+                  "I have read and agree to the Provider Code of Conduct (Version $codeOfConductVersion). (میں نے ضابطۂ اخلاق پڑھ لیا ہے اور اس سے اتفاق کرتا/کرتی ہوں۔)",
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.weight(1f).padding(top = 8.dp),
+              )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+              OutlinedButton(
+                onClick = {
+                  docInitialLang = "en"
+                  recordedLanguage = "en"
+                  docSheetToInspect = SettingsDocumentType.PROVIDER_CODE_OF_CONDUCT
+                },
+                shape = RoundedCornerShape(10.dp),
+                modifier = Modifier.weight(1f),
+              ) {
+                Text("Code of Conduct (EN)", fontSize = 11.sp)
+              }
+              OutlinedButton(
+                onClick = {
+                  docInitialLang = "ur"
+                  recordedLanguage = "ur"
+                  docSheetToInspect = SettingsDocumentType.PROVIDER_CODE_OF_CONDUCT
+                },
+                shape = RoundedCornerShape(10.dp),
+                modifier = Modifier.weight(1f),
+              ) {
+                Text("اردو ضابطۂ اخلاق", fontSize = 11.sp)
+              }
+            }
+          }
+        }
+      }
+    },
+    confirmButton = {
+      Button(
+        onClick = {
+          onAcceptPolicies(
+            needsAgreement && agreeChecked,
+            needsCodeOfConduct && conductChecked,
+            recordedLanguage,
+          )
+        },
+        enabled = canConfirm,
+        modifier = Modifier.testTag("policy_dialog_accept_button"),
+      ) {
+        if (isBusy) {
+          CircularProgressIndicator(
+            modifier = Modifier.size(16.dp),
+            strokeWidth = 2.dp,
+            color = MaterialTheme.colorScheme.onPrimary,
+          )
+          Spacer(modifier = Modifier.width(6.dp))
+        }
+        Text("Accept & Continue")
+      }
+    },
+    dismissButton = {
+      TextButton(
+        onClick = onDismiss,
+        enabled = !isBusy,
+        modifier = Modifier.testTag("policy_dialog_later_button"),
+      ) {
+        Text("Not Now")
+      }
+    },
+  )
+
+  docSheetToInspect?.let { docType ->
+    SettingsDocumentSheet(
+      documentType = docType,
+      isSignedIn = true,
+      initialLanguage = docInitialLang,
       onSwitchDocument = { docSheetToInspect = it },
       onDismiss = { docSheetToInspect = null },
     )

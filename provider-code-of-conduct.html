@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SkillConnect – Provider Code of Conduct (English) | Orion FX</title>
+  <meta
+    name="description"
+    content="Official Provider Code of Conduct (Version 1.0) for all registered service providers, technicians, skilled workers, professionals, and businesses using SkillConnect in Pakistan."
+  />
+  <link rel="icon" type="image/png" href="assets/images/mobile/skillconnect_logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --sc-emerald: #027245;
+      --sc-emerald-dark: #022c22;
+      --sc-emerald-soft: #ecfdf5;
+      --sc-border: #e2e8f0;
+      --sc-text: #0f172a;
+      --sc-muted: #475569;
+      --sc-bg: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--sc-bg);
+      color: var(--sc-text);
+      line-height: 1.65;
+    }
+    .pcc-header {
+      background: linear-gradient(135deg, var(--sc-emerald-dark), var(--sc-emerald));
+      color: #ffffff;
+      padding: 28px 20px;
+    }
+    .pcc-header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .pcc-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .pcc-brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 4px;
+      object-fit: contain;
+    }
+    .pcc-brand h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .pcc-brand p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      opacity: 0.9;
+    }
+    .pcc-header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .pcc-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .pcc-back-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .pcc-lang-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--sc-emerald-dark);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .pcc-container {
+      max-width: 900px;
+      margin: 24px auto 48px;
+      padding: 0 18px;
+    }
+    .pcc-meta-card {
+      background: #ffffff;
+      border: 1px solid var(--sc-border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+    .pcc-meta-item span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--sc-muted);
+    }
+    .pcc-meta-item strong {
+      font-size: 14px;
+      color: var(--sc-text);
+    }
+    .pcc-part-banner {
+      background: var(--sc-emerald-soft);
+      border: 1px solid #a7f3d0;
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .pcc-part-banner h2 {
+      margin: 0 0 4px;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--sc-emerald-dark);
+    }
+    .pcc-part-banner p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #065f46;
+    }
+    .pcc-part-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #a7f3d0;
+      color: var(--sc-emerald-dark);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .pcc-part-link:hover {
+      background: var(--sc-emerald);
+      border-color: var(--sc-emerald);
+      color: #ffffff;
+    }
+    .pcc-section {
+      background: #ffffff;
+      border: 1px solid var(--sc-border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 14px;
+      scroll-margin-top: 20px;
+    }
+    .pcc-section h2 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--sc-emerald-dark);
+    }
+    .pcc-section p {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: #334155;
+    }
+    .pcc-section p:last-child {
+      margin-bottom: 0;
+    }
+    .pcc-section ul {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+      font-size: 14px;
+      color: #334155;
+    }
+    .pcc-section li { margin-bottom: 5px; }
+    .pcc-sublabel {
+      font-weight: 700;
+      color: var(--sc-emerald-dark);
+      margin-top: 12px !important;
+    }
+    .pcc-callout {
+      background: var(--sc-emerald-soft);
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin: 12px 0 0;
+    }
+    .pcc-footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--sc-muted);
+      padding: 16px 0 8px;
+    }
+    a { color: var(--sc-emerald); }
+  </style>
+</head>
+<body>
+  <header class="pcc-header">
+    <div class="pcc-header-inner">
+      <div class="pcc-brand">
+        <img src="assets/images/mobile/skillconnect_logo.png" alt="SkillConnect Logo" />
+        <div>
+          <h1>SkillConnect – Provider Code of Conduct</h1>
+          <p>Standards of Professional Behaviour, Honesty, Safety &amp; Responsibility (English)</p>
+        </div>
+      </div>
+      <div class="pcc-header-actions">
+        <span class="pcc-lang-badge">English (Version 1.0)</span>
+        <a href="provider-code-of-conduct-ur.html" class="pcc-back-btn" lang="ur" dir="rtl">اردو ورژن</a>
+        <a href="service-provider-agreement.html" class="pcc-back-btn">Service Provider Agreement</a>
+        <a href="index.html" class="pcc-back-btn">&larr; Back to SkillConnect</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pcc-container">
+    <section class="pcc-meta-card" aria-label="Code of Conduct metadata">
+      <div class="pcc-meta-item">
+        <span>Version</span>
+        <strong>1.0</strong>
+      </div>
+      <div class="pcc-meta-item">
+        <span>Applicable to</span>
+        <strong>All registered service providers, technicians, skilled workers, professionals and businesses using SkillConnect</strong>
+      </div>
+      <div class="pcc-meta-item">
+        <span>Platform operated by</span>
+        <strong>Orion FX</strong>
+      </div>
+      <div class="pcc-meta-item">
+        <span>Jurisdiction</span>
+        <strong>Islamic Republic of Pakistan</strong>
+      </div>
+    </section>
+
+    <section class="pcc-part-banner" aria-label="Document version overview">
+      <div>
+        <h2>PART 1: ENGLISH VERSION</h2>
+        <p>Every provider must read, understand and follow this Code while using SkillConnect.</p>
+      </div>
+      <a href="service-provider-agreement.html" class="pcc-part-link">Read Service Provider Agreement &rarr;</a>
+    </section>
+
+    <section class="pcc-section" id="section-1">
+      <h2>1. Purpose of This Code</h2>
+      <p>The Provider Code of Conduct establishes the minimum standards of professional behaviour, honesty, safety, responsibility and respect expected from every service provider registered with SkillConnect.</p>
+      <p>Its purpose is to:</p>
+      <ul>
+        <li>Protect customers and service providers.</li>
+        <li>Promote professional, reliable and respectful services.</li>
+        <li>Maintain trust and transparency across the platform.</li>
+        <li>Prevent fraud, harassment, discrimination, misconduct and unsafe practices.</li>
+        <li>Establish clear responsibilities for providers using SkillConnect.</li>
+      </ul>
+      <p>Every provider must read, understand and follow this Code while using the platform.</p>
+    </section>
+
+    <section class="pcc-section" id="section-2">
+      <h2>2. Professional Behaviour and Respect</h2>
+      <p>Every provider must:</p>
+      <ul>
+        <li>Treat customers, their families, colleagues and other individuals with courtesy, dignity and respect.</li>
+        <li>Communicate professionally and avoid abusive, threatening, insulting or inappropriate language.</li>
+        <li>Behave honestly and responsibly during calls, messages, visits and service delivery.</li>
+        <li>Respect customers' homes, workplaces, privacy, belongings and personal boundaries.</li>
+        <li>Avoid arguments, intimidation, harassment, discrimination or unwanted personal advances.</li>
+        <li>Maintain professional boundaries and avoid conduct that may make customers feel uncomfortable or unsafe.</li>
+        <li>Respect other service providers and never deliberately damage their reputation through false statements.</li>
+      </ul>
+    </section>
+
+    <section class="pcc-section" id="section-3">
+      <h2>3. Honest Registration and Accurate Information</h2>
+      <p>Providers must:</p>
+      <ul>
+        <li>Submit their correct name, contact details, address or service location, experience and professional information.</li>
+        <li>Provide genuine photographs and accurate descriptions of their services.</li>
+        <li>Never submit fake identity documents, certificates, licences, qualifications or experience records.</li>
+        <li>Never use another person's identity, account or professional credentials.</li>
+        <li>Immediately inform SkillConnect if their phone number, business details, qualifications or other important profile information changes.</li>
+        <li>Keep their profile updated and ensure that listed services match their actual skills and capabilities.</li>
+        <li>Not claim to be verified, certified, licensed or professionally qualified unless the relevant status has been genuinely established.</li>
+      </ul>
+      <p>False, misleading or fraudulent registration information may result in verification failure, suspension or account termination.</p>
+    </section>
+
+    <section class="pcc-section" id="section-4">
+      <h2>4. Skills, Qualifications and Professional Licensing</h2>
+      <p>Every provider must:</p>
+      <ul>
+        <li>Accept only work that they are competent and qualified to perform.</li>
+        <li>Maintain any legally required licence, registration, certification or professional authorisation.</li>
+        <li>Never claim expertise or qualifications they do not possess.</li>
+        <li>Follow applicable laws, technical standards, safety requirements and professional regulations in Pakistan.</li>
+        <li>Inform customers honestly when a task requires a specialist, additional expertise or a legally authorised professional.</li>
+        <li>Avoid performing work beyond their training or professional competence.</li>
+      </ul>
+      <p class="pcc-sublabel">Special requirements for regulated services:</p>
+      <ul>
+        <li>Doctors and healthcare professionals must hold valid qualifications and applicable PMDC registration or other legally required authorisation.</li>
+        <li>Lawyers and advocates must hold valid enrolment with the relevant Bar Council and comply with applicable professional rules.</li>
+        <li>Electrical, solar, gas, lift, construction and other regulated technical work must be performed by appropriately qualified or authorised persons where required by law.</li>
+      </ul>
+      <p>Providers must not offer services that they are legally prohibited or unqualified to perform.</p>
+      <p>SkillConnect may request supporting documents and may restrict or suspend a provider if required credentials cannot be verified.</p>
+    </section>
+
+    <section class="pcc-section" id="section-5">
+      <h2>5. Service Quality and Professional Responsibility</h2>
+      <p>Providers must:</p>
+      <ul>
+        <li>Deliver services with reasonable care, skill and professional attention.</li>
+        <li>Complete agreed work according to the scope, price and timeline accepted with the customer.</li>
+        <li>Use suitable tools, materials and equipment for the task.</li>
+        <li>Explain the nature of the work, expected results, limitations and possible additional costs before proceeding.</li>
+        <li>Inform the customer if a delay, technical problem or unexpected issue occurs.</li>
+        <li>Avoid unnecessary repairs, false diagnoses, unnecessary replacements or inflated material costs.</li>
+        <li>Never deliberately damage customer property or misuse supplied materials.</li>
+        <li>Correct or address legitimate workmanship concerns in a fair and reasonable manner, subject to the agreed service terms and applicable law.</li>
+      </ul>
+      <p>Providers must not promise results that they cannot reasonably deliver.</p>
+    </section>
+
+    <section class="pcc-section" id="section-6">
+      <h2>6. Booking Acceptance and Customer Communication</h2>
+      <p>Providers must:</p>
+      <ul>
+        <li>Accept bookings only when they are available and capable of completing the requested service.</li>
+        <li>Review the customer's service request and location before accepting a booking.</li>
+        <li>Confirm the service scope, estimated charges, visit arrangements and expected completion time directly with the customer.</li>
+        <li>Respond to customer calls and messages in a reasonable time.</li>
+        <li>Notify customers promptly if they cannot attend or complete an accepted booking.</li>
+        <li>Avoid accepting multiple bookings that cannot reasonably be fulfilled.</li>
+        <li>Never falsely mark a booking as completed, accepted or attended.</li>
+        <li>Keep booking-related communication truthful and relevant.</li>
+      </ul>
+    </section>
+
+    <section class="pcc-section" id="section-7">
+      <h2>7. Pricing, Charges and Payments</h2>
+      <p>Providers must:</p>
+      <ul>
+        <li>Communicate service charges clearly before starting work.</li>
+        <li>Explain labour charges, visit fees, materials, transportation and other applicable costs separately where appropriate.</li>
+        <li>Obtain the customer's agreement before carrying out additional work or increasing the agreed price.</li>
+        <li>Never demand hidden charges, unauthorised payments, tips or personal benefits.</li>
+        <li>Issue a receipt or written payment confirmation when reasonably requested or required by law.</li>
+        <li>Never misrepresent SkillConnect subscription fees or platform charges to customers.</li>
+        <li>Follow the payment arrangements agreed with the customer and any applicable SkillConnect payment policy.</li>
+      </ul>
+      <p class="pcc-sublabel">SkillConnect provider plans:</p>
+      <ul>
+        <li>Under the Free plan, a provider is entitled to up to five confirmed bookings per applicable monthly period, subject to the platform's current plan rules.</li>
+        <li>The Charged/Paid plan provides unlimited confirmed bookings according to its applicable terms and published price.</li>
+        <li>Subscription charges, plan limits, introductory offers and any future changes will be communicated through official SkillConnect channels.</li>
+        <li>Providers must not attempt to manipulate bookings, accounts or activity to bypass plan limits or applicable fees.</li>
+      </ul>
+      <p>SkillConnect may update its plans and charges with appropriate notice, subject to applicable law and the relevant platform terms.</p>
+    </section>
+
+    <section class="pcc-section" id="section-8">
+      <h2>8. Attendance, Punctuality and Cancellations</h2>
+      <p>Providers must:</p>
+      <ul>
+        <li>Arrive at the agreed location at the confirmed time or notify the customer of a reasonable delay.</li>
+        <li>Keep their contact number reachable around the agreed appointment.</li>
+        <li>Cancel or reschedule as early as possible if they cannot attend.</li>
+        <li>Give a genuine reason for cancellation when requested.</li>
+        <li>Avoid repeatedly accepting and cancelling bookings without reasonable cause.</li>
+        <li>Never mark themselves as present or completed when they did not attend or perform the service.</li>
+        <li>Respect the customer's right to cancel or reschedule under the agreed booking terms.</li>
+      </ul>
+      <p>Repeated unexplained cancellations or failure to attend may affect a provider's platform status.</p>
+    </section>
+
+    <section class="pcc-section" id="section-9">
+      <h2>9. Customer Safety, Property and Privacy</h2>
+      <p>Providers must:</p>
+      <ul>
+        <li>Respect the privacy and personal space of customers and household members.</li>
+        <li>Use customer addresses and contact details only for legitimate booking-related purposes.</li>
+        <li>Never share, sell, publish or misuse customer information.</li>
+        <li>Never photograph, record, livestream or publish a customer's home, family, documents or belongings without proper permission.</li>
+        <li>Never enter restricted rooms or areas without permission.</li>
+        <li>Never take, borrow, remove or use customer property without clear consent.</li>
+        <li>Keep customer keys, access cards, documents and other property secure and return them promptly.</li>
+        <li>Avoid bringing unauthorised individuals to a customer's property.</li>
+        <li>Immediately report suspected theft, property damage, safety incidents or serious misconduct through appropriate channels.</li>
+      </ul>
+    </section>
+
+    <section class="pcc-section" id="section-10">
+      <h2>10. Provider Safety and Right to Refuse Unsafe Work</h2>
+      <p>SkillConnect recognises that providers also have the right to a safe and respectful working environment.</p>
+      <p>Providers may refuse, pause or leave a job when:</p>
+      <ul>
+        <li>The location appears dangerous or threatening.</li>
+        <li>The customer behaves abusively, threatens or harasses them.</li>
+        <li>The work involves an unreasonable risk to life, health or safety.</li>
+        <li>The customer requests illegal, fraudulent or professionally prohibited work.</li>
+        <li>Necessary safety equipment, protective measures or working conditions are not available.</li>
+        <li>The agreed scope of work changes substantially without mutual agreement.</li>
+        <li>They reasonably believe that the work is beyond their competence or legal authorisation.</li>
+      </ul>
+      <p>Providers should communicate the reason where it is safe to do so and report serious incidents to SkillConnect.</p>
+      <p>No provider should be penalised merely for refusing genuinely unsafe, unlawful or professionally inappropriate work, subject to a fair review of the circumstances.</p>
+    </section>
+
+    <section class="pcc-section" id="section-11">
+      <h2>11. Prohibited Conduct</h2>
+      <p>The following conduct is strictly prohibited:</p>
+      <ul>
+        <li>Fraud, theft, deception, forgery or misrepresentation.</li>
+        <li>Threats, physical violence, intimidation or harassment.</li>
+        <li>Sexual harassment, unwanted touching, inappropriate comments or exploitation.</li>
+        <li>Discrimination based on gender, religion, ethnicity, disability, age or other protected characteristics.</li>
+        <li>Carrying out illegal activities or knowingly assisting a customer in unlawful conduct.</li>
+        <li>Demanding bribes, unauthorised commissions or personal favours.</li>
+        <li>Using fake reviews, fake bookings, misleading ratings or manipulated feedback.</li>
+        <li>Creating multiple accounts to avoid restrictions or misuse platform benefits.</li>
+        <li>Sharing account passwords, verification codes or account access with unauthorised persons.</li>
+        <li>Misusing customer information, location data, photographs or documents.</li>
+        <li>Advertising false qualifications, fake business details or services that are not actually available.</li>
+        <li>Damaging, sabotaging or deliberately spreading false information about other providers or SkillConnect.</li>
+        <li>Using SkillConnect to promote scams, prohibited products, unlawful services or offensive content.</li>
+        <li>Circumventing platform rules, subscription limits or security controls.</li>
+        <li>Any conduct that creates a serious risk to customers, providers or the public.</li>
+      </ul>
+    </section>
+
+    <section class="pcc-section" id="section-12">
+      <h2>12. Location Sharing and Account Security</h2>
+      <p>Providers must:</p>
+      <ul>
+        <li>Provide accurate service-area and location information.</li>
+        <li>Enable location access only through the platform's authorised features and permissions.</li>
+        <li>Never manipulate GPS information to mislead customers about availability or distance.</li>
+        <li>Keep login credentials, passwords and verification codes confidential.</li>
+        <li>Immediately report suspected unauthorised account access.</li>
+        <li>Not allow another person to operate under their verified identity without SkillConnect's written approval and any required customer consent.</li>
+      </ul>
+      <p>Location sharing should be handled in accordance with the platform's privacy settings and <a href="privacy-policy.html">Privacy Policy</a>. Providers should not disclose private customer or provider location information to unauthorised persons.</p>
+    </section>
+
+    <section class="pcc-section" id="section-13">
+      <h2>13. Reviews, Ratings and Complaints</h2>
+      <p>Providers must:</p>
+      <ul>
+        <li>Treat customer feedback professionally.</li>
+        <li>Never threaten, pressure or bribe customers to give positive reviews.</li>
+        <li>Never create fake reviews or ask others to submit dishonest feedback.</li>
+        <li>Not retaliate against customers for making genuine complaints.</li>
+        <li>Respond honestly and respectfully when a complaint is raised.</li>
+        <li>Provide relevant evidence or explanations when SkillConnect requests them during an investigation.</li>
+        <li>Report false accusations, abusive behaviour, payment disputes or safety concerns through official support channels.</li>
+      </ul>
+      <p>Providers have the right to present their side of a complaint and submit relevant evidence before a final platform decision, subject to urgent safety measures where necessary.</p>
+    </section>
+
+    <section class="pcc-section" id="section-14">
+      <h2>14. Direct Arrangements and Platform Integrity</h2>
+      <p>Providers must:</p>
+      <ul>
+        <li>Use SkillConnect honestly and in accordance with its booking and subscription policies.</li>
+        <li>Not manipulate booking records, customer requests or platform activity.</li>
+        <li>Not falsely claim that SkillConnect guarantees employment, a minimum income or a fixed number of customers.</li>
+        <li>Not use SkillConnect's name, logo or branding in misleading advertisements or unauthorised promotions.</li>
+        <li>Not falsely represent themselves as SkillConnect employees, agents or official representatives.</li>
+        <li>Respect any applicable booking, payment, customer protection and platform communication requirements.</li>
+      </ul>
+      <p>Customers and providers may discuss service details and payment arrangements as permitted by the platform's current policies. Nothing in this Code creates a right to bypass an applicable platform fee, booking rule or contractual obligation.</p>
+    </section>
+
+    <section class="pcc-section" id="section-15">
+      <h2>15. Cooperation with Verification and Investigations</h2>
+      <p>Providers must:</p>
+      <ul>
+        <li>Cooperate reasonably with identity, qualification and account verification.</li>
+        <li>Supply genuine and relevant documents when requested.</li>
+        <li>Respond honestly to complaints and investigation requests.</li>
+        <li>Preserve relevant booking records, receipts, messages and other evidence.</li>
+        <li>Never destroy, alter or fabricate evidence to influence an investigation.</li>
+        <li>Report serious safety incidents, suspected fraud or unlawful activity promptly.</li>
+      </ul>
+      <p>SkillConnect will handle reports and investigations fairly, while taking reasonable steps to protect the privacy and safety of all parties.</p>
+    </section>
+
+    <section class="pcc-section" id="section-16">
+      <h2>16. Enforcement and Disciplinary Action</h2>
+      <p>If a provider violates this Code, SkillConnect may take proportionate action depending on the seriousness, evidence, history and circumstances of the incident.</p>
+      <p class="pcc-sublabel">Possible actions include:</p>
+      <ul>
+        <li>Advice or a formal warning.</li>
+        <li>Request for correction or additional information.</li>
+        <li>Temporary restriction of certain platform features.</li>
+        <li>Temporary suspension of the provider account.</li>
+        <li>Removal or hiding of a provider profile from search results.</li>
+        <li>Cancellation or restriction of affected bookings where reasonably necessary.</li>
+        <li>Permanent account termination in serious or repeated cases.</li>
+        <li>Referral to relevant authorities where required or appropriate under applicable law.</li>
+      </ul>
+      <p>Serious misconduct, fraud, threats, violence, exploitation, forged credentials or risks to personal safety may justify immediate protective action.</p>
+      <p>Where reasonably practicable, the provider will be informed of the reason for action and given an opportunity to respond or appeal. Urgent restrictions may be applied first where necessary to protect people, evidence or property.</p>
+    </section>
+
+    <section class="pcc-section" id="section-17">
+      <h2>17. Provider Rights and Fair Treatment</h2>
+      <p>SkillConnect expects providers to follow this Code and also recognises their right to fair treatment.</p>
+      <p>Providers have the right to:</p>
+      <ul>
+        <li>Be treated respectfully by customers and SkillConnect.</li>
+        <li>Receive clear information about applicable platform rules, plan limits and charges.</li>
+        <li>Refuse unlawful, unsafe or professionally inappropriate work.</li>
+        <li>Communicate concerns and report harassment, threats, fraud or misconduct.</li>
+        <li>Submit evidence and explain their position in complaints or investigations.</li>
+        <li>Request a review of an account restriction or suspension through the available support process.</li>
+        <li>Have their personal information handled in accordance with the Privacy Policy and applicable law.</li>
+        <li>Receive payment for work according to the arrangements agreed with the customer and applicable law.</li>
+      </ul>
+    </section>
+
+    <section class="pcc-section" id="section-18">
+      <h2>18. Independent Service Provider Status</h2>
+      <p>Unless a separate written agreement or applicable law establishes otherwise, registration with SkillConnect does not by itself make a provider an employee, partner, agent or representative of Orion FX or SkillConnect.</p>
+      <p>Providers generally remain responsible for:</p>
+      <ul>
+        <li>Their professional decisions and service delivery.</li>
+        <li>Their tools, equipment and work arrangements.</li>
+        <li>Applicable taxes, licences, insurance and legal obligations.</li>
+        <li>Their dealings with customers and compliance with relevant laws.</li>
+      </ul>
+      <p>This section does not remove any rights or responsibilities that may arise under applicable Pakistani law.</p>
+    </section>
+
+    <section class="pcc-section" id="section-19">
+      <h2>19. Reporting Violations and Seeking Support</h2>
+      <p>Providers should report serious violations, unsafe conditions, fraud, harassment, threats, suspicious activity or other policy concerns through SkillConnect's official Help &amp; Support facility or the officially published support contact (<a href="mailto:support@skillconnect.orionfx.net">support@skillconnect.orionfx.net</a>).</p>
+      <p>Reports should include relevant details and supporting evidence where available. In an emergency involving immediate danger, providers should contact the appropriate local emergency services or law-enforcement authorities first.</p>
+    </section>
+
+    <section class="pcc-section" id="section-20">
+      <h2>20. Changes to This Code</h2>
+      <p>SkillConnect may revise this Code to improve safety, service quality, legal compliance and platform operations.</p>
+      <p>Material changes will be communicated through appropriate platform channels. Providers may be required to review and accept the updated version before continuing to use relevant provider features.</p>
+      <p>The latest published version will apply from its stated effective date, subject to applicable law.</p>
+    </section>
+
+    <section class="pcc-section" id="section-21">
+      <h2>21. Provider Declaration and Acceptance</h2>
+      <p>By registering as a provider, ticking the acceptance checkbox or continuing to use provider features after being asked to accept this Code, the provider confirms that:</p>
+      <ul>
+        <li>They have read and understood the Provider Code of Conduct.</li>
+        <li>They agree to comply with its requirements.</li>
+        <li>They have provided genuine registration and professional information.</li>
+        <li>They will treat customers and other individuals respectfully.</li>
+        <li>They will perform only work that they are qualified and legally authorised to undertake.</li>
+        <li>They will follow applicable safety, privacy, booking and payment rules.</li>
+        <li>They understand that violations may result in warnings, restrictions, suspension or termination, subject to applicable policies and law.</li>
+      </ul>
+      <div class="pcc-callout">
+        <strong>SkillConnect — Operated by Orion FX</strong><br />
+        Document: Provider Code of Conduct &bull; Version: 1.0 &bull; Language: English
+      </div>
+    </section>
+
+    <footer class="pcc-footer">
+      <strong>End of Provider Code of Conduct (Version 1.0 – English)</strong><br />
+      &copy; 2026 SkillConnect – Orion FX. All rights reserved.
+    </footer>
+  </main>
+</body>
+</html>

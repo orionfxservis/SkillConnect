@@ -16,6 +16,7 @@ import { renderQrSvg } from './qr-svg.js';
 import { BLOG_ARTICLES, normalizeBlogRecord, pickLandingBlogs } from './blogs-data.js';
 import { DEFAULT_BUSINESS_PARTNERS, normalizePartnerRecord } from './partners-data.js';
 import { DEFAULT_PROMO_VIDEOS, normalizeVideoRecord, parseVideoSource } from './videos-data.js';
+import { ABOUT_US_CONTENT } from './about-data.js';
 import {
   CATEGORY_TRANSLATIONS_EN,
   CATEGORY_TRANSLATIONS_UR,
@@ -519,6 +520,15 @@ function applyLanguage(lang, announce = false) {
     if (val) el.setAttribute('alt', val);
   });
 
+  document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+    const key = el.dataset.i18nTitle;
+    const val = t(key);
+    if (val) {
+      el.setAttribute('title', val);
+      el.setAttribute('aria-label', val);
+    }
+  });
+
   if (liveTechCount > 0) {
     const heroStatEl = document.getElementById('heroProsStatValue');
     const phoneProsEl = document.getElementById('phoneLiveProsCount');
@@ -535,6 +545,7 @@ function applyLanguage(lang, announce = false) {
   renderAdvertisingShowcase();
   renderLandingVideos();
   renderLandingBlogs();
+  renderLandingAbout();
   renderLandingPartners();
 
   if (announce) {
@@ -1044,6 +1055,125 @@ function renderLandingBlogs() {
     .join('');
 }
 
+/* ==================== ABOUT US BILINGUAL CHARTER ==================== */
+let aboutOpenIds = new Set(['mission']);
+
+function renderAboutBlockHtml(block) {
+  if (!block) return '';
+  if (block.type === 'subhead') {
+    return `<h4>${esc(block.text)}</h4>`;
+  }
+  if (block.type === 'lead') {
+    return `<p class="about-charter-lead">${esc(block.text)}</p>`;
+  }
+  if (block.type === 'ul') {
+    return `<ul>${(block.items || []).map((item) => `<li>${esc(item)}</li>`).join('')}</ul>`;
+  }
+  if (block.linkHref && block.linkText && block.text.includes(block.linkText)) {
+    const idx = block.text.indexOf(block.linkText);
+    const before = block.text.slice(0, idx);
+    const after = block.text.slice(idx + block.linkText.length);
+    return `<p>${esc(before)}<a href="${esc(block.linkHref)}">${esc(block.linkText)}</a>${esc(after)}</p>`;
+  }
+  return `<p>${esc(block.text)}</p>`;
+}
+
+function renderLandingAbout() {
+  const root = document.getElementById('aboutCharterRoot');
+  if (!root) return;
+  const content = ABOUT_US_CONTENT[currentLang] || ABOUT_US_CONTENT.en;
+  const sections = Array.isArray(content.sections) ? content.sections : [];
+  const allOpen = sections.length > 0 && sections.every((s) => aboutOpenIds.has(s.id));
+
+  const charterCards = sections
+    .map((sec, idx) => {
+      const isOpen = aboutOpenIds.has(sec.id);
+      const numLabel = String(idx + 1).padStart(2, '0');
+      const bodyHtml = (sec.blocks || []).map(renderAboutBlockHtml).join('');
+      return `
+        <article class="about-charter-item ${isOpen ? 'open' : ''}" data-about-sec="${esc(sec.id)}">
+          <button
+            type="button"
+            class="about-charter-trigger"
+            aria-expanded="${isOpen ? 'true' : 'false'}"
+            data-about-toggle="${esc(sec.id)}"
+          >
+            <span class="about-charter-trigger-left">
+              <span class="about-charter-num" aria-hidden="true">${numLabel}</span>
+              <span>${esc(sec.title)}</span>
+            </span>
+            <span class="about-charter-chevron" aria-hidden="true">+</span>
+          </button>
+          <div class="about-charter-body">
+            ${bodyHtml}
+          </div>
+        </article>
+      `;
+    })
+    .join('');
+
+  const commitmentParagraphs = (content.commitment?.paragraphs || [])
+    .map((p) => `<p>${esc(p)}</p>`)
+    .join('');
+  const visionParagraphs = (content.vision?.paragraphs || [])
+    .map((p) => `<p>${esc(p)}</p>`)
+    .join('');
+
+  const toolbarHeading = currentLang === 'ur' ? 'مکمل تفصیلات اور اصول' : 'Platform Overview & Charter';
+
+  root.innerHTML = `
+    <div class="about-charter-toolbar" style="margin-bottom:12px;">
+      <h3 class="about-charter-toolbar-title">${esc(toolbarHeading)}</h3>
+      <button type="button" class="about-expand-btn" id="aboutToggleAllBtn">
+        ${esc(allOpen ? content.collapseAllLabel : content.expandAllLabel)}
+      </button>
+    </div>
+
+    <div class="about-charter-list">
+      ${charterCards}
+    </div>
+
+    <div class="about-closing-grid" style="margin-top:20px;">
+      <article class="about-closing-card">
+        <h3>${esc(content.commitment?.title || '')}</h3>
+        ${commitmentParagraphs}
+      </article>
+      <article class="about-closing-card vision">
+        <h3>${esc(content.vision?.title || '')}</h3>
+        ${visionParagraphs}
+        <p class="about-vision-tagline">${esc(content.tagline || '')}</p>
+        <div class="about-vision-site">
+          <span>${esc(content.websiteLabel || '')}</span>
+          <a href="${esc(content.websiteUrl || '#')}" target="_blank" rel="noopener noreferrer" dir="ltr">${esc(content.websiteUrl || '')}</a>
+        </div>
+      </article>
+    </div>
+  `;
+
+  root.querySelectorAll('[data-about-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.aboutToggle;
+      if (!id) return;
+      if (aboutOpenIds.has(id)) {
+        aboutOpenIds.delete(id);
+      } else {
+        aboutOpenIds.add(id);
+      }
+      renderLandingAbout();
+    });
+  });
+
+  document.getElementById('aboutToggleAllBtn')?.addEventListener('click', () => {
+    const allCurrentlyOpen = sections.every((s) => aboutOpenIds.has(s.id));
+    if (allCurrentlyOpen) {
+      aboutOpenIds = new Set(['mission']);
+    } else {
+      aboutOpenIds = new Set(sections.map((s) => s.id));
+    }
+    renderLandingAbout();
+  });
+}
+
 /* ==================== BUSINESS PARTNERS SHOWCASE ==================== */
 let activePartners = DEFAULT_BUSINESS_PARTNERS.map((p) => normalizePartnerRecord(p));
 
@@ -1551,6 +1681,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const body = encodeURIComponent(`Name: ${name}\nTopic: ${topic}\n\n${message}`);
     window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
     showToast(t('toast.openingEmail'));
+  });
+
+  // Footer: Goto Top smooth scroll & Online Support focus
+  document.getElementById('footerGotoTopBtn')?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  document.getElementById('footerOnlineSupportBtn')?.addEventListener('click', (e) => {
+    const contactSection = document.getElementById('contact');
+    if (contactSection) {
+      e.preventDefault();
+      contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => {
+        document.getElementById('cName')?.focus({ preventScroll: true });
+      }, 450);
+    }
   });
 
   // Sync live data from Shared Firebase Backend

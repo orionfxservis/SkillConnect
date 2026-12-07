@@ -626,6 +626,11 @@ data class TechnicianProfile(
   val availableNow: Boolean = true,
   val listed: Boolean = true,
   val termsAccepted: Boolean = true,
+  val serviceProviderAgreementAccepted: Boolean = false,
+  val codeOfConductAccepted: Boolean = false,
+  val privacyPolicyAccepted: Boolean = false,
+  val providerAgreementVersion: String = "1.0",
+  val codeOfConductVersion: String = "",
   val verificationConsent: Boolean = true,
   val verificationStatus: String = VerificationStatus.PENDING.name,
   val verifiedBadge: Boolean = false,
@@ -646,6 +651,15 @@ data class TechnicianProfile(
 ) {
   val verificationEnum: VerificationStatus
     get() = VerificationStatus.fromRaw(verificationStatus)
+
+  fun isProviderPoliciesUpToDate(
+    currentAgreementVersion: String,
+    currentCodeVersion: String,
+  ): Boolean =
+    serviceProviderAgreementAccepted &&
+      providerAgreementVersion == currentAgreementVersion &&
+      codeOfConductAccepted &&
+      codeOfConductVersion == currentCodeVersion
 }
 
 @Keep
@@ -805,6 +819,12 @@ data class TechnicianRegistrationInput(
   val availableNow: Boolean = true,
   val listed: Boolean = true,
   val termsAccepted: Boolean = true,
+  val serviceProviderAgreementAccepted: Boolean = false,
+  val codeOfConductAccepted: Boolean = false,
+  val privacyPolicyAccepted: Boolean = false,
+  val providerAgreementVersion: String = "1.0",
+  val codeOfConductVersion: String = "1.0",
+  val acceptedDocLanguage: String = "en_ur",
   val verificationConsent: Boolean = true,
   val profilePhotoData: String = "",
   val portfolioImages: List<String> = emptyList(),

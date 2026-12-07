@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>اسکل کنیکٹ – مدد اور معاونت (Help &amp; Support) اردو | Orion FX</title>
+  <meta
+    name="description"
+    content="SkillConnect مدد اور معاونت (Help & Support) اردو رہنمائی: اکاؤنٹ، رجسٹریشن، بکنگ، ادائیگی، تکنیکی معاونت، تصدیق، شکایات اور حفاظت سے متعلق معلومات۔"
+  />
+  <link rel="icon" type="image/png" href="assets/images/mobile/skillconnect_logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --sc-emerald: #027245;
+      --sc-emerald-dark: #022c22;
+      --sc-emerald-soft: #ecfdf5;
+      --sc-amber-soft: #fffbeb;
+      --sc-amber-border: #fcd34d;
+      --sc-amber-text: #78350f;
+      --sc-border: #e2e8f0;
+      --sc-text: #0f172a;
+      --sc-muted: #475569;
+      --sc-bg: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      direction: rtl;
+      text-align: right;
+      font-family: 'Noto Naskh Arabic', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--sc-bg);
+      color: var(--sc-text);
+      line-height: 1.9;
+    }
+    .hs-header {
+      background: linear-gradient(135deg, var(--sc-emerald-dark), var(--sc-emerald));
+      color: #ffffff;
+      padding: 28px 20px;
+    }
+    .hs-header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .hs-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hs-brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 4px;
+      object-fit: contain;
+    }
+    .hs-brand h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .hs-brand p {
+      margin: 2px 0 0;
+      font-size: 13.5px;
+      opacity: 0.92;
+    }
+    .hs-header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .hs-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .hs-back-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .hs-lang-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--sc-emerald-dark);
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .hs-container {
+      max-width: 900px;
+      margin: 24px auto 48px;
+      padding: 0 18px;
+    }
+    .hs-meta-card {
+      background: #ffffff;
+      border: 1px solid var(--sc-border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+    .hs-meta-item span {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--sc-muted);
+    }
+    .hs-meta-item strong {
+      font-size: 14.5px;
+      color: var(--sc-text);
+    }
+    .hs-part-banner {
+      background: var(--sc-emerald-soft);
+      border: 1px solid #a7f3d0;
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hs-part-banner h2 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--sc-emerald-dark);
+    }
+    .hs-part-banner p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #065f46;
+    }
+    .hs-part-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #a7f3d0;
+      color: var(--sc-emerald-dark);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .hs-part-link:hover {
+      background: var(--sc-emerald);
+      border-color: var(--sc-emerald);
+      color: #ffffff;
+    }
+    .hs-section {
+      background: #ffffff;
+      border: 1px solid var(--sc-border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 14px;
+      scroll-margin-top: 20px;
+    }
+    .hs-section h2 {
+      margin: 0 0 10px;
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--sc-emerald-dark);
+    }
+    .hs-section p {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      color: #334155;
+    }
+    .hs-section p:last-child {
+      margin-bottom: 0;
+    }
+    .hs-section ol {
+      margin: 8px 0 6px;
+      padding-right: 22px;
+      padding-left: 0;
+      font-size: 14.5px;
+      color: #334155;
+    }
+    .hs-section li { margin-bottom: 8px; }
+    .hs-notice {
+      background: var(--sc-amber-soft);
+      border: 1px solid var(--sc-amber-border);
+      color: var(--sc-amber-text);
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 14.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .hs-actions-card {
+      background: #ffffff;
+      border: 1px solid var(--sc-border);
+      border-radius: 16px;
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hs-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hs-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--sc-emerald);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .hs-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid var(--sc-border);
+      color: var(--sc-text);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .hs-footer {
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--sc-muted);
+      padding: 20px 0 8px;
+    }
+    a { color: var(--sc-emerald); }
+  </style>
+</head>
+<body>
+  <header class="hs-header">
+    <div class="hs-header-inner">
+      <div class="hs-brand">
+        <img src="assets/images/mobile/skillconnect_logo.png" alt="اسکل کنیکٹ لوگو" />
+        <div>
+          <h1>مدد اور معاونت (Help &amp; Support)</h1>
+          <p>اسکل کنیکٹ ایپلی کیشن میں مربوط سپورٹ سسٹم کی مکمل رہنمائی (اردو)</p>
+        </div>
+      </div>
+      <div class="hs-header-actions">
+        <span class="hs-lang-badge">اردو</span>
+        <a href="help-and-support.html" class="hs-back-btn" lang="en" dir="ltr">English Version</a>
+        <a href="index.html#legal" class="hs-back-btn">قانونی پالیسیاں</a>
+        <a href="index.html" class="hs-back-btn">واپس اسکل کنیکٹ &larr;</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="hs-container">
+    <section class="hs-meta-card" aria-label="مدد اور معاونت کی تفصیلات">
+      <div class="hs-meta-item">
+        <span>پلیٹ فارم</span>
+        <strong>SkillConnect</strong>
+      </div>
+      <div class="hs-meta-item">
+        <span>پلیٹ فارم کا منتظم</span>
+        <strong>Orion FX / SkillConnect</strong>
+      </div>
+      <div class="hs-meta-item">
+        <span>ایپ میں سہولت</span>
+        <strong>Support آئیکن (تحریری اور وائس میسج)</strong>
+      </div>
+      <div class="hs-meta-item">
+        <span>سپورٹ ای میل</span>
+        <strong dir="ltr"><a href="mailto:support@skillconnect.orionfx.net">support@skillconnect.orionfx.net</a></strong>
+      </div>
+    </section>
+
+    <section class="hs-part-banner" aria-label="زبان کا انتخاب">
+      <div>
+        <h2>مدد اور معاونت (Help &amp; Support) — اردو ورژن</h2>
+        <p>پاکستان میں صارفین اور سروس فراہم کرنے والے افراد کے لیے مکمل سپورٹ رہنمائی۔</p>
+      </div>
+      <a href="help-and-support.html" class="hs-part-link" lang="en" dir="ltr">Read English Version &rarr;</a>
+    </section>
+
+    <section class="hs-section" id="overview">
+      <h2>مدد اور معاونت (Help &amp; Support)</h2>
+      <p>مدد اور معاونت SkillConnect ایپلی کیشن میں شامل ایک مربوط سپورٹ سسٹم ہے، جس کا مقصد صارفین اور سروس فراہم کرنے والے افراد کو تکنیکی مسائل حل کرنے، شکایات درج کروانے اور اکاؤنٹ یا ایپلی کیشن سے متعلق ضروری رہنمائی فراہم کرنا ہے۔</p>
+      <p>صارفین ایپلی کیشن میں موجود مخصوص Support آئیکن کے ذریعے اس سہولت تک رسائی حاصل کر سکتے ہیں۔ اس کے ذریعے صارفین اپنے مسائل، سوالات اور شکایات آسانی سے سپورٹ ٹیم تک پہنچا سکتے ہیں۔</p>
+    </section>
+
+    <section class="hs-section" id="services">
+      <h2>اہم معاونتی سہولیات</h2>
+      <ol>
+        <li><strong>اکاؤنٹ اور رجسٹریشن میں معاونت:</strong> نیا اکاؤنٹ بنانے، لاگ اِن کرنے، ای میل یا موبائل نمبر کی تصدیق، پروفائل اپ ڈیٹ کرنے اور اکاؤنٹ سے متعلق مسائل میں رہنمائی۔</li>
+        <li><strong>بکنگ اور سروس سے متعلق مسائل:</strong> بکنگ کی درخواست، تصدیق، منسوخی، سروس میں تاخیر اور دیگر متعلقہ مسائل کے حل میں معاونت۔</li>
+        <li><strong>ادائیگی اور سبسکرپشن سپورٹ:</strong> ادائیگی، ٹرانزیکشن، سبسکرپشن پلان اور اکاؤنٹ اپ گریڈ سے متعلق سوالات اور مسائل میں مدد۔</li>
+        <li><strong>تکنیکی معاونت:</strong> ایپلی کیشن میں خرابی، لوڈنگ کے مسائل، لوکیشن سروسز، نوٹیفکیشنز اور دیگر تکنیکی مشکلات کے حل میں معاونت۔</li>
+        <li><strong>پروفائل اور تصدیق سے متعلق معاونت:</strong> پروفائل کی معلومات، دستاویزات جمع کروانے، پیشہ ورانہ تصدیق اور منظوری کی صورتحال کے بارے میں رہنمائی۔</li>
+        <li><strong>شکایات اور تنازعات کا حل:</strong> نامناسب رویے، ممکنہ دھوکہ دہی، سروس سے متعلق شکایات یا پلیٹ فارم کے قواعد کی خلاف ورزی کی رپورٹ درج کروانے کی سہولت۔</li>
+        <li><strong>حفاظت اور رازداری سے متعلق مسائل:</strong> ذاتی معلومات کے تحفظ، اکاؤنٹ سیکیورٹی، ہراسانی یا غیر محفوظ رابطوں سے متعلق خدشات رپورٹ کرنے کی سہولت۔</li>
+      </ol>
+    </section>
+
+    <section class="hs-section" id="how-it-works">
+      <h2>یہ سہولت کیسے کام کرتی ہے؟</h2>
+      <p>صارفین اپنے مسائل بیان کرنے کے لیے تحریری پیغام بھیج سکتے ہیں یا جہاں یہ سہولت دستیاب ہو، وائس میسج ریکارڈ کر کے بھیج سکتے ہیں۔ بہتر معاونت کے لیے مسئلے کی واضح تفصیل اور متعلقہ معلومات فراہم کرنا ضروری ہے تاکہ سپورٹ ٹیم معاملے کا جائزہ لے کر مناسب جواب دے سکے۔</p>
+      <p>ہر موصول ہونے والی درخواست کو سپورٹ سسٹم میں ریکارڈ کیا جانا چاہیے تاکہ اس کی پیش رفت کو ٹریک کیا جا سکے۔ صارفین کو اپنی درخواست یا شکایت کی صورتحال سے متعلق اپ ڈیٹس ایپلی کیشن کے ذریعے فراہم کی جا سکتی ہیں۔</p>
+    </section>
+
+    <section class="hs-notice" id="important-notice" role="note">
+      <strong>اہم اطلاع:</strong> SkillConnect صارفین کو بروقت معاونت فراہم کرنے اور سپورٹ ٹیم سے رابطے کا مؤثر ذریعہ مہیا کرنے کی کوشش کرتا ہے۔ تاہم، Help &amp; Support کسی ہنگامی صورتحال سے نمٹنے والی سروس نہیں ہے۔ فوری خطرے یا ایمرجنسی کی صورت میں صارفین متعلقہ مقامی ایمرجنسی سروسز یا سرکاری اداروں سے براہِ راست رابطہ کریں۔
+    </section>
+
+    <section class="hs-actions-card" aria-label="سپورٹ رابطہ">
+      <div>
+        <strong style="display:block;font-size:15.5px;">براہِ راست مدد درکار ہے؟</strong>
+        <span style="font-size:13.5px;color:#475569;">SkillConnect ایپ میں Support آئیکن استعمال کریں یا آن لائن ہماری ٹیم سے رابطہ کریں۔</span>
+      </div>
+      <div class="hs-btn-row">
+        <a href="index.html#contact" class="hs-btn-primary">آن لائن سپورٹ سے رابطہ</a>
+        <a href="mailto:support@skillconnect.orionfx.net" class="hs-btn-outline">ای میل سپورٹ</a>
+      </div>
+    </section>
+
+    <footer class="hs-footer">
+      <strong>مدد اور معاونت (Help &amp; Support – اردو)</strong><br />
+      &copy; 2026 SkillConnect – Orion FX. جملہ حقوق محفوظ ہیں۔
+    </footer>
+  </main>
+</body>
+</html>

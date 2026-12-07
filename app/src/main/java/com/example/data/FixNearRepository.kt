@@ -17,6 +17,9 @@ import com.example.model.TechnicianProfile
 import com.example.model.TechnicianRegistrationInput
 import com.example.model.UserProfile
 import com.example.model.VerificationStatus
+import com.example.ui.screens.SettingsDocumentType
+import com.example.ui.screens.SkillConnectDocuments
+import com.example.ui.screens.SkillConnectPlatformInfo
 import com.google.firebase.Firebase
 import com.google.firebase.FirebaseException
 import com.google.firebase.auth.FirebaseAuth
@@ -554,12 +557,93 @@ class FixNearRepository(
       val userRef = db.collection("users").document(verifiedUid)
       val verifyRef = db.collection("provider_verifications").document(verifiedUid)
       val existingTech = techRef.get().await()
+      if (!existingTech.exists()) {
+        require(input.serviceProviderAgreementAccepted) {
+          "Please read and accept the Service Provider Agreement."
+        }
+        require(input.codeOfConductAccepted) {
+          "Please read and accept the Provider Code of Conduct."
+        }
+        require(input.termsAccepted) { "Please read and accept Terms & Conditions." }
+        require(input.privacyPolicyAccepted) { "Please read and accept the Privacy Policy." }
+      }
       val hasAnyVerificationDoc =
         cleanCnic.isNotEmpty() ||
           cleanCnicPhoto.isNotEmpty() ||
           cleanCnicBackPhoto.isNotEmpty() ||
           cleanCertPhoto.isNotEmpty()
       val existingVerify = if (hasAnyVerificationDoc) verifyRef.get().await() else null
+
+      val cleanProviderAgreementVersion =
+        input.providerAgreementVersion.trim().ifBlank { SkillConnectPlatformInfo.PROVIDER_AGREEMENT_VERSION }.take(40)
+      val cleanCodeOfConductVersion =
+        input.codeOfConductVersion.trim().ifBlank { SkillConnectPlatformInfo.PROVIDER_CODE_OF_CONDUCT_VERSION }.take(40)
+      val cleanAcceptedLang =
+        input.acceptedDocLanguage.trim().takeIf { it in setOf("en", "ur", "en_ur") } ?: "en_ur"
+      data class AcceptanceRecordSpec(
+        val ref: com.google.firebase.firestore.DocumentReference,
+        val agreementType: String,
+        val version: String,
+        val language: String,
+        val documentHash: String,
+      )
+      val acceptanceSpecs = buildList {
+        if (input.serviceProviderAgreementAccepted) {
+          add(
+            listOf(
+              "service_provider",
+              cleanProviderAgreementVersion,
+              cleanAcceptedLang,
+              SkillConnectDocuments.documentHashSha256(
+                SettingsDocumentType.SERVICE_PROVIDER_AGREEMENT,
+                language = cleanAcceptedLang,
+              ),
+            )
+          )
+        }
+        if (input.codeOfConductAccepted) {
+          add(
+            listOf(
+              "code_of_conduct",
+              cleanCodeOfConductVersion,
+              cleanAcceptedLang,
+              SkillConnectDocuments.documentHashSha256(
+                SettingsDocumentType.PROVIDER_CODE_OF_CONDUCT,
+                language = cleanAcceptedLang,
+              ),
+            )
+          )
+        }
+        if (input.termsAccepted) {
+          add(
+            listOf(
+              "terms_and_conditions",
+              TermsConsentTracker.CURRENT_TERMS_VERSION,
+              "en",
+              SkillConnectDocuments.documentHashSha256(SettingsDocumentType.TERMS_CONDITIONS),
+            )
+          )
+        }
+        if (input.privacyPolicyAccepted) {
+          add(
+            listOf(
+              "privacy_policy",
+              SkillConnectPlatformInfo.PRIVACY_POLICY_VERSION,
+              "en",
+              SkillConnectDocuments.documentHashSha256(SettingsDocumentType.PRIVACY_POLICY),
+            )
+          )
+        }
+      }
+      val missingAcceptances =
+        acceptanceSpecs.mapNotNull { spec ->
+          val (agreementType, version, lang, docHash) = spec
+          val sanitizedVer = version.replace(Regex("[^a-zA-Z0-9_-]"), "_")
+          val docId = "${verifiedUid}_${agreementType}_v${sanitizedVer}".take(128)
+          val ref = db.collection("agreement_acceptances").document(docId)
+          val snap = ref.get().await()
+          if (!snap.exists()) AcceptanceRecordSpec(ref, agreementType, version, lang, docHash) else null
+        }
 
       val batch = db.batch()
       if (!existingTech.exists()) {
@@ -595,6 +679,11 @@ class FixNearRepository(
             "availableNow" to input.availableNow,
             "listed" to input.listed,
             "termsAccepted" to input.termsAccepted,
+            "serviceProviderAgreementAccepted" to input.serviceProviderAgreementAccepted,
+            "codeOfConductAccepted" to input.codeOfConductAccepted,
+            "privacyPolicyAccepted" to input.privacyPolicyAccepted,
+            "providerAgreementVersion" to cleanProviderAgreementVersion,
+            "codeOfConductVersion" to cleanCodeOfConductVersion,
             "verificationConsent" to input.verificationConsent,
             "verificationStatus" to VerificationStatus.PENDING.name,
             "verifiedBadge" to false,
@@ -662,6 +751,11 @@ class FixNearRepository(
             "availableNow" to input.availableNow,
             "listed" to input.listed,
             "termsAccepted" to input.termsAccepted,
+            "serviceProviderAgreementAccepted" to input.serviceProviderAgreementAccepted,
+            "codeOfConductAccepted" to input.codeOfConductAccepted,
+            "privacyPolicyAccepted" to input.privacyPolicyAccepted,
+            "providerAgreementVersion" to cleanProviderAgreementVersion,
+            "codeOfConductVersion" to cleanCodeOfConductVersion,
             "verificationConsent" to input.verificationConsent,
             "profilePhotoData" to cleanPhoto,
             "portfolioImages" to cleanPortfolio,
@@ -709,6 +803,22 @@ class FixNearRepository(
             ),
           )
         }
+      }
+
+      missingAcceptances.forEach { record ->
+        batch.set(
+          record.ref,
+          mapOf(
+            "userId" to verifiedUid,
+            "agreementType" to record.agreementType,
+            "version" to record.version,
+            "language" to record.language,
+            "accepted" to true,
+            "acceptedAt" to FieldValue.serverTimestamp(),
+            "documentHash" to record.documentHash,
+            "acceptanceMethod" to "registration_checkbox",
+          ),
+        )
       }
 
       batch.commit().await()
@@ -1384,6 +1494,112 @@ class FixNearRepository(
           )
         )
         .await()
+      Result.success(Unit)
+    } catch (e: CancellationException) {
+      throw e
+    } catch (e: Exception) {
+      handleFirestoreError(e, OperationType.UPDATE, path)
+      Result.failure(e)
+    }
+  }
+
+  suspend fun acceptProviderPolicies(
+    acceptAgreement: Boolean,
+    acceptCodeOfConduct: Boolean,
+    language: String = "en_ur",
+  ): Result<Unit> {
+    val uid = auth.currentUser?.uid ?: "unauthenticated"
+    val path = "technicians/$uid"
+    return try {
+      val verifiedUid = requireUserId()
+      require(acceptAgreement || acceptCodeOfConduct) { "Select a policy to accept." }
+      val cleanLang = language.trim().takeIf { it in setOf("en", "ur", "en_ur") } ?: "en_ur"
+      val techRef = db.collection("technicians").document(verifiedUid)
+      val techSnap = techRef.get().await()
+      require(techSnap.exists()) { "Service Provider profile not found." }
+
+      val agreementVersion = SkillConnectPlatformInfo.PROVIDER_AGREEMENT_VERSION
+      val conductVersion = SkillConnectPlatformInfo.PROVIDER_CODE_OF_CONDUCT_VERSION
+
+      data class PolicyAcceptanceSpec(
+        val ref: com.google.firebase.firestore.DocumentReference,
+        val agreementType: String,
+        val version: String,
+        val documentHash: String,
+      )
+
+      val candidateSpecs = buildList {
+        if (acceptAgreement) {
+          val sanitizedVer = agreementVersion.replace(Regex("[^a-zA-Z0-9_-]"), "_")
+          val docId = "${verifiedUid}_service_provider_v${sanitizedVer}".take(128)
+          add(
+            PolicyAcceptanceSpec(
+              ref = db.collection("agreement_acceptances").document(docId),
+              agreementType = "service_provider",
+              version = agreementVersion,
+              documentHash =
+                SkillConnectDocuments.documentHashSha256(
+                  SettingsDocumentType.SERVICE_PROVIDER_AGREEMENT,
+                  language = cleanLang,
+                ),
+            )
+          )
+        }
+        if (acceptCodeOfConduct) {
+          val sanitizedVer = conductVersion.replace(Regex("[^a-zA-Z0-9_-]"), "_")
+          val docId = "${verifiedUid}_code_of_conduct_v${sanitizedVer}".take(128)
+          add(
+            PolicyAcceptanceSpec(
+              ref = db.collection("agreement_acceptances").document(docId),
+              agreementType = "code_of_conduct",
+              version = conductVersion,
+              documentHash =
+                SkillConnectDocuments.documentHashSha256(
+                  SettingsDocumentType.PROVIDER_CODE_OF_CONDUCT,
+                  language = cleanLang,
+                ),
+            )
+          )
+        }
+      }
+
+      val missingAcceptances =
+        candidateSpecs.filter { spec ->
+          !spec.ref.get().await().exists()
+        }
+
+      val batch = db.batch()
+      val techUpdates =
+        buildMap<String, Any> {
+          if (acceptAgreement) {
+            put("serviceProviderAgreementAccepted", true)
+            put("providerAgreementVersion", agreementVersion)
+          }
+          if (acceptCodeOfConduct) {
+            put("codeOfConductAccepted", true)
+            put("codeOfConductVersion", conductVersion)
+          }
+          put("updatedAt", FieldValue.serverTimestamp())
+        }
+      batch.update(techRef, techUpdates)
+
+      missingAcceptances.forEach { spec ->
+        batch.set(
+          spec.ref,
+          mapOf(
+            "userId" to verifiedUid,
+            "agreementType" to spec.agreementType,
+            "version" to spec.version,
+            "language" to cleanLang,
+            "accepted" to true,
+            "acceptedAt" to FieldValue.serverTimestamp(),
+            "documentHash" to spec.documentHash,
+            "acceptanceMethod" to "policy_update_dialog",
+          ),
+        )
+      }
+
+      batch.commit().await()
       Result.success(Unit)
     } catch (e: CancellationException) {
       throw e

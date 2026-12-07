@@ -113,6 +113,42 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://orionfxservis.github.io/SkillConnect/service-provider-agreement.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://orionfxservis.github.io/SkillConnect/service-provider-agreement-ur.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://orionfxservis.github.io/SkillConnect/provider-code-of-conduct.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://orionfxservis.github.io/SkillConnect/provider-code-of-conduct-ur.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://orionfxservis.github.io/SkillConnect/help-and-support.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://orionfxservis.github.io/SkillConnect/help-and-support-ur.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://orionfxservis.github.io/SkillConnect/delete-account.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>

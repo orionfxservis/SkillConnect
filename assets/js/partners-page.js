@@ -53,6 +53,9 @@ const PAGE_COPY = {
     ctaBtn: 'Contact Partner Team',
     footerDesc:
       'Connecting customers in Karachi with verified local technicians, skilled tradespeople, printing services, and independent Advocates. Developed by Orion Fx / Orion Fx Services.',
+    btnWhatsapp: 'Whatsapp',
+    btnGotoTop: 'Goto Top',
+    btnOnlineSupport: 'Online Support',
     toastLang: 'Language switched to English'
   },
   ur: {
@@ -82,6 +85,9 @@ const PAGE_COPY = {
     ctaBtn: 'پارٹنر ٹیم سے رابطہ کریں',
     footerDesc:
       'کراچی میں صارفین کو تصدیق شدہ مقامی ٹیکنیشنز، ہنر مند افراد، پرنٹنگ سروسز اور آزاد وکلاء سے جوڑنے والا پلیٹ فارم۔ Orion Fx / Orion Fx Services کی پیشکش۔',
+    btnWhatsapp: 'واٹس ایپ',
+    btnGotoTop: 'اوپر جائیں',
+    btnOnlineSupport: 'آن لائن سپورٹ',
     toastLang: 'زبان اردو میں تبدیل ہو گئی ہے'
   }
 };
@@ -189,6 +195,14 @@ function applyPageLanguage(lang, announce = false) {
     if (copy[key]) el.textContent = copy[key];
   });
 
+  document.querySelectorAll('[data-page-i18n-title]').forEach((el) => {
+    const key = el.dataset.pageI18nTitle;
+    if (copy[key]) {
+      el.setAttribute('title', copy[key]);
+      el.setAttribute('aria-label', copy[key]);
+    }
+  });
+
   const searchInput = document.getElementById('partnerSearchInput');
   if (searchInput) searchInput.setAttribute('placeholder', copy.searchPh);
 
@@ -232,6 +246,9 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.getElementById('partnerSearchInput')?.addEventListener('input', renderPartnersGrid);
+  document.getElementById('footerGotoTopBtn')?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 
   applyPageLanguage(currentLang, false);
   syncPartnersFromFirestore();

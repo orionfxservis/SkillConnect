@@ -11,6 +11,10 @@ enum class SupportIssueCategory(val label: String) {
   PROVIDER_VERIFICATION("Provider Verification"),
   SUBSCRIPTION_PAYMENT("Subscription or Payment Issue"),
   LOCATION_GPS("Location or GPS Problem"),
+  CUSTOMER_MISCONDUCT("Customer Misconduct"),
+  UNSAFE_CONDITIONS("Unsafe Working Conditions"),
+  PAYMENT_DISPUTES("Payment Disputes"),
+  ACCOUNT_APPEAL("Account Appeal / Review"),
   TECHNICAL_PROBLEM("Technical Problem"),
   OTHER_ISSUE("Other Issue");
 

@@ -171,6 +171,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  document.getElementById('footerGotoTopBtn')?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
   const categoryId = document.body.dataset.categoryId || '';
   if (categoryId) {
     syncCategoryProviderStatus(categoryId);

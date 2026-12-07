@@ -91,6 +91,7 @@ import com.example.data.SubscriptionPreferencesStore
 import com.example.data.SupportMessagingService
 import com.example.data.SupportRepository
 import com.example.data.TermsConsentTracker
+import com.example.model.SupportIssueCategory
 import com.example.model.UiState
 import com.example.ui.FixNearViewModel
 import com.example.ui.screens.BookingDetailAndChatScreen
@@ -334,6 +335,7 @@ private fun MainFixNearShell(
   val isLiveBroadcastActive by viewModel.isLiveBroadcastActive.collectAsStateWithLifecycle()
   var authPromptNonce by remember { mutableIntStateOf(0) }
   var preferLoginTab by remember { mutableStateOf(false) }
+  var pendingSupportCategory by remember { mutableStateOf<SupportIssueCategory?>(null) }
   val phoneOtpVerificationId by viewModel.phoneOtpVerificationId.collectAsStateWithLifecycle()
   val phoneOtpStatusMessage by viewModel.phoneOtpStatusMessage.collectAsStateWithLifecycle()
   val phoneVerifiedSession by viewModel.phoneVerifiedSession.collectAsStateWithLifecycle()
@@ -811,6 +813,8 @@ private fun MainFixNearShell(
               onRetryPending = viewModel::retryPendingSupportMessage,
               onDismissPending = viewModel::dismissPendingSupportMessage,
               onMarkActiveRead = viewModel::markActiveSupportConversationRead,
+              preselectedCategory = pendingSupportCategory,
+              onConsumePreselectedCategory = { pendingSupportCategory = null },
             )
           }
 
@@ -843,6 +847,15 @@ private fun MainFixNearShell(
               onConfirmPhoneOtp = viewModel::confirmPhoneOtp,
               onClearPhoneOtpState = viewModel::clearPhoneOtpState,
               onSaveEnrollment = { input -> viewModel.saveTechnicianEnrollment(input) },
+              isAccountSuspended = userProfile?.suspended == true,
+              onOpenAppealSupport = {
+                pendingSupportCategory = SupportIssueCategory.ACCOUNT_APPEAL
+                viewModel.openSupportConversation(null)
+                navController.navigate(AppRoutes.SUPPORT)
+              },
+              onAcceptProviderPolicies = { agree, conduct, lang ->
+                viewModel.acceptCurrentProviderPolicies(agree, conduct, lang)
+              },
             )
           }
 
@@ -883,6 +896,11 @@ private fun MainFixNearShell(
                 if (isAdmin) navigateTopLevel(AppRoutes.SUPER_ADMIN)
               },
               onOpenSupport = { navController.navigate(AppRoutes.SUPPORT) },
+              onOpenAppealSupport = {
+                pendingSupportCategory = SupportIssueCategory.ACCOUNT_APPEAL
+                viewModel.openSupportConversation(null)
+                navController.navigate(AppRoutes.SUPPORT)
+              },
               supportUnreadCount = totalSupportUnreadCount,
               onDeleteAccount = {
                 viewModel.deleteCurrentAccount {

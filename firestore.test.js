@@ -1026,3 +1026,115 @@ test("Public reads active promo_videos while only Super Admin can create, update
   );
   await assertSucceeds(adminDb.collection("promo_videos").doc("vid_hidden").delete());
 });
+
+test("Providers record immutable agreement_acceptances per document with SHA-256 hash and cannot alter or delete history", async () => {
+  const techDb = testEnv.authenticatedContext(TECH_UID).firestore();
+  const otherDb = testEnv.authenticatedContext(OTHER_UID).firestore();
+  const adminDb = testEnv.authenticatedContext(ADMIN_UID, {
+    email: "admin-skillconnect@orionfx.net",
+    email_verified: true,
+  }).firestore();
+  const ts = pastDate(2000);
+  const sha = "a".repeat(64);
+  const docId = `${TECH_UID}_service_provider_v1_0`;
+
+  // Cannot create record with accepted=false or mismatched userId
+  await assertFails(
+    techDb.collection("agreement_acceptances").doc(docId).set({
+      userId: TECH_UID,
+      agreementType: "service_provider",
+      version: "1.0",
+      language: "en",
+      accepted: false,
+      acceptedAt: ts,
+      documentHash: sha,
+      acceptanceMethod: "registration_checkbox",
+    })
+  );
+  await assertFails(
+    otherDb.collection("agreement_acceptances").doc(docId).set({
+      userId: TECH_UID,
+      agreementType: "service_provider",
+      version: "1.0",
+      language: "en",
+      accepted: true,
+      acceptedAt: ts,
+      documentHash: sha,
+      acceptanceMethod: "registration_checkbox",
+    })
+  );
+
+  // Valid acceptance record succeeds
+  await assertSucceeds(
+    techDb.collection("agreement_acceptances").doc(docId).set({
+      userId: TECH_UID,
+      agreementType: "service_provider",
+      version: "1.0",
+      language: "en",
+      accepted: true,
+      acceptedAt: ts,
+      documentHash: sha,
+      acceptanceMethod: "registration_checkbox",
+    })
+  );
+
+  // Owner and admin can read; other users blocked
+  await assertSucceeds(techDb.collection("agreement_acceptances").doc(docId).get());
+  await assertSucceeds(adminDb.collection("agreement_acceptances").doc(docId).get());
+  await assertFails(otherDb.collection("agreement_acceptances").doc(docId).get());
+
+  // Audit records are immutable (cannot update or delete)
+  await assertFails(
+    techDb.collection("agreement_acceptances").doc(docId).update({
+      version: "2.0",
+    })
+  );
+  await assertFails(techDb.collection("agreement_acceptances").doc(docId).delete());
+  await assertFails(adminDb.collection("agreement_acceptances").doc(docId).delete());
+
+  // Separate Code of Conduct record (Urdu / EN) succeeds and is immutable
+  const conductDocId = `${TECH_UID}_code_of_conduct_v1_0`;
+  await assertSucceeds(
+    techDb.collection("agreement_acceptances").doc(conductDocId).set({
+      userId: TECH_UID,
+      agreementType: "code_of_conduct",
+      version: "1.0",
+      language: "ur",
+      accepted: true,
+      acceptedAt: ts,
+      documentHash: "b".repeat(64),
+      acceptanceMethod: "registration_checkbox",
+    })
+  );
+  await assertFails(techDb.collection("agreement_acceptances").doc(conductDocId).delete());
+
+  // Provider complaint & appeal issue categories succeed on support_conversations
+  for (const [idx, cat] of [
+    "Customer Misconduct",
+    "Unsafe Working Conditions",
+    "Payment Disputes",
+    "Account Appeal / Review",
+  ].entries()) {
+    const appealConvId = `sc_${TECH_UID}--appeal_${idx}`;
+    await assertSucceeds(
+      techDb.collection("support_conversations").doc(appealConvId).set({
+        conversationId: appealConvId,
+        userId: TECH_UID,
+        userName: "Karachi Technician",
+        userEmail: "tech@example.com",
+        accountType: "Service Provider",
+        issueCategory: cat,
+        subject: `Report: ${cat}`,
+        status: "Open",
+        assignedAdminId: "",
+        lastMessage: "Submitting supporting details for review.",
+        lastMessageAt: ts,
+        unreadCountUser: 0,
+        unreadCountAdmin: 1,
+        createdAt: ts,
+        updatedAt: ts,
+      })
+    );
+  }
+});
+

@@ -500,6 +500,7 @@ fun ProWizardStep5Documents(
   onCaptureCertificate: () -> Unit,
 ) {
   var activeWizardLegalDoc by remember { mutableStateOf<SettingsDocumentType?>(null) }
+  var activeWizardDocLang by remember { mutableStateOf("en") }
 
   Surface(
     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
@@ -611,49 +612,196 @@ fun ProWizardStep5Documents(
     }
   }
 
-  Row(
-    modifier = Modifier.fillMaxWidth().clickable { state.termsAccepted = !state.termsAccepted },
-    verticalAlignment = Alignment.CenterVertically,
+  Surface(
+    shape = RoundedCornerShape(14.dp),
+    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.25f),
+    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    modifier = Modifier.fillMaxWidth(),
   ) {
-    Checkbox(
-      checked = state.termsAccepted,
-      onCheckedChange = { state.termsAccepted = it },
-      modifier = Modifier.testTag("enroll_terms_checkbox"),
-    )
-    Text(
-      text = "I accept SkillConnect Terms & Conditions (free service connection platform with zero payment gate) *",
-      style = MaterialTheme.typography.bodySmall,
-      modifier = Modifier.weight(1f),
-    )
-  }
+    Column(
+      modifier = Modifier.fillMaxWidth().padding(12.dp),
+      verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+      Text(
+        text = "Legal & Policies (قانونی معاہدے اور پالیسیاں) *",
+        style = MaterialTheme.typography.titleSmall,
+        fontWeight = FontWeight.Bold,
+      )
 
-  Row(
-    modifier = Modifier.fillMaxWidth().padding(start = 48.dp),
-    horizontalArrangement = Arrangement.spacedBy(16.dp),
-    verticalAlignment = Alignment.CenterVertically,
-  ) {
-    Text(
-      text = "Read Terms & Conditions",
-      style = MaterialTheme.typography.labelMedium,
-      fontWeight = FontWeight.SemiBold,
-      color = MaterialTheme.colorScheme.primary,
-      textDecoration = TextDecoration.Underline,
-      modifier =
-        Modifier.clickable { activeWizardLegalDoc = SettingsDocumentType.TERMS_CONDITIONS }
-          .padding(vertical = 4.dp)
-          .testTag("enroll_read_terms_link"),
-    )
-    Text(
-      text = "Privacy Policy",
-      style = MaterialTheme.typography.labelMedium,
-      fontWeight = FontWeight.SemiBold,
-      color = MaterialTheme.colorScheme.primary,
-      textDecoration = TextDecoration.Underline,
-      modifier =
-        Modifier.clickable { activeWizardLegalDoc = SettingsDocumentType.PRIVACY_POLICY }
-          .padding(vertical = 4.dp)
-          .testTag("enroll_read_privacy_link"),
-    )
+      Row(
+        modifier =
+          Modifier.fillMaxWidth()
+            .clickable {
+              state.serviceProviderAgreementAccepted = !state.serviceProviderAgreementAccepted
+            },
+        verticalAlignment = Alignment.Top,
+      ) {
+        Checkbox(
+          checked = state.serviceProviderAgreementAccepted,
+          onCheckedChange = { state.serviceProviderAgreementAccepted = it },
+          modifier = Modifier.testTag("enroll_provider_agreement_checkbox"),
+        )
+        Column(modifier = Modifier.weight(1f).padding(top = 8.dp)) {
+          Text(
+            text =
+              "I have read and agree to the Service Provider Agreement. (میں نے سروس فراہم کرنے والوں کا معاہدہ پڑھ لیا ہے اور اس سے اتفاق کرتا/کرتی ہوں۔) *",
+            style = MaterialTheme.typography.bodySmall,
+          )
+          Row(
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
+            Text(
+              text = "Agreement (EN)",
+              style = MaterialTheme.typography.labelMedium,
+              fontWeight = FontWeight.SemiBold,
+              color = MaterialTheme.colorScheme.primary,
+              textDecoration = TextDecoration.Underline,
+              modifier =
+                Modifier.clickable {
+                  activeWizardDocLang = "en"
+                  state.selectedAgreementLang = "en"
+                  activeWizardLegalDoc = SettingsDocumentType.SERVICE_PROVIDER_AGREEMENT
+                }
+                  .padding(vertical = 4.dp)
+                  .testTag("enroll_read_provider_agreement_link"),
+            )
+            Text(
+              text = "اردو معاہدہ",
+              style = MaterialTheme.typography.labelMedium,
+              fontWeight = FontWeight.SemiBold,
+              color = MaterialTheme.colorScheme.primary,
+              textDecoration = TextDecoration.Underline,
+              modifier =
+                Modifier.clickable {
+                  activeWizardDocLang = "ur"
+                  state.selectedAgreementLang = "ur"
+                  activeWizardLegalDoc = SettingsDocumentType.SERVICE_PROVIDER_AGREEMENT
+                }
+                  .padding(vertical = 4.dp)
+                  .testTag("enroll_read_provider_agreement_ur_link"),
+            )
+          }
+        }
+      }
+
+      Row(
+        modifier =
+          Modifier.fillMaxWidth()
+            .clickable {
+              state.codeOfConductAccepted = !state.codeOfConductAccepted
+            },
+        verticalAlignment = Alignment.Top,
+      ) {
+        Checkbox(
+          checked = state.codeOfConductAccepted,
+          onCheckedChange = { state.codeOfConductAccepted = it },
+          modifier = Modifier.testTag("enroll_code_of_conduct_checkbox"),
+        )
+        Column(modifier = Modifier.weight(1f).padding(top = 8.dp)) {
+          Text(
+            text =
+              "I have read and agree to the Provider Code of Conduct. (میں نے سروس فراہم کرنے والوں کا ضابطۂ اخلاق پڑھ لیا ہے اور اس سے اتفاق کرتا/کرتی ہوں۔) *",
+            style = MaterialTheme.typography.bodySmall,
+          )
+          Row(
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
+            Text(
+              text = "Code of Conduct (EN)",
+              style = MaterialTheme.typography.labelMedium,
+              fontWeight = FontWeight.SemiBold,
+              color = MaterialTheme.colorScheme.primary,
+              textDecoration = TextDecoration.Underline,
+              modifier =
+                Modifier.clickable {
+                  activeWizardDocLang = "en"
+                  state.selectedAgreementLang = "en"
+                  activeWizardLegalDoc = SettingsDocumentType.PROVIDER_CODE_OF_CONDUCT
+                }
+                  .padding(vertical = 4.dp)
+                  .testTag("enroll_read_code_of_conduct_link"),
+            )
+            Text(
+              text = "اردو ضابطۂ اخلاق",
+              style = MaterialTheme.typography.labelMedium,
+              fontWeight = FontWeight.SemiBold,
+              color = MaterialTheme.colorScheme.primary,
+              textDecoration = TextDecoration.Underline,
+              modifier =
+                Modifier.clickable {
+                  activeWizardDocLang = "ur"
+                  state.selectedAgreementLang = "ur"
+                  activeWizardLegalDoc = SettingsDocumentType.PROVIDER_CODE_OF_CONDUCT
+                }
+                  .padding(vertical = 4.dp)
+                  .testTag("enroll_read_code_of_conduct_ur_link"),
+            )
+          }
+        }
+      }
+
+      Row(
+        modifier = Modifier.fillMaxWidth().clickable { state.termsAccepted = !state.termsAccepted },
+        verticalAlignment = Alignment.Top,
+      ) {
+        Checkbox(
+          checked = state.termsAccepted,
+          onCheckedChange = { state.termsAccepted = it },
+          modifier = Modifier.testTag("enroll_terms_checkbox"),
+        )
+        Column(modifier = Modifier.weight(1f).padding(top = 8.dp)) {
+          Text(
+            text =
+              "I have read and agree to the Terms & Conditions. (میں نے شرائط و ضوابط پڑھ لیے ہیں اور ان سے اتفاق کرتا/کرتی ہوں۔) *",
+            style = MaterialTheme.typography.bodySmall,
+          )
+          Text(
+            text = "Read Terms & Conditions",
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.primary,
+            textDecoration = TextDecoration.Underline,
+            modifier =
+              Modifier.clickable { activeWizardLegalDoc = SettingsDocumentType.TERMS_CONDITIONS }
+                .padding(vertical = 4.dp)
+                .testTag("enroll_read_terms_link"),
+          )
+        }
+      }
+
+      Row(
+        modifier =
+          Modifier.fillMaxWidth()
+            .clickable { state.privacyPolicyAccepted = !state.privacyPolicyAccepted },
+        verticalAlignment = Alignment.Top,
+      ) {
+        Checkbox(
+          checked = state.privacyPolicyAccepted,
+          onCheckedChange = { state.privacyPolicyAccepted = it },
+          modifier = Modifier.testTag("enroll_privacy_checkbox"),
+        )
+        Column(modifier = Modifier.weight(1f).padding(top = 8.dp)) {
+          Text(
+            text =
+              "I have read and agree to the Privacy Policy. (میں نے پرائیویسی پالیسی پڑھ لی ہے اور اس سے اتفاق کرتا/کرتی ہوں۔) *",
+            style = MaterialTheme.typography.bodySmall,
+          )
+          Text(
+            text = "Read Privacy Policy",
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.primary,
+            textDecoration = TextDecoration.Underline,
+            modifier =
+              Modifier.clickable { activeWizardLegalDoc = SettingsDocumentType.PRIVACY_POLICY }
+                .padding(vertical = 4.dp)
+                .testTag("enroll_read_privacy_link"),
+          )
+        }
+      }
+    }
   }
 
   Row(
@@ -680,6 +828,7 @@ fun ProWizardStep5Documents(
       userEmail = userProfile?.email.orEmpty(),
       termsAcceptedVersion = userProfile?.termsAcceptedVersion.orEmpty(),
       termsAcceptedAtMillis = userProfile?.termsAcceptedAt?.toDate()?.time,
+      initialLanguage = activeWizardDocLang,
       onSwitchDocument = { activeWizardLegalDoc = it },
       onDismiss = { activeWizardLegalDoc = null },
     )

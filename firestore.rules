@@ -114,6 +114,11 @@ service cloud.firestore {
              (data.averageRating is float || data.averageRating is int) &&
              data.averageRating >= 0.0 && data.averageRating <= 5.0 &&
              data.completedJobs is int && data.completedJobs >= 0 &&
+             (!('serviceProviderAgreementAccepted' in data) || data.serviceProviderAgreementAccepted is bool) &&
+             (!('codeOfConductAccepted' in data) || data.codeOfConductAccepted is bool) &&
+             (!('privacyPolicyAccepted' in data) || data.privacyPolicyAccepted is bool) &&
+             (!('providerAgreementVersion' in data) || (data.providerAgreementVersion is string && data.providerAgreementVersion.size() <= 40)) &&
+             (!('codeOfConductVersion' in data) || (data.codeOfConductVersion is string && data.codeOfConductVersion.size() <= 40)) &&
              isValidTimestamp(data.locationUpdatedAt) &&
              isValidTimestamp(data.createdAt) &&
              isValidTimestamp(data.updatedAt);
@@ -251,6 +256,10 @@ service cloud.firestore {
                'Provider Verification',
                'Subscription or Payment Issue',
                'Location or GPS Problem',
+               'Customer Misconduct',
+               'Unsafe Working Conditions',
+               'Payment Disputes',
+               'Account Appeal / Review',
                'Technical Problem',
                'Other Issue'
              ] &&
@@ -371,6 +380,17 @@ service cloud.firestore {
              data.sortOrder is int && data.sortOrder >= 1 && data.sortOrder <= 1000 &&
              isValidTimestamp(data.createdAt) &&
              isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidAgreementAcceptance(data) {
+      return data.userId is string && isValidId(data.userId) &&
+             data.agreementType in ['service_provider', 'code_of_conduct', 'terms_and_conditions', 'privacy_policy'] &&
+             data.version is string && data.version.size() >= 1 && data.version.size() <= 40 &&
+             data.language in ['en', 'ur', 'en_ur'] &&
+             data.accepted is bool &&
+             isValidTimestamp(data.acceptedAt) &&
+             data.documentHash is string && data.documentHash.matches('^[a-fA-F0-9]{64}$') &&
+             data.acceptanceMethod in ['registration_checkbox', 'terms_dialog', 'policy_update_dialog'];
     }
 
     // --- 1. Private User Profiles ---
@@ -502,7 +522,10 @@ service cloud.firestore {
                          'hourlyCharge', 'dailyCharge', 'serviceChargeNote', 'workingDays',
                          'availabilityHours', 'emergencyAvailable', 'city', 'workingArea',
                          'preferredAreas', 'travelToCustomer', 'serviceRadiusKm',
-                         'availableNow', 'listed', 'termsAccepted', 'verificationConsent',
+                         'availableNow', 'listed', 'termsAccepted',
+                         'serviceProviderAgreementAccepted', 'codeOfConductAccepted', 'privacyPolicyAccepted',
+                         'providerAgreementVersion', 'codeOfConductVersion',
+                         'verificationConsent',
                          'verificationStatus', 'verifiedBadge', 'adminRemarks',
                          'profilePhotoData', 'portfolioImages', 'latitude', 'longitude',
                          'ratingSum', 'reviewCount', 'averageRating', 'completedJobs',
@@ -531,7 +554,10 @@ service cloud.firestore {
                              'hourlyCharge', 'dailyCharge', 'serviceChargeNote', 'workingDays',
                              'availabilityHours', 'emergencyAvailable', 'city', 'workingArea',
                              'preferredAreas', 'travelToCustomer', 'serviceRadiusKm',
-                             'availableNow', 'listed', 'termsAccepted', 'verificationConsent',
+                             'availableNow', 'listed', 'termsAccepted',
+                             'serviceProviderAgreementAccepted', 'codeOfConductAccepted', 'privacyPolicyAccepted',
+                             'providerAgreementVersion', 'codeOfConductVersion',
+                             'verificationConsent',
                              'profilePhotoData', 'portfolioImages',
                              'latitude', 'longitude', 'locationUpdatedAt', 'updatedAt'
                            ]) &&
@@ -1194,6 +1220,30 @@ service cloud.firestore {
                        ]);
 
       allow delete: if isAdmin() && isValidId(videoId);
+    }
+
+    // --- 17. Immutable Legal Agreement Acceptance Records (Audit Trail) ---
+    match /agreement_acceptances/{acceptanceId} {
+      allow get: if isSignedIn() && isValidId(acceptanceId) &&
+                    (resource == null || existing().userId == request.auth.uid || isAdmin());
+      allow list: if isBootstrappedAdmin() ||
+                     (isSignedIn() && existing().userId == request.auth.uid);
+
+      allow create: if isSignedIn() &&
+                       isValidId(acceptanceId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().accepted == true &&
+                       incoming().keys().hasAll([
+                         'userId', 'agreementType', 'version', 'language',
+                         'accepted', 'acceptedAt', 'documentHash', 'acceptanceMethod'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'agreementType', 'version', 'language',
+                         'accepted', 'acceptedAt', 'documentHash', 'acceptanceMethod'
+                       ]) &&
+                       isValidAgreementAcceptance(incoming());
+
+      allow update, delete: if false;
     }
   }
 }

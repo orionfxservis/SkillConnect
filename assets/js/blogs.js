@@ -415,6 +415,10 @@ document.addEventListener('DOMContentLoaded', () => {
     renderBlogPage();
   });
 
+  document.getElementById('footerGotoTopBtn')?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
   renderBlogPage();
   syncPublishedBlogsFromFirebase();
 });

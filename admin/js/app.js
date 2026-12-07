@@ -103,6 +103,10 @@ const SUPPORT_CATEGORIES = [
   'Provider Verification',
   'Subscription or Payment Issue',
   'Location or GPS Problem',
+  'Customer Misconduct',
+  'Unsafe Working Conditions',
+  'Payment Disputes',
+  'Account Appeal / Review',
   'Technical Problem',
   'Other Issue'
 ];

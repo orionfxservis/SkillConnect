@@ -761,33 +761,44 @@
     <!-- ==================== 8. ABOUT US ==================== -->
     <section class="section" id="about">
       <div class="container">
-        <div class="about-card">
-          <span class="eyebrow-pill" data-i18n="about.eyebrow">About Us</span>
-          <h2 style="margin:12px 0 10px;font-size:28px;font-weight:800;" data-i18n="about.heading">Built in Pakistan, for everyday trust</h2>
-          <p style="margin:0 0 12px;color:#475569;font-size:15px;" data-i18n-html="about.p1Html">
-            <strong>SkillConnect</strong> is made by <strong>Orion Fx Services</strong>. We started it because finding a reliable electrician or mechanic shouldn&rsquo;t depend on luck or who your cousin knows.
-          </p>
-          <p style="margin:0;color:#475569;font-size:14.5px;" data-i18n="about.p2">
-            Professionals on the app are independent, and they set their own prices. SkillConnect is a platform that connects you with them, not a law firm, and doesn&rsquo;t give legal advice.
-          </p>
+        <div class="about-shell">
+          <div class="about-card">
+            <span class="eyebrow-pill" data-i18n="about.eyebrow">ABOUT US – SKILLCONNECT</span>
+            <h2 class="about-heading" data-i18n="about.heading">Connecting People with Skilled Professionals</h2>
+            <div class="about-intro-copy" id="aboutIntroCopy">
+              <p data-i18n="about.p1">
+                SkillConnect is a digital service-discovery and connection platform designed to make it easier for people to find skilled professionals, independent technicians and local service providers for their everyday needs.
+              </p>
+              <p data-i18n="about.p2">
+                Whether you need an electrician, plumber, AC technician, carpenter, home painter, welder, generator technician, solar expert, IT specialist, mechanic, doctor, teacher, legal advocate, printing service or another professional, SkillConnect helps you discover relevant service providers in your area.
+              </p>
+              <p data-i18n="about.p3">
+                Our aim is to make finding services easier, more accessible and more convenient while providing skilled individuals with an opportunity to showcase their expertise and connect with potential customers.
+              </p>
+            </div>
 
-          <div class="about-meta-grid">
-            <div class="about-meta-item">
-              <small data-i18n="about.metaApp">Application</small>
-              <strong dir="ltr">SkillConnect (v1.0)</strong>
+            <div class="about-meta-grid">
+              <div class="about-meta-item">
+                <small data-i18n="about.metaApp">Application</small>
+                <strong dir="ltr">SkillConnect (v1.0)</strong>
+              </div>
+              <div class="about-meta-item">
+                <small data-i18n="about.metaDev">Developer / Operator</small>
+                <strong dir="ltr">Orion Fx / Orion Fx Services</strong>
+              </div>
+              <div class="about-meta-item">
+                <small data-i18n="about.metaContact">Support Contact</small>
+                <strong dir="ltr">support@skillconnect.orionfx.net</strong>
+              </div>
+              <div class="about-meta-item">
+                <small data-i18n="about.metaRepo">GitHub Repository</small>
+                <strong dir="ltr">github.com/orionfxservis/SkillConnect</strong>
+              </div>
             </div>
-            <div class="about-meta-item">
-              <small data-i18n="about.metaDev">Developer / Operator</small>
-              <strong dir="ltr">Orion Fx / Orion Fx Services</strong>
-            </div>
-            <div class="about-meta-item">
-              <small data-i18n="about.metaContact">Support Contact</small>
-              <strong dir="ltr">support@skillconnect.orionfx.net</strong>
-            </div>
-            <div class="about-meta-item">
-              <small data-i18n="about.metaRepo">GitHub Repository</small>
-              <strong dir="ltr">github.com/orionfxservis/SkillConnect</strong>
-            </div>
+          </div>
+
+          <div id="aboutCharterRoot">
+            <!-- Populated cleanly with bilingual Mission, Platform Charter sections, Commitment & Vision by assets/js/landing.js -->
           </div>
         </div>
       </div>
@@ -944,20 +955,30 @@
           <article class="trust-card" id="legal">
             <h3 data-i18n="legal.cardTitle">Legal &amp; Privacy</h3>
             <p data-i18n="legal.cardDesc">
-              Read all official policies used inside the SkillConnect mobile app—covering privacy protection, GPS permissions, CNIC/Bar Council verification, platform rules, bookings, and disclaimers.
+              Read all official policies used inside the SkillConnect mobile app—covering platform overview, privacy protection, GPS permissions, CNIC/Bar Council verification, platform rules, provider conduct, and Help &amp; Support.
             </p>
             <ul>
+              <li data-i18n-html="legal.liAboutHtml"><strong>About Us:</strong> How SkillConnect connects customers with independent skilled professionals and local businesses.</li>
               <li data-i18n-html="legal.li1Html"><strong>Privacy Policy:</strong> Data collection, GPS location consent, CNIC &amp; document confidentiality, and user privacy rights.</li>
               <li data-i18n-html="legal.li2Html"><strong>Terms &amp; Conditions:</strong> Account eligibility, 4-stage Admin verification, conduct rules, reviews, and applicable law.</li>
-              <li data-i18n-html="legal.li3Html"><strong>Terms of Service:</strong> Booking confirmations, cancellations, visit charges, Pro subscriptions, and dispute review.</li>
-              <li data-i18n-html="legal.li4Html"><strong>Independent Pros &amp; Advocates:</strong> Providers operate independently; SkillConnect is not a law firm.</li>
+              <li data-i18n-html="legal.li3Html"><strong>Terms of Service (if maintained separately):</strong> Booking confirmations, cancellations, visit charges, Pro subscriptions, and dispute review.</li>
+              <li data-i18n-html="legal.liAgreementHtml"><strong>Service Provider Agreement:</strong> Independent technician, worker &amp; Advocate registration terms (English &amp; اردو).</li>
+              <li data-i18n-html="legal.liConductHtml"><strong>Provider Code of Conduct:</strong> Standards of professional behaviour, safety, honesty &amp; responsibility (English &amp; اردو).</li>
+              <li data-i18n-html="legal.liHelpHtml"><strong>Help &amp; Support:</strong> In-app Support icon, text &amp; voice assistance, dispute reporting &amp; safety notice (English &amp; اردو).</li>
               <li data-i18n-html="legal.li5Html"><strong>Effective Date:</strong> 29 November 2026 &bull; Android App &amp; Web Portal</li>
             </ul>
 
             <div class="trust-actions">
+              <a href="#about" class="btn btn-outline btn-sm" data-i18n="legal.aboutBtn">About Us</a>
               <a href="privacy-policy.html" class="btn btn-primary btn-sm" data-i18n="legal.privacyBtn">Privacy Policy</a>
               <a href="terms-and-conditions.html" class="btn btn-outline btn-sm" data-i18n="legal.termsBtn">Terms &amp; Conditions</a>
               <a href="terms-of-service.html" class="btn btn-outline btn-sm" data-i18n="legal.serviceBtn">Terms of Service</a>
+              <a href="service-provider-agreement.html" class="btn btn-outline btn-sm" data-i18n="legal.providerAgreementBtn">Service Provider Agreement</a>
+              <a href="service-provider-agreement-ur.html" class="btn btn-outline btn-sm" lang="ur" dir="rtl" data-i18n="legal.providerAgreementUrBtn">سروس فراہم کنندہ معاہدہ (اردو)</a>
+              <a href="provider-code-of-conduct.html" class="btn btn-outline btn-sm" data-i18n="legal.providerConductBtn">Provider Code of Conduct</a>
+              <a href="provider-code-of-conduct-ur.html" class="btn btn-outline btn-sm" lang="ur" dir="rtl" data-i18n="legal.providerConductUrBtn">ضابطۂ اخلاق (اردو)</a>
+              <a href="help-and-support.html" class="btn btn-outline btn-sm" data-i18n="legal.helpSupportBtn">Help &amp; Support (English)</a>
+              <a href="help-and-support-ur.html" class="btn btn-outline btn-sm" lang="ur" dir="rtl" data-i18n="legal.helpSupportUrBtn">مدد اور معاونت (اردو)</a>
             </div>
           </article>
 
@@ -1074,15 +1095,72 @@
         </div>
 
         <div class="footer-col">
-          <h4 data-i18n="footer.colLegal">Legal &amp; Privacy</h4>
+          <h4 data-i18n="footer.colLegal">Legal &amp; Policies</h4>
           <ul>
+            <li><a href="#about" data-i18n="footer.linkAboutUs">About Us</a></li>
             <li><a href="privacy-policy.html" data-i18n="footer.linkPrivacy">Privacy Policy</a></li>
             <li><a href="terms-and-conditions.html" data-i18n="footer.linkTerms">Terms &amp; Conditions</a></li>
             <li><a href="terms-of-service.html" data-i18n="footer.linkService">Terms of Service</a></li>
+            <li class="footer-split-item">
+              <a href="service-provider-agreement.html" data-i18n="footer.linkProviderAgreement">Service Provider Agreement</a>
+              <a href="service-provider-agreement.html" class="footer-lang-pill" data-i18n="footer.langEn">English</a>
+              <a href="service-provider-agreement-ur.html" class="footer-lang-pill" lang="ur" dir="rtl" data-i18n="footer.langUr">اردو</a>
+            </li>
+            <li class="footer-split-item">
+              <a href="provider-code-of-conduct.html" data-i18n="footer.linkProviderConduct">Provider Code of Conduct</a>
+              <a href="provider-code-of-conduct.html" class="footer-lang-pill" data-i18n="footer.langEn">English</a>
+              <a href="provider-code-of-conduct-ur.html" class="footer-lang-pill" lang="ur" dir="rtl" data-i18n="footer.langUr">اردو</a>
+            </li>
+            <li class="footer-split-item">
+              <a href="help-and-support.html" data-i18n="footer.linkHelpSupport">Help &amp; Support</a>
+              <a href="help-and-support.html" class="footer-lang-pill" data-i18n="footer.langEn">English</a>
+              <a href="help-and-support-ur.html" class="footer-lang-pill" lang="ur" dir="rtl" data-i18n="footer.langUr">اردو</a>
+            </li>
             <li><a href="delete-account.html" data-i18n="footer.linkDelete">Delete Account</a></li>
             <li><a href="mailto:support@skillconnect.orionfx.net" dir="ltr">support@skillconnect.orionfx.net</a></li>
           </ul>
         </div>
+      </div>
+
+      <div class="footer-actions-bar" aria-label="Footer Quick Actions">
+        <a
+          href="https://wa.me/?text=Assalam-o-Alaikum%20SkillConnect%20Support"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-theme-btn footer-whatsapp-btn"
+          id="footerWhatsappBtn"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.04 2C6.51 2 2 6.48 2 12c0 1.95.55 3.77 1.52 5.32L2 22l4.84-1.46A10.02 10.02 0 0 0 12.04 22C17.56 22 22 17.52 22 12S17.56 2 12.04 2zm5.82 14.12c-.25.7-1.43 1.33-1.99 1.42-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.03-2.48c.27-.3.59-.38.79-.38.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.33.02.53-.1.2-.15.33-.3.51-.15.18-.31.4-.44.54-.15.15-.3.32-.13.62.18.3.78 1.29 1.67 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.47.12.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.35.07.13.07.75-.18 1.45z" />
+          </svg>
+          <span data-i18n="footer.btnWhatsapp">Whatsapp</span>
+        </a>
+
+        <button
+          type="button"
+          class="footer-goto-top-btn"
+          id="footerGotoTopBtn"
+          aria-label="Goto Top"
+          title="Goto Top"
+          data-i18n-title="footer.btnGotoTop"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5" />
+            <path d="m5 12 7-7 7 7" />
+          </svg>
+        </button>
+
+        <a
+          href="#contact"
+          class="footer-theme-btn footer-support-btn"
+          id="footerOnlineSupportBtn"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+          </svg>
+          <span data-i18n="footer.btnOnlineSupport">Online Support</span>
+        </a>
       </div>
 
       <div class="footer-bottom">

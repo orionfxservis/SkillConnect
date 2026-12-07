@@ -30,6 +30,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.automirrored.rounded.HelpOutline
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.Logout
 import androidx.compose.material.icons.rounded.AdminPanelSettings
@@ -119,6 +120,7 @@ fun ProfileScreen(
   onOpenProHub: () -> Unit,
   onOpenSuperAdmin: () -> Unit,
   onOpenSupport: () -> Unit = {},
+  onOpenAppealSupport: () -> Unit = onOpenSupport,
   supportUnreadCount: Int = 0,
   onDeleteAccount: () -> Unit = {},
   onSignOut: () -> Unit,
@@ -214,12 +216,26 @@ fun ProfileScreen(
             shape = RoundedCornerShape(14.dp),
             modifier = Modifier.fillMaxWidth(),
           ) {
-            Text(
-              text = "Your account has been flagged/suspended by Super Admin. Contact support.",
-              color = MaterialTheme.colorScheme.onErrorContainer,
-              style = MaterialTheme.typography.bodySmall,
+            Column(
               modifier = Modifier.padding(12.dp),
-            )
+              verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+              Text(
+                text = "Your account has been flagged/suspended by Super Admin. You can submit an explanation or appeal for review.",
+                color = MaterialTheme.colorScheme.onErrorContainer,
+                style = MaterialTheme.typography.bodySmall,
+              )
+              OutlinedButton(
+                onClick = onOpenAppealSupport,
+                shape = RoundedCornerShape(10.dp),
+                modifier = Modifier.fillMaxWidth().testTag("profile_appeal_suspension_button"),
+              ) {
+                Text(
+                  text = "Submit Account Appeal",
+                  color = MaterialTheme.colorScheme.onErrorContainer,
+                )
+              }
+            }
           }
         }
 
@@ -411,7 +427,15 @@ fun ProfileScreen(
             }
           }
 
-          SettingsSectionLabel(text = "LEGAL & PRIVACY")
+          SettingsSectionLabel(text = "LEGAL & POLICIES")
+          AccountMenuRow(
+            icon = Icons.Rounded.Info,
+            title = "About Us",
+            subtitle = "How SkillConnect works & Orion FX platform details",
+            onClick = { activeDocumentSheet = SettingsDocumentType.ABOUT },
+            modifier = Modifier.testTag("menu_legal_about_us"),
+          )
+          HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
           AccountMenuRow(
             icon = Icons.Rounded.VerifiedUser,
             title = "Privacy Policy",
@@ -434,6 +458,30 @@ fun ProfileScreen(
             subtitle = "Service bookings and platform responsibilities",
             onClick = { activeDocumentSheet = SettingsDocumentType.TERMS_SERVICE },
             modifier = Modifier.testTag("menu_terms_service"),
+          )
+          HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+          AccountMenuRow(
+            icon = Icons.Rounded.Assignment,
+            title = "Service Provider Agreement",
+            subtitle = "Independent technician & professional terms (v1.0 • EN / اردو)",
+            onClick = { activeDocumentSheet = SettingsDocumentType.SERVICE_PROVIDER_AGREEMENT },
+            modifier = Modifier.testTag("menu_service_provider_agreement"),
+          )
+          HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+          AccountMenuRow(
+            icon = Icons.Rounded.VerifiedUser,
+            title = "Provider Code of Conduct",
+            subtitle = "Safety, conduct & customer property standards (EN / اردو)",
+            onClick = { activeDocumentSheet = SettingsDocumentType.PROVIDER_CODE_OF_CONDUCT },
+            modifier = Modifier.testTag("menu_provider_code_of_conduct"),
+          )
+          HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+          AccountMenuRow(
+            icon = Icons.AutoMirrored.Rounded.HelpOutline,
+            title = "Help & Support Guide (EN / اردو)",
+            subtitle = "Support services, how it works & safety notice",
+            onClick = { activeDocumentSheet = SettingsDocumentType.HELP_AND_SUPPORT },
+            modifier = Modifier.testTag("menu_help_support_guide"),
           )
 
           HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)

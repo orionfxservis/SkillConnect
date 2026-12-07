@@ -39,6 +39,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -83,6 +87,9 @@ fun ProHubScreen(
   onConfirmPhoneOtp: (smsCode: String) -> Unit,
   onClearPhoneOtpState: () -> Unit,
   onSaveEnrollment: (TechnicianRegistrationInput) -> Unit,
+  isAccountSuspended: Boolean = false,
+  onOpenAppealSupport: () -> Unit = {},
+  onAcceptProviderPolicies: (acceptAgreement: Boolean, acceptCodeOfConduct: Boolean, language: String) -> Unit = { _, _, _ -> },
   modifier: Modifier = Modifier,
 ) {
   Box(modifier = modifier.fillMaxSize()) {
@@ -173,8 +180,83 @@ fun ProHubScreen(
           )
 
           if (existingTech != null) {
+            val needsAgreementUpdate =
+              !existingTech.serviceProviderAgreementAccepted ||
+                existingTech.providerAgreementVersion != SkillConnectPlatformInfo.PROVIDER_AGREEMENT_VERSION
+            val needsConductUpdate =
+              !existingTech.codeOfConductAccepted ||
+                existingTech.codeOfConductVersion != SkillConnectPlatformInfo.PROVIDER_CODE_OF_CONDUCT_VERSION
+            val isPoliciesUpToDate =
+              existingTech.isProviderPoliciesUpToDate(
+                SkillConnectPlatformInfo.PROVIDER_AGREEMENT_VERSION,
+                SkillConnectPlatformInfo.PROVIDER_CODE_OF_CONDUCT_VERSION,
+              )
+            var showPolicyDialog by remember(existingTech.userId) { mutableStateOf(!isPoliciesUpToDate) }
+
+            if (!isPoliciesUpToDate) {
+              Card(
+                shape = RoundedCornerShape(18.dp),
+                colors = CardDefaults.cardColors(containerColor = AmberContainer),
+                border = BorderStroke(1.dp, OnAmberContainer.copy(alpha = 0.35f)),
+                modifier = Modifier.fillMaxWidth().testTag("pro_policy_update_banner"),
+              ) {
+                Column(
+                  modifier = Modifier.padding(14.dp),
+                  verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                  Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                      imageVector = Icons.Rounded.WarningAmber,
+                      contentDescription = null,
+                      tint = OnAmberContainer,
+                      modifier = Modifier.size(20.dp),
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                      text = "Provider Policies Require Review",
+                      style = MaterialTheme.typography.titleSmall,
+                      fontWeight = FontWeight.Bold,
+                      color = OnAmberContainer,
+                    )
+                  }
+                  Text(
+                    text =
+                      "Please review and separately accept the updated Service Provider Agreement (v${SkillConnectPlatformInfo.PROVIDER_AGREEMENT_VERSION}) and Provider Code of Conduct (v${SkillConnectPlatformInfo.PROVIDER_CODE_OF_CONDUCT_VERSION}) in English or Urdu.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = OnAmberContainer,
+                  )
+                  Button(
+                    onClick = { showPolicyDialog = true },
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.fillMaxWidth().testTag("pro_review_policies_button"),
+                  ) {
+                    Text("Review & Accept Policies")
+                  }
+                }
+              }
+            }
+
+            if (showPolicyDialog && !isPoliciesUpToDate) {
+              ProviderPolicyUpdateDialog(
+                needsAgreement = needsAgreementUpdate,
+                needsCodeOfConduct = needsConductUpdate,
+                agreementVersion = SkillConnectPlatformInfo.PROVIDER_AGREEMENT_VERSION,
+                codeOfConductVersion = SkillConnectPlatformInfo.PROVIDER_CODE_OF_CONDUCT_VERSION,
+                isBusy = isBusy,
+                onAcceptPolicies = { agree, conduct, lang ->
+                  onAcceptProviderPolicies(agree, conduct, lang)
+                  showPolicyDialog = false
+                },
+                onDismiss = { showPolicyDialog = false },
+              )
+            }
+
             // 4-Stage Post-Submission Verification & Publishing Workflow Tracker
-            PostSubmissionWorkflowTracker(tech = existingTech)
+            PostSubmissionWorkflowTracker(
+              tech = existingTech,
+              isAccountSuspended = isAccountSuspended,
+              onOpenAppealSupport = onOpenAppealSupport,
+            )
 
             // Live Dispatch Status + Reputation Card
             Card(
@@ -360,7 +442,11 @@ fun ProHubScreen(
 }
 
 @Composable
-private fun PostSubmissionWorkflowTracker(tech: TechnicianProfile) {
+private fun PostSubmissionWorkflowTracker(
+  tech: TechnicianProfile,
+  isAccountSuspended: Boolean,
+  onOpenAppealSupport: () -> Unit,
+) {
   val status = tech.verificationEnum
   val (bannerBg, bannerFg, bannerIcon, bannerTitle, bannerSubtitle) =
     when (status) {
@@ -458,6 +544,23 @@ private fun PostSubmissionWorkflowTracker(tech: TechnicianProfile) {
         active = isPublished && !isApproved,
         error = isRejected,
       )
+
+      if (isRejected || isAccountSuspended) {
+        if (isAccountSuspended && !isRejected) {
+          Text(
+            text = "Your account is currently flagged or suspended. You have the right to submit an explanation and request a review.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.error,
+          )
+        }
+        OutlinedButton(
+          onClick = onOpenAppealSupport,
+          shape = RoundedCornerShape(12.dp),
+          modifier = Modifier.fillMaxWidth().testTag("pro_appeal_decision_button"),
+        ) {
+          Text("Appeal Decision / Request Review")
+        }
+      }
     }
   }
 }

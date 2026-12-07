@@ -80,6 +80,11 @@
         "availableNow": { "type": "boolean" },
         "listed": { "type": "boolean" },
         "termsAccepted": { "type": "boolean" },
+        "serviceProviderAgreementAccepted": { "type": "boolean" },
+        "codeOfConductAccepted": { "type": "boolean" },
+        "privacyPolicyAccepted": { "type": "boolean" },
+        "providerAgreementVersion": { "type": "string" },
+        "codeOfConductVersion": { "type": "string" },
         "verificationConsent": { "type": "boolean" },
         "verificationStatus": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
         "verifiedBadge": { "type": "boolean" },
@@ -305,6 +310,10 @@
             "Provider Verification",
             "Subscription or Payment Issue",
             "Location or GPS Problem",
+            "Customer Misconduct",
+            "Unsafe Working Conditions",
+            "Payment Disputes",
+            "Account Appeal / Review",
             "Technical Problem",
             "Other Issue"
           ]
@@ -437,6 +446,25 @@
         "resolutionLabel", "durationLabel", "active", "sortOrder",
         "createdAt", "updatedAt"
       ]
+    },
+    "AgreementAcceptance": {
+      "title": "AgreementAcceptance",
+      "description": "Immutable per-agreement acceptance audit records storing userId, agreementType, version, language, timestamp, SHA-256 documentHash, and acceptanceMethod.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "agreementType": { "type": "string", "enum": ["service_provider", "code_of_conduct", "terms_and_conditions", "privacy_policy"] },
+        "version": { "type": "string" },
+        "language": { "type": "string", "enum": ["en", "ur", "en_ur"] },
+        "accepted": { "type": "boolean" },
+        "acceptedAt": { "type": "string", "format": "date-time" },
+        "documentHash": { "type": "string" },
+        "acceptanceMethod": { "type": "string", "enum": ["registration_checkbox", "terms_dialog", "policy_update_dialog"] }
+      },
+      "required": [
+        "userId", "agreementType", "version", "language",
+        "accepted", "acceptedAt", "documentHash", "acceptanceMethod"
+      ]
     }
   },
   "firestore": {
@@ -503,6 +531,10 @@
     "/promo_videos/{videoId}": {
       "schema": { "$ref": "PromoVideo" },
       "description": "16:9 720p promotional videos displayed on the public landing page and managed in the Laptop Admin Console."
+    },
+    "/agreement_acceptances/{acceptanceId}": {
+      "schema": { "$ref": "AgreementAcceptance" },
+      "description": "Immutable legal agreement acceptance audit records for Service Provider Agreement, Provider Code of Conduct, Terms & Conditions, and Privacy Policy."
     }
   }
 }

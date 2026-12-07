@@ -1020,6 +1020,27 @@ class FixNearViewModel(
     }
   }
 
+  fun acceptCurrentProviderPolicies(
+    acceptAgreement: Boolean,
+    acceptCodeOfConduct: Boolean,
+    language: String = "en_ur",
+    onSuccess: () -> Unit = {},
+  ) {
+    viewModelScope.launch {
+      _isBusy.value = true
+      val result = repository.acceptProviderPolicies(acceptAgreement, acceptCodeOfConduct, language)
+      _isBusy.value = false
+      result
+        .onSuccess {
+          _actionMessage.value = "Updated provider policies accepted & recorded."
+          onSuccess()
+        }
+        .onFailure {
+          _actionMessage.value = it.localizedMessage ?: "Failed to record policy acceptance."
+        }
+    }
+  }
+
   fun deleteCurrentAccount(onDeleted: () -> Unit) {
     viewModelScope.launch {
       _isBusy.value = true
