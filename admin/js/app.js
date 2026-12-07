@@ -7710,7 +7710,8 @@ const SKILLCONNECT_LEGAL_DOCS = {
           '4.1 With Customers & Service Providers: Approved public profiles and necessary booking details shared between booking participants.',
           '4.2 With Authorized Administrators: Role-restricted access to manage accounts, verifications, bookings, complaints, support, and payments.',
           '4.3 With Technology Providers: Google Firebase services (Authentication, Cloud Firestore, Storage, Cloud Messaging, Cloud Functions).',
-          '4.4 Legal & Security Reasons: Compliance with law, user protection, fraud investigation, and enforcing platform policies.'
+          '4.4 Legal & Security Reasons: Compliance with law, user protection, fraud investigation, and enforcing platform policies.',
+          '4.5 Data Processing & International Transfers: Third-party technology infrastructure may process or store data on servers inside or outside Pakistan under applicable contractual terms, privacy policies, and security safeguards.'
         ]
       },
       {
@@ -7723,7 +7724,8 @@ const SKILLCONNECT_LEGAL_DOCS = {
       {
         heading: '6. Location Permissions & User Control',
         paragraphs: [
-          'You can allow, deny, or change location permissions anytime in Android settings, and stop optional provider location sharing using in-app controls.'
+          'SkillConnect requests location access only when a feature requires location information, limited to explained purposes and granted permissions. You can allow, deny, or change permissions anytime in Android settings.',
+          'Additional Location Privacy Notice: A provider’s approximate service area may be displayed publicly, while precise GPS coordinates and private residential addresses are not intended for unrestricted public display. Booking-related location sharing is limited to what is reasonably necessary, and any future background location feature will require appropriate Android permissions, clear in-app disclosures, and consent.'
         ]
       },
       {
@@ -7739,9 +7741,9 @@ const SKILLCONNECT_LEGAL_DOCS = {
         ]
       },
       {
-        heading: '9. Account Deletion & Data Removal',
+        heading: '9. Account Deletion and Data Removal',
         paragraphs: [
-          'You may request account deletion via the Delete Account option or Help & Support. Uninstalling the app does not delete your account. Certain pending bookings, dispute, fraud, or financial/legal records may be retained briefly where required.'
+          'Users may request deletion through the in-app option or our external Account Deletion page. After verification, SkillConnect deletes or de-identifies active account data subject to limited, access-restricted retention for pending bookings/disputes, financial/accounting records, fraud prevention, legal claims, or legal obligations (backups clear per retention cycle). Uninstalling the app does not delete your account.'
         ]
       },
       {
@@ -7751,9 +7753,9 @@ const SKILLCONNECT_LEGAL_DOCS = {
         ]
       },
       {
-        heading: '11. Children’s Privacy',
+        heading: '11. Children’s Privacy and Minimum Age',
         paragraphs: [
-          'SkillConnect is intended only for legally eligible individuals and does not knowingly collect children’s data in violation of applicable laws.'
+          'SkillConnect is intended for individuals aged 18 years or older. Under-18 individuals should not create accounts or register independently; accounts created below the minimum age may be restricted upon discovery.'
         ]
       },
       {
@@ -7783,163 +7785,169 @@ const SKILLCONNECT_LEGAL_DOCS = {
           'Website: https://orionfxservis.github.io/SkillConnect/',
           'Support: SkillConnect Help & Support section'
         ]
+      },
+      {
+        heading: '16. Cookies, Analytics and Website Technologies',
+        paragraphs: [
+          'The SkillConnect website may use cookies, browser storage, analytics tools, or similar technologies to operate the site, understand performance, improve user experience, and maintain security. Users may manage cookies in browser settings.'
+        ]
       }
     ],
     footer: 'End of Privacy Policy • © 2026 SkillConnect – Orion Fx. All rights reserved.'
   },
   terms_conditions: {
     title: 'Terms & Conditions',
-    updated: 'Effective Date: 29 November 2026',
+    updated: 'Effective Date: 7 December 2026 • Version: 1.1',
     hostedUrl: '../terms-and-conditions.html',
     hostedLabel: 'Open Hosted Terms & Conditions',
     banner:
-      'These Terms & Conditions govern access to and use of SkillConnect, operated by Orion Fx / Orion Fx Services.',
+      'These Terms & Conditions (Version 1.1) govern access to and use of SkillConnect, operated by Orion Fx / Orion Fx Services.',
     sections: [
       {
         heading: '1. Introduction and Acceptance',
         paragraphs: [
-          'SkillConnect connects customers with independent technicians, service providers, skilled workers, and legal professionals, including Advocates. By registering or using any feature, you agree to comply with these Terms & Conditions.'
+          'SkillConnect connects customers with independent technicians, skilled workers, professional service providers, and legal professionals, including Advocates. By creating an account, selecting acceptance, or using features where separate acceptance is not required, you agree to comply with these Terms and applicable platform policies.'
         ]
       },
       {
         heading: '2. Definitions',
         bullets: [
-          'SkillConnect / Platform: The SkillConnect mobile app and associated services.',
+          'SkillConnect / Platform: The SkillConnect mobile app, website features, and associated digital services.',
           'Operator / We / Us: Orion Fx / Orion Fx Services.',
-          'User, Customer, Service Provider, Advocate, Administrator, Booking: Roles and service requests defined on the platform.'
+          'User, Customer, Service Provider, Advocate, Administrator, Booking, Platform Fee, Service Charges, Policies: Key platform roles, charges, and policy documents.'
         ]
       },
       {
         heading: '3. Eligibility and Account Registration',
         bullets: [
-          'Provide accurate, complete, and updated contact information, keep credentials secure, use only your own account, and provide verification documents when required.',
-          'Do not impersonate others, create multiple accounts to bypass limits, use false information, or engage in unlawful activity.'
+          'Must be at least 18 years old, provide accurate/updated information, keep credentials secure, use only your own account unless authorised, provide verification documents when required, and comply with applicable laws.',
+          'Do not impersonate others, create multiple accounts to misuse limits, use false information, engage in unlawful activity, or sell/transfer/share your account without permission.'
         ]
       },
       {
         heading: '4. User Account Types (4.1 Customers, 4.2 Providers, 4.3 Advocates)',
         bullets: [
           '4.1 Customers: Browse categories, search nearby providers, submit genuine bookings, review, and contact Support respectfully.',
-          '4.2 Service Providers: Provide genuine qualifications, accurate charges/availability, and professional work; never claim false credentials.',
+          '4.2 Service Providers: Provide genuine qualifications, accurate charges/availability, professional work, and comply with the Service Provider Agreement & Provider Code of Conduct; registration does not guarantee work or income.',
           '4.3 Advocates: Provide accurate Bar Council enrolment details, practise within lawful authority, maintain confidentiality, and avoid misleading claims about legal outcomes.'
         ]
       },
       {
         heading: '5. Provider Verification and Approval',
         bullets: [
-          'Verification may review identity/CNIC, certificates, Bar Council enrolment, and licences (statuses: Pending, Under Review, Approved, Rejected).',
-          'Submission does not guarantee approval; only authorized admins approve/reject; verified badges reflect completed checks and do not guarantee future performance.'
+          'Verification may review identity/CNIC, certificates, Bar Council enrolment, licences, and supporting documents (statuses: Pending, Under Review, Approved, Rejected).',
+          'Submission does not guarantee approval; only authorised administrators or designated verification personnel approve/reject; verified badges reflect completed checks and do not guarantee future performance or absence of undiscovered issues.'
         ]
       },
       {
         heading: '6. Service Categories and Provider Profiles',
         paragraphs: [
-          'Covers Electricians, Mechanics, Plumbers, Carpenters, Painters, CCTV, Solar, AC, IT, Mobile Repair, Generator, Lift, Civil Engineers, Architects, Network Technicians, Construction, General Labour, Advocates, and future categories. SkillConnect may hide or remove misleading profiles.'
+          'Covers Electricians, Mechanics, Plumbers, Carpenters, Painters, CCTV, Solar, AC, IT, Mobile Repair, Generator, Lift, Civil Engineers, Architects, Network Technicians, Construction Workers, General Labour, Doctors and healthcare professionals, Teachers and tutors, Printing and advertising services, Gardeners and outdoor service providers, Advocates and legal professionals, and other categories. SkillConnect may hide or remove misleading or unlawful profiles.'
         ]
       },
       {
-        heading: '7. Booking Rules',
+        heading: '7. Booking Rules and Service Arrangements',
         paragraphs: [
-          'Bookings flow from category/provider selection and request submission through provider confirmation, completion, or cancellation. A request is not automatically accepted until confirmed by the provider.'
+          'Bookings flow from category/provider selection and request submission through provider confirmation, completion, rescheduling, or cancellation. Parties should agree on scope, charges, materials, transport, timing, payment, and cancellation before work starts; SkillConnect is not automatically a party to the direct service agreement.'
         ]
       },
       {
-        heading: '8. Cancellation and Disputes',
+        heading: '8. Cancellation, Complaints and Disputes',
         bullets: [
-          'Communicate promptly when rescheduling or cancelling; never submit false complaints, fake bookings, or misleading evidence.',
-          'SkillConnect may review records and take platform action, without guaranteeing every dispute outcome.'
+          'Communicate promptly when cancelling or rescheduling; never submit false complaints, fake bookings, misleading evidence, or harassing/coercive complaints.',
+          'SkillConnect may review records and request evidence, without guaranteeing every dispute outcome; statutory rights remain unaffected.'
         ]
       },
       {
-        heading: '9. Service Charges and Payments',
+        heading: '9. Service Charges, Platform Fees and Payments',
         bullets: [
-          'Confirm final prices, scope, materials, and transport with your provider before work starts.',
-          'Platform plans/fees must be paid through supported methods; direct service fees agreed with independent providers are separate.'
+          'Confirm final prices, scope, materials, transport, and consultation fees with your provider before work starts.',
+          'Platform plans/fees must be paid through supported methods; direct service charges agreed with independent providers are separate from SkillConnect platform fees.'
         ]
       },
       {
         heading: '10. Free and Paid Account Plans',
         bullets: [
-          'New accounts may receive Free plan limits; paid plans activate after verified payment.',
-          'SkillConnect may revise plan limits/pricing with notice; users must not bypass plan restrictions.'
+          'New provider accounts may receive Free plan limits; paid or upgraded plans activate after verified payment.',
+          'SkillConnect may revise plan prices, features, and limits with notice; no guaranteed minimum bookings, calls, or income; users must not bypass plan restrictions.'
         ]
       },
       {
         heading: '11. Location and GPS Sharing',
         paragraphs: [
-          'Location permissions support nearby search, distance calculation, and provider availability. Never use location data to stalk, harass, or monitor anyone.'
+          'Location permissions support nearby discovery, distance calculation, availability, and bookings. Approximate service areas do not necessarily reveal precise residential locations; never use location info to stalk, harass, threaten, or monitor anyone.'
         ]
       },
       {
         heading: '12. Reviews and Ratings',
         paragraphs: [
-          'Reviews must be honest, lawful, free of spam or private data disclosure, and never purchased or manipulated.'
+          'Reviews must be honest, lawful, free of spam, threats, or private data disclosure, and never purchased, fabricated, or manipulated.'
         ]
       },
       {
         heading: '13. User Conduct and Prohibited Activities',
         paragraphs: [
-          'Prohibits fraud, forged documents, harassment, illegal content, unauthorized access, security interference, spam, review/payment manipulation, misrepresentation, and unauthorized data scraping.'
+          'Prohibits fraud, forged documents, harassment, illegal content, unauthorised access, security interference, spam, review/payment manipulation, misrepresentation, malicious software, facilitating illegal transactions, and unauthorised data collection.'
         ]
       },
       {
         heading: '14. Independent Service Providers and Professional Responsibility',
         paragraphs: [
-          'Technicians, providers, and Advocates are independent professionals (not Orion Fx employees/agents) responsible for their work quality, safety, licences, pricing, and compliance.'
+          'Technicians, providers, and Advocates are independent professionals (not Orion Fx employees, agents, partners, or representatives) responsible for work quality, safety, licences, pricing, taxes, and legal compliance.'
         ]
       },
       {
         heading: '15. Legal Services and Advocate Disclaimer',
         paragraphs: [
-          'SkillConnect is not a law firm, provides no legal advice, does not represent users in court, and creates no Advocate-client relationship by registration alone. Verify Bar Council status independently.'
+          'SkillConnect is not a law firm, provides no legal advice, does not represent users in court, does not interfere with an Advocate’s independent judgement, and creates no Advocate-client relationship by registration alone. Verify Bar Council status independently.'
         ]
       },
       {
         heading: '16. Privacy and Personal Information',
         paragraphs: [
-          'Personal data is governed by the SkillConnect Privacy Policy. Users must not misuse or disclose another user’s personal data without lawful authority.'
+          'Personal data is governed by the SkillConnect Privacy Policy. Users must not misuse, copy, publish, or disclose another user’s personal data without authorisation or a lawful basis.'
         ]
       },
       {
-        heading: '17. Account Suspension and Termination',
+        heading: '17. Account Suspension, Restrictions and Termination',
         paragraphs: [
-          'SkillConnect may restrict, suspend, or terminate accounts for Terms violations, false credentials, fraud, abuse, or security/legal risks.'
+          'SkillConnect may warn, restrict, suspend, or terminate accounts for Terms violations, false credentials, fraud, abuse, or security/legal/operational risks, with immediate temporary protective action where needed and appeal/account deletion channels available.'
         ]
       },
       {
         heading: '18. Platform Availability and Changes',
         paragraphs: [
-          'Uninterrupted operation is not guaranteed due to maintenance, outages, updates, or events beyond reasonable control; features may evolve over time.'
+          'Uninterrupted operation is not guaranteed due to maintenance, outages, updates, or events outside reasonable control; material changes affecting existing users will receive reasonable notice.'
         ]
       },
       {
-        heading: '19. Intellectual Property',
+        heading: '19. Intellectual Property and User-Submitted Content',
         paragraphs: [
-          'SkillConnect name, logo, UI, software, and branding belong to their respective rights holders; reverse engineering, unauthorized copying, or modified redistribution is prohibited.'
+          'SkillConnect name, logo, UI, software, and branding belong to their rights holders; users retain ownership of their lawful content while granting SkillConnect a limited, non-exclusive, royalty-free permission to host, display, and process it to operate and improve the platform.'
         ]
       },
       {
         heading: '20. Limitation of Platform Responsibility',
         paragraphs: [
-          'SkillConnect provides a discovery/booking platform and does not guarantee third-party service outcomes, subject to non-excludable rights under applicable law.'
+          'SkillConnect provides a discovery/connection technology platform and does not guarantee third-party service outcomes, subject to express obligations and non-excludable consumer rights under applicable law.'
         ]
       },
       {
-        heading: '21. Indemnity',
+        heading: '21. User Responsibility and Indemnity',
         paragraphs: [
-          'To the extent permitted by law, users may be responsible for losses arising from unlawful conduct, fraud, IP infringement, or material breaches of these Terms.'
+          'To the extent permitted by law, users may be responsible for direct losses arising from unlawful conduct, fraud, IP infringement, deliberate misuse of personal data, or material breaches; users are not required to indemnify SkillConnect for its own unlawful conduct or non-transferable obligations.'
         ]
       },
       {
         heading: '22. Changes to These Terms',
         paragraphs: [
-          'SkillConnect may update these Terms with a revised effective date and appropriate notice for material changes.'
+          'SkillConnect may update these Terms with a revised version number and effective date, reasonable notice for material changes, affirmative re-acceptance where required, and audit retention of prior acceptance records.'
         ]
       },
       {
-        heading: '23. Governing Law and Disputes',
+        heading: '23. Governing Law and Dispute Resolution',
         paragraphs: [
-          'Intended to operate under the applicable laws of Pakistan; please raise disputes first via SkillConnect Help & Support.'
+          'Operates under the applicable laws of Pakistan; raise complaints first via SkillConnect Help & Support before pursuing statutory/court remedies.'
         ]
       },
       {
@@ -7949,7 +7957,7 @@ const SKILLCONNECT_LEGAL_DOCS = {
           'Developer / Operator: Orion Fx / Orion Fx Services',
           'Email: support@skillconnect.orionfx.net',
           'Website: https://orionfxservis.github.io/SkillConnect/',
-          'Support: SkillConnect → Help & Support'
+          'In-App Support: SkillConnect → Help & Support'
         ]
       }
     ],

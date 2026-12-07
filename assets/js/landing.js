@@ -529,6 +529,11 @@ function applyLanguage(lang, announce = false) {
     }
   });
 
+  document.querySelectorAll('a[data-en-href][data-ur-href]').forEach((el) => {
+    const nextHref = currentLang === 'ur' ? el.dataset.urHref : el.dataset.enHref;
+    if (nextHref) el.setAttribute('href', nextHref);
+  });
+
   if (liveTechCount > 0) {
     const heroStatEl = document.getElementById('heroProsStatValue');
     const phoneProsEl = document.getElementById('phoneLiveProsCount');
@@ -1055,8 +1060,8 @@ function renderLandingBlogs() {
     .join('');
 }
 
-/* ==================== ABOUT US BILINGUAL CHARTER ==================== */
-let aboutOpenIds = new Set(['mission']);
+/* ==================== ABOUT US SECTION ==================== */
+let aboutOpenIds = new Set(['our-mission', 'mission']);
 
 function renderAboutBlockHtml(block) {
   if (!block) return '';
@@ -1066,8 +1071,30 @@ function renderAboutBlockHtml(block) {
   if (block.type === 'lead') {
     return `<p class="about-charter-lead">${esc(block.text)}</p>`;
   }
+  if (block.type === 'tagline') {
+    return `<p class="about-charter-tagline">${esc(block.text)}</p>`;
+  }
+  if (block.type === 'kv') {
+    const rows = (block.items || [])
+      .map((item) => {
+        const val = item.href
+          ? `<a href="${esc(item.href)}" target="_blank" rel="noopener noreferrer" dir="ltr">${esc(item.value)}</a>`
+          : `<span dir="ltr">${esc(item.value)}</span>`;
+        return `<div class="about-charter-kv-row"><strong>${esc(item.label)}</strong> ${val}</div>`;
+      })
+      .join('');
+    return `<div class="about-charter-kv">${rows}</div>`;
+  }
   if (block.type === 'ul') {
-    return `<ul>${(block.items || []).map((item) => `<li>${esc(item)}</li>`).join('')}</ul>`;
+    const itemsHtml = (block.items || [])
+      .map((item) => {
+        if (item && typeof item === 'object') {
+          return `<li><strong>${esc(item.label || '')}</strong> ${esc(item.text || '')}</li>`;
+        }
+        return `<li>${esc(item)}</li>`;
+      })
+      .join('');
+    return `<ul>${itemsHtml}</ul>`;
   }
   if (block.linkHref && block.linkText && block.text.includes(block.linkText)) {
     const idx = block.text.indexOf(block.linkText);
@@ -1112,6 +1139,7 @@ function renderLandingAbout() {
     })
     .join('');
 
+  const hasClosingCards = Boolean(content.commitment && content.vision);
   const commitmentParagraphs = (content.commitment?.paragraphs || [])
     .map((p) => `<p>${esc(p)}</p>`)
     .join('');
@@ -1119,7 +1147,41 @@ function renderLandingAbout() {
     .map((p) => `<p>${esc(p)}</p>`)
     .join('');
 
-  const toolbarHeading = currentLang === 'ur' ? 'مکمل تفصیلات اور اصول' : 'Platform Overview & Charter';
+  const closingHtml = hasClosingCards
+    ? `
+      <div class="about-closing-grid" style="margin-top:20px;">
+        <article class="about-closing-card">
+          <h3>${esc(content.commitment?.title || '')}</h3>
+          ${commitmentParagraphs}
+        </article>
+        <article class="about-closing-card vision">
+          <h3>${esc(content.vision?.title || '')}</h3>
+          ${visionParagraphs}
+          <p class="about-vision-tagline">${esc(content.tagline || '')}</p>
+          <div class="about-vision-site">
+            <span>${esc(content.websiteLabel || '')}</span>
+            <a href="${esc(content.websiteUrl || '#')}" target="_blank" rel="noopener noreferrer" dir="ltr">${esc(content.websiteUrl || '')}</a>
+          </div>
+        </article>
+      </div>
+    `
+    : content.tagline
+      ? `
+        <div class="about-closing-grid single-banner" style="margin-top:20px;">
+          <article class="about-closing-card vision">
+            <p class="about-vision-tagline" style="border-top:none;padding-top:0;margin-top:0 !important;">${esc(content.tagline)}</p>
+            <div class="about-vision-site">
+              <span>${esc(content.websiteLabel || '')}</span>
+              <a href="${esc(content.websiteUrl || '#')}" target="_blank" rel="noopener noreferrer" dir="ltr">${esc(content.websiteUrl || '')}</a>
+            </div>
+          </article>
+        </div>
+      `
+      : '';
+
+  const toolbarHeading =
+    content.toolbarHeading ||
+    (currentLang === 'ur' ? 'مکمل تفصیلات اور اصول' : 'About SkillConnect');
 
   root.innerHTML = `
     <div class="about-charter-toolbar" style="margin-bottom:12px;">
@@ -1133,21 +1195,7 @@ function renderLandingAbout() {
       ${charterCards}
     </div>
 
-    <div class="about-closing-grid" style="margin-top:20px;">
-      <article class="about-closing-card">
-        <h3>${esc(content.commitment?.title || '')}</h3>
-        ${commitmentParagraphs}
-      </article>
-      <article class="about-closing-card vision">
-        <h3>${esc(content.vision?.title || '')}</h3>
-        ${visionParagraphs}
-        <p class="about-vision-tagline">${esc(content.tagline || '')}</p>
-        <div class="about-vision-site">
-          <span>${esc(content.websiteLabel || '')}</span>
-          <a href="${esc(content.websiteUrl || '#')}" target="_blank" rel="noopener noreferrer" dir="ltr">${esc(content.websiteUrl || '')}</a>
-        </div>
-      </article>
-    </div>
+    ${closingHtml}
   `;
 
   root.querySelectorAll('[data-about-toggle]').forEach((btn) => {
@@ -1166,7 +1214,7 @@ function renderLandingAbout() {
   document.getElementById('aboutToggleAllBtn')?.addEventListener('click', () => {
     const allCurrentlyOpen = sections.every((s) => aboutOpenIds.has(s.id));
     if (allCurrentlyOpen) {
-      aboutOpenIds = new Set(['mission']);
+      aboutOpenIds = new Set(['our-mission', 'mission']);
     } else {
       aboutOpenIds = new Set(sections.map((s) => s.id));
     }

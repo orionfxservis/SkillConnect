@@ -71,7 +71,7 @@ html[lang="ur"] body {
 }
 
 html[lang="ur"] .nav-links a {
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.55;
 }
 
@@ -372,12 +372,12 @@ a {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 14px;
 }
 
 .nav-links a {
   text-decoration: none;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--sc-slate-700);
   white-space: nowrap;
@@ -2865,7 +2865,7 @@ a {
 
 .about-meta-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin-top: 22px;
 }
@@ -2891,6 +2891,15 @@ a {
   color: var(--sc-slate-900);
   margin-top: 2px;
   word-break: break-word;
+}
+
+.about-meta-item a {
+  color: var(--sc-emerald-600);
+  text-decoration: none;
+}
+
+.about-meta-item a:hover {
+  text-decoration: underline;
 }
 
 .about-charter-toolbar {
@@ -3058,10 +3067,42 @@ a {
   text-decoration: underline;
 }
 
+.about-charter-kv {
+  margin-top: 12px;
+  display: grid;
+  gap: 8px;
+  background: var(--sc-slate-50);
+  border: 1px solid var(--sc-slate-200);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.about-charter-kv-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: baseline;
+  font-size: 14px;
+}
+
+.about-charter-kv-row strong {
+  color: var(--sc-slate-900);
+}
+
+.about-charter-tagline {
+  margin-top: 14px !important;
+  font-weight: 800;
+  color: var(--sc-emerald-700, #027245);
+}
+
 .about-closing-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+}
+
+.about-closing-grid.single-banner {
+  grid-template-columns: 1fr;
 }
 
 .about-closing-card {
@@ -3317,11 +3358,16 @@ a {
   text-decoration: underline;
 }
 
-/* ==================== 10. CONTACT, LEGAL & DELETE ACCOUNT ==================== */
+/* ==================== 10. CONTACT US ==================== */
 .trust-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
+}
+
+.trust-grid.trust-grid-single {
+  grid-template-columns: minmax(0, 560px);
+  justify-content: center;
 }
 
 .trust-card {
@@ -4007,7 +4053,7 @@ a {
 }
 
 /* ==================== RESPONSIVE BREAKPOINTS ==================== */
-@media (max-width: 1140px) {
+@media (max-width: 1220px) {
   .nav-links {
     display: none;
   }

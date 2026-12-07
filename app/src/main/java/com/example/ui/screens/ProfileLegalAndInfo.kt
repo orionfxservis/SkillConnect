@@ -82,10 +82,13 @@ object SkillConnectPlatformInfo {
   const val PLATFORM_LABEL = "Android Mobile Application and Web-Based Admin Console"
   const val SUPPORT_EMAIL = "support@skillconnect.orionfx.net"
   const val WEBSITE_URL = "https://orionfxservis.github.io/SkillConnect/"
+  const val GITHUB_REPO_URL = "https://github.com/orionfxservis/SkillConnect"
   const val HOSTED_PRIVACY_POLICY_URL =
     "https://orionfxservis.github.io/SkillConnect/privacy-policy.html"
   const val HOSTED_TERMS_CONDITIONS_URL =
     "https://orionfxservis.github.io/SkillConnect/terms-and-conditions.html"
+  const val HOSTED_TERMS_CONDITIONS_UR_URL =
+    "https://orionfxservis.github.io/SkillConnect/terms-and-conditions-ur.html"
   const val HOSTED_TERMS_SERVICE_URL =
     "https://orionfxservis.github.io/SkillConnect/terms-of-service.html"
   const val HOSTED_SERVICE_PROVIDER_AGREEMENT_URL =
@@ -150,12 +153,16 @@ object SkillConnectDocuments {
   fun getDocument(type: SettingsDocumentType, language: String = "en"): SkillConnectDocument {
     if (language == "ur") {
       when (type) {
+        SettingsDocumentType.TERMS_CONDITIONS ->
+          return getUrduTermsAndConditions()
         SettingsDocumentType.SERVICE_PROVIDER_AGREEMENT ->
           return getUrduServiceProviderAgreement()
         SettingsDocumentType.PROVIDER_CODE_OF_CONDUCT ->
           return getUrduProviderCodeOfConduct()
         SettingsDocumentType.HELP_AND_SUPPORT ->
           return getUrduHelpAndSupport()
+        SettingsDocumentType.ABOUT ->
+          return getUrduAbout()
         else -> Unit
       }
     }
@@ -457,6 +464,17 @@ object SkillConnectDocuments {
                           "Protect SkillConnect's legal rights and security.",
                         ),
                     ),
+                    DocumentSubSection(
+                      heading = "4.5 Data Processing and International Transfers",
+                      paragraphs =
+                        listOf(
+                          "SkillConnect may use third-party technology infrastructure and service providers to host, store, process, secure, and deliver application services.",
+                          "Depending on the services configured and the location of the relevant infrastructure, personal information may be processed or stored on servers located inside or outside Pakistan.",
+                          "Such processing may involve service providers operating under their applicable contractual terms, privacy policies, and security arrangements.",
+                          "We take reasonable steps to use appropriate service configurations and safeguards when information is processed by third-party providers.",
+                          "Users should review the privacy and data-processing information published by relevant third-party service providers where applicable.",
+                        ),
+                    ),
                   ),
               ),
               DocumentSection(
@@ -507,6 +525,19 @@ object SkillConnectDocuments {
                     "Disable location access when you do not want to use location-based features.",
                     "Stop optional provider location sharing through the relevant application controls, where available.",
                   ),
+                subSections =
+                  listOf(
+                    DocumentSubSection(
+                      heading = "Additional Location Privacy Notice",
+                      paragraphs =
+                        listOf(
+                          "SkillConnect will request location access when a feature requires location information. Location collection should be limited to the purposes explained to the user and the permissions granted.",
+                          "A provider's approximate service area may be displayed publicly to help customers discover relevant professionals. Precise GPS coordinates and private residential addresses are not intended for unrestricted public display.",
+                          "Where location information is shared with a customer for a specific booking or service arrangement, such sharing should be limited to what is reasonably necessary for that purpose.",
+                          "If background location functionality is introduced, it will be subject to appropriate Android permissions, clear in-app disclosures, and any additional consent required by applicable rules.",
+                        ),
+                    )
+                  ),
                 closingParagraphs =
                   listOf(
                     "We use location information for service discovery, distance calculations, and relevant booking functionality. We do not intend to use location information for unrelated purposes without an appropriate legal basis and, where required, your consent."
@@ -555,19 +586,24 @@ object SkillConnectDocuments {
                 heading = "9. Account Deletion and Data Removal",
                 paragraphs =
                   listOf(
-                    "Users may request deletion of their SkillConnect accounts through the available account deletion feature or by contacting our support team.",
-                    "When an account deletion request is accepted, we will take appropriate steps to delete or de-identify personal information associated with the account, subject to applicable legal and operational requirements. Some information may need to be retained for legitimate reasons, including:",
+                    "Users may request deletion of their SkillConnect accounts through the account deletion option available in the application or through the external Account Deletion page published on our website.",
+                    "After receiving a valid account deletion request, SkillConnect will verify the request and take reasonable steps to delete or de-identify personal information associated with the account, subject to applicable legal obligations and legitimate retention requirements.",
+                    "Certain records may need to be retained for a limited period where reasonably necessary, including:",
                   ),
                 bullets =
                   listOf(
-                    "Pending bookings or unresolved disputes.",
-                    "Fraud prevention and security investigations.",
-                    "Financial and transaction records.",
-                    "Legal obligations and records necessary to protect users or enforce platform policies.",
+                    "Pending bookings, unresolved complaints, or disputes.",
+                    "Financial, payment, and transaction records required for accounting or legal purposes.",
+                    "Fraud prevention, security investigations, and abuse prevention records.",
+                    "Records necessary to establish, exercise, or defend legal claims.",
+                    "Information required to comply with applicable legal obligations.",
                   ),
                 closingParagraphs =
                   listOf(
-                    "Deleting the application from your mobile device does not automatically delete your SkillConnect account. If account creation is available through the website or another platform, an appropriate account deletion request method will also be made available outside the Android application."
+                    "Where information is retained, access will be restricted and the information will not be used for unrelated purposes.",
+                    "Where technically and legally appropriate, personal information will be deleted or de-identified from active systems. Information remaining in backups may be removed according to the applicable backup retention cycle.",
+                    "Deleting the application from your mobile device does not automatically delete your SkillConnect account.",
+                    "For instructions or to submit a deletion request, visit our Account Deletion page or contact support@skillconnect.orionfx.net.",
                   ),
               ),
               DocumentSection(
@@ -586,11 +622,14 @@ object SkillConnectDocuments {
                   ),
               ),
               DocumentSection(
-                heading = "11. Children's Privacy",
+                heading = "11. Children's Privacy and Minimum Age",
                 paragraphs =
                   listOf(
-                    "SkillConnect is intended for individuals who are legally eligible to use the services offered through the platform. The application is not designed to knowingly collect personal information from children in violation of applicable laws.",
-                    "If we become aware that a child's personal information has been collected without the required authorization, we will take appropriate steps to review and address the matter. Parents or legal guardians may contact us if they believe a child has provided personal information through SkillConnect.",
+                    "SkillConnect is intended for individuals aged 18 years or older.",
+                    "Individuals under the age of 18 should not create accounts or independently register as customers or service providers on the platform.",
+                    "We do not knowingly intend to collect personal information from children through account registration.",
+                    "If we become aware that an account has been created by a person below the minimum permitted age, or that personal information has been collected inappropriately, we may restrict the account and take appropriate steps to review and address the matter.",
+                    "Parents or legal guardians who believe that a child has provided personal information through SkillConnect may contact our support team.",
                   ),
               ),
               DocumentSection(
@@ -642,6 +681,17 @@ object SkillConnectDocuments {
                     "Please include sufficient information for us to understand and respond to your request. Do not send your password or unnecessary identity documents by email."
                   ),
               ),
+              DocumentSection(
+                heading = "16. Cookies, Analytics and Website Technologies",
+                paragraphs =
+                  listOf(
+                    "The SkillConnect website may use cookies, browser storage, analytics tools, or similar technologies where required to operate the website, understand website performance, improve user experience, and maintain security.",
+                    "These technologies may collect technical information such as browser type, device information, pages visited, referral information, and general usage statistics.",
+                    "Where third-party analytics or embedded services are used, their providers may process technical information according to their own privacy policies.",
+                    "Users may manage or restrict cookies through their browser settings. Disabling certain technologies may affect some website functionality.",
+                    "We will update this section if additional website tracking or analytics technologies are introduced.",
+                  ),
+              ),
             ),
           footerNote = "End of Privacy Policy • © 2026 SkillConnect – Orion Fx. All rights reserved.",
         )
@@ -650,16 +700,19 @@ object SkillConnectDocuments {
         SkillConnectDocument(
           type = SettingsDocumentType.TERMS_CONDITIONS,
           title = "Terms & Conditions",
-          subtitle = "Rules for using SkillConnect",
-          lastUpdated = "Effective Date: 29 November 2026",
+          subtitle = "Connecting People with Skilled Professionals",
+          lastUpdated = "Effective Date: 7 December 2026 • Version: 1.1",
           summaryBanner =
-            "These Terms & Conditions govern access to and use of the SkillConnect mobile application and related services.",
+            "These Terms & Conditions (Version 1.1) govern access to and use of the SkillConnect mobile application, website features, and associated platform services.",
           metadataRows =
             listOf(
-              "Effective Date" to "29 November 2026",
               "Platform" to SkillConnectPlatformInfo.APP_NAME,
-              "Developer / Operator" to SkillConnectPlatformInfo.DEVELOPER_NAME,
-              "Applicable Platform" to SkillConnectPlatformInfo.PLATFORM_LABEL,
+              "Developer / Platform Operator" to SkillConnectPlatformInfo.DEVELOPER_NAME,
+              "Application" to "SkillConnect Android Mobile Application",
+              "Website" to SkillConnectPlatformInfo.WEBSITE_URL,
+              "Support Email" to SkillConnectPlatformInfo.SUPPORT_EMAIL,
+              "Effective Date" to "7 December 2026",
+              "Version" to "1.1",
             ),
           hostedUrl = SkillConnectPlatformInfo.HOSTED_TERMS_CONDITIONS_URL,
           hostedActionLabel = "Open Hosted Terms & Conditions",
@@ -670,37 +723,45 @@ object SkillConnectDocuments {
                 paragraphs =
                   listOf(
                     "Welcome to SkillConnect.",
-                    "SkillConnect is a digital platform designed to connect customers with independent technicians, service providers, skilled workers, and legal professionals, including Advocates.",
-                    "These Terms & Conditions govern access to and use of the SkillConnect mobile application and related services.",
-                    "By registering an account, accessing the application, or using any SkillConnect feature, you agree to comply with these Terms & Conditions. If you do not agree with these terms, you should not use the platform.",
+                    "SkillConnect is a digital service-discovery and connection platform designed to help customers discover and connect with independent technicians, skilled workers, professional service providers, and legal professionals, including Advocates.",
+                    "These Terms & Conditions govern access to and use of the SkillConnect mobile application, website features, and associated platform services.",
+                    "By creating an account, selecting the applicable acceptance option, or using features where acceptance is not separately required, you agree to comply with these Terms and the other applicable policies of SkillConnect.",
+                    "Where an affirmative acceptance is required, such as during account registration or following a material policy update, your acceptance must be recorded through the relevant platform process.",
+                    "If you do not agree with these Terms, you should not register for or use the relevant SkillConnect services.",
+                    "These Terms should be read together with the SkillConnect Privacy Policy, applicable Terms of Service, and, where relevant, the Service Provider Agreement and Provider Code of Conduct.",
                   ),
               ),
               DocumentSection(
                 heading = "2. Definitions",
-                paragraphs = listOf("For the purpose of these Terms:"),
+                paragraphs = listOf("For the purposes of these Terms:"),
                 bullets =
                   listOf(
-                    "SkillConnect / Platform: The SkillConnect mobile application and its associated services.",
+                    "SkillConnect / Platform: The SkillConnect mobile application, website features, and associated digital services.",
                     "Operator / We / Us: Orion Fx / Orion Fx Services, the developer and operator of SkillConnect.",
                     "User: Any person accessing or using SkillConnect.",
-                    "Customer: A user searching for or requesting services.",
-                    "Service Provider: A technician, skilled worker, professional, or other service provider registered on SkillConnect.",
+                    "Customer: A user searching for, requesting, or booking services.",
+                    "Service Provider: A technician, skilled worker, professional, business, or other eligible provider registered on SkillConnect.",
                     "Advocate: An independent legal professional registered to offer legal consultation or representation.",
-                    "Administrator: An authorized person responsible for managing the platform through the Admin Console.",
+                    "Administrator: An authorised person responsible for managing the platform through the Admin Console.",
                     "Booking: A service request submitted by a customer to a service provider through SkillConnect.",
+                    "Platform Fee: A fee charged by SkillConnect for an applicable subscription, account plan, or platform feature.",
+                    "Service Charges: Amounts charged by an independent service provider for work, materials, consultations, or other services.",
+                    "Policies: The Privacy Policy, Terms of Service, Service Provider Agreement, Provider Code of Conduct, and other applicable platform policies.",
                   ),
               ),
               DocumentSection(
                 heading = "3. Eligibility and Account Registration",
-                paragraphs = listOf("To use SkillConnect, you must:"),
+                paragraphs = listOf("To register for and use SkillConnect, you must:"),
                 numberedItems =
                   listOf(
+                    "Be at least 18 years old.",
                     "Provide accurate and complete registration information.",
                     "Use a valid mobile number or email address as required.",
                     "Keep your account information updated.",
                     "Maintain the confidentiality of your login credentials.",
-                    "Use only your own account.",
-                    "Provide additional information or documents when reasonably required for verification.",
+                    "Use only your own account unless authorised to act on behalf of another person or organisation.",
+                    "Provide additional information or documents when reasonably required for verification or legal compliance.",
+                    "Comply with applicable laws and these Terms.",
                   ),
                 subSections =
                   listOf(
@@ -708,17 +769,19 @@ object SkillConnectDocuments {
                       heading = "You must not:",
                       bullets =
                         listOf(
-                          "Create an account using another person's identity without authorization.",
-                          "Provide false or misleading information.",
+                          "Create an account using another person's identity without lawful authorisation.",
+                          "Provide false, incomplete, or misleading information.",
                           "Create multiple accounts to misuse promotional offers or platform limits.",
-                          "Impersonate another user, professional, company, or organization.",
+                          "Impersonate another user, professional, company, or organisation.",
                           "Use SkillConnect for unlawful activities.",
+                          "Sell, transfer, or share your account without the platform's permission.",
                         ),
                     )
                   ),
                 closingParagraphs =
                   listOf(
-                    "You are responsible for activities carried out through your account, subject to applicable law and the security of the platform."
+                    "You are responsible for maintaining appropriate account security and promptly reporting suspected unauthorised access.",
+                    "SkillConnect may request additional verification where reasonably necessary to protect users and the platform.",
                   ),
               ),
               DocumentSection(
@@ -731,29 +794,38 @@ object SkillConnectDocuments {
                       paragraphs = listOf("Customers may use SkillConnect to:"),
                       bullets =
                         listOf(
-                          "Browse available service categories and search for nearby service providers.",
-                          "View public provider profiles, ratings, service information, and charges.",
-                          "Submit service booking requests and communicate regarding bookings.",
-                          "Submit reviews and complaints, and contact Help & Support.",
+                          "Browse available service categories.",
+                          "Search for nearby service providers.",
+                          "View public provider profiles and available ratings.",
+                          "Review available service information and charges.",
+                          "Submit service booking requests.",
+                          "Communicate regarding bookings.",
+                          "Submit genuine reviews and complaints.",
+                          "Contact Help & Support.",
                         ),
                       highlightNote =
-                        "Customers must provide genuine service requests and treat service providers respectfully.",
+                        "Customers must provide genuine service requests, communicate honestly, and treat service providers respectfully.",
                     ),
                     DocumentSubSection(
                       heading = "4.2 Technicians and Service Providers",
                       paragraphs =
                         listOf(
-                          "Service providers may register to offer services through SkillConnect. They are responsible for:"
+                          "Service providers may register to offer eligible services through SkillConnect. They are responsible for:"
                         ),
                       bullets =
                         listOf(
-                          "Providing accurate personal and professional information and selecting appropriate service categories.",
-                          "Providing genuine qualifications and experience and submitting requested verification documents.",
-                          "Maintaining accurate service charges and availability and responding honestly to customer requests.",
-                          "Providing services professionally and responsibly, and updating their profile when relevant information changes.",
+                          "Providing accurate personal and professional information.",
+                          "Selecting appropriate service categories.",
+                          "Providing genuine qualifications and experience.",
+                          "Submitting requested verification documents.",
+                          "Maintaining accurate service charges and availability.",
+                          "Responding honestly to customer requests.",
+                          "Providing services professionally and responsibly.",
+                          "Updating their profile when relevant information changes.",
+                          "Complying with the Service Provider Agreement and Provider Code of Conduct.",
                         ),
                       highlightNote =
-                        "Service providers must not claim qualifications, licences, certifications, or experience they do not possess.",
+                        "Service providers must not claim qualifications, licences, certifications, registrations, or experience they do not possess. Registration does not guarantee employment, customers, bookings, income, or a minimum amount of work.",
                     ),
                     DocumentSubSection(
                       heading = "4.3 Advocates and Legal Professionals",
@@ -763,12 +835,16 @@ object SkillConnectDocuments {
                         ),
                       bullets =
                         listOf(
-                          "Providing accurate Bar Council enrolment and professional details and maintaining any required registration.",
-                          "Practising only within their lawful professional authority and accurately stating practice areas.",
-                          "Complying with applicable professional rules and ethical obligations, maintaining confidentiality, and avoiding misleading claims about legal outcomes or guarantees.",
+                          "Providing accurate Bar Council enrolment and professional details.",
+                          "Maintaining all required professional registrations.",
+                          "Practising only within their lawful professional authority.",
+                          "Providing accurate information about their legal practice areas.",
+                          "Complying with applicable professional rules and ethical obligations.",
+                          "Maintaining client confidentiality and professional conduct.",
+                          "Avoiding misleading claims about legal outcomes or guarantees.",
                         ),
                       highlightNote =
-                        "SkillConnect may request supporting documents to verify professional registration. Registration on SkillConnect does not itself establish that an Advocate is authorized to practise law.",
+                        "SkillConnect may request supporting documents to verify professional registration. Registration on SkillConnect does not itself establish that an Advocate is authorised to practise law.",
                     ),
                   ),
               ),
@@ -776,36 +852,41 @@ object SkillConnectDocuments {
                 heading = "5. Provider Verification and Approval",
                 paragraphs =
                   listOf(
-                    "SkillConnect may introduce a verification process for technicians, service providers, and Advocates. Verification may include reviewing:"
+                    "SkillConnect may introduce verification procedures for technicians, service providers, and Advocates. Verification may include reviewing:"
                   ),
                 bullets =
                   listOf(
-                    "Identity information and CNIC details, where applicable.",
-                    "Professional certificates and Bar Council enrolment details.",
-                    "Relevant licences, registrations, and other supporting documents.",
+                    "Identity information.",
+                    "CNIC details, where applicable.",
+                    "Professional certificates.",
+                    "Bar Council enrolment details.",
+                    "Relevant licences and registrations.",
+                    "Other supporting documents.",
                   ),
                 subSections =
                   listOf(
                     DocumentSubSection(
-                      heading = "Verification Status & Important Conditions",
+                      heading = "Verification Status & Conditions",
                       paragraphs =
                         listOf(
-                          "Provider accounts may have different verification statuses, such as Pending, Under Review, Approved, or Rejected. Important conditions:"
+                          "Provider accounts may have different verification statuses, such as Pending, Under Review, Approved, or Rejected. The following conditions apply:"
                         ),
                       bullets =
                         listOf(
                           "1. Submitting documents does not guarantee approval.",
-                          "2. Only authorized administrators may approve or reject verification requests.",
-                          "3. A verified badge indicates that specified verification checks have been completed by SkillConnect; it is not a guarantee of service quality, professional conduct, or future performance.",
-                          "4. SkillConnect may request updated documents or additional information.",
-                          "5. Misleading, forged, expired, or invalid documents may result in rejection or account suspension.",
-                          "6. SkillConnect may remove or suspend verification status if relevant information is found to be false or no longer valid.",
+                          "2. Only authorised administrators or designated verification personnel may approve or reject verification requests.",
+                          "3. A verified badge indicates that specified verification checks have been completed by SkillConnect.",
+                          "4. A verified badge does not guarantee service quality, professional conduct, future performance, or the absence of undiscovered issues.",
+                          "5. SkillConnect may request updated documents or additional information.",
+                          "6. Misleading, forged, expired, or invalid documents may result in rejection or account restrictions.",
+                          "7. SkillConnect may remove or suspend verification status if relevant information is found to be false, expired, or no longer valid.",
                         ),
                     )
                   ),
                 closingParagraphs =
                   listOf(
-                    "Users should independently check a professional's credentials before engaging their services."
+                    "Verification procedures may vary depending on the professional category and the documents required.",
+                    "Users should independently check a professional's identity, credentials, licences, and suitability before engaging their services.",
                   ),
               ),
               DocumentSection(
@@ -816,17 +897,20 @@ object SkillConnectDocuments {
                   listOf(
                     "Electricians, Mechanics, Plumbers, Carpenters, Painters.",
                     "CCTV Experts and Installers, Solar Technicians and Installers, AC Technicians.",
-                    "IT Experts, Mobile Repair Technicians, Network Technicians.",
-                    "Generator Technicians, Lift Technicians, Civil Engineers, Architects.",
-                    "Construction Workers, General Labour, Advocates and legal professionals, and other categories introduced by the platform.",
+                    "IT Experts, Mobile Repair Technicians, Generator Technicians, Lift Technicians.",
+                    "Civil Engineers, Architects, Network Technicians, Construction Workers, General Labour.",
+                    "Doctors and healthcare professionals, Teachers and tutors, Printing and advertising services, Gardeners and outdoor service providers.",
+                    "Advocates and legal professionals, and other categories introduced by the platform.",
                   ),
                 closingParagraphs =
                   listOf(
-                    "SkillConnect may add, modify, reorganize, or remove categories as the platform develops. Service providers are responsible for selecting categories that accurately represent the services they are qualified to provide. SkillConnect may hide, restrict, or remove profiles containing misleading, inappropriate, or prohibited information."
+                    "SkillConnect may add, modify, reorganise, restrict, or remove categories as the platform develops.",
+                    "Service providers are responsible for selecting categories that accurately represent the services they are qualified and legally permitted to provide.",
+                    "SkillConnect may hide, restrict, or remove profiles containing misleading, inappropriate, unlawful, or prohibited information.",
                   ),
               ),
               DocumentSection(
-                heading = "7. Booking Rules",
+                heading = "7. Booking Rules and Service Arrangements",
                 paragraphs =
                   listOf(
                     "Customers may submit booking requests to available service providers through the application. The booking process may include:"
@@ -839,68 +923,105 @@ object SkillConnectDocuments {
                     "Submitting a booking request.",
                     "Receiving a response from the provider.",
                     "Confirming the service arrangement.",
-                    "Completing or cancelling the booking.",
+                    "Completing, rescheduling, or cancelling the booking.",
+                  ),
+                subSections =
+                  listOf(
+                    DocumentSubSection(
+                      heading = "Pre-Work Agreement",
+                      paragraphs =
+                        listOf(
+                          "A booking request does not automatically mean that a service provider has accepted the request. A booking will be treated as confirmed according to the booking status and confirmation process displayed in the application.",
+                          "Customers and service providers should clearly agree on the following before work begins:",
+                        ),
+                      bullets =
+                        listOf(
+                          "Nature and scope of the service.",
+                          "Service charges and additional costs.",
+                          "Materials, equipment, and transportation requirements.",
+                          "Expected start and completion times.",
+                          "Payment arrangements.",
+                          "Cancellation conditions and any other relevant terms.",
+                        ),
+                    )
                   ),
                 closingParagraphs =
                   listOf(
-                    "A booking request does not automatically mean that a service provider has accepted the request. Booking availability and confirmation depend on the provider's response and the booking status displayed in the application. Customers and service providers must communicate honestly and provide accurate booking information."
+                    "Unless expressly stated otherwise, the service arrangement is between the customer and the independent service provider.",
+                    "SkillConnect facilitates booking requests and related communication but does not automatically become a party to the separate agreement between the customer and provider.",
+                    "Both parties must provide accurate information and communicate honestly throughout the booking process.",
                   ),
               ),
               DocumentSection(
-                heading = "8. Cancellation and Disputes",
+                heading = "8. Cancellation, Complaints and Disputes",
                 paragraphs =
                   listOf(
-                    "Customers and service providers should communicate promptly if a booking needs to be cancelled, rescheduled, or changed. SkillConnect may provide booking cancellation and complaint-handling features. Users must not:"
+                    "Customers and service providers should communicate promptly if a booking needs to be cancelled, rescheduled, or changed.",
+                    "SkillConnect may provide booking cancellation, complaint submission, and dispute-handling features. Users must not:",
                   ),
                 bullets =
                   listOf(
-                    "Submit false complaints or misleading evidence during a dispute.",
-                    "Repeatedly make bookings without genuine intention to use the service.",
+                    "Submit false complaints.",
+                    "Repeatedly make bookings without a genuine intention to use the service.",
                     "Accept bookings and intentionally fail to attend without reasonable communication.",
                     "Misuse cancellation features to harass another user.",
+                    "Submit misleading evidence during a dispute.",
+                    "Use complaints to threaten or unfairly pressure another person.",
                   ),
                 closingParagraphs =
                   listOf(
-                    "Where a dispute is reported, SkillConnect may review available booking information, messages, complaints, and other relevant records and take appropriate platform action. However, the platform does not guarantee that every dispute can be resolved or that a particular outcome will be achieved."
+                    "Where a dispute is reported, SkillConnect may review available booking information, messages, complaints, and other relevant records, subject to its Privacy Policy and applicable law.",
+                    "SkillConnect may take appropriate platform action based on the available information. Where reasonably practicable, the parties may be asked to provide additional information or evidence before a decision is made.",
+                    "A complaint alone does not establish that a user has violated these Terms. SkillConnect aims to facilitate fair handling of platform-related complaints but does not guarantee that every dispute can be resolved or that a particular outcome will be achieved.",
+                    "Nothing in this section prevents users from exercising their legal rights or approaching the relevant authorities.",
                   ),
               ),
               DocumentSection(
-                heading = "9. Service Charges and Payments",
+                heading = "9. Service Charges, Platform Fees and Payments",
                 paragraphs =
                   listOf(
-                    "Service providers are responsible for accurately communicating their service charges and any additional costs to customers. Customers should confirm the final price, service scope, materials, transportation costs, and other relevant charges with the provider before work begins.",
-                    "Where SkillConnect introduces paid plans, subscriptions, booking charges, or other platform fees:",
+                    "Service providers are responsible for accurately communicating their service charges and any additional costs to customers.",
+                    "Customers should confirm the final price, service scope, materials, transportation costs, consultation charges, and other relevant expenses with the provider before work begins.",
+                    "Where SkillConnect introduces paid plans, subscriptions, booking charges, advertising charges, or other platform fees:",
                   ),
                 bullets =
                   listOf(
                     "Applicable charges will be communicated through the platform.",
-                    "Users must review the relevant pricing before purchasing.",
-                    "Payments must be made through the supported payment methods and will be subject to confirmation.",
-                    "Refunds, where applicable, will be handled according to the published payment and refund terms.",
+                    "Users must review the relevant pricing and conditions before purchasing.",
+                    "Payments must be made through the supported payment methods.",
+                    "Payment status will be subject to confirmation through the relevant payment process.",
+                    "Refunds, where applicable, will be handled according to the published payment and refund terms and applicable law.",
+                    "Users must provide accurate payment information.",
                   ),
                 closingParagraphs =
                   listOf(
-                    "Users must not attempt to manipulate payment records, submit fraudulent payment evidence, or bypass legitimate platform charges. Unless a specific payment arrangement is clearly provided by SkillConnect, service fees agreed directly between customers and independent providers are separate from SkillConnect platform fees."
+                    "Users must not manipulate payment records, submit fraudulent payment evidence, or attempt to bypass legitimate platform charges.",
+                    "Unless a specific payment arrangement is clearly provided by SkillConnect, service charges agreed directly between customers and independent providers are separate from SkillConnect platform fees.",
+                    "SkillConnect will communicate if it introduces a payment collection or processing arrangement that changes how service payments are handled. A payment made for a SkillConnect subscription or platform feature is separate from any amount agreed between a customer and an independent service provider.",
                   ),
               ),
               DocumentSection(
                 heading = "10. Free and Paid Account Plans",
                 paragraphs =
                   listOf(
-                    "SkillConnect may provide different account plans. New accounts may initially receive access to a Free plan with limited booking or call usage. The platform may introduce paid or upgraded plans that provide additional features or booking limits. The following conditions apply:"
+                    "SkillConnect may provide different account plans for eligible service providers.",
+                    "New provider accounts may initially receive access to a Free plan with a limited number of eligible confirmed bookings or calls. The platform may introduce a paid or upgraded plan, including a Charged or Paid plan, offering additional features or higher booking limits. The following conditions apply:",
                   ),
                 numberedItems =
                   listOf(
-                    "Plan features and limits will be displayed in the application.",
+                    "Plan features, prices, and usage limits will be displayed in the application or relevant purchase interface.",
                     "Free plan usage limits may be enforced by the platform.",
                     "Paid plan features become available subject to successful payment and activation.",
                     "SkillConnect may revise plan prices, features, and limits with appropriate notice.",
                     "Users must not manipulate account information to bypass plan restrictions.",
-                    "Any promotional offer will be subject to its stated duration and conditions.",
+                    "Promotional offers will be subject to their stated duration and conditions.",
+                    "Renewal, cancellation, and refund conditions will be communicated before or during the applicable purchase process.",
                   ),
                 closingParagraphs =
                   listOf(
-                    "Temporary free registration or promotional offers do not create a permanent entitlement to free services."
+                    "Temporary free registration or promotional offers do not create a permanent entitlement to free services.",
+                    "SkillConnect does not guarantee a minimum number of bookings, calls, customers, or income under any account plan.",
+                    "Any material change to an existing paid plan will be communicated appropriately, subject to applicable law and the relevant subscription conditions.",
                   ),
               ),
               DocumentSection(
@@ -913,12 +1034,16 @@ object SkillConnectDocuments {
                   listOf(
                     "Grant location permission only when they choose to use relevant features.",
                     "Provide accurate service locations where required.",
-                    "Avoid sharing another person's location without authorization.",
+                    "Avoid sharing another person's location without authorisation.",
                     "Use location-sharing features responsibly.",
+                    "Avoid using location information to stalk, harass, threaten, or monitor another person without authorisation.",
                   ),
                 closingParagraphs =
                   listOf(
-                    "Service providers are responsible for managing their availability and location-sharing settings. Location information must not be used to stalk, harass, threaten, or monitor another person without authorization. Location permissions and data handling are also governed by the SkillConnect Privacy Policy."
+                    "Service providers are responsible for managing their availability and location-sharing settings.",
+                    "The display of an approximate service area does not necessarily disclose a provider's precise residential or current location.",
+                    "Precise location information will be handled according to the applicable permissions, feature settings, and SkillConnect Privacy Policy.",
+                    "Location permissions and data handling are also governed by the SkillConnect Privacy Policy.",
                   ),
               ),
               DocumentSection(
@@ -934,17 +1059,20 @@ object SkillConnectDocuments {
                     "Avoid false accusations and deliberately misleading information.",
                     "Not disclose another person's private information.",
                     "Not contain advertisements, spam, or unrelated promotional content.",
+                    "Comply with applicable law.",
                   ),
                 closingParagraphs =
                   listOf(
-                    "Users must not purchase, fabricate, manipulate, or threaten others to obtain ratings. SkillConnect may remove or restrict reviews that violate these Terms & Conditions or applicable law."
+                    "Users must not purchase, fabricate, manipulate, or threaten others to obtain ratings.",
+                    "SkillConnect may review, remove, restrict, or disable reviews that violate these Terms or applicable law.",
+                    "A review represents the opinion or experience of the person submitting it and does not necessarily represent the views of SkillConnect.",
                   ),
               ),
               DocumentSection(
                 heading = "13. User Conduct and Prohibited Activities",
                 paragraphs =
                   listOf(
-                    "All users must use SkillConnect lawfully and respectfully. The following activities are prohibited:"
+                    "All users must use SkillConnect lawfully, responsibly, and respectfully. The following activities are prohibited:"
                   ),
                 numberedItems =
                   listOf(
@@ -953,38 +1081,43 @@ object SkillConnectDocuments {
                     "Harassment, threats, abuse, or discrimination.",
                     "Posting illegal, offensive, or harmful content.",
                     "Misusing another person's personal information.",
-                    "Attempting unauthorized access to accounts or platform systems.",
+                    "Attempting unauthorised access to accounts or platform systems.",
                     "Interfering with application security or functionality.",
                     "Spamming users or sending unsolicited promotional messages.",
                     "Manipulating reviews, ratings, bookings, or payment records.",
                     "Using SkillConnect for unlawful services or activities.",
                     "Misrepresenting professional qualifications.",
-                    "Collecting user information without authorization.",
+                    "Collecting user information without authorisation or a lawful basis.",
                     "Attempting to bypass account restrictions or security controls.",
+                    "Uploading malicious software or harmful files.",
+                    "Using the platform to facilitate illegal transactions or activities.",
                   ),
                 closingParagraphs =
                   listOf(
-                    "SkillConnect may investigate reported violations and take appropriate action."
+                    "SkillConnect may investigate reported violations and take appropriate action in accordance with these Terms and applicable policies."
                   ),
               ),
               DocumentSection(
                 heading = "14. Independent Service Providers and Professional Responsibility",
                 paragraphs =
                   listOf(
-                    "Technicians, service providers, and Advocates listed on SkillConnect are independent professionals. They are not automatically employees, agents, partners, or representatives of Orion Fx merely because they have registered on the platform. Each provider is responsible for:"
+                    "Technicians, service providers, and Advocates listed on SkillConnect are independent professionals.",
+                    "Unless expressly agreed otherwise in a separate written arrangement, registration on SkillConnect does not make a provider an employee, agent, partner, or representative of Orion Fx. Each provider is responsible for:",
                   ),
                 bullets =
                   listOf(
                     "The quality and safety of their services.",
-                    "Their professional qualifications and legal authorization.",
+                    "Their professional qualifications and legal authorisation.",
                     "Their conduct toward customers.",
                     "Their agreed charges and service commitments.",
-                    "Their compliance with applicable laws.",
+                    "Their compliance with applicable laws and professional requirements.",
                     "Any warranties or guarantees they personally offer.",
+                    "Their own taxes, business expenses, and legal obligations, where applicable.",
                   ),
                 closingParagraphs =
                   listOf(
-                    "Customers should verify the provider's identity, qualifications, service scope, and charges before entering into an agreement."
+                    "Customers should verify the provider's identity, qualifications, service scope, and charges before entering into an agreement.",
+                    "Nothing in this section excludes any responsibility that SkillConnect may have under applicable law or a separate written agreement.",
                   ),
               ),
               DocumentSection(
@@ -995,38 +1128,65 @@ object SkillConnectDocuments {
                   ),
                 bullets =
                   listOf(
-                    "Is not a law firm and does not itself provide legal advice.",
-                    "Does not represent customers in court and does not guarantee legal outcomes.",
+                    "Is not a law firm.",
+                    "Does not itself provide legal advice.",
+                    "Does not represent customers in court.",
+                    "Does not guarantee legal outcomes.",
                     "Does not create an Advocate-client relationship merely through registration or use of the platform.",
                   ),
                 closingParagraphs =
                   listOf(
-                    "Any legal consultation, representation, professional advice, or agreement is between the customer and the relevant Advocate. Users should independently verify the Advocate's Bar Council registration and suitability before engaging their services. Advocates remain responsible for complying with applicable professional laws, regulations, and ethical obligations."
+                    "Any legal consultation, representation, professional advice, or agreement is between the customer and the relevant Advocate.",
+                    "Users should independently verify the Advocate's Bar Council registration, professional standing, and suitability before engaging their services.",
+                    "Advocates remain responsible for complying with applicable professional laws, regulations, and ethical obligations. SkillConnect does not interfere with the independent professional judgement or legal advice of an Advocate.",
                   ),
               ),
               DocumentSection(
                 heading = "16. Privacy and Personal Information",
                 paragraphs =
                   listOf(
-                    "Users' personal information is handled according to the SkillConnect Privacy Policy. By using the platform, users acknowledge that certain information may be processed to provide account registration, provider discovery, booking, verification, support, security, and other platform features.",
-                    "Users must not misuse, copy, publish, or disclose another user's personal information obtained through SkillConnect without proper authorization or a lawful basis. The Privacy Policy explains how personal information is collected, used, stored, shared, and deleted.",
+                    "Users' personal information is handled according to the SkillConnect Privacy Policy. SkillConnect may process relevant information to provide:"
+                  ),
+                bullets =
+                  listOf(
+                    "Account registration and authentication.",
+                    "Provider discovery and profile management.",
+                    "Booking and communication features.",
+                    "Identity and professional verification.",
+                    "Customer support and complaint handling.",
+                    "Payment and subscription administration.",
+                    "Platform security, fraud prevention, and service improvement.",
+                  ),
+                closingParagraphs =
+                  listOf(
+                    "Users must not misuse, copy, publish, or disclose another user's personal information obtained through SkillConnect without proper authorisation or a lawful basis.",
+                    "The Privacy Policy explains how personal information is collected, used, stored, shared, and deleted, along with applicable user rights and privacy-related procedures.",
+                    "Users should review the Privacy Policy before using features that require personal information or location permissions.",
                   ),
               ),
               DocumentSection(
-                heading = "17. Account Suspension and Termination",
+                heading = "17. Account Suspension, Restrictions and Termination",
                 paragraphs =
                   listOf(
                     "SkillConnect may restrict, suspend, or terminate an account where reasonably necessary, including when:"
                   ),
                 bullets =
                   listOf(
-                    "A user violates these Terms & Conditions or submits false identity or professional information.",
-                    "Fraudulent activity is detected or a user misuses bookings, payments, or platform features.",
-                    "Harassment or threats are reported, verification requirements are not satisfied, or continued access creates a security or legal risk.",
+                    "A user violates these Terms or applicable platform policies.",
+                    "False identity or professional information is submitted.",
+                    "Fraudulent activity is detected.",
+                    "A user misuses bookings, payments, or platform features.",
+                    "Harassment, threats, or other serious misconduct are reported.",
+                    "Verification requirements are not satisfied.",
+                    "Continued platform access creates a reasonable security, legal, or operational risk.",
+                    "A user repeatedly attempts to bypass platform restrictions.",
                   ),
                 closingParagraphs =
                   listOf(
-                    "Where appropriate and legally permitted, SkillConnect may provide an explanation or an opportunity to respond. Users may also request account deletion through the available application feature or support channel. Account suspension or termination does not remove obligations or liabilities that arose before termination."
+                    "Depending on the circumstances, actions may include a warning, request for information, temporary restriction, profile suspension, account suspension, or termination.",
+                    "Where appropriate and legally permitted, SkillConnect will provide an explanation and a reasonable opportunity for the affected user to respond before a final decision. Users may submit an appeal through the available Help & Support process where an appeal mechanism is provided.",
+                    "SkillConnect may take immediate temporary protective action where reasonably necessary to address serious safety, fraud, security, or legal risks. Such action may be reviewed afterwards where appropriate.",
+                    "A complaint alone does not automatically establish a violation. Users may request account deletion through the available application feature or the published Account Deletion process. Account suspension or termination does not remove obligations or liabilities that arose before termination.",
                   ),
               ),
               DocumentSection(
@@ -1037,31 +1197,39 @@ object SkillConnectDocuments {
                   ),
                 bullets =
                   listOf(
-                    "Maintenance, technical failures, or internet or network interruptions.",
-                    "Third-party service outages or security incidents.",
-                    "Updates, improvements, or circumstances outside our reasonable control.",
+                    "Maintenance.",
+                    "Technical failures.",
+                    "Internet or network interruptions.",
+                    "Third-party service outages.",
+                    "Security incidents.",
+                    "Updates and improvements.",
+                    "Circumstances outside our reasonable control.",
                   ),
                 closingParagraphs =
                   listOf(
-                    "SkillConnect may add, modify, suspend, or discontinue features when reasonably necessary for platform operation, security, or improvement."
+                    "SkillConnect may add, modify, suspend, or discontinue features where reasonably necessary for platform operation, security, legal compliance, or improvement.",
+                    "Where a material change significantly affects existing users, SkillConnect will make reasonable efforts to provide appropriate notice.",
                   ),
               ),
               DocumentSection(
-                heading = "19. Intellectual Property",
+                heading = "19. Intellectual Property and User-Submitted Content",
                 paragraphs =
                   listOf(
                     "The SkillConnect name, logo, application design, software, platform content, and associated branding are owned by or lawfully used by their respective rights holders. Users must not:"
                   ),
                 bullets =
                   listOf(
-                    "Copy or reproduce protected platform content without authorization.",
+                    "Copy or reproduce protected platform content without authorisation.",
                     "Reverse engineer or attempt to extract source code except where permitted by law.",
-                    "Use SkillConnect branding without permission or distribute unauthorized modified versions of the application.",
+                    "Use SkillConnect branding without permission.",
+                    "Distribute unauthorised modified versions of the application.",
                     "Infringe the intellectual property rights of other users or third parties.",
                   ),
                 closingParagraphs =
                   listOf(
-                    "Users retain responsibility for content and materials they upload and must have the necessary rights or permissions to share them."
+                    "Users retain ownership of the content and materials they lawfully submit, subject to the rights of any other person or rights holder.",
+                    "By submitting profile information, photographs, service descriptions, reviews, or other content, users grant SkillConnect a limited, non-exclusive, royalty-free permission to host, store, reproduce, display, and process that content as reasonably necessary to operate, promote, secure, and improve the platform. This permission is limited to the purposes of providing and operating SkillConnect and does not transfer ownership of user content to the platform.",
+                    "Users confirm that they have the necessary rights or permissions to submit and share their content. SkillConnect may remove or restrict content that violates these Terms, applicable policies, or the rights of another person. Where appropriate, users may request correction or removal of their submitted content, subject to applicable legal and operational requirements.",
                   ),
               ),
               DocumentSection(
@@ -1073,20 +1241,37 @@ object SkillConnectDocuments {
                 bullets =
                   listOf(
                     "SkillConnect does not guarantee the quality, safety, availability, or outcome of services provided by independent professionals.",
-                    "SkillConnect does not guarantee that a customer will find a suitable provider or that verification guarantees future conduct or service performance.",
-                    "SkillConnect is not responsible for agreements made directly between customers and providers, except for responsibilities that cannot lawfully be excluded.",
+                    "SkillConnect does not guarantee that a customer will find a suitable provider.",
+                    "Verification does not guarantee future conduct or service performance.",
+                    "SkillConnect does not guarantee uninterrupted or error-free platform availability.",
+                    "SkillConnect is not automatically a party to agreements made directly between customers and providers.",
                     "SkillConnect does not guarantee the accuracy of every user-submitted profile, review, or service description.",
                   ),
                 closingParagraphs =
                   listOf(
-                    "Nothing in these Terms excludes or limits any consumer or other legal rights that cannot be excluded or limited under applicable law."
+                    "SkillConnect will remain responsible for obligations that it expressly accepts under these Terms or that cannot lawfully be excluded or limited.",
+                    "Nothing in these Terms excludes or limits any consumer rights, statutory protections, or other legal remedies that cannot be excluded or limited under applicable law.",
                   ),
               ),
               DocumentSection(
-                heading = "21. Indemnity",
+                heading = "21. User Responsibility and Indemnity",
                 paragraphs =
                   listOf(
-                    "To the extent permitted by applicable law, users may be responsible for losses, claims, or expenses arising from their unlawful conduct, fraudulent activity, infringement of third-party rights, or material violation of these Terms. This section does not remove any rights or remedies that users have under applicable law."
+                    "Users are responsible for their own actions, information, content, and conduct while using SkillConnect.",
+                    "To the extent permitted by applicable law, a user may be responsible for losses, claims, damages, or reasonable expenses arising directly from:",
+                  ),
+                bullets =
+                  listOf(
+                    "The user's unlawful conduct or fraudulent activity.",
+                    "A material violation of these Terms.",
+                    "Infringement of another person's intellectual property or legal rights.",
+                    "Deliberate misuse of another person's personal information.",
+                    "False or misleading information knowingly submitted by the user.",
+                  ),
+                closingParagraphs =
+                  listOf(
+                    "Any responsibility under this section will be assessed according to the user's conduct, the circumstances, and applicable law.",
+                    "Nothing in this section creates an obligation to indemnify SkillConnect for its own unlawful conduct, negligence where liability cannot legally be excluded, or obligations that cannot lawfully be transferred to a user.",
                   ),
               ),
               DocumentSection(
@@ -1095,28 +1280,35 @@ object SkillConnectDocuments {
                   listOf("SkillConnect may update these Terms & Conditions from time to time to reflect:"),
                 bullets =
                   listOf(
-                    "New features, services, or provider categories.",
+                    "New features and services.",
                     "Changes to booking or payment processes.",
-                    "Security improvements, changes in applicable laws, or operational/business requirements.",
+                    "New provider categories.",
+                    "Security improvements.",
+                    "Changes in applicable laws.",
+                    "Operational or business requirements.",
                   ),
                 closingParagraphs =
                   listOf(
-                    "Updated Terms will be made available through the application or another appropriate platform location, with a revised effective date. Where required, users will be notified and asked to accept material changes before continuing to use affected services."
+                    "Updated Terms will be published through the application or another appropriate platform location with a revised version number and effective date.",
+                    "Where changes are material, SkillConnect will make reasonable efforts to notify affected users. Where required, users will be asked to review and affirmatively accept the revised Terms before continuing to use affected services.",
+                    "Previous versions and relevant acceptance records may be retained for legal, security, and audit purposes in accordance with the Privacy Policy and applicable law.",
                   ),
               ),
               DocumentSection(
-                heading = "23. Governing Law and Disputes",
+                heading = "23. Governing Law and Dispute Resolution",
                 paragraphs =
                   listOf(
-                    "These Terms & Conditions are intended to operate in accordance with the applicable laws of Pakistan, subject to any mandatory legal protections and jurisdictional requirements.",
-                    "Any dispute concerning these Terms should first be raised through SkillConnect Help & Support so the matter can be reviewed. Nothing in this section prevents a user from exercising any legal rights or remedies available under applicable law.",
+                    "These Terms & Conditions are intended to operate in accordance with the applicable laws of Pakistan, subject to mandatory legal protections and jurisdictional requirements.",
+                    "Users are encouraged to raise platform-related complaints through SkillConnect Help & Support so that the matter can be reviewed through the available complaint-handling process.",
+                    "Where a dispute cannot be resolved through the platform, the parties may pursue the remedies available under applicable Pakistani law before the relevant competent authority or court.",
+                    "Nothing in this section prevents a user from exercising any statutory rights, consumer protections, or other legal remedies available under applicable law.",
                   ),
               ),
               DocumentSection(
                 heading = "24. Contact Information",
                 paragraphs =
                   listOf(
-                    "For questions, complaints, or clarification regarding these Terms & Conditions, contact:"
+                    "For questions, complaints, clarification, or assistance regarding these Terms & Conditions, contact:"
                   ),
                 bullets =
                   listOf(
@@ -1124,7 +1316,11 @@ object SkillConnectDocuments {
                     "Developer / Operator: ${SkillConnectPlatformInfo.DEVELOPER_NAME}",
                     "Email: ${SkillConnectPlatformInfo.SUPPORT_EMAIL}",
                     "Website: ${SkillConnectPlatformInfo.WEBSITE_URL}",
-                    "Support: SkillConnect → Help & Support",
+                    "In-App Support: SkillConnect → Help & Support",
+                  ),
+                closingParagraphs =
+                  listOf(
+                    "For privacy-related requests, please refer to the SkillConnect Privacy Policy or contact our support team."
                   ),
               ),
             ),
@@ -2059,47 +2255,271 @@ object SkillConnectDocuments {
 
       SettingsDocumentType.HELP_AND_SUPPORT -> getEnglishHelpAndSupport()
 
-      SettingsDocumentType.ABOUT ->
-        SkillConnectDocument(
-          type = SettingsDocumentType.ABOUT,
-          title = "About SkillConnect",
-          subtitle = "Application information and developer details",
-          lastUpdated = "Version ${SkillConnectPlatformInfo.APP_VERSION}",
-          summaryBanner =
-            "SkillConnect connects customers with trusted local technicians, skilled workers, and Advocates through verified profiles, live area discovery, and organized booking tracking.",
-          metadataRows =
-            listOf(
-              "Application" to SkillConnectPlatformInfo.APP_NAME,
-              "App Version" to SkillConnectPlatformInfo.APP_VERSION,
-              "Developer" to SkillConnectPlatformInfo.DEVELOPER_NAME,
-              "Website" to SkillConnectPlatformInfo.WEBSITE_URL,
-              "Support Email" to SkillConnectPlatformInfo.SUPPORT_EMAIL,
-            ),
-          hostedUrl = SkillConnectPlatformInfo.WEBSITE_URL,
-          hostedActionLabel = "Open Official Website",
-          sections =
-            listOf(
-              DocumentSection(
-                heading = "Platform Overview",
-                paragraphs =
-                  listOf(
-                    "Built by Orion Fx / Orion Fx Services, SkillConnect serves both everyday households and verified service professionals across Android and our web management portal."
-                  ),
-              ),
-              DocumentSection(
-                heading = "Key Capabilities",
-                bullets =
-                  listOf(
-                    "20+ home, electrical, plumbing, HVAC, automotive, and legal service categories.",
-                    "4-stage provider and Advocate verification with live availability controls.",
-                    "In-app booking timeline, verified customer reviews, and direct Help & Support.",
-                  ),
-              ),
-            ),
-          footerNote = "© 2026 SkillConnect – Orion Fx. All rights reserved.",
-        )
+      SettingsDocumentType.ABOUT -> getEnglishAbout()
     }
   }
+
+  private fun getEnglishAbout(): SkillConnectDocument =
+    SkillConnectDocument(
+      type = SettingsDocumentType.ABOUT,
+      title = "About Us – SkillConnect",
+      subtitle = "Connecting People with Skilled Professionals",
+      lastUpdated = "SkillConnect v${SkillConnectPlatformInfo.APP_VERSION}",
+      summaryBanner =
+        "SkillConnect is a digital service-discovery and connection platform developed to make it easier for individuals, households, and businesses to discover and connect with skilled professionals, independent technicians, and local service providers.",
+      metadataRows =
+        listOf(
+          "Platform" to SkillConnectPlatformInfo.APP_NAME,
+          "Application Version" to "SkillConnect v${SkillConnectPlatformInfo.APP_VERSION}",
+          "Developer / Operator" to SkillConnectPlatformInfo.DEVELOPER_NAME,
+          "Support Email" to SkillConnectPlatformInfo.SUPPORT_EMAIL,
+          "Website" to SkillConnectPlatformInfo.WEBSITE_URL,
+          "GitHub Repository" to SkillConnectPlatformInfo.GITHUB_REPO_URL,
+        ),
+      hostedUrl = "${SkillConnectPlatformInfo.WEBSITE_URL}#about",
+      hostedActionLabel = "Open About Us on Website",
+      sections =
+        listOf(
+          DocumentSection(
+            heading = "Connecting People with Skilled Professionals",
+            paragraphs =
+              listOf(
+                "SkillConnect is a digital service-discovery and connection platform developed to make it easier for individuals, households, and businesses to discover and connect with skilled professionals, independent technicians, and local service providers.",
+                "Whether you need an electrician, plumber, AC technician, carpenter, home painter, welder, generator technician, solar expert, IT specialist, mechanic, doctor, teacher, legal advocate, printing service, or another professional, SkillConnect helps you explore relevant service categories and discover service providers in your area.",
+                "Our goal is to make finding local services simpler, more accessible, and more convenient while giving skilled individuals and independent professionals an opportunity to showcase their skills, experience, and services to potential customers.",
+              ),
+          ),
+          DocumentSection(
+            heading = "Our Mission",
+            paragraphs =
+              listOf(
+                "Our mission is to connect people with relevant service providers through an accessible digital platform, encourage opportunities for skilled individuals, and support the growth of local service businesses and professional services."
+              ),
+          ),
+          DocumentSection(
+            heading = "What SkillConnect Offers",
+            bullets =
+              listOf(
+                "Service Discovery: Explore different service categories and find professionals relevant to your requirements.",
+                "Local Service Providers: Discover service providers operating in your area, subject to availability and location coverage.",
+                "Professional Profiles: View available provider information, skills, experience, service details, and other profile information.",
+                "Booking and Communication: Use available platform features to submit service requests and communicate with service providers.",
+                "Opportunities for Skilled Individuals: Allow technicians and independent professionals to register, create profiles, and connect with potential customers.",
+                "Growing Service Categories: Access a range of services, with additional categories introduced as the platform develops.",
+              ),
+          ),
+          DocumentSection(
+            heading = "For Customers",
+            paragraphs =
+              listOf(
+                "SkillConnect helps customers discover service providers for household, technical, professional, and other everyday requirements.",
+                "Customers can explore available categories, review the information displayed on provider profiles, and submit booking requests through the platform where the relevant features are available.",
+                "Customers are encouraged to discuss service requirements, pricing, timelines, qualifications, and other important details directly with the selected provider before confirming any work.",
+              ),
+          ),
+          DocumentSection(
+            heading = "For Service Providers",
+            paragraphs =
+              listOf(
+                "SkillConnect provides an opportunity for technicians, skilled workers, independent professionals, and eligible service businesses to showcase their services and connect with potential customers.",
+                "Registered providers may create profiles, describe their skills and experience, select relevant service categories, and use available booking features according to their account plan and applicable platform policies.",
+                "Registration does not guarantee employment, a minimum number of bookings, customers, or income.",
+              ),
+          ),
+          DocumentSection(
+            heading = "Our Platform's Role and Responsibilities",
+            paragraphs =
+              listOf(
+                "SkillConnect operates as a digital discovery and connection platform. Unless expressly stated otherwise in a separate written agreement, SkillConnect does not directly employ registered service providers and does not itself perform the services offered by them.",
+                "Service providers generally operate independently and are responsible for their own services, professional conduct, qualifications, licences, pricing, work arrangements, and compliance with applicable laws.",
+                "Customers are responsible for evaluating the suitability of a provider and agreeing on the scope, price, schedule, and conditions of a service before work begins.",
+                "SkillConnect may provide platform features for provider registration, profile information, verification, bookings, communication, reviews, complaints, and account management. The availability of these features does not constitute a guarantee of a provider's identity, qualifications, performance, or suitability unless a specific verification is expressly identified by SkillConnect.",
+              ),
+          ),
+          DocumentSection(
+            heading = "Professional Qualifications and Verification",
+            paragraphs =
+              listOf(
+                "Certain services may require professional qualifications, licences, registrations, or other legal permissions.",
+                "Providers offering regulated professional services, including medical and legal services, must hold the applicable qualifications and valid registrations required by the relevant Pakistani authorities or professional bodies.",
+                "SkillConnect may request documents or conduct verification checks according to its policies. Any verification is limited to the checks expressly carried out and communicated by the platform. Customers should independently confirm professional credentials and suitability where necessary.",
+              ),
+          ),
+          DocumentSection(
+            heading = "Our Commitment",
+            paragraphs =
+              listOf(
+                "We aim to develop SkillConnect as a useful, transparent, and accessible platform by:"
+              ),
+            bullets =
+              listOf(
+                "Improving the service-discovery and booking experience.",
+                "Providing clear platform policies and user guidance.",
+                "Offering channels for support, complaints, and reporting issues.",
+                "Encouraging responsible conduct by customers and service providers.",
+                "Protecting user information in accordance with our Privacy Policy.",
+                "Improving platform functionality and introducing useful service categories.",
+              ),
+          ),
+          DocumentSection(
+            heading = "Important Information",
+            paragraphs =
+              listOf(
+                "SkillConnect facilitates connections between customers and independent service providers. The actual service agreement, work arrangements, pricing, payments, and performance are subject to the arrangements made between the customer and the relevant provider, together with applicable platform terms and policies.",
+                "SkillConnect does not guarantee the availability, quality, completion, or outcome of any service. The platform's role and any responsibilities it accepts are governed by its published Terms & Conditions, Terms of Service, Privacy Policy, and other applicable agreements.",
+              ),
+          ),
+          DocumentSection(
+            heading = "Contact Us",
+            paragraphs =
+              listOf(
+                "For general information, assistance, feedback, or platform-related enquiries, please contact:"
+              ),
+            bullets =
+              listOf(
+                "Platform: SkillConnect",
+                "Application Version: SkillConnect v1.0",
+                "Developer / Operator: Orion Fx / Orion Fx Services",
+                "Support Email: support@skillconnect.orionfx.net",
+                "Website: https://orionfxservis.github.io/SkillConnect/",
+                "GitHub Repository: https://github.com/orionfxservis/SkillConnect",
+              ),
+            closingParagraphs =
+              listOf("SkillConnect – Connecting People with Skilled Professionals."),
+          ),
+        ),
+      footerNote = "SkillConnect – Connecting People with Skilled Professionals. • © 2026 Orion Fx",
+    )
+
+  private fun getUrduAbout(): SkillConnectDocument =
+    SkillConnectDocument(
+      type = SettingsDocumentType.ABOUT,
+      title = "ہمارے بارے میں – SkillConnect",
+      subtitle = "ہنر مند پیشہ ور افراد کو لوگوں سے ملانے کا ایک مؤثر ذریعہ",
+      lastUpdated = "SkillConnect v${SkillConnectPlatformInfo.APP_VERSION}",
+      summaryBanner =
+        "SkillConnect ایک ڈیجیٹل سروس ڈسکوری اور رابطہ پلیٹ فارم ہے، جسے اس مقصد کے لیے تیار کیا گیا ہے کہ افراد، گھرانوں اور کاروباری اداروں کے لیے ہنر مند پیشہ ور افراد، آزادانہ طور پر کام کرنے والے ٹیکنیشنز اور مقامی سروس فراہم کرنے والوں کو تلاش کرنا اور ان سے رابطہ کرنا آسان ہو۔",
+      metadataRows =
+        listOf(
+          "پلیٹ فارم" to SkillConnectPlatformInfo.APP_NAME,
+          "ایپلی کیشن ورژن" to "SkillConnect v${SkillConnectPlatformInfo.APP_VERSION}",
+          "ڈویلپر / آپریٹر" to SkillConnectPlatformInfo.DEVELOPER_NAME,
+          "سپورٹ ای میل" to SkillConnectPlatformInfo.SUPPORT_EMAIL,
+          "ویب سائٹ" to SkillConnectPlatformInfo.WEBSITE_URL,
+        ),
+      hostedUrl = "${SkillConnectPlatformInfo.WEBSITE_URL}#about",
+      hostedActionLabel = "ویب سائٹ پر ہمارے بارے میں کھولیں",
+      sections =
+        listOf(
+          DocumentSection(
+            heading = "ہنر مند پیشہ ور افراد کو لوگوں سے ملانے کا ایک مؤثر ذریعہ",
+            paragraphs =
+              listOf(
+                "SkillConnect ایک ڈیجیٹل سروس ڈسکوری اور رابطہ پلیٹ فارم ہے، جسے اس مقصد کے لیے تیار کیا گیا ہے کہ افراد، گھرانوں اور کاروباری اداروں کے لیے ہنر مند پیشہ ور افراد، آزادانہ طور پر کام کرنے والے ٹیکنیشنز اور مقامی سروس فراہم کرنے والوں کو تلاش کرنا اور ان سے رابطہ کرنا آسان ہو۔",
+                "چاہے آپ کو الیکٹریشن، پلمبر، اے سی ٹیکنیشن، کارپینٹر، ہوم پینٹر، ویلڈر، جنریٹر ٹیکنیشن، سولر ماہر، آئی ٹی اسپیشلسٹ، مکینک، ڈاکٹر، استاد، قانونی مشیر، وکیل، پرنٹنگ سروس یا کسی دوسرے پیشہ ور فرد کی ضرورت ہو، SkillConnect آپ کو متعلقہ سروس کیٹیگریز دیکھنے اور اپنے علاقے میں دستیاب سروس فراہم کرنے والوں کو تلاش کرنے میں مدد دیتا ہے۔",
+                "ہمارا مقصد خدمات کی تلاش کو آسان، قابلِ رسائی اور زیادہ سہل بنانا ہے، جبکہ ہنر مند افراد اور آزاد پیشہ ور افراد کو اپنی مہارت، تجربے اور خدمات متعارف کروانے اور ممکنہ صارفین سے رابطہ قائم کرنے کا موقع فراہم کرنا بھی ہے۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "ہمارا مشن",
+            paragraphs =
+              listOf(
+                "ہمارا مشن ایک آسان اور قابلِ رسائی ڈیجیٹل پلیٹ فارم کے ذریعے لوگوں کو متعلقہ سروس فراہم کرنے والوں سے منسلک کرنا، ہنر مند افراد کے لیے نئے مواقع پیدا کرنے میں مدد دینا اور مقامی خدمات و کاروبار کی ترقی میں معاونت کرنا ہے۔"
+              ),
+          ),
+          DocumentSection(
+            heading = "SkillConnect کی اہم سہولیات",
+            bullets =
+              listOf(
+                "خدمات کی تلاش: مختلف سروس کیٹیگریز دیکھیں اور اپنی ضرورت کے مطابق متعلقہ پیشہ ور افراد تلاش کریں۔",
+                "مقامی سروس فراہم کرنے والے: اپنے علاقے میں کام کرنے والے دستیاب سروس فراہم کرنے والوں کو تلاش کریں، بشرطیکہ متعلقہ علاقے میں یہ سہولت دستیاب ہو۔",
+                "پیشہ ورانہ پروفائلز: سروس فراہم کرنے والوں کی دستیاب معلومات، مہارت، تجربہ، خدمات اور پروفائل کی دیگر تفصیلات دیکھیں۔",
+                "بکنگ اور رابطہ: پلیٹ فارم پر دستیاب سہولیات کے ذریعے سروس کی درخواست جمع کروائیں اور سروس فراہم کرنے والوں سے رابطہ کریں۔",
+                "ہنر مند افراد کے لیے مواقع: ٹیکنیشنز اور آزاد پیشہ ور افراد کو رجسٹریشن، پروفائل بنانے اور ممکنہ صارفین سے رابطہ قائم کرنے کا موقع فراہم کریں۔",
+                "بڑھتی ہوئی سروس کیٹیگریز: مختلف شعبوں کی خدمات سے فائدہ اٹھائیں، جبکہ پلیٹ فارم کی ترقی کے ساتھ نئی کیٹیگریز بھی شامل کی جا سکتی ہیں۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "صارفین کے لیے",
+            paragraphs =
+              listOf(
+                "SkillConnect صارفین کو گھریلو، تکنیکی، پیشہ ورانہ اور روزمرہ ضروریات کے لیے متعلقہ سروس فراہم کرنے والوں کو تلاش کرنے میں مدد دیتا ہے۔",
+                "صارفین دستیاب کیٹیگریز دیکھ سکتے ہیں، سروس فراہم کرنے والوں کے پروفائلز میں موجود معلومات کا جائزہ لے سکتے ہیں اور جہاں متعلقہ سہولت دستیاب ہو، پلیٹ فارم کے ذریعے بکنگ کی درخواست جمع کروا سکتے ہیں۔",
+                "کسی بھی کام کی تصدیق کرنے سے پہلے صارفین کو مشورہ دیا جاتا ہے کہ وہ منتخب سروس فراہم کرنے والے سے کام کی نوعیت، قیمت، مدت، مطلوبہ قابلیت اور دیگر اہم شرائط واضح طور پر طے کر لیں۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "سروس فراہم کرنے والوں کے لیے",
+            paragraphs =
+              listOf(
+                "SkillConnect ٹیکنیشنز، ہنر مند کارکنوں، آزاد پیشہ ور افراد اور اہل سروس کاروباروں کو اپنی خدمات متعارف کروانے اور ممکنہ صارفین سے رابطہ قائم کرنے کا موقع فراہم کرتا ہے۔",
+                "رجسٹرڈ سروس فراہم کرنے والے اپنی پروفائل بنا سکتے ہیں، اپنی مہارت اور تجربے کی تفصیلات درج کر سکتے ہیں، متعلقہ سروس کیٹیگریز منتخب کر سکتے ہیں اور اپنے اکاؤنٹ پلان اور پلیٹ فارم کی قابلِ اطلاق پالیسیوں کے مطابق بکنگ کی سہولیات استعمال کر سکتے ہیں۔",
+                "صرف رجسٹریشن کروانے سے ملازمت، کام، بکنگ، صارفین یا آمدنی کی کسی مخصوص مقدار کی ضمانت نہیں ملتی۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "پلیٹ فارم کا کردار اور ذمہ داریاں",
+            paragraphs =
+              listOf(
+                "SkillConnect ایک ڈیجیٹل سروس ڈسکوری اور رابطہ پلیٹ فارم کے طور پر کام کرتا ہے۔ کسی علیحدہ تحریری معاہدے میں واضح طور پر کچھ اور طے نہ کیا گیا ہو تو SkillConnect رجسٹرڈ سروس فراہم کرنے والوں کو براہِ راست ملازمت فراہم نہیں کرتا اور نہ ہی خود ان کی جانب سے پیش کی جانے والی خدمات انجام دیتا ہے۔",
+                "سروس فراہم کرنے والے عمومی طور پر آزاد حیثیت سے کام کرتے ہیں اور اپنی خدمات، پیشہ ورانہ رویے، قابلیت، لائسنس، قیمتوں، کام کے انتظامات اور متعلقہ قوانین کی پابندی کے خود ذمہ دار ہوتے ہیں۔",
+                "صارفین کی ذمہ داری ہے کہ وہ کسی سروس فراہم کرنے والے کا انتخاب کرتے وقت اس کی موزونیت کا جائزہ لیں اور کام شروع ہونے سے پہلے سروس کی نوعیت، قیمت، وقت اور دیگر شرائط باہمی رضامندی سے طے کریں۔",
+                "SkillConnect پلیٹ فارم پر رجسٹریشن، پروفائل کی معلومات، تصدیق، بکنگ، رابطے، ریویوز، شکایات اور اکاؤنٹ مینجمنٹ جیسی سہولیات فراہم کر سکتا ہے۔ تاہم، ان سہولیات کی دستیابی بذاتِ خود کسی سروس فراہم کرنے والے کی شناخت، قابلیت، کارکردگی یا موزونیت کی ضمانت نہیں ہوتی، جب تک SkillConnect کسی مخصوص تصدیقی عمل کو واضح طور پر مکمل شدہ قرار نہ دے۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "پیشہ ورانہ قابلیت اور تصدیق",
+            paragraphs =
+              listOf(
+                "بعض خدمات کے لیے پیشہ ورانہ قابلیت، لائسنس، رجسٹریشن یا دیگر قانونی اجازت ناموں کا ہونا ضروری ہو سکتا ہے۔",
+                "طبی اور قانونی خدمات سمیت ایسے پیشوں سے وابستہ افراد کو متعلقہ پاکستانی سرکاری اداروں یا پیشہ ورانہ تنظیموں کے مقرر کردہ قوانین کے مطابق مطلوبہ تعلیمی قابلیت اور درست رجسٹریشن یا لائسنس رکھنا ضروری ہے۔",
+                "SkillConnect اپنی پالیسیوں کے مطابق سروس فراہم کرنے والوں سے دستاویزات طلب کر سکتا ہے یا ان کی معلومات کی تصدیق کر سکتا ہے۔ کسی بھی تصدیق کی حدود صرف ان اقدامات تک محدود ہوں گی جو پلیٹ فارم نے حقیقتاً انجام دیے ہوں اور جنہیں واضح طور پر بیان کیا گیا ہو۔ صارفین کو ضرورت کے مطابق پیشہ ورانہ اسناد اور قابلیت کی خود بھی تصدیق کرنی چاہیے۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "ہمارا عزم",
+            paragraphs =
+              listOf(
+                "ہم SkillConnect کو ایک مفید، شفاف اور قابلِ رسائی پلیٹ فارم بنانے کے لیے درج ذیل امور پر توجہ دیتے ہیں:"
+              ),
+            bullets =
+              listOf(
+                "خدمات کی تلاش اور بکنگ کے تجربے کو بہتر بنانا۔",
+                "پلیٹ فارم کی واضح پالیسیاں اور صارفین کے لیے رہنمائی فراہم کرنا۔",
+                "معاونت، شکایات اور مسائل کی اطلاع دینے کے ذرائع مہیا کرنا۔",
+                "صارفین اور سروس فراہم کرنے والوں کے درمیان ذمہ دارانہ رویے کی حوصلہ افزائی کرنا۔",
+                "اپنی پرائیویسی پالیسی کے مطابق صارفین کی معلومات کے تحفظ کے لیے اقدامات کرنا۔",
+                "پلیٹ فارم کی سہولیات بہتر بنانا اور ضرورت کے مطابق نئی سروس کیٹیگریز متعارف کروانا۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "اہم معلومات",
+            paragraphs =
+              listOf(
+                "SkillConnect صارفین اور آزاد سروس فراہم کرنے والوں کے درمیان رابطہ قائم کرنے میں سہولت فراہم کرتا ہے۔ اصل سروس معاہدہ، کام کے انتظامات، قیمتیں، ادائیگی اور خدمات کی انجام دہی صارف اور متعلقہ سروس فراہم کرنے والے کے درمیان طے پانے والے معاملات اور پلیٹ فارم کی قابلِ اطلاق شرائط و پالیسیوں کے تابع ہوں گے۔",
+                "SkillConnect کسی بھی سروس کی دستیابی، معیار، تکمیل یا مطلوبہ نتائج کی ضمانت نہیں دیتا۔ پلیٹ فارم کا کردار اور اس کی جانب سے قبول کردہ ذمہ داریاں اس کی شائع شدہ شرائط و ضوابط، سروس کی شرائط، پرائیویسی پالیسی اور دیگر قابلِ اطلاق معاہدوں کے مطابق ہوں گی۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "ہم سے رابطہ کریں",
+            paragraphs =
+              listOf(
+                "عمومی معلومات، معاونت، تجاویز، رائے یا پلیٹ فارم سے متعلق سوالات کے لیے درج ذیل ذرائع سے رابطہ کیا جا سکتا ہے:"
+              ),
+            bullets =
+              listOf(
+                "پلیٹ فارم: SkillConnect",
+                "ایپلی کیشن ورژن: SkillConnect v1.0",
+                "ڈویلپر / آپریٹر: Orion Fx / Orion Fx Services",
+                "سپورٹ ای میل: support@skillconnect.orionfx.net",
+                "ویب سائٹ: https://orionfxservis.github.io/SkillConnect/",
+              ),
+            closingParagraphs =
+              listOf("SkillConnect – لوگوں کو ہنر مند پیشہ ور افراد سے ملانے کا ایک آسان ذریعہ۔"),
+          ),
+        ),
+      footerNote = "SkillConnect – لوگوں کو ہنر مند پیشہ ور افراد سے ملانے کا ایک آسان ذریعہ۔ • © 2026 Orion Fx",
+    )
 
   private fun getEnglishHelpAndSupport(): SkillConnectDocument =
     SkillConnectDocument(
@@ -3047,6 +3467,637 @@ object SkillConnectDocuments {
       footerNote = "سروس فراہم کرنے والوں کے معاہدے کا اختتام (ورژن 1.0 – اردو) • © 2026 SkillConnect – Orion FX.",
     )
 
+  private fun getUrduTermsAndConditions(): SkillConnectDocument =
+    SkillConnectDocument(
+      type = SettingsDocumentType.TERMS_CONDITIONS,
+      title = "شرائط و ضوابط",
+      subtitle = "لوگوں کو ہنر مند پیشہ ور افراد سے ملانے کا ایک مؤثر ذریعہ",
+      lastUpdated = "مؤثر ہونے کی تاریخ: 7 دسمبر 2026 • ورژن: 1.1",
+      summaryBanner =
+        "یہ شرائط و ضوابط (ورژن 1.1) SkillConnect موبائل ایپلی کیشن، ویب سائٹ کی سہولیات اور متعلقہ پلیٹ فارم سروسز تک رسائی اور ان کے استعمال پر لاگو ہوں گے۔",
+      metadataRows =
+        listOf(
+          "پلیٹ فارم" to SkillConnectPlatformInfo.APP_NAME,
+          "ڈویلپر / پلیٹ فارم آپریٹر" to SkillConnectPlatformInfo.DEVELOPER_NAME,
+          "ایپلی کیشن" to "SkillConnect اینڈرائیڈ موبائل ایپلی کیشن",
+          "ویب سائٹ" to SkillConnectPlatformInfo.WEBSITE_URL,
+          "سپورٹ ای میل" to SkillConnectPlatformInfo.SUPPORT_EMAIL,
+          "مؤثر ہونے کی تاریخ" to "7 دسمبر 2026",
+          "دستاویز کا ورژن" to "1.1",
+        ),
+      hostedUrl = SkillConnectPlatformInfo.HOSTED_TERMS_CONDITIONS_UR_URL,
+      hostedActionLabel = "آن لائن شرائط و ضوابط کھولیں",
+      sections =
+        listOf(
+          DocumentSection(
+            heading = "1. تعارف اور شرائط کی منظوری",
+            paragraphs =
+              listOf(
+                "SkillConnect میں خوش آمدید۔",
+                "SkillConnect ایک ڈیجیٹل سروس ڈسکوری اور رابطہ پلیٹ فارم ہے، جس کا مقصد صارفین کو آزادانہ طور پر کام کرنے والے ٹیکنیشنز، ہنر مند کارکنوں، پیشہ ورانہ خدمات فراہم کرنے والے افراد اور قانونی پیشہ ور افراد، بشمول وکلاء، کو تلاش کرنے اور ان سے رابطہ قائم کرنے میں مدد فراہم کرنا ہے۔",
+                "یہ شرائط و ضوابط SkillConnect موبائل ایپلی کیشن، ویب سائٹ کی سہولیات اور متعلقہ پلیٹ فارم سروسز تک رسائی اور ان کے استعمال پر لاگو ہوں گے۔",
+                "اکاؤنٹ بنانے، متعلقہ منظوری کے آپشن کو منتخب کرنے یا ایسی سہولیات استعمال کرنے کے ذریعے جن کے لیے الگ سے منظوری ضروری نہ ہو، آپ ان شرائط اور SkillConnect کی دیگر قابلِ اطلاق پالیسیوں کی پابندی کرنے سے اتفاق کرتے ہیں۔",
+                "جہاں واضح اور باقاعدہ منظوری ضروری ہو، مثلاً اکاؤنٹ رجسٹریشن یا کسی اہم پالیسی میں تبدیلی کے بعد، وہاں آپ کی منظوری پلیٹ فارم کے متعلقہ طریقۂ کار کے ذریعے ریکارڈ کی جائے گی۔",
+                "اگر آپ ان شرائط سے اتفاق نہیں کرتے تو آپ کو متعلقہ SkillConnect سروسز کے لیے رجسٹریشن یا ان کا استعمال نہیں کرنا چاہیے۔",
+                "ان شرائط کو SkillConnect کی پرائیویسی پالیسی، قابلِ اطلاق سروس کی شرائط اور جہاں ضروری ہو، سروس فراہم کنندہ کے معاہدے اور سروس فراہم کنندگان کے ضابطۂ اخلاق کے ساتھ پڑھا جانا چاہیے۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "2. اہم اصطلاحات اور تعریفیں",
+            paragraphs = listOf("ان شرائط میں درج ذیل اصطلاحات کے معنی یہ ہوں گے:"),
+            bullets =
+              listOf(
+                "SkillConnect / پلیٹ فارم: SkillConnect موبائل ایپلی کیشن، ویب سائٹ کی سہولیات اور متعلقہ ڈیجیٹل سروسز۔",
+                "آپریٹر / ہم / ہمارا: Orion Fx / Orion Fx Services، جو SkillConnect کا ڈویلپر اور آپریٹر ہے۔",
+                "صارف: کوئی بھی شخص جو SkillConnect تک رسائی حاصل کرے یا اسے استعمال کرے۔",
+                "کسٹمر / صارفِ خدمات: ایسا صارف جو خدمات تلاش کرے، درخواست دے یا بکنگ کروائے۔",
+                "سروس فراہم کنندہ: کوئی ٹیکنیشن، ہنر مند کارکن، پیشہ ور فرد، کاروبار یا دیگر اہل فرد جو SkillConnect پر رجسٹر ہو۔",
+                "وکیل / قانونی پیشہ ور: ایسا آزاد قانونی پیشہ ور جو قانونی مشاورت یا قانونی نمائندگی کی خدمات فراہم کرنے کے لیے رجسٹر ہو۔",
+                "ایڈمنسٹریٹر: ایسا مجاز فرد جو ایڈمن کنسول کے ذریعے پلیٹ فارم کا انتظام کرتا ہو۔",
+                "بکنگ: SkillConnect کے ذریعے کسٹمر کی جانب سے کسی سروس فراہم کنندہ کو بھیجی جانے والی خدمات کی درخواست۔",
+                "پلیٹ فارم فیس: SkillConnect کی جانب سے کسی قابلِ اطلاق سبسکرپشن، اکاؤنٹ پلان یا پلیٹ فارم سہولت کے عوض وصول کی جانے والی فیس۔",
+                "سروس چارجز: وہ رقم جو کوئی آزاد سروس فراہم کنندہ اپنے کام، سامان، مشاورت یا دیگر خدمات کے عوض وصول کرتا ہے۔",
+                "پالیسیاں: پرائیویسی پالیسی، شرائط و ضوابط، سروس کی شرائط، سروس فراہم کنندہ کا معاہدہ، سروس فراہم کنندگان کا ضابطۂ اخلاق اور پلیٹ فارم کی دیگر قابلِ اطلاق پالیسیاں۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "3. اہلیت اور اکاؤنٹ رجسٹریشن",
+            paragraphs = listOf("SkillConnect پر رجسٹریشن اور استعمال کے لیے ضروری ہے کہ آپ:"),
+            numberedItems =
+              listOf(
+                "کم از کم 18 سال کی عمر کے ہوں۔",
+                "رجسٹریشن کے دوران درست اور مکمل معلومات فراہم کریں۔",
+                "ضرورت کے مطابق درست موبائل نمبر یا ای میل ایڈریس استعمال کریں۔",
+                "اپنے اکاؤنٹ کی معلومات کو تازہ ترین رکھیں۔",
+                "اپنے لاگ اِن کی تفصیلات اور پاس ورڈ کو محفوظ رکھیں۔",
+                "کسی دوسرے شخص کا اکاؤنٹ استعمال نہ کریں، سوائے اس صورت میں جب آپ کو قانونی طور پر اس کی اجازت حاصل ہو۔",
+                "تصدیق یا قانونی تقاضوں کے لیے معقول طور پر طلب کی جانے والی اضافی معلومات یا دستاویزات فراہم کریں۔",
+                "قابلِ اطلاق قوانین اور ان شرائط کی پابندی کریں۔",
+              ),
+            subSections =
+              listOf(
+                DocumentSubSection(
+                  heading = "آپ درج ذیل کام نہیں کر سکتے:",
+                  bullets =
+                    listOf(
+                      "قانونی اجازت کے بغیر کسی دوسرے شخص کی شناخت استعمال کرتے ہوئے اکاؤنٹ بنانا۔",
+                      "غلط، نامکمل یا گمراہ کن معلومات فراہم کرنا۔",
+                      "تشہیری سہولیات یا پلیٹ فارم کی مقررہ حدود کا غلط فائدہ اٹھانے کے لیے متعدد اکاؤنٹس بنانا۔",
+                      "کسی دوسرے شخص، پیشہ ور فرد، کمپنی یا ادارے کی نقالی کرنا۔",
+                      "SkillConnect کو غیر قانونی سرگرمیوں کے لیے استعمال کرنا۔",
+                      "پلیٹ فارم کی اجازت کے بغیر اپنا اکاؤنٹ فروخت کرنا، منتقل کرنا یا کسی دوسرے شخص کے ساتھ شیئر کرنا۔",
+                    ),
+                )
+              ),
+            closingParagraphs =
+              listOf(
+                "آپ اپنے اکاؤنٹ کی سیکیورٹی برقرار رکھنے اور کسی بھی مشتبہ غیر مجاز رسائی کی فوری اطلاع دینے کے ذمہ دار ہیں۔",
+                "SkillConnect صارفین کے تحفظ اور پلیٹ فارم کی سیکیورٹی کے لیے ضرورت کے مطابق اضافی تصدیق طلب کر سکتا ہے۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "4. صارفین کے اکاؤنٹ کی اقسام",
+            paragraphs = listOf("SkillConnect مختلف اقسام کے صارفین کو سہولت فراہم کرتا ہے، جن میں شامل ہیں:"),
+            subSections =
+              listOf(
+                DocumentSubSection(
+                  heading = "4.1 کسٹمرز",
+                  paragraphs = listOf("کسٹمرز SkillConnect کو درج ذیل مقاصد کے لیے استعمال کر سکتے ہیں:"),
+                  bullets =
+                    listOf(
+                      "دستیاب سروس کیٹیگریز دیکھنا۔",
+                      "قریبی سروس فراہم کرنے والوں کو تلاش کرنا۔",
+                      "سروس فراہم کرنے والوں کے عوامی پروفائلز اور دستیاب ریٹنگز دیکھنا۔",
+                      "دستیاب خدمات اور چارجز کی معلومات حاصل کرنا۔",
+                      "سروس کی بکنگ کی درخواست بھیجنا۔",
+                      "بکنگ سے متعلق رابطہ اور گفتگو کرنا۔",
+                      "حقیقی تجربے کی بنیاد پر ریویو اور شکایت جمع کروانا۔",
+                      "ہیلپ اینڈ سپورٹ سے رابطہ کرنا۔",
+                    ),
+                  highlightNote =
+                    "کسٹمرز کو حقیقی ضروریات کے مطابق درخواستیں بھیجنی چاہئیں، ایمانداری سے رابطہ کرنا چاہیے اور سروس فراہم کرنے والوں کے ساتھ احترام سے پیش آنا چاہیے۔",
+                ),
+                DocumentSubSection(
+                  heading = "4.2 ٹیکنیشنز اور سروس فراہم کرنے والے",
+                  paragraphs =
+                    listOf(
+                      "سروس فراہم کرنے والے SkillConnect کے ذریعے اپنی اہل خدمات پیش کرنے کے لیے رجسٹریشن کر سکتے ہیں۔ وہ درج ذیل امور کے ذمہ دار ہوں گے:"
+                    ),
+                  bullets =
+                    listOf(
+                      "درست ذاتی اور پیشہ ورانہ معلومات فراہم کرنا۔",
+                      "مناسب سروس کیٹیگریز منتخب کرنا۔",
+                      "اپنی قابلیت اور تجربے کی حقیقی تفصیلات دینا۔",
+                      "مطلوبہ تصدیقی دستاویزات جمع کروانا۔",
+                      "اپنی سروس کی قیمتوں اور دستیابی کو درست رکھنا۔",
+                      "کسٹمر کی درخواستوں کا دیانت داری سے جواب دینا۔",
+                      "پیشہ ورانہ اور ذمہ دارانہ انداز میں خدمات فراہم کرنا۔",
+                      "اپنی پروفائل میں متعلقہ تبدیلیوں کی صورت میں معلومات اپ ڈیٹ کرنا۔",
+                      "سروس فراہم کنندہ کے معاہدے اور ضابطۂ اخلاق کی پابندی کرنا۔",
+                    ),
+                  highlightNote =
+                    "سروس فراہم کرنے والے ایسی قابلیت، لائسنس، سرٹیفکیٹ، رجسٹریشن یا تجربے کا دعویٰ نہیں کر سکتے جو ان کے پاس موجود نہ ہو۔ صرف رجسٹریشن کروانے سے ملازمت، کسٹمرز، بکنگ، آمدنی یا کام کی کسی مخصوص مقدار کی ضمانت نہیں ملتی۔",
+                ),
+                DocumentSubSection(
+                  heading = "4.3 وکلاء اور قانونی پیشہ ور افراد",
+                  paragraphs =
+                    listOf(
+                      "وکلاء SkillConnect پر رجسٹریشن کر کے اپنی قانونی خدمات کو صارفین کے لیے قابلِ تلاش بنا سکتے ہیں۔ وہ درج ذیل امور کے ذمہ دار ہوں گے:"
+                    ),
+                  bullets =
+                    listOf(
+                      "درست بار کونسل انرولمنٹ اور پیشہ ورانہ تفصیلات فراہم کرنا۔",
+                      "تمام ضروری پیشہ ورانہ رجسٹریشنز برقرار رکھنا۔",
+                      "صرف ان خدمات کی پیشکش کرنا جن کی قانونی طور پر اجازت ہو۔",
+                      "اپنی قانونی پریکٹس کے شعبوں کے بارے میں درست معلومات فراہم کرنا۔",
+                      "قابلِ اطلاق پیشہ ورانہ قوانین اور اخلاقی ضوابط کی پابندی کرنا۔",
+                      "کلائنٹ کی رازداری اور پیشہ ورانہ طرزِ عمل برقرار رکھنا۔",
+                      "قانونی نتائج یا کامیابی کی گمراہ کن ضمانتیں نہ دینا۔",
+                    ),
+                  highlightNote =
+                    "SkillConnect پیشہ ورانہ رجسٹریشن کی تصدیق کے لیے معاون دستاویزات طلب کر سکتا ہے۔ SkillConnect پر رجسٹریشن بذاتِ خود اس بات کا ثبوت نہیں کہ کسی وکیل کو قانون کی پریکٹس کرنے کی مکمل اجازت حاصل ہے۔",
+                ),
+              ),
+          ),
+          DocumentSection(
+            heading = "5. سروس فراہم کرنے والوں کی تصدیق اور منظوری",
+            paragraphs =
+              listOf(
+                "SkillConnect ٹیکنیشنز، سروس فراہم کرنے والوں اور وکلاء کے لیے تصدیقی طریقۂ کار متعارف کروا سکتا ہے۔ اس تصدیق میں درج ذیل معلومات یا دستاویزات کا جائزہ شامل ہو سکتا ہے:"
+              ),
+            bullets =
+              listOf(
+                "شناختی معلومات۔",
+                "جہاں ضروری ہو، شناختی کارڈ (CNIC) کی تفصیلات۔",
+                "پیشہ ورانہ سرٹیفکیٹس۔",
+                "بار کونسل انرولمنٹ کی تفصیلات۔",
+                "متعلقہ لائسنس اور رجسٹریشن۔",
+                "دیگر معاون دستاویزات۔",
+              ),
+            subSections =
+              listOf(
+                DocumentSubSection(
+                  heading = "تصدیقی صورتحال اور شرائط",
+                  paragraphs =
+                    listOf(
+                      "سروس فراہم کرنے والے کے اکاؤنٹ کی تصدیقی صورتحال مختلف ہو سکتی ہے، مثلاً زیرِ التوا، زیرِ جائزہ، منظور شدہ یا مسترد شدہ۔ درج ذیل شرائط لاگو ہوں گی:"
+                    ),
+                  bullets =
+                    listOf(
+                      "1. دستاویزات جمع کروانے سے منظوری کی ضمانت نہیں ملتی۔",
+                      "2. صرف مجاز ایڈمنسٹریٹرز یا نامزد تصدیقی عملہ ہی تصدیقی درخواست منظور یا مسترد کر سکتا ہے۔",
+                      "3. تصدیق شدہ بیج اس بات کی نشاندہی کرتا ہے کہ SkillConnect کی جانب سے مخصوص تصدیقی اقدامات مکمل کیے گئے ہیں۔",
+                      "4. تصدیق شدہ بیج مستقبل کے پیشہ ورانہ رویے، سروس کے معیار، کارکردگی یا کسی نامعلوم مسئلے کی عدم موجودگی کی ضمانت نہیں دیتا۔",
+                      "5. SkillConnect اضافی معلومات یا تازہ دستاویزات طلب کر سکتا ہے۔",
+                      "6. گمراہ کن، جعلی، زائد المیعاد یا غیر معتبر دستاویزات کی صورت میں درخواست مسترد یا اکاؤنٹ محدود کیا جا سکتا ہے۔",
+                      "7. اگر متعلقہ معلومات غلط، زائد المیعاد یا غیر معتبر ثابت ہوں تو SkillConnect تصدیقی حیثیت ختم یا معطل کر سکتا ہے۔",
+                    ),
+                )
+              ),
+            closingParagraphs =
+              listOf(
+                "تصدیقی طریقۂ کار پیشہ ورانہ کیٹیگری اور مطلوبہ دستاویزات کے مطابق مختلف ہو سکتا ہے۔",
+                "صارفین کو سروس حاصل کرنے سے پہلے ضرورت کے مطابق متعلقہ پیشہ ور فرد کی شناخت، اسناد، لائسنس اور موزونیت کی خود بھی تصدیق کرنی چاہیے۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "6. سروس کیٹیگریز اور سروس فراہم کرنے والوں کی پروفائلز",
+            paragraphs =
+              listOf("SkillConnect میں درج ذیل سمیت مختلف سروس کیٹیگریز دستیاب ہو سکتی ہیں:"),
+            bullets =
+              listOf(
+                "الیکٹریشنز، مکینکس، پلمبرز، کارپینٹرز، پینٹرز۔",
+                "سی سی ٹی وی ماہرین اور انسٹالرز، سولر ٹیکنیشنز اور انسٹالرز، اے سی ٹیکنیشنز۔",
+                "آئی ٹی ماہرین، موبائل ریپیئر ٹیکنیشنز، جنریٹر ٹیکنیشنز، لفٹ ٹیکنیشنز۔",
+                "سول انجینئرز، آرکیٹیکٹس، نیٹ ورک ٹیکنیشنز، تعمیراتی کارکن، عمومی مزدور۔",
+                "ڈاکٹرز اور طبی پیشہ ور افراد، اساتذہ اور ٹیوٹرز، پرنٹنگ اور ایڈورٹائزنگ سروسز، مالی اور بیرونی ماحول کی دیکھ بھال کرنے والے افراد۔",
+                "وکلاء اور قانونی پیشہ ور افراد، اور دیگر کیٹیگریز جو مستقبل میں پلیٹ فارم پر شامل کی جا سکتی ہیں۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "SkillConnect پلیٹ فارم کی ترقی کے ساتھ سروس کیٹیگریز شامل، تبدیل، منظم، محدود یا ختم کر سکتا ہے۔",
+                "سروس فراہم کرنے والے اس بات کے ذمہ دار ہیں کہ وہ صرف ایسی کیٹیگریز منتخب کریں جو ان کی حقیقی مہارت اور قانونی طور پر فراہم کی جا سکنے والی خدمات کی درست نمائندگی کرتی ہوں۔",
+                "SkillConnect ایسی پروفائلز کو چھپا، محدود یا ختم کر سکتا ہے جن میں گمراہ کن، نامناسب، غیر قانونی یا ممنوعہ معلومات موجود ہوں۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "7. بکنگ کے اصول اور سروس کے انتظامات",
+            paragraphs =
+              listOf(
+                "کسٹمرز ایپلی کیشن کے ذریعے دستیاب سروس فراہم کرنے والوں کو بکنگ کی درخواست بھیج سکتے ہیں۔ بکنگ کے عمل میں درج ذیل مراحل شامل ہو سکتے ہیں:"
+              ),
+            numberedItems =
+              listOf(
+                "سروس کیٹیگری منتخب کرنا۔",
+                "سروس فراہم کرنے والے کا انتخاب کرنا۔",
+                "مطلوبہ سروس کی تفصیلات فراہم کرنا۔",
+                "بکنگ کی درخواست بھیجنا۔",
+                "سروس فراہم کرنے والے کا جواب موصول ہونا۔",
+                "سروس کے انتظامات کی تصدیق ہونا۔",
+                "بکنگ مکمل کرنا، وقت تبدیل کرنا یا منسوخ کرنا۔",
+              ),
+            subSections =
+              listOf(
+                DocumentSubSection(
+                  heading = "کام شروع ہونے سے پہلے باہمی رضامندی",
+                  paragraphs =
+                    listOf(
+                      "بکنگ کی درخواست بھیجنے کا مطلب یہ نہیں کہ سروس فراہم کرنے والے نے درخواست قبول کر لی ہے۔ بکنگ کو اسی وقت تصدیق شدہ تصور کیا جائے گا جب ایپلی کیشن میں دکھائے گئے بکنگ اسٹیٹس اور تصدیقی طریقۂ کار کے مطابق اس کی تصدیق ہو جائے۔",
+                      "کام شروع ہونے سے پہلے کسٹمر اور سروس فراہم کرنے والے کو درج ذیل امور واضح طور پر باہمی رضامندی سے طے کر لینے چاہئیں:",
+                    ),
+                  bullets =
+                    listOf(
+                      "کام کی نوعیت اور دائرۂ کار۔",
+                      "سروس چارجز اور اضافی اخراجات۔",
+                      "سامان، آلات اور آمدورفت کے تقاضے۔",
+                      "کام شروع کرنے اور مکمل کرنے کا متوقع وقت۔",
+                      "ادائیگی کے انتظامات۔",
+                      "منسوخی کی شرائط اور دیگر متعلقہ معاملات۔",
+                    ),
+                )
+              ),
+            closingParagraphs =
+              listOf(
+                "جب تک کسی علیحدہ تحریری معاہدے میں واضح طور پر کچھ اور طے نہ کیا گیا ہو، سروس کا معاہدہ کسٹمر اور آزاد سروس فراہم کرنے والے کے درمیان ہوگا۔",
+                "SkillConnect بکنگ کی درخواستوں اور متعلقہ رابطے میں سہولت فراہم کرتا ہے، لیکن خود بخود کسٹمر اور سروس فراہم کرنے والے کے درمیان ہونے والے علیحدہ معاہدے کا فریق نہیں بنتا۔",
+                "دونوں فریقین کو درست معلومات فراہم کرنی چاہئیں اور بکنگ کے پورے عمل کے دوران ایمانداری سے رابطہ برقرار رکھنا چاہیے۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "8. منسوخی، شکایات اور تنازعات",
+            paragraphs =
+              listOf(
+                "اگر کسی بکنگ کو منسوخ، دوبارہ شیڈول یا تبدیل کرنے کی ضرورت ہو تو کسٹمر اور سروس فراہم کرنے والے کو بروقت ایک دوسرے سے رابطہ کرنا چاہیے۔",
+                "SkillConnect بکنگ منسوخی، شکایت جمع کروانے اور تنازعات کے جائزے کے لیے سہولیات فراہم کر سکتا ہے۔ صارفین درج ذیل کام نہیں کر سکتے:",
+              ),
+            bullets =
+              listOf(
+                "جھوٹی شکایات درج کروانا۔",
+                "بغیر حقیقی ضرورت کے بار بار بکنگ کرنا۔",
+                "بکنگ قبول کرنے کے بعد بغیر مناسب اطلاع کے جان بوجھ کر غیر حاضر رہنا۔",
+                "کسی دوسرے صارف کو ہراساں کرنے کے لیے منسوخی کی سہولت کا غلط استعمال کرنا۔",
+                "کسی تنازع کے دوران گمراہ کن ثبوت جمع کروانا۔",
+                "شکایات کے ذریعے کسی دوسرے شخص کو دھمکانا یا غیر منصفانہ دباؤ ڈالنا۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "اگر کوئی تنازع رپورٹ کیا جائے تو SkillConnect اپنی پرائیویسی پالیسی اور قابلِ اطلاق قوانین کے مطابق دستیاب بکنگ کی معلومات، پیغامات، شکایات اور دیگر متعلقہ ریکارڈ کا جائزہ لے سکتا ہے۔",
+                "دستیاب معلومات کی بنیاد پر SkillConnect مناسب پلیٹ فارم کارروائی کر سکتا ہے۔ جہاں ممکن اور مناسب ہو، فیصلہ کرنے سے پہلے متعلقہ فریقین سے اضافی معلومات یا ثبوت طلب کیے جا سکتے ہیں۔",
+                "صرف شکایت درج ہونے سے یہ ثابت نہیں ہوتا کہ کسی صارف نے ان شرائط کی خلاف ورزی کی ہے۔ SkillConnect پلیٹ فارم سے متعلق شکایات کو منصفانہ طریقے سے دیکھنے کی کوشش کرے گا، تاہم ہر تنازع کے حل یا کسی مخصوص نتیجے کی ضمانت نہیں دیتا۔",
+                "یہ شق صارفین کو اپنے قانونی حقوق استعمال کرنے یا متعلقہ حکام سے رجوع کرنے سے نہیں روکتی۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "9. سروس چارجز، پلیٹ فارم فیس اور ادائیگیاں",
+            paragraphs =
+              listOf(
+                "سروس فراہم کرنے والے اپنی خدمات کے چارجز اور اضافی اخراجات کے بارے میں درست معلومات فراہم کرنے کے ذمہ دار ہیں۔",
+                "کام شروع ہونے سے پہلے کسٹمر کو سروس فراہم کرنے والے کے ساتھ حتمی قیمت، کام کی نوعیت، سامان، آمدورفت، مشاورت اور دیگر متعلقہ اخراجات کی تصدیق کر لینی چاہیے۔",
+                "جہاں SkillConnect کی جانب سے ادائیگی والے پلانز، سبسکرپشنز، بکنگ چارجز، اشتہاری چارجز یا دیگر پلیٹ فارم فیس متعارف کروائی جائیں:",
+              ),
+            bullets =
+              listOf(
+                "متعلقہ چارجز کی معلومات پلیٹ فارم پر فراہم کی جائیں گی۔",
+                "صارفین کو خریداری سے پہلے قیمت اور شرائط کا جائزہ لینا ہوگا۔",
+                "ادائیگی صرف معاونت یافتہ طریقوں کے ذریعے کی جانی چاہیے۔",
+                "ادائیگی کی حیثیت متعلقہ ادائیگی کے تصدیقی عمل سے مشروط ہوگی۔",
+                "جہاں ریفنڈ قابلِ اطلاق ہو، اسے شائع شدہ ادائیگی اور ریفنڈ پالیسی اور قابلِ اطلاق قوانین کے مطابق نمٹایا جائے گا۔",
+                "صارفین درست ادائیگی کی معلومات فراہم کرنے کے ذمہ دار ہیں۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "صارفین ادائیگی کے ریکارڈ میں ردوبدل، جعلی ادائیگی کے ثبوت یا جائز پلیٹ فارم چارجز سے بچنے کی کوشش نہیں کر سکتے۔",
+                "جب تک SkillConnect کی جانب سے ادائیگی کا کوئی مخصوص انتظام واضح طور پر متعارف نہ کروایا جائے، کسٹمر اور آزاد سروس فراہم کرنے والے کے درمیان براہِ راست طے ہونے والے سروس چارجز، SkillConnect کی پلیٹ فارم فیس سے الگ ہوں گے۔",
+                "اگر SkillConnect ایسا ادائیگی کا نظام متعارف کرواتا ہے جس سے سروس کی ادائیگی کا طریقہ تبدیل ہو تو اس کی مناسب وضاحت فراہم کی جائے گی۔ SkillConnect کی سبسکرپشن یا پلیٹ فارم سہولت کے لیے کی گئی ادائیگی، کسٹمر اور آزاد سروس فراہم کرنے والے کے درمیان طے ہونے والی سروس کی رقم سے الگ ہوگی۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "10. مفت اور بامعاوضہ اکاؤنٹ پلانز",
+            paragraphs =
+              listOf(
+                "SkillConnect اہل سروس فراہم کرنے والوں کے لیے مختلف اکاؤنٹ پلانز فراہم کر سکتا ہے۔",
+                "نئے سروس فراہم کرنے والے اکاؤنٹس کو ابتدا میں Free پلان کی سہولت دی جا سکتی ہے، جس میں ہر متعلقہ مہینے کے دوران تصدیق شدہ بکنگز یا کالز کی ایک محدود تعداد شامل ہو سکتی ہے۔ پلیٹ فارم اضافی سہولیات یا زیادہ بکنگ کی حد فراہم کرنے کے لیے Charged یا Paid پلان سمیت بامعاوضہ یا اپ گریڈ شدہ پلان متعارف کروا سکتا ہے۔ درج ذیل شرائط لاگو ہوں گی:",
+              ),
+            numberedItems =
+              listOf(
+                "پلان کی سہولیات، قیمتیں اور استعمال کی حدود ایپلی کیشن یا متعلقہ خریداری کے صفحے پر ظاہر کی جائیں گی۔",
+                "Free پلان کی استعمال کی حدود پلیٹ فارم کے ذریعے نافذ کی جا سکتی ہیں۔",
+                "Paid پلان کی سہولیات کامیاب ادائیگی اور ایکٹیویشن کے بعد دستیاب ہوں گی۔",
+                "SkillConnect مناسب اطلاع کے ساتھ پلان کی قیمتوں، سہولیات اور حدود میں تبدیلی کر سکتا ہے۔",
+                "صارفین کو اکاؤنٹ کی معلومات میں ردوبدل کر کے پلان کی حدود سے بچنے کی اجازت نہیں ہوگی۔",
+                "تشہیری آفرز اپنی مقررہ مدت اور شرائط کے مطابق ہوں گی۔",
+                "تجدید، منسوخی اور ریفنڈ کی شرائط متعلقہ خریداری سے پہلے یا اس کے دوران واضح کی جائیں گی۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "عارضی مفت رجسٹریشن یا تشہیری آفرز سے مستقبل میں مستقل طور پر مفت سہولیات حاصل کرنے کا حق پیدا نہیں ہوتا۔",
+                "SkillConnect کسی بھی اکاؤنٹ پلان کے تحت بکنگ، کالز، کسٹمرز یا آمدنی کی کم از کم تعداد کی ضمانت نہیں دیتا۔",
+                "کسی موجودہ بامعاوضہ پلان میں اہم تبدیلی کی صورت میں متعلقہ شرائط اور قابلِ اطلاق قوانین کے مطابق صارفین کو اطلاع دی جائے گی۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "11. لوکیشن اور GPS شیئرنگ",
+            paragraphs =
+              listOf(
+                "SkillConnect قریبی سروس فراہم کرنے والوں کی تلاش، فاصلے کا اندازہ لگانے، دستیابی معلوم کرنے اور بکنگ سے متعلق سہولیات کے لیے لوکیشن کی معلومات استعمال کر سکتا ہے۔ صارفین کو درج ذیل اصولوں کی پابندی کرنی ہوگی:"
+              ),
+            bullets =
+              listOf(
+                "متعلقہ سہولت استعمال کرتے وقت اپنی مرضی سے لوکیشن کی اجازت دینا۔",
+                "جہاں ضروری ہو، سروس کی درست جگہ فراہم کرنا۔",
+                "اجازت کے بغیر کسی دوسرے شخص کی لوکیشن شیئر نہ کرنا۔",
+                "لوکیشن شیئرنگ کی سہولیات کو ذمہ داری سے استعمال کرنا۔",
+                "لوکیشن کی معلومات کو کسی دوسرے شخص کو ہراساں کرنے، دھمکانے یا غیر مجاز نگرانی کے لیے استعمال نہ کرنا۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "سروس فراہم کرنے والے اپنی دستیابی اور لوکیشن شیئرنگ کی ترتیبات کو درست رکھنے کے ذمہ دار ہیں۔",
+                "علاقے کی عمومی یا اندازاً لوکیشن ظاہر ہونے کا مطلب یہ نہیں کہ سروس فراہم کرنے والے کا درست رہائشی پتہ یا موجودہ مقام بھی عوامی طور پر ظاہر کیا جا رہا ہے۔",
+                "درست لوکیشن کی معلومات متعلقہ اجازتوں، سہولت کی ترتیبات اور SkillConnect کی پرائیویسی پالیسی کے مطابق استعمال کی جائیں گی۔",
+                "لوکیشن کی اجازتوں اور معلومات کے استعمال پر SkillConnect کی پرائیویسی پالیسی بھی لاگو ہوگی۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "12. ریویوز اور ریٹنگز",
+            paragraphs =
+              listOf(
+                "کسٹمرز کو حقیقی سروس کے تجربے کی بنیاد پر ریٹنگ اور ریویو جمع کروانے کی اجازت دی جا سکتی ہے۔ ریویوز کے لیے ضروری ہے کہ وہ:"
+              ),
+            bullets =
+              listOf(
+                "ایماندارانہ ہوں اور حقیقی تجربے پر مبنی ہوں۔",
+                "بدزبانی، دھمکی آمیز یا امتیازی زبان سے پاک ہوں۔",
+                "جھوٹے الزامات یا جان بوجھ کر گمراہ کن معلومات پر مشتمل نہ ہوں۔",
+                "کسی دوسرے شخص کی نجی معلومات ظاہر نہ کریں۔",
+                "اشتہارات، اسپیم یا غیر متعلقہ تشہیری مواد پر مشتمل نہ ہوں۔",
+                "قابلِ اطلاق قوانین کی پابندی کریں۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "صارفین ریٹنگ حاصل کرنے کے لیے جعلی ریویوز خرید یا تیار نہیں کر سکتے، ان میں ردوبدل نہیں کر سکتے اور نہ ہی کسی کو دھمکا سکتے ہیں۔",
+                "SkillConnect ان ریویوز کا جائزہ لے سکتا ہے، انہیں ہٹا سکتا ہے یا محدود کر سکتا ہے جو ان شرائط یا قابلِ اطلاق قوانین کی خلاف ورزی کرتے ہوں۔",
+                "ریویو جمع کروانے والے شخص کی رائے یا تجربے کی نمائندگی کرتا ہے اور ضروری نہیں کہ وہ SkillConnect کے خیالات کی عکاسی کرے۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "13. صارفین کا رویہ اور ممنوعہ سرگرمیاں",
+            paragraphs =
+              listOf(
+                "تمام صارفین کو SkillConnect کو قانونی، ذمہ دارانہ اور باعزت انداز میں استعمال کرنا ہوگا۔ درج ذیل سرگرمیاں ممنوع ہیں:"
+              ),
+            numberedItems =
+              listOf(
+                "دھوکہ دہی، فراڈ، نقالی یا شناخت کی چوری۔",
+                "جعلی یا گمراہ کن دستاویزات اپ لوڈ کرنا۔",
+                "ہراسانی، دھمکیاں، بدسلوکی یا امتیازی رویہ اختیار کرنا۔",
+                "غیر قانونی، توہین آمیز یا نقصان دہ مواد شائع کرنا۔",
+                "کسی دوسرے شخص کی ذاتی معلومات کا غلط استعمال کرنا۔",
+                "اکاؤنٹس یا پلیٹ فارم سسٹمز تک غیر مجاز رسائی کی کوشش کرنا۔",
+                "ایپلی کیشن کی سیکیورٹی یا فعالیت میں مداخلت کرنا۔",
+                "صارفین کو اسپیم یا غیر مطلوبہ تشہیری پیغامات بھیجنا۔",
+                "ریویوز، ریٹنگز، بکنگز یا ادائیگی کے ریکارڈ میں ردوبدل کرنا۔",
+                "SkillConnect کو غیر قانونی خدمات یا سرگرمیوں کے لیے استعمال کرنا۔",
+                "اپنی پیشہ ورانہ قابلیت کے بارے میں غلط معلومات فراہم کرنا۔",
+                "بغیر اجازت یا قانونی جواز کے صارفین کی معلومات جمع کرنا۔",
+                "اکاؤنٹ کی پابندیوں یا سیکیورٹی نظام کو بائی پاس کرنے کی کوشش کرنا۔",
+                "نقصان دہ سافٹ ویئر یا فائلیں اپ لوڈ کرنا۔",
+                "پلیٹ فارم کو غیر قانونی لین دین یا سرگرمیوں میں سہولت فراہم کرنے کے لیے استعمال کرنا۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "SkillConnect رپورٹ کی گئی خلاف ورزیوں کی تحقیقات کر سکتا ہے اور ان شرائط اور قابلِ اطلاق پالیسیوں کے مطابق مناسب کارروائی کر سکتا ہے۔"
+              ),
+          ),
+          DocumentSection(
+            heading = "14. آزاد سروس فراہم کرنے والے اور پیشہ ورانہ ذمہ داری",
+            paragraphs =
+              listOf(
+                "SkillConnect پر درج ٹیکنیشنز، سروس فراہم کرنے والے اور وکلاء آزاد پیشہ ور افراد ہیں۔",
+                "جب تک کسی علیحدہ تحریری معاہدے میں واضح طور پر کچھ اور طے نہ کیا گیا ہو، SkillConnect پر رجسٹریشن سے کوئی سروس فراہم کرنے والا Orion Fx کا ملازم، ایجنٹ، پارٹنر یا نمائندہ نہیں بن جاتا۔ ہر سروس فراہم کرنے والا درج ذیل امور کا خود ذمہ دار ہوگا:",
+              ),
+            bullets =
+              listOf(
+                "اپنی خدمات کے معیار اور حفاظت کا۔",
+                "اپنی پیشہ ورانہ قابلیت اور قانونی اجازت کا۔",
+                "کسٹمرز کے ساتھ اپنے رویے کا۔",
+                "طے شدہ چارجز اور سروس کے وعدوں کا۔",
+                "قابلِ اطلاق قوانین اور پیشہ ورانہ تقاضوں کی پابندی کا۔",
+                "اپنی جانب سے دی گئی وارنٹی یا ضمانتوں کا۔",
+                "اپنے ٹیکس، کاروباری اخراجات اور قانونی ذمہ داریوں کا، جہاں قابلِ اطلاق ہو۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "کسٹمرز کو کسی معاہدے میں داخل ہونے سے پہلے سروس فراہم کرنے والے کی شناخت، قابلیت، خدمات کی نوعیت اور چارجز کی تصدیق کر لینی چاہیے۔",
+                "اس شق کا مقصد ایسی کسی ذمہ داری کو ختم کرنا نہیں ہے جو قابلِ اطلاق قانون یا علیحدہ تحریری معاہدے کے تحت SkillConnect پر عائد ہوتی ہو۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "15. قانونی خدمات اور وکلاء سے متعلق وضاحت",
+            paragraphs =
+              listOf(
+                "SkillConnect ایک ایسا پلیٹ فارم فراہم کرتا ہے جہاں صارفین آزاد وکلاء اور قانونی پیشہ ور افراد کو تلاش کر سکتے ہیں اور ان سے رابطہ قائم کر سکتے ہیں۔ SkillConnect:"
+              ),
+            bullets =
+              listOf(
+                "خود کوئی لا فرم نہیں ہے۔",
+                "براہِ راست قانونی مشورہ فراہم نہیں کرتا۔",
+                "عدالت میں کسٹمرز کی نمائندگی نہیں کرتا۔",
+                "قانونی مقدمات کے نتائج کی ضمانت نہیں دیتا۔",
+                "صرف رجسٹریشن یا پلیٹ فارم کے استعمال سے وکیل اور کلائنٹ کے درمیان قانونی تعلق قائم نہیں کرتا۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "قانونی مشاورت، نمائندگی، پیشہ ورانہ رائے یا معاہدہ متعلقہ کسٹمر اور وکیل کے درمیان ہوگا۔",
+                "صارفین کو کسی وکیل کی خدمات حاصل کرنے سے پہلے اس کی بار کونسل رجسٹریشن، پیشہ ورانہ حیثیت اور موزونیت کی خود تصدیق کرنی چاہیے۔",
+                "وکلاء قابلِ اطلاق پیشہ ورانہ قوانین، ضوابط اور اخلاقی ذمہ داریوں کی پابندی کے خود ذمہ دار ہیں۔ SkillConnect وکیل کے آزادانہ پیشہ ورانہ فیصلے یا قانونی مشورے میں مداخلت نہیں کرتا۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "16. رازداری اور ذاتی معلومات",
+            paragraphs =
+              listOf(
+                "صارفین کی ذاتی معلومات SkillConnect کی پرائیویسی پالیسی کے مطابق استعمال کی جائیں گی۔ SkillConnect درج ذیل سہولیات فراہم کرنے کے لیے متعلقہ معلومات استعمال کر سکتا ہے:"
+              ),
+            bullets =
+              listOf(
+                "اکاؤنٹ رجسٹریشن اور تصدیق۔",
+                "سروس فراہم کرنے والوں کی تلاش اور پروفائل مینجمنٹ۔",
+                "بکنگ اور رابطے کی سہولیات۔",
+                "شناخت اور پیشہ ورانہ تصدیق۔",
+                "کسٹمر سپورٹ اور شکایات کا انتظام۔",
+                "ادائیگی اور سبسکرپشن کا انتظام۔",
+                "پلیٹ فارم کی سیکیورٹی، فراڈ سے بچاؤ اور سروس میں بہتری۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "صارفین SkillConnect کے ذریعے حاصل کی گئی کسی دوسرے صارف کی ذاتی معلومات کو مناسب اجازت یا قانونی جواز کے بغیر استعمال، نقل، شائع یا افشا نہیں کر سکتے۔",
+                "پرائیویسی پالیسی میں وضاحت کی گئی ہے کہ ذاتی معلومات کس طرح جمع، استعمال، محفوظ، شیئر اور حذف کی جاتی ہیں، نیز صارفین کے متعلقہ حقوق اور رازداری سے متعلق طریقۂ کار کیا ہیں۔",
+                "صارفین کو ذاتی معلومات یا لوکیشن کی اجازت درکار کرنے والی سہولیات استعمال کرنے سے پہلے پرائیویسی پالیسی کا جائزہ لینا چاہیے۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "17. اکاؤنٹ کی معطلی، پابندیاں اور خاتمہ",
+            paragraphs =
+              listOf(
+                "SkillConnect معقول ضرورت کے تحت کسی اکاؤنٹ کو محدود، معطل یا ختم کر سکتا ہے، بشمول درج ذیل صورتوں میں:"
+              ),
+            bullets =
+              listOf(
+                "صارف ان شرائط یا پلیٹ فارم کی قابلِ اطلاق پالیسیوں کی خلاف ورزی کرے۔",
+                "غلط شناخت یا پیشہ ورانہ معلومات فراہم کی جائیں۔",
+                "دھوکہ دہی یا فراڈ کی سرگرمی سامنے آئے۔",
+                "صارف بکنگ، ادائیگی یا پلیٹ فارم کی سہولیات کا غلط استعمال کرے۔",
+                "ہراسانی، دھمکی یا سنگین بدسلوکی کی شکایت موصول ہو۔",
+                "تصدیق کے تقاضے پورے نہ کیے جائیں۔",
+                "پلیٹ فارم تک رسائی جاری رکھنے سے سیکیورٹی، قانونی یا انتظامی خطرہ پیدا ہو۔",
+                "صارف بار بار پلیٹ فارم کی پابندیوں سے بچنے کی کوشش کرے۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "صورتحال کے مطابق کارروائی میں تنبیہ، اضافی معلومات طلب کرنا، عارضی پابندی، پروفائل کی معطلی، اکاؤنٹ کی معطلی یا اکاؤنٹ ختم کرنا شامل ہو سکتا ہے۔",
+                "جہاں مناسب اور قانونی طور پر ممکن ہو، حتمی فیصلہ کرنے سے پہلے متاثرہ صارف کو اس کی وضاحت فراہم کی جائے گی اور جواب دینے کا معقول موقع دیا جائے گا۔ جہاں اپیل کی سہولت دستیاب ہو، صارف ہیلپ اینڈ سپورٹ کے ذریعے اپیل جمع کروا سکتا ہے۔",
+                "سنگین حفاظتی، فراڈ، سیکیورٹی یا قانونی خطرات سے نمٹنے کے لیے SkillConnect ضرورت کے مطابق فوری عارضی حفاظتی کارروائی کر سکتا ہے۔ جہاں مناسب ہو، ایسی کارروائی کا بعد میں جائزہ لیا جا سکتا ہے۔",
+                "صرف شکایت موصول ہونے سے خود بخود خلاف ورزی ثابت نہیں ہوتی۔ صارف دستیاب ایپلی کیشن سہولت یا ویب سائٹ پر شائع شدہ اکاؤنٹ ڈیلیٹ کرنے کے طریقۂ کار کے ذریعے اپنا اکاؤنٹ حذف کرنے کی درخواست دے سکتا ہے۔ اکاؤنٹ کی معطلی یا خاتمے سے وہ ذمہ داریاں یا واجبات ختم نہیں ہوں گے جو اکاؤنٹ ختم ہونے سے پہلے پیدا ہو چکے ہوں۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "18. پلیٹ فارم کی دستیابی اور تبدیلیاں",
+            paragraphs =
+              listOf(
+                "SkillConnect ایک قابلِ اعتماد پلیٹ فارم فراہم کرنے کی کوشش کرتا ہے، تاہم مسلسل اور ہر وقت بلا تعطل یا غلطیوں سے پاک سروس کی ضمانت نہیں دیتا۔ درج ذیل وجوہات کی بنا پر سروس عارضی طور پر متاثر یا بند ہو سکتی ہے:"
+              ),
+            bullets =
+              listOf(
+                "مرمت یا تکنیکی دیکھ بھال۔",
+                "تکنیکی خرابیاں۔",
+                "انٹرنیٹ یا نیٹ ورک کی رکاوٹیں۔",
+                "تھرڈ پارٹی سروسز کی بندش۔",
+                "سیکیورٹی کے واقعات۔",
+                "اپ ڈیٹس اور بہتری کے اقدامات۔",
+                "ایسے حالات جو ہمارے معقول اختیار سے باہر ہوں۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "SkillConnect پلیٹ فارم کے انتظام، سیکیورٹی، قانونی تقاضوں یا بہتری کے لیے ضرورت کے مطابق سہولیات شامل، تبدیل، معطل یا ختم کر سکتا ہے۔",
+                "جہاں کوئی اہم تبدیلی موجودہ صارفین کو نمایاں طور پر متاثر کرتی ہو، وہاں SkillConnect مناسب اطلاع فراہم کرنے کی معقول کوشش کرے گا۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "19. دانشورانہ ملکیت اور صارفین کا فراہم کردہ مواد",
+            paragraphs =
+              listOf(
+                "SkillConnect کا نام، لوگو، ایپلی کیشن ڈیزائن، سافٹ ویئر، پلیٹ فارم کا مواد اور متعلقہ برانڈنگ اپنے متعلقہ مالکان کی ملکیت ہیں یا قانونی اجازت کے تحت استعمال کیے جاتے ہیں۔ صارفین درج ذیل کام نہیں کر سکتے:"
+              ),
+            bullets =
+              listOf(
+                "اجازت کے بغیر پلیٹ فارم کے محفوظ شدہ مواد کو نقل یا دوبارہ شائع کرنا۔",
+                "قانون کی اجازت کے علاوہ سافٹ ویئر کو ریورس انجینئر کرنا یا اس کا سورس کوڈ حاصل کرنے کی کوشش کرنا۔",
+                "بغیر اجازت SkillConnect کی برانڈنگ استعمال کرنا۔",
+                "ایپلی کیشن کے غیر مجاز تبدیل شدہ ورژن تقسیم کرنا۔",
+                "دوسرے صارفین یا تیسرے فریق کے دانشورانہ ملکیت کے حقوق کی خلاف ورزی کرنا۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "صارفین کی جانب سے قانونی طور پر جمع کروائی گئی معلومات اور مواد کی ملکیت انہی صارفین کے پاس رہے گی، بشرطیکہ کسی دوسرے شخص یا حقوق کے مالک کے حقوق متاثر نہ ہوں۔",
+                "پروفائل کی معلومات، تصاویر، سروس کی تفصیلات، ریویوز یا دیگر مواد جمع کروانے کے ذریعے صارف SkillConnect کو ایک محدود، غیر خصوصی اور رائلٹی سے پاک اجازت دیتا ہے کہ وہ اس مواد کو پلیٹ فارم چلانے، محفوظ رکھنے، دکھانے، دوبارہ پیش کرنے اور بہتر بنانے کے لیے ضرورت کے مطابق استعمال، محفوظ اور پراسیس کر سکے۔ یہ اجازت صرف SkillConnect کی سہولیات فراہم کرنے اور پلیٹ فارم چلانے کے مقاصد تک محدود ہوگی اور اس سے صارف کے مواد کی ملکیت پلیٹ فارم کو منتقل نہیں ہوگی۔",
+                "صارف اس بات کی تصدیق کرتا ہے کہ اس کے پاس اپنے فراہم کردہ مواد کو جمع کروانے اور شیئر کرنے کے لیے ضروری حقوق یا اجازت موجود ہے۔ SkillConnect ایسے مواد کو ہٹا یا محدود کر سکتا ہے جو ان شرائط، قابلِ اطلاق پالیسیوں یا کسی دوسرے شخص کے حقوق کی خلاف ورزی کرتا ہو۔ جہاں مناسب ہو، صارفین قابلِ اطلاق قانونی اور انتظامی تقاضوں کے تابع اپنے فراہم کردہ مواد کی درستگی یا اسے ہٹانے کی درخواست کر سکتے ہیں۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "20. پلیٹ فارم کی ذمہ داری کی حدود",
+            paragraphs =
+              listOf(
+                "SkillConnect ایک ایسا ٹیکنالوجی پلیٹ فارم فراہم کرتا ہے جو صارفین کو آزاد سروس فراہم کرنے والوں کی تلاش اور ان سے رابطہ قائم کرنے میں مدد دیتا ہے۔ قابلِ اطلاق قانون کی اجازت کی حد تک:"
+              ),
+            bullets =
+              listOf(
+                "SkillConnect آزاد پیشہ ور افراد کی جانب سے فراہم کردہ خدمات کے معیار، حفاظت، دستیابی یا نتائج کی ضمانت نہیں دیتا۔",
+                "SkillConnect اس بات کی ضمانت نہیں دیتا کہ ہر کسٹمر کو اس کی ضرورت کے مطابق موزوں سروس فراہم کرنے والا ضرور ملے گا۔",
+                "تصدیق مستقبل کے رویے یا سروس کی کارکردگی کی ضمانت نہیں ہوتی۔",
+                "SkillConnect پلیٹ فارم کی مسلسل یا غلطیوں سے پاک دستیابی کی ضمانت نہیں دیتا۔",
+                "SkillConnect خود بخود کسٹمر اور سروس فراہم کرنے والے کے درمیان براہِ راست طے پانے والے معاہدے کا فریق نہیں بنتا۔",
+                "SkillConnect صارفین کی جانب سے فراہم کردہ ہر پروفائل، ریویو یا سروس کی تفصیل کی مکمل درستگی کی ضمانت نہیں دیتا۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "SkillConnect ان ذمہ داریوں کا پابند رہے گا جنہیں وہ ان شرائط یا کسی علیحدہ تحریری معاہدے کے تحت واضح طور پر قبول کرتا ہے، یا جنہیں قابلِ اطلاق قانون کے تحت ختم یا محدود نہیں کیا جا سکتا۔",
+                "ان شرائط کی کوئی شق ایسے صارف حقوق، قانونی تحفظات یا دیگر قانونی چارہ جوئی کے ذرائع کو ختم یا محدود نہیں کرے گی جنہیں قابلِ اطلاق قانون کے تحت ختم یا محدود کرنا ممکن نہ ہو۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "21. صارفین کی ذمہ داری اور قانونی تلافی",
+            paragraphs =
+              listOf(
+                "صارفین SkillConnect استعمال کرتے وقت اپنے اعمال، فراہم کردہ معلومات، مواد اور رویے کے خود ذمہ دار ہیں۔",
+                "قابلِ اطلاق قانون کی اجازت کی حد تک، صارف درج ذیل امور کے براہِ راست نتیجے میں پیدا ہونے والے نقصانات، دعووں، ذمہ داریوں یا معقول اخراجات کا ذمہ دار ہو سکتا ہے:",
+              ),
+            bullets =
+              listOf(
+                "صارف کا غیر قانونی طرزِ عمل یا دھوکہ دہی کی سرگرمی۔",
+                "ان شرائط کی سنگین خلاف ورزی۔",
+                "کسی دوسرے شخص کی دانشورانہ ملکیت یا قانونی حقوق کی خلاف ورزی۔",
+                "جان بوجھ کر کسی دوسرے شخص کی ذاتی معلومات کا غلط استعمال۔",
+                "صارف کی جانب سے جان بوجھ کر غلط یا گمراہ کن معلومات فراہم کرنا۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "اس شق کے تحت کسی ذمہ داری کا تعین صارف کے طرزِ عمل، متعلقہ حالات اور قابلِ اطلاق قانون کے مطابق کیا جائے گا۔",
+                "یہ شق SkillConnect کے اپنے غیر قانونی طرزِ عمل، ایسی غفلت جس کی ذمہ داری قانونی طور پر ختم نہیں کی جا سکتی، یا ایسی ذمہ داریوں کے لیے صارف کو تلافی کا پابند نہیں بناتی جنہیں قانونی طور پر صارف کو منتقل کرنا ممکن نہ ہو۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "22. ان شرائط میں تبدیلیاں",
+            paragraphs =
+              listOf("SkillConnect وقتاً فوقتاً ان شرائط و ضوابط میں تبدیلی کر سکتا ہے تاکہ درج ذیل امور کا احاطہ کیا جا سکے:"),
+            bullets =
+              listOf(
+                "نئی سہولیات اور سروسز۔",
+                "بکنگ یا ادائیگی کے طریقۂ کار میں تبدیلیاں۔",
+                "نئی سروس فراہم کرنے والی کیٹیگریز۔",
+                "سیکیورٹی میں بہتری۔",
+                "قابلِ اطلاق قوانین میں تبدیلیاں۔",
+                "انتظامی یا کاروباری ضروریات۔",
+              ),
+            closingParagraphs =
+              listOf(
+                "اپ ڈیٹ شدہ شرائط ایپلی کیشن یا پلیٹ فارم کے کسی مناسب حصے میں نئے ورژن نمبر اور مؤثر ہونے کی تاریخ کے ساتھ شائع کی جائیں گی۔",
+                "اہم تبدیلیوں کی صورت میں SkillConnect متاثرہ صارفین کو اطلاع دینے کی معقول کوشش کرے گا۔ جہاں ضروری ہو، صارفین سے کہا جائے گا کہ وہ متاثرہ سہولیات کا استعمال جاری رکھنے سے پہلے نئی شرائط کا جائزہ لیں اور باقاعدہ منظوری دیں۔",
+                "پچھلے ورژنز اور منظوری کا متعلقہ ریکارڈ قانونی، سیکیورٹی اور آڈٹ کے مقاصد کے لیے پرائیویسی پالیسی اور قابلِ اطلاق قانون کے مطابق محفوظ رکھا جا سکتا ہے۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "23. قابلِ اطلاق قانون اور تنازعات کا حل",
+            paragraphs =
+              listOf(
+                "یہ شرائط و ضوابط پاکستان کے قابلِ اطلاق قوانین کے مطابق نافذ العمل ہونے کے لیے مرتب کی گئی ہیں، تاہم لازمی قانونی تحفظات اور دائرۂ اختیار سے متعلق تقاضے برقرار رہیں گے۔",
+                "صارفین کو مشورہ دیا جاتا ہے کہ پلیٹ فارم سے متعلق شکایات سب سے پہلے SkillConnect کے ہیلپ اینڈ سپورٹ سسٹم کے ذریعے جمع کروائیں تاکہ دستیاب شکایتی طریقۂ کار کے تحت معاملے کا جائزہ لیا جا سکے۔",
+                "اگر پلیٹ فارم کے ذریعے کوئی تنازع حل نہ ہو سکے تو متعلقہ فریقین پاکستان کے قابلِ اطلاق قوانین کے تحت مجاز اتھارٹی یا عدالت سے رجوع کر سکتے ہیں۔",
+                "یہ شق کسی صارف کو قابلِ اطلاق قانون کے تحت حاصل قانونی حقوق، صارف تحفظ یا دیگر قانونی چارہ جوئی کے ذرائع استعمال کرنے سے نہیں روکتی۔",
+              ),
+          ),
+          DocumentSection(
+            heading = "24. رابطے کی معلومات",
+            paragraphs =
+              listOf(
+                "ان شرائط و ضوابط سے متعلق سوالات، شکایات، وضاحت یا معاونت کے لیے درج ذیل ذرائع سے رابطہ کریں:"
+              ),
+            bullets =
+              listOf(
+                "پلیٹ فارم: ${SkillConnectPlatformInfo.APP_NAME}",
+                "ڈویلپر / آپریٹر: ${SkillConnectPlatformInfo.DEVELOPER_NAME}",
+                "ای میل: ${SkillConnectPlatformInfo.SUPPORT_EMAIL}",
+                "ویب سائٹ: ${SkillConnectPlatformInfo.WEBSITE_URL}",
+                "ایپلی کیشن میں سپورٹ: SkillConnect → Help & Support",
+              ),
+            closingParagraphs =
+              listOf(
+                "پرائیویسی سے متعلق درخواستوں کے لیے SkillConnect کی پرائیویسی پالیسی دیکھیں یا ہماری سپورٹ ٹیم سے رابطہ کریں۔"
+              ),
+          ),
+        ),
+      footerNote = "شرائط و ضوابط کا اختتام • © 2026 SkillConnect – Orion Fx۔ جملہ حقوق محفوظ ہیں۔",
+    )
+
   private fun canonicalDocumentText(doc: SkillConnectDocument): String = buildString {
     append(doc.type.name).append('\n')
     append(doc.title).append('\n')
@@ -3103,7 +4154,9 @@ fun SettingsDocumentSheet(
   onDismiss: () -> Unit,
 ) {
   val supportsUrdu =
-    documentType == SettingsDocumentType.SERVICE_PROVIDER_AGREEMENT ||
+    documentType == SettingsDocumentType.ABOUT ||
+      documentType == SettingsDocumentType.TERMS_CONDITIONS ||
+      documentType == SettingsDocumentType.SERVICE_PROVIDER_AGREEMENT ||
       documentType == SettingsDocumentType.PROVIDER_CODE_OF_CONDUCT ||
       documentType == SettingsDocumentType.HELP_AND_SUPPORT
   var selectedLanguage by
@@ -3208,7 +4261,7 @@ fun SettingsDocumentSheet(
           FilterChip(
             selected = activeLang == "ur",
             onClick = { selectedLanguage = "ur" },
-            label = { Text("اردو (Urdu)", fontWeight = FontWeight.SemiBold) },
+            label = { Text("اردو", fontWeight = FontWeight.SemiBold) },
             modifier = Modifier.testTag("doc_lang_ur_chip"),
           )
         }

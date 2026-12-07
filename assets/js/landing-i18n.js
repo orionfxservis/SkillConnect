@@ -15,9 +15,10 @@ export const TRANSLATIONS = {
     'nav.videos': 'Videos',
     'nav.download': 'Download',
     'nav.blog': 'Blog',
-    'nav.about': 'About',
+    'nav.about': 'About Us',
     'nav.faqs': 'FAQs',
-    'nav.contact': 'Contact',
+    'nav.partners': 'Partners',
+    'nav.contact': 'Contact Us',
     'nav.downloadApp': 'Download App',
     'nav.drawerServices': 'Explore 11 Service Groups',
     'nav.drawerPros': 'For Skilled Professionals',
@@ -28,7 +29,8 @@ export const TRANSLATIONS = {
     'nav.drawerBlog': 'Blog & Guides',
     'nav.drawerAbout': 'About Us',
     'nav.drawerFaqs': 'FAQs',
-    'nav.drawerContact': 'Contact & Legal',
+    'nav.drawerPartners': 'Official Business Partners',
+    'nav.drawerContact': 'Contact Us',
 
     'hero.chip': 'Karachi local services • Expanding soon • By Orion Fx',
     'hero.titleHtml': 'Need an Electrician, Plumber or Lawyer?<br /><span class="accent">Find someone you can trust, nearby.</span>',
@@ -253,14 +255,16 @@ export const TRANSLATIONS = {
     'about.eyebrow': 'ABOUT US – SKILLCONNECT',
     'about.heading': 'Connecting People with Skilled Professionals',
     'about.p1':
-      'SkillConnect is a digital service-discovery and connection platform designed to make it easier for people to find skilled professionals, independent technicians and local service providers for their everyday needs.',
+      'SkillConnect is a digital service-discovery and connection platform developed to make it easier for individuals, households, and businesses to discover and connect with skilled professionals, independent technicians, and local service providers.',
     'about.p2':
-      'Whether you need an electrician, plumber, AC technician, carpenter, home painter, welder, generator technician, solar expert, IT specialist, mechanic, doctor, teacher, legal advocate, printing service or another professional, SkillConnect helps you discover relevant service providers in your area.',
+      'Whether you need an electrician, plumber, AC technician, carpenter, home painter, welder, generator technician, solar expert, IT specialist, mechanic, doctor, teacher, legal advocate, printing service, or another professional, SkillConnect helps you explore relevant service categories and discover service providers in your area.',
     'about.p3':
-      'Our aim is to make finding services easier, more accessible and more convenient while providing skilled individuals with an opportunity to showcase their expertise and connect with potential customers.',
-    'about.metaApp': 'Application',
+      'Our goal is to make finding local services simpler, more accessible, and more convenient while giving skilled individuals and independent professionals an opportunity to showcase their skills, experience, and services to potential customers.',
+    'about.metaApp': 'Platform',
+    'about.metaVersion': 'Application Version',
     'about.metaDev': 'Developer / Operator',
-    'about.metaContact': 'Support Contact',
+    'about.metaContact': 'Support Email',
+    'about.metaWebsite': 'Website',
     'about.metaRepo': 'GitHub Repository',
 
     'faqs.eyebrow': 'Frequently Asked Questions',
@@ -297,10 +301,10 @@ export const TRANSLATIONS = {
     'partners.ctaBtn': 'Partner With Us →',
     'partners.empty': 'New official business partner logos are added from our Admin Console.',
 
-    'contact.eyebrow': 'Support, Policies & Account Controls',
-    'contact.heading': 'Contact, Legal Policies & Delete Account',
+    'contact.eyebrow': 'Support & Inquiries',
+    'contact.heading': 'Contact Us',
     'contact.lead':
-      'Transparent privacy standards, clear platform terms, direct support from Orion Fx, and full control over your account data.',
+      'Direct support from Orion Fx Services for customer inquiries, provider verification, and business advertising.',
     'contact.cardTitle': 'Contact Orion Fx Support',
     'contact.cardDesc':
       'Questions about SkillConnect, provider verification, bookings, or business banner advertising? Reach our team anytime.',
@@ -399,9 +403,10 @@ export const TRANSLATIONS = {
     'nav.videos': 'ویڈیوز',
     'nav.download': 'ڈاؤن لوڈ',
     'nav.blog': 'بلاگ',
-    'nav.about': 'تعارف',
+    'nav.about': 'ہمارے بارے میں',
     'nav.faqs': 'سوالات',
-    'nav.contact': 'رابطہ',
+    'nav.partners': 'شراکت دار',
+    'nav.contact': 'رابطہ کریں',
     'nav.downloadApp': 'ایپ ڈاؤن لوڈ',
     'nav.drawerServices': '11 سروس گروپس دیکھیں',
     'nav.drawerPros': 'ہنر مند ماہرین کے لیے',
@@ -412,7 +417,8 @@ export const TRANSLATIONS = {
     'nav.drawerBlog': 'بلاگ اور رہنما مضامین',
     'nav.drawerAbout': 'ہمارے بارے میں',
     'nav.drawerFaqs': 'اکثر پوچھے گئے سوالات',
-    'nav.drawerContact': 'رابطہ اور قانونی پالیسیاں',
+    'nav.drawerPartners': 'آفیشل کاروباری شراکت دار',
+    'nav.drawerContact': 'ہم سے رابطہ کریں',
 
     'hero.chip': 'کراچی لوکل سروسز • جلد مزید شہروں میں توسیع • Orion Fx',
     'hero.titleHtml': 'الیکٹریشن، پلمبر یا وکیل چاہیے؟<br /><span class="accent">اپنے قریب قابلِ اعتماد ماہر تلاش کریں۔</span>',
@@ -634,17 +640,19 @@ export const TRANSLATIONS = {
     'blogs.viewAll': 'تمام مضامین دیکھیں ←',
     'blogs.readMore': 'مکمل مضمون پڑھیں ←',
 
-    'about.eyebrow': 'اسکل کنیکٹ کے بارے میں',
-    'about.heading': 'لوگوں کو ہنرمند افراد اور پیشہ ور ماہرین سے جوڑنے کا ایک آسان ذریعہ',
+    'about.eyebrow': 'ہمارے بارے میں – SkillConnect',
+    'about.heading': 'ہنر مند پیشہ ور افراد کو لوگوں سے ملانے کا ایک مؤثر ذریعہ',
     'about.p1':
-      'اسکل کنیکٹ ایک ڈیجیٹل سروس پلیٹ فارم ہے جس کا مقصد لوگوں کو ان کی روزمرہ ضروریات کے لیے ہنرمند افراد، آزادانہ طور پر کام کرنے والے ٹیکنیشنز اور مقامی سروس فراہم کرنے والوں تک آسان رسائی فراہم کرنا ہے۔',
+      'SkillConnect ایک ڈیجیٹل سروس ڈسکوری اور رابطہ پلیٹ فارم ہے، جسے اس مقصد کے لیے تیار کیا گیا ہے کہ افراد، گھرانوں اور کاروباری اداروں کے لیے ہنر مند پیشہ ور افراد، آزادانہ طور پر کام کرنے والے ٹیکنیشنز اور مقامی سروس فراہم کرنے والوں کو تلاش کرنا اور ان سے رابطہ کرنا آسان ہو۔',
     'about.p2':
-      'اگر آپ کو الیکٹریشن، پلمبر، اے سی ٹیکنیشن، کارپینٹر، ہوم پینٹر، ویلڈر، جنریٹر ٹیکنیشن، سولر ایکسپرٹ، آئی ٹی ماہر، مکینک، ڈاکٹر، استاد، وکیل، پرنٹنگ سروس یا کسی دوسرے ماہر کی ضرورت ہو تو اسکل کنیکٹ آپ کو اپنے علاقے میں متعلقہ سروس فراہم کرنے والوں کو تلاش کرنے میں مدد دیتا ہے۔',
+      'چاہے آپ کو الیکٹریشن، پلمبر، اے سی ٹیکنیشن، کارپینٹر، ہوم پینٹر، ویلڈر، جنریٹر ٹیکنیشن، سولر ماہر، آئی ٹی اسپیشلسٹ، مکینک، ڈاکٹر، استاد، قانونی مشیر، وکیل، پرنٹنگ سروس یا کسی دوسرے پیشہ ور فرد کی ضرورت ہو، SkillConnect آپ کو متعلقہ سروس کیٹیگریز دیکھنے اور اپنے علاقے میں دستیاب سروس فراہم کرنے والوں کو تلاش کرنے میں مدد دیتا ہے۔',
     'about.p3':
-      'ہمارا مقصد سروسز کی تلاش کو آسان، قابلِ رسائی اور سہل بنانا ہے، جبکہ ہنرمند افراد کو اپنی مہارت اور تجربہ متعارف کروانے اور ممکنہ گاہکوں تک پہنچنے کا موقع فراہم کرنا بھی ہے۔',
-    'about.metaApp': 'ایپلی کیشن',
+      'ہمارا مقصد خدمات کی تلاش کو آسان، قابلِ رسائی اور زیادہ سہل بنانا ہے، جبکہ ہنر مند افراد اور آزاد پیشہ ور افراد کو اپنی مہارت، تجربے اور خدمات متعارف کروانے اور ممکنہ صارفین سے رابطہ قائم کرنے کا موقع فراہم کرنا بھی ہے۔',
+    'about.metaApp': 'پلیٹ فارم',
+    'about.metaVersion': 'ایپلی کیشن ورژن',
     'about.metaDev': 'ڈویلپر / آپریٹر',
-    'about.metaContact': 'سپورٹ رابطہ',
+    'about.metaContact': 'سپورٹ ای میل',
+    'about.metaWebsite': 'ویب سائٹ',
     'about.metaRepo': 'گٹ ہب ریپوزٹری',
 
     'faqs.eyebrow': 'اکثر پوچھے گئے سوالات',
@@ -681,10 +689,10 @@ export const TRANSLATIONS = {
     'partners.ctaBtn': 'ہمارے ساتھ پارٹنر بنیں ←',
     'partners.empty': 'نئے آفیشل کاروباری شراکت داروں کے لوگوز ایڈمن کنسول سے شامل کیے جاتے ہیں۔',
 
-    'contact.eyebrow': 'سپورٹ، پالیسیاں اور اکاؤنٹ کنٹرولز',
-    'contact.heading': 'رابطہ، قانونی پالیسیاں اور اکاؤنٹ حذف کریں',
+    'contact.eyebrow': 'سپورٹ اور رابطہ',
+    'contact.heading': 'ہم سے رابطہ کریں',
     'contact.lead':
-      'شفاف پرائیویسی معیار، واضح پلیٹ فارم شرائط، Orion Fx سے براہِ راست سپورٹ اور اپنے ڈیٹا پر مکمل اختیار۔',
+      'صارفین کے سوالات، پرووائیڈر تصدیق اور کاروباری اشتہارات کے لیے Orion Fx Services سے براہِ راست رابطہ اور سپورٹ۔',
     'contact.cardTitle': 'Orion Fx سپورٹ سے رابطہ کریں',
     'contact.cardDesc':
       'اسکل کنیکٹ، پرووائیڈر تصدیق، بکنگز یا کاروباری بینر اشتہارات کے بارے میں سوالات ہیں؟ کسی بھی وقت ہماری ٹیم سے رابطہ کریں۔',

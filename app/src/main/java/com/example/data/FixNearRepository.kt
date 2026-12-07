@@ -1641,7 +1641,7 @@ class FixNearRepository(
 }
 
 object TermsConsentTracker {
-  const val CURRENT_TERMS_VERSION = "2026-11-29"
+  const val CURRENT_TERMS_VERSION = "1.1"
 
   @Volatile
   private var pendingAcceptedVersion: String? = null
