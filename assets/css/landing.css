@@ -2376,17 +2376,26 @@ a {
 /* ==================== 7. BLOGS & GUIDES + /pages/blogs.html ==================== */
 .blogs-header-row {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 18px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
   margin-bottom: 34px;
 }
 
 .blogs-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
   gap: 22px;
+}
+
+.blogs-grid .blog-card {
+  flex: 1 1 310px;
+  max-width: 385px;
+  width: 100%;
 }
 
 .blog-card {
@@ -3366,12 +3375,17 @@ a {
 }
 
 .team-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
   gap: 20px;
 }
 
 .team-card {
+  flex: 1 1 250px;
+  max-width: 285px;
+  width: 100%;
   background: var(--sc-white);
   border: 1px solid var(--sc-slate-200);
   border-radius: 20px;
@@ -3573,7 +3587,9 @@ a {
 }
 
 .team-empty-note {
-  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
   text-align: center;
   padding: 28px 18px;
   border-radius: 18px;
@@ -4705,9 +4721,12 @@ html[lang="ur"] .team-closing-motto {
   .more-articles-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .blogs-grid,
   .videos-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .blogs-grid .blog-card {
+    flex: 1 1 280px;
+    max-width: 385px;
   }
   .blog-card-featured {
     grid-template-columns: 1fr;
@@ -4724,7 +4743,10 @@ html[lang="ur"] .team-closing-motto {
   .partners-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .team-grid,
+  .team-grid .team-card {
+    flex: 1 1 calc(50% - 12px);
+    max-width: 340px;
+  }
   .team-directory-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -4739,8 +4761,9 @@ html[lang="ur"] .team-closing-motto {
 }
 
 @media (max-width: 920px) {
-  .blogs-grid {
-    grid-template-columns: 1fr;
+  .blogs-grid .blog-card {
+    flex: 1 1 100%;
+    max-width: 520px;
   }
   .videos-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4822,7 +4845,6 @@ html[lang="ur"] .team-closing-motto {
   .pro-steps-grid,
   .steps-4-grid,
   .screenshots-grid,
-  .blogs-grid,
   .videos-grid,
   .blogs-directory-grid,
   .more-articles-grid,
@@ -4833,6 +4855,10 @@ html[lang="ur"] .team-closing-motto {
   .about-closing-grid {
     grid-template-columns: 1fr;
   }
+  .blogs-grid .blog-card {
+    flex: 1 1 100%;
+    max-width: 520px;
+  }
   .about-card {
     padding: 20px;
   }
@@ -4841,8 +4867,11 @@ html[lang="ur"] .team-closing-motto {
     gap: 12px;
   }
   .team-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
+  }
+  .team-grid .team-card {
+    flex: 1 1 calc(50% - 6px);
+    max-width: 280px;
   }
   .team-directory-grid {
     grid-template-columns: 1fr;
@@ -4862,8 +4891,9 @@ html[lang="ur"] .team-closing-motto {
     grid-column: 1;
     justify-self: center;
   }
-  .team-grid.team-grid-single-mobile {
-    grid-template-columns: 1fr;
+  .team-grid.team-grid-single-mobile .team-card {
+    flex: 1 1 100%;
+    max-width: 420px;
   }
   .team-card {
     padding: 18px 12px 16px;
