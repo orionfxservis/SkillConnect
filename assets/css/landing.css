@@ -3473,6 +3473,35 @@ a {
   line-height: 1.4;
 }
 
+.team-member-mobile {
+  margin-top: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--sc-slate-100);
+  border: 1px solid var(--sc-slate-200);
+  color: var(--sc-slate-700);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.team-member-mobile svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.team-member-mobile:hover {
+  background: var(--sc-emerald-soft);
+  border-color: #a7f3d0;
+  color: var(--sc-emerald-700);
+}
+
 .team-member-bio {
   margin: 10px 0 0;
   font-size: 13px;
@@ -3777,6 +3806,32 @@ a {
   font-weight: 600;
   color: var(--sc-slate-600);
   line-height: 1.4;
+}
+
+.team-directory-mobile {
+  margin-top: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--sc-emerald-700);
+  text-decoration: none;
+}
+
+.team-directory-mobile svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.team-directory-mobile:hover {
+  text-decoration: underline;
+}
+
+.team-staff-grid .team-directory-mobile {
+  font-size: 12px;
+  margin-top: 4px;
 }
 
 .team-directory-socials {

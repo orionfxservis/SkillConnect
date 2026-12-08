@@ -176,6 +176,12 @@ function openTeamProfileModal(member) {
     .filter(Boolean)
     .join('');
 
+  const mobileNo = String(member.mobileNo || '').trim();
+  const telHref = mobileNo ? `tel:${mobileNo.replace(/[^0-9+]/g, '')}` : '';
+  const mobileHtml = mobileNo
+    ? `<div style="margin:0 0 12px;"><a href="${esc(telHref)}" class="team-member-mobile" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>${esc(mobileNo)}</span></a></div>`
+    : '';
+
   modalBody.innerHTML = `
     <div style="display:flex;justify-content:flex-end;">
       <button type="button" class="btn btn-outline btn-sm" id="closeTeamPageModalBtn">&times;</button>
@@ -183,7 +189,8 @@ function openTeamProfileModal(member) {
     <div class="team-modal-profile">
       <div class="team-avatar-ring team-avatar-ring-lg">${avatarHtml}</div>
       <h3 style="margin:12px 0 4px;font-size:21px;font-weight:800;color:var(--sc-slate-900);">${esc(member.name)}</h3>
-      <p class="team-member-role" style="margin:0 0 12px;">${esc(roleText)}</p>
+      <p class="team-member-role" style="margin:0 0 10px;">${esc(roleText)}</p>
+      ${mobileHtml}
       ${bioText ? `<p style="margin:0 0 16px;font-size:14.5px;color:var(--sc-slate-600);line-height:1.7;">${esc(bioText)}</p>` : ''}
       ${socialButtons ? `<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">${socialButtons}</div>` : ''}
     </div>
@@ -212,11 +219,16 @@ function renderTeamGroupGrid(gridEl, members, emptyMessage, options = {}) {
   const globeIcon =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/></svg>';
 
+  const phoneIcon =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+
   gridEl.innerHTML = members
     .map((member) => {
       const roleText =
         currentLang === 'ur' && member.designationUr ? member.designationUr : member.designation;
       const bioText = currentLang === 'ur' && member.bioUr ? member.bioUr : member.bio;
+      const mobileNo = String(member.mobileNo || '').trim();
+      const telHref = mobileNo ? `tel:${mobileNo.replace(/[^0-9+]/g, '')}` : '';
       const photoUrl = resolvePageAsset(member.photoData);
       const photoMarkup = photoUrl
         ? `<img src="${esc(photoUrl)}" alt="${esc(member.name)}" loading="lazy" />`
@@ -245,6 +257,7 @@ function renderTeamGroupGrid(gridEl, members, emptyMessage, options = {}) {
             <div class="team-directory-title-col">
               <h3 class="team-directory-name" data-open-member="${esc(member.memberId)}">${esc(member.name)}</h3>
               <p class="team-directory-role">${esc(roleText)}</p>
+              ${mobileNo ? `<a href="${esc(telHref)}" class="team-directory-mobile" dir="ltr">${phoneIcon}<span>${esc(mobileNo)}</span></a>` : ''}
             </div>
             ${socialIcons ? `<div class="team-directory-socials">${socialIcons}</div>` : ''}
           </div>
