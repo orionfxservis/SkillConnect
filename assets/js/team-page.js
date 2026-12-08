@@ -195,9 +195,10 @@ function openTeamProfileModal(member) {
   });
 }
 
-function renderTeamGroupGrid(gridEl, members, emptyMessage) {
+function renderTeamGroupGrid(gridEl, members, emptyMessage, options = {}) {
   if (!gridEl) return;
   const copy = TEAM_PAGE_COPY[currentLang] || TEAM_PAGE_COPY.en;
+  const showBio = options.showBio !== false;
 
   if (!members.length) {
     gridEl.innerHTML = `<div class="team-empty-note">${esc(emptyMessage)}</div>`;
@@ -247,7 +248,7 @@ function renderTeamGroupGrid(gridEl, members, emptyMessage) {
             </div>
             ${socialIcons ? `<div class="team-directory-socials">${socialIcons}</div>` : ''}
           </div>
-          ${bioText ? `<p class="team-directory-bio">${esc(bioText)}</p>` : ''}
+          ${showBio && bioText ? `<p class="team-directory-bio">${esc(bioText)}</p>` : ''}
         </article>
       `;
     })
@@ -295,12 +296,14 @@ function renderTeamDirectory() {
   renderTeamGroupGrid(
     document.getElementById('executiveTeamGrid'),
     executiveMembers,
-    copy.execEmpty
+    copy.execEmpty,
+    { showBio: true }
   );
   renderTeamGroupGrid(
     document.getElementById('staffTeamGrid'),
     staffMembers,
-    copy.staffEmpty
+    copy.staffEmpty,
+    { showBio: false }
   );
 }
 
