@@ -1,9 +1,20 @@
 /* ============================================================================
    SkillConnect Shared Team Members Store & Normalizer
-   Used by both the public landing page (/index.html) and Laptop Admin Console.
+   Used by landing page (/index.html), /pages/team.html, and Admin Console.
    ============================================================================ */
 
 export const DEFAULT_TEAM_MEMBERS = [];
+
+export const TEAM_GROUPS = {
+  EXECUTIVE: 'EXECUTIVE',
+  STAFF: 'STAFF'
+};
+
+export function normalizeTeamGroup(rawGroup) {
+  const clean = String(rawGroup || '').trim().toUpperCase();
+  if (clean === 'STAFF') return TEAM_GROUPS.STAFF;
+  return TEAM_GROUPS.EXECUTIVE;
+}
 
 export function sanitizeTeamUrl(rawUrl) {
   const val = String(rawUrl || '').trim().slice(0, 320);
@@ -43,6 +54,7 @@ export function normalizeTeamMemberRecord(raw = {}) {
   return {
     id: cleanId,
     memberId: cleanId,
+    teamGroup: normalizeTeamGroup(raw.teamGroup || raw.group || raw.category),
     name: String(raw.name || 'Team Member').trim().slice(0, 100),
     designation: String(raw.designation || 'Team Member').trim().slice(0, 100),
     designationUr: String(raw.designationUr || '').trim().slice(0, 100),

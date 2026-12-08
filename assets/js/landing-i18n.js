@@ -306,6 +306,7 @@ export const TRANSLATIONS = {
     'team.lead':
       'Dedicated leaders guiding SkillConnect’s technology, verification standards, and trusted local service network.',
     'team.motto': '"Together, We Connect Skills with Opportunities."',
+    'team.viewAllBtn': 'Team Members →',
     'team.viewProfile': 'View Profile',
     'team.linkedinLabel': 'LinkedIn Profile',
     'team.facebookLabel': 'Facebook Profile',
@@ -706,6 +707,7 @@ export const TRANSLATIONS = {
     'team.lead':
       'اسکل کنیکٹ کی ٹیکنالوجی، تصدیقی معیار اور قابلِ اعتماد مقامی سروس نیٹ ورک کی رہنمائی کرنے والی ٹیم۔',
     'team.motto': '"مل کر، ہم ہنر کو مواقع سے جوڑتے ہیں۔"',
+    'team.viewAllBtn': 'ٹیم ممبرز ←',
     'team.viewProfile': 'پروفائل دیکھیں',
     'team.linkedinLabel': 'لنکڈ ان پروفائل',
     'team.facebookLabel': 'فیس بک پروفائل',

@@ -68,7 +68,9 @@ import {
 } from '../../assets/js/partners-data.js';
 import {
   DEFAULT_TEAM_MEMBERS,
+  TEAM_GROUPS,
   getTeamInitials,
+  normalizeTeamGroup,
   normalizeTeamMemberRecord,
   sanitizeTeamUrl,
   sanitizeTeamPhotoUrl
@@ -2944,6 +2946,7 @@ function openTeamMemberEditorModal(existingMember = null) {
     ? normalizeTeamMemberRecord(existingMember)
     : normalizeTeamMemberRecord({
         memberId: `member_${Date.now()}`,
+        teamGroup: TEAM_GROUPS.EXECUTIVE,
         name: '',
         designation: '',
         designationUr: '',
@@ -2969,6 +2972,14 @@ function openTeamMemberEditorModal(existingMember = null) {
     <div class="team-live-preview-card" id="teamModalLivePreview"></div>
 
     <form id="teamEditorForm" style="display:flex;flex-direction:column;gap:12px;margin-top:12px;">
+      <label class="field-label">
+        Team Section / Hierarchy *
+        <select id="teamGroupSelect" class="field-input">
+          <option value="EXECUTIVE" ${m.teamGroup !== TEAM_GROUPS.STAFF ? 'selected' : ''}>Executive &amp; Incharge Team Member (Upper Section)</option>
+          <option value="STAFF" ${m.teamGroup === TEAM_GROUPS.STAFF ? 'selected' : ''}>Staff (Lower Section)</option>
+        </select>
+      </label>
+
       <div class="form-grid-2">
         <label class="field-label">
           Member Name (Full Name) *
@@ -3055,6 +3066,7 @@ function openTeamMemberEditorModal(existingMember = null) {
     </form>
   `);
 
+  const groupEl = document.getElementById('teamGroupSelect');
   const nameEl = document.getElementById('teamNameInput');
   const roleEl = document.getElementById('teamRoleInput');
   const bioEl = document.getElementById('teamBioInput');
@@ -3065,6 +3077,7 @@ function openTeamMemberEditorModal(existingMember = null) {
   const prevBox = document.getElementById('teamModalLivePreview');
 
   const syncTeamPreview = () => {
+    const cleanGroup = normalizeTeamGroup(groupEl?.value);
     const cleanName = nameEl.value.trim() || 'Team Member Name';
     const cleanRole = roleEl.value.trim() || 'Founder & Project Director';
     const cleanBio = bioEl.value.trim() || 'Leading the vision, strategy and development of SkillConnect.';
@@ -3078,6 +3091,11 @@ function openTeamMemberEditorModal(existingMember = null) {
       .join('');
 
     prevBox.innerHTML = `
+      <div style="margin-bottom:6px;">
+        <span class="badge ${cleanGroup === TEAM_GROUPS.STAFF ? 'badge-gray' : 'badge-green'}">
+          ${cleanGroup === TEAM_GROUPS.STAFF ? 'Staff' : 'Executive & Incharge'}
+        </span>
+      </div>
       <div class="team-admin-avatar-wrap">
         ${
           safePhoto
@@ -3096,6 +3114,7 @@ function openTeamMemberEditorModal(existingMember = null) {
   [nameEl, roleEl, bioEl, linkedinEl, facebookEl, otherEl].forEach((el) =>
     el?.addEventListener('input', syncTeamPreview)
   );
+  groupEl?.addEventListener('change', syncTeamPreview);
   photoUrlEl?.addEventListener('input', () => {
     currentPhoto = photoUrlEl.value.trim();
     syncTeamPreview();
@@ -3137,6 +3156,7 @@ function openTeamMemberEditorModal(existingMember = null) {
 
     await performSaveTeamMember({
       memberId: existingMember ? (existingMember.memberId || existingMember.id) : `member_${Date.now()}`,
+      teamGroup: normalizeTeamGroup(groupEl?.value),
       name: nameEl.value.trim(),
       designation: roleEl.value.trim(),
       designationUr: document.getElementById('teamRoleUrInput').value.trim(),
@@ -5960,6 +5980,8 @@ function renderAdminPartners(root) {
 
 function renderAdminTeam(root) {
   const members = getTeamMembers();
+  const executiveCount = members.filter((m) => m.teamGroup !== TEAM_GROUPS.STAFF).length;
+  const staffCount = members.filter((m) => m.teamGroup === TEAM_GROUPS.STAFF).length;
   const liveCount = members.filter((m) => m.active !== false && m.featured !== false).length;
   const activeCount = members.filter((m) => m.active !== false).length;
   const inactiveCount = members.length - activeCount;
@@ -5967,41 +5989,44 @@ function renderAdminTeam(root) {
   const q = state.teamSearch.trim().toLowerCase();
 
   const filtered = members.filter((m) => {
+    if (state.teamStatusFilter === 'EXECUTIVE' && m.teamGroup === TEAM_GROUPS.STAFF) return false;
+    if (state.teamStatusFilter === 'STAFF' && m.teamGroup !== TEAM_GROUPS.STAFF) return false;
     if (state.teamStatusFilter === 'LIVE' && (m.active === false || m.featured === false)) return false;
     if (state.teamStatusFilter === 'ACTIVE' && m.active === false) return false;
     if (state.teamStatusFilter === 'INACTIVE' && m.active !== false) return false;
     if (state.teamStatusFilter === 'FEATURED' && m.featured === false) return false;
     if (!q) return true;
-    return [m.name, m.designation, m.designationUr, m.bio, m.bioUr].join(' ').toLowerCase().includes(q);
+    return [m.name, m.designation, m.designationUr, m.bio, m.bioUr, m.teamGroup].join(' ').toLowerCase().includes(q);
   });
 
   root.innerHTML = `
     <div class="pane-header">
       <div>
-        <h2>Meet Our Team</h2>
-        <p>Add, edit, reorder, or toggle visibility for leadership and team member cards displayed below the Blog section on the landing page.</p>
+        <h2>Manage Our Team</h2>
+        <p>Manage Executive &amp; Incharge members and Staff profiles synced to the Landing Page and dedicated Team Members page.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a href="../index.html#team" target="_blank" rel="noopener" class="btn btn-outline">Landing Section</a>
+        <a href="../pages/team.html" target="_blank" rel="noopener" class="btn btn-outline">Team Page</a>
         <button type="button" class="btn btn-primary" id="addTeamMemberBtn">+ Add Team Member</button>
       </div>
     </div>
 
     <div class="kpi-grid kpi-grid-corp">
       <div class="kpi-card kpi-corp-emerald">
-        <span class="kpi-label">Total Members</span>
-        <span class="kpi-value">${members.length}</span>
-        <span class="kpi-sub">Stored team profiles</span>
+        <span class="kpi-label">Executive &amp; Incharge</span>
+        <span class="kpi-value">${executiveCount}</span>
+        <span class="kpi-sub">Upper directory section</span>
+      </div>
+      <div class="kpi-card kpi-corp-blue">
+        <span class="kpi-label">Staff Members</span>
+        <span class="kpi-value">${staffCount}</span>
+        <span class="kpi-sub">Lower directory section</span>
       </div>
       <div class="kpi-card kpi-corp-mint">
         <span class="kpi-label">Live on Homepage</span>
         <span class="kpi-value">${liveCount}</span>
         <span class="kpi-sub">Active &amp; Featured cards</span>
-      </div>
-      <div class="kpi-card kpi-corp-blue">
-        <span class="kpi-label">Featured</span>
-        <span class="kpi-value">${featuredCount}</span>
-        <span class="kpi-sub">Marked for homepage</span>
       </div>
       <div class="kpi-card kpi-corp-amber">
         <span class="kpi-label">Inactive / Hidden</span>
@@ -6013,6 +6038,8 @@ function renderAdminTeam(root) {
     <div class="filter-toolbar">
       <div class="chip-tabs">
         <button type="button" class="chip-tab ${state.teamStatusFilter === 'ALL' ? 'active' : ''}" data-team-filter="ALL">All (${members.length})</button>
+        <button type="button" class="chip-tab ${state.teamStatusFilter === 'EXECUTIVE' ? 'active' : ''}" data-team-filter="EXECUTIVE">Executive &amp; Incharge (${executiveCount})</button>
+        <button type="button" class="chip-tab ${state.teamStatusFilter === 'STAFF' ? 'active' : ''}" data-team-filter="STAFF">Staff (${staffCount})</button>
         <button type="button" class="chip-tab ${state.teamStatusFilter === 'LIVE' ? 'active' : ''}" data-team-filter="LIVE">Live on Home (${liveCount})</button>
         <button type="button" class="chip-tab ${state.teamStatusFilter === 'ACTIVE' ? 'active' : ''}" data-team-filter="ACTIVE">Active (${activeCount})</button>
         <button type="button" class="chip-tab ${state.teamStatusFilter === 'INACTIVE' ? 'active' : ''}" data-team-filter="INACTIVE">Inactive (${inactiveCount})</button>
@@ -6027,6 +6054,7 @@ function renderAdminTeam(root) {
           ? filtered
               .map((m) => {
                 const safePhoto = sanitizeTeamPhotoUrl(m.photoData);
+                const isStaff = m.teamGroup === TEAM_GROUPS.STAFF;
                 const socialLinks = [
                   m.linkedinUrl
                     ? `<a href="${esc(m.linkedinUrl)}" target="_blank" rel="noopener noreferrer" class="team-admin-social-pill">LinkedIn</a>`
@@ -6045,7 +6073,8 @@ function renderAdminTeam(root) {
                   <div class="admin-card">
                     <div class="info-card-top">
                       <span class="badge badge-blue">Order #${esc(m.sortOrder)}</span>
-                      <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                      <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">
+                        <span class="badge ${isStaff ? 'badge-gray' : 'badge-green'}">${isStaff ? 'Staff' : 'Executive & Incharge'}</span>
                         <span class="badge ${m.active !== false ? 'badge-green' : 'badge-gray'}">${m.active !== false ? 'Active' : 'Inactive'}</span>
                         <span class="badge ${m.featured !== false ? 'badge-blue' : 'badge-gray'}">${m.featured !== false ? 'Featured' : 'Unfeatured'}</span>
                       </div>

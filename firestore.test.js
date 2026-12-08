@@ -1168,6 +1168,7 @@ test("Public reads active team_members while only Super Admin can create, update
   await assertSucceeds(
     adminDb.collection("team_members").doc("member_1").set({
       memberId: "member_1",
+      teamGroup: "EXECUTIVE",
       name: "Tariq Ahmed",
       designation: "Founder & Project Director",
       designationUr: "بانی اور پروجیکٹ ڈائریکٹر",
@@ -1188,6 +1189,7 @@ test("Public reads active team_members while only Super Admin can create, update
   await assertSucceeds(
     adminDb.collection("team_members").doc("member_hidden").set({
       memberId: "member_hidden",
+      teamGroup: "STAFF",
       name: "Hidden Member",
       designation: "Operations Lead",
       bio: "Paused member profile",

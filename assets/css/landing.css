@@ -3553,14 +3553,230 @@ a {
   font-size: 14px;
 }
 
+.team-bottom-bar {
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 18px;
+  border-top: 1px solid var(--sc-slate-200);
+}
+
 .team-closing-motto {
-  margin: 30px auto 0;
-  max-width: 640px;
-  text-align: center;
+  margin: 0;
   font-size: 16px;
   font-weight: 700;
   color: var(--sc-teal-900);
   letter-spacing: -0.01em;
+}
+
+.team-all-btn {
+  flex-shrink: 0;
+}
+
+/* ==================== 9C. FULL TEAM DIRECTORY PAGE (/pages/team.html) ==================== */
+.team-page-hero {
+  background: var(--sc-white);
+  padding: 56px 0 36px;
+  border-bottom: 1px solid var(--sc-slate-100);
+}
+
+.team-page-hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 32px;
+  align-items: end;
+}
+
+.team-page-hero-split h1 {
+  margin: 12px 0 0;
+  font-size: clamp(32px, 4.4vw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  color: var(--sc-slate-900);
+}
+
+.team-page-hero-lead {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--sc-slate-600);
+}
+
+.team-directory-section {
+  padding: 48px 0 64px;
+  background: var(--sc-white);
+}
+
+.team-directory-section-staff {
+  background: var(--sc-slate-50);
+  border-top: 1px solid var(--sc-slate-200);
+  border-bottom: 1px solid var(--sc-slate-200);
+}
+
+.team-group-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+
+.team-group-header h2 {
+  margin: 6px 0 4px;
+  font-size: clamp(22px, 2.8vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--sc-slate-900);
+}
+
+.team-group-header p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--sc-slate-600);
+}
+
+.team-group-count {
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--sc-emerald-soft);
+  color: var(--sc-emerald-700);
+  border: 1px solid #bbf7d0;
+}
+
+.team-directory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.team-directory-card {
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+  background: transparent;
+  transition: transform 0.22s ease;
+}
+
+.team-directory-card:hover {
+  transform: translateY(-3px);
+}
+
+.team-directory-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #f1f5f9 0%, #e2e8f0 100%);
+  border: 1px solid var(--sc-slate-200);
+  box-shadow: var(--sc-shadow-sm);
+  cursor: pointer;
+}
+
+.team-directory-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.team-directory-card:hover .team-directory-photo img {
+  transform: scale(1.02);
+}
+
+.team-directory-monogram {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, var(--sc-teal-900), var(--sc-emerald-600));
+  color: var(--sc-white);
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.team-directory-meta-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.team-directory-title-col {
+  min-width: 0;
+}
+
+.team-directory-name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--sc-slate-900);
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.team-directory-name:hover {
+  color: var(--sc-emerald-700);
+}
+
+.team-directory-role {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--sc-slate-600);
+  line-height: 1.4;
+}
+
+.team-directory-socials {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.team-directory-social-link {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-grid;
+  place-items: center;
+  color: var(--sc-slate-900);
+  background: var(--sc-slate-100);
+  border: 1px solid transparent;
+  text-decoration: none;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.team-directory-social-link svg {
+  width: 15px;
+  height: 15px;
+}
+
+.team-directory-social-link:hover {
+  background: var(--sc-emerald-soft);
+  color: var(--sc-emerald-700);
+  border-color: #a7f3d0;
+}
+
+.team-directory-bio {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  color: var(--sc-slate-600);
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .team-modal-profile {
@@ -3578,7 +3794,8 @@ html[lang="ur"] .team-member-role {
   line-height: 1.7;
 }
 
-html[lang="ur"] .team-member-bio {
+html[lang="ur"] .team-member-bio,
+html[lang="ur"] .team-directory-bio {
   font-size: 14.5px;
   line-height: 1.9;
 }
@@ -4332,8 +4549,13 @@ html[lang="ur"] .team-closing-motto {
   .partners-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .team-grid {
+  .team-grid,
+  .team-directory-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .team-page-hero-split {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 }
 
@@ -4431,6 +4653,14 @@ html[lang="ur"] .team-closing-motto {
   .team-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
+  }
+  .team-directory-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .team-bottom-bar {
+    flex-direction: column;
+    text-align: center;
   }
   .team-grid.team-grid-single-mobile {
     grid-template-columns: 1fr;

@@ -1059,9 +1059,10 @@ export async function seedDefaultPartnersAdmin(defaultPartners) {
   return missing.length;
 }
 
-/* ---------- Meet Our Team Management (Firestore) ---------- */
+/* ---------- Manage Our Team (Firestore) ---------- */
 function buildTeamMemberPayload(member) {
   return {
+    teamGroup: member.teamGroup === 'STAFF' ? 'STAFF' : 'EXECUTIVE',
     name: String(member.name || 'Team Member').trim().slice(0, 100),
     designation: String(member.designation || 'Team Member').trim().slice(0, 100),
     designationUr: String(member.designationUr || '').trim().slice(0, 100),

@@ -366,6 +366,7 @@ service cloud.firestore {
 
     function isValidTeamMember(data) {
       return data.memberId is string && isValidId(data.memberId) &&
+             (!('teamGroup' in data) || data.teamGroup in ['EXECUTIVE', 'STAFF']) &&
              data.name is string && data.name.size() >= 2 && data.name.size() <= 100 &&
              data.designation is string && data.designation.size() >= 2 && data.designation.size() <= 100 &&
              (!('designationUr' in data) || (data.designationUr is string && data.designationUr.size() <= 100)) &&
@@ -1278,7 +1279,7 @@ service cloud.firestore {
                          'active', 'featured', 'sortOrder', 'createdAt', 'updatedAt'
                        ]) &&
                        incoming().keys().hasOnly([
-                         'memberId', 'name', 'designation', 'designationUr',
+                         'memberId', 'teamGroup', 'name', 'designation', 'designationUr',
                          'bio', 'bioUr', 'photoData', 'linkedinUrl', 'facebookUrl',
                          'otherSocialUrl', 'active', 'featured', 'sortOrder',
                          'createdAt', 'updatedAt'
@@ -1291,7 +1292,7 @@ service cloud.firestore {
                        incoming().memberId == existing().memberId &&
                        incoming().createdAt == existing().createdAt &&
                        incoming().diff(existing()).affectedKeys().hasOnly([
-                         'name', 'designation', 'designationUr', 'bio', 'bioUr',
+                         'teamGroup', 'name', 'designation', 'designationUr', 'bio', 'bioUr',
                          'photoData', 'linkedinUrl', 'facebookUrl', 'otherSocialUrl',
                          'active', 'featured', 'sortOrder', 'updatedAt'
                        ]);

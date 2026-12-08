@@ -472,6 +472,7 @@
       "type": "object",
       "properties": {
         "memberId": { "type": "string" },
+        "teamGroup": { "type": "string", "enum": ["EXECUTIVE", "STAFF"] },
         "name": { "type": "string" },
         "designation": { "type": "string" },
         "designationUr": { "type": "string" },
