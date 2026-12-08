@@ -8,8 +8,12 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebas
 import {
   getFirestore,
   collection,
+  doc,
   getDocs,
+  onSnapshot,
   query,
+  runTransaction,
+  serverTimestamp,
   where
 } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
 import { renderQrSvg } from './qr-svg.js';
@@ -1526,12 +1530,163 @@ function canonicalCategoryAlias(name, id) {
   return n || rawId;
 }
 
-/* ==================== SHARED FIREBASE READ-ONLY SYNC ==================== */
+/* ==================== SHARED FIREBASE READ-ONLY SYNC & REAL-TIME VISITOR COUNTER ==================== */
+function applyCategoriesSnapshot(catSnapshot) {
+  if (!catSnapshot || catSnapshot.empty) return;
+  const merged = new Map(BASE_SERVICE_GROUPS.map((g) => [g.id, { ...g, _fromFirestore: false }]));
+  catSnapshot.forEach((docSnap) => {
+    const d = docSnap.data();
+    const id = d.categoryId || docSnap.id;
+    const incomingAlias = canonicalCategoryAlias(d.name, id);
+
+    let matchedKey = merged.has(id) ? id : null;
+    if (!matchedKey) {
+      for (const [k, v] of merged.entries()) {
+        if (
+          normalizeCategoryName(v.name) === normalizeCategoryName(d.name) ||
+          canonicalCategoryAlias(v.name, v.id) === incomingAlias
+        ) {
+          matchedKey = k;
+          break;
+        }
+      }
+    }
+
+    const existing = (matchedKey ? merged.get(matchedKey) : null) || {};
+    if (matchedKey && matchedKey !== id) {
+      merged.delete(matchedKey);
+    }
+
+    merged.set(id, {
+      ...existing,
+      id,
+      name: d.name || existing.name || id,
+      subtitle: d.subtitle || existing.subtitle || '',
+      iconData: d.iconData || existing.iconData || '',
+      iconPath: d.iconData ? '' : existing.iconPath || '',
+      emoji: existing.emoji || '🛠️',
+      bg: existing.bg || '#dcfce7',
+      sortOrder: Number(d.sortOrder ?? existing.sortOrder ?? 99),
+      subcategories:
+        Array.isArray(d.subcategories) && d.subcategories.length
+          ? d.subcategories
+          : existing.subcategories || [],
+      _fromFirestore: true
+    });
+  });
+
+  // Final safeguard: collapse any duplicate entries sharing the same normalized name or alias
+  const dedupedByAlias = new Map();
+  for (const group of merged.values()) {
+    const key = canonicalCategoryAlias(group.name, group.id);
+    const prev = dedupedByAlias.get(key);
+    if (!prev) {
+      dedupedByAlias.set(key, group);
+    } else {
+      const score = (g) =>
+        (g._fromFirestore ? 100 : 0) +
+        (g.iconData ? 50 : 0) +
+        (Array.isArray(g.subcategories) ? g.subcategories.length : 0);
+      if (score(group) >= score(prev)) {
+        dedupedByAlias.set(key, group);
+      }
+    }
+  }
+
+  activeGroups = [...dedupedByAlias.values()].sort((a, b) => a.sortOrder - b.sortOrder);
+  renderServiceGroups(document.getElementById('serviceSearchInput')?.value || '');
+}
+
+function formatKarachiDateKey(offsetDays = 0) {
+  const utcMs = Date.now() + offsetDays * 86400000;
+  const pkt = new Date(utcMs + 5 * 3600000);
+  const y = pkt.getUTCFullYear();
+  const m = String(pkt.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(pkt.getUTCDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function initRealTimeVisitorCounter(db) {
+  const todayEl = document.getElementById('visitorTodayCount');
+  const yesterdayEl = document.getElementById('visitorYesterdayCount');
+  const lastWeekEl = document.getElementById('visitorLastWeekCount');
+  const liveDot = document.getElementById('visitorLiveDot');
+  if (!todayEl || !yesterdayEl || !lastWeekEl) return;
+
+  const todayKey = formatKarachiDateKey(0);
+  const yesterdayKey = formatKarachiDateKey(-1);
+  const last7Keys = Array.from({ length: 7 }, (_, i) => formatKarachiDateKey(-i));
+
+  const updateDomCounts = (countsByKey) => {
+    const todayVal = countsByKey.get(todayKey) || 0;
+    const yesterdayVal = countsByKey.get(yesterdayKey) || 0;
+    const lastWeekVal = last7Keys.reduce((sum, key) => sum + (countsByKey.get(key) || 0), 0);
+    todayEl.textContent = todayVal.toLocaleString();
+    yesterdayEl.textContent = yesterdayVal.toLocaleString();
+    lastWeekEl.textContent = lastWeekVal.toLocaleString();
+    liveDot?.classList.add('is-live');
+  };
+
+  try {
+    const visitsQuery = query(collection(db, 'site_visits'), where('dateKey', 'in', last7Keys));
+    onSnapshot(
+      visitsQuery,
+      (snap) => {
+        const countsByKey = new Map();
+        snap.forEach((docSnap) => {
+          const d = docSnap.data();
+          const key = d?.dateKey || docSnap.id;
+          const count = Math.max(0, Number(d?.count || 0));
+          countsByKey.set(key, count);
+        });
+        updateDomCounts(countsByKey);
+      },
+      () => {
+        // Fallback if snapshot fails: leave existing or 0
+      }
+    );
+  } catch (_) {}
+
+  const VISIT_SESSION_KEY = 'skillconnect_visit_recorded_date';
+  let alreadyRecorded = false;
+  try {
+    alreadyRecorded = window.sessionStorage?.getItem(VISIT_SESSION_KEY) === todayKey;
+  } catch (_) {}
+
+  if (!alreadyRecorded) {
+    const todayRef = doc(db, 'site_visits', todayKey);
+    runTransaction(db, async (tx) => {
+      const snap = await tx.get(todayRef);
+      if (!snap.exists()) {
+        tx.set(todayRef, {
+          dateKey: todayKey,
+          count: 1,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+      } else {
+        const prevCount = Math.max(0, Number(snap.data()?.count || 0));
+        tx.update(todayRef, {
+          count: prevCount + 1,
+          updatedAt: serverTimestamp()
+        });
+      }
+    })
+      .then(() => {
+        try {
+          window.sessionStorage?.setItem(VISIT_SESSION_KEY, todayKey);
+        } catch (_) {}
+      })
+      .catch(() => {});
+  }
+}
+
 async function syncFromSharedFirebase() {
-  const statusEl = document.getElementById('firebaseSyncBadge');
   try {
     const app = initializeApp(FIREBASE_CONFIG, 'skillconnect-public-landing');
     const db = getFirestore(app, FIRESTORE_DATABASE_ID);
+
+    initRealTimeVisitorCounter(db);
 
     const [catSnap, bannerSnap, techSnap, blogSnap, partnerSnap, videoSnap, teamSnap] = await Promise.allSettled([
       getDocs(query(collection(db, 'categories'), where('active', '==', true))),
@@ -1544,68 +1699,7 @@ async function syncFromSharedFirebase() {
     ]);
 
     if (catSnap.status === 'fulfilled' && !catSnap.value.empty) {
-      const merged = new Map(BASE_SERVICE_GROUPS.map((g) => [g.id, { ...g, _fromFirestore: false }]));
-      catSnap.value.forEach((docSnap) => {
-        const d = docSnap.data();
-        const id = d.categoryId || docSnap.id;
-        const incomingAlias = canonicalCategoryAlias(d.name, id);
-
-        let matchedKey = merged.has(id) ? id : null;
-        if (!matchedKey) {
-          for (const [k, v] of merged.entries()) {
-            if (
-              normalizeCategoryName(v.name) === normalizeCategoryName(d.name) ||
-              canonicalCategoryAlias(v.name, v.id) === incomingAlias
-            ) {
-              matchedKey = k;
-              break;
-            }
-          }
-        }
-
-        const existing = (matchedKey ? merged.get(matchedKey) : null) || {};
-        if (matchedKey && matchedKey !== id) {
-          merged.delete(matchedKey);
-        }
-
-        merged.set(id, {
-          ...existing,
-          id,
-          name: d.name || existing.name || id,
-          subtitle: d.subtitle || existing.subtitle || '',
-          iconData: d.iconData || existing.iconData || '',
-          iconPath: d.iconData ? '' : existing.iconPath || '',
-          emoji: existing.emoji || '🛠️',
-          bg: existing.bg || '#dcfce7',
-          sortOrder: Number(d.sortOrder ?? existing.sortOrder ?? 99),
-          subcategories:
-            Array.isArray(d.subcategories) && d.subcategories.length
-              ? d.subcategories
-              : existing.subcategories || [],
-          _fromFirestore: true
-        });
-      });
-
-      // Final safeguard: collapse any duplicate entries sharing the same normalized name or alias
-      const dedupedByAlias = new Map();
-      for (const group of merged.values()) {
-        const key = canonicalCategoryAlias(group.name, group.id);
-        const prev = dedupedByAlias.get(key);
-        if (!prev) {
-          dedupedByAlias.set(key, group);
-        } else {
-          const score = (g) =>
-            (g._fromFirestore ? 100 : 0) +
-            (g.iconData ? 50 : 0) +
-            (Array.isArray(g.subcategories) ? g.subcategories.length : 0);
-          if (score(group) >= score(prev)) {
-            dedupedByAlias.set(key, group);
-          }
-        }
-      }
-
-      activeGroups = [...dedupedByAlias.values()].sort((a, b) => a.sortOrder - b.sortOrder);
-      renderServiceGroups(document.getElementById('serviceSearchInput')?.value || '');
+      applyCategoriesSnapshot(catSnap.value);
     }
 
     if (bannerSnap.status === 'fulfilled' && !bannerSnap.value.empty) {
@@ -1688,8 +1782,26 @@ async function syncFromSharedFirebase() {
       renderLandingTeam();
     }
 
-    firebaseSyncState = 'live';
+    const anyFulfilled = [catSnap, bannerSnap, techSnap, blogSnap, partnerSnap, videoSnap, teamSnap].some(
+      (res) => res.status === 'fulfilled'
+    );
+    firebaseSyncState = anyFulfilled ? 'live' : 'ready';
     updateFirebaseSyncBadge();
+
+    // Keep Categories live-synced with real-time listener
+    onSnapshot(
+      query(collection(db, 'categories'), where('active', '==', true)),
+      (snap) => {
+        if (!snap.empty) {
+          applyCategoriesSnapshot(snap);
+        }
+        firebaseSyncState = 'live';
+        updateFirebaseSyncBadge();
+      },
+      () => {
+        // Retain loaded categories if listener disconnects
+      }
+    );
   } catch (_) {
     firebaseSyncState = 'ready';
     updateFirebaseSyncBadge();
@@ -1783,13 +1895,16 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.setAttribute('download', 'SkillConnect.apk');
     });
     if (qrBox && qrUrl) {
-      qrBox.innerHTML = renderQrSvg(qrUrl, '#0C343A');
+      qrBox.innerHTML = renderQrSvg(qrUrl, '#000000');
     }
   };
 
-  // Show immediate QR code while verifying live APK source
+  // Show immediate high-contrast QR code while verifying live APK source
   if (qrBox) {
-    qrBox.innerHTML = renderQrSvg(DIRECT_RELEASE_APK_URL, '#0C343A');
+    qrBox.innerHTML = renderQrSvg(DIRECT_RELEASE_APK_URL, '#000000');
+    qrBox.setAttribute('role', 'button');
+    qrBox.setAttribute('tabindex', '0');
+    qrBox.setAttribute('aria-label', t('download.apkBtn'));
   }
 
   const pickBestApkAsset = (releases) => {
@@ -1848,22 +1963,53 @@ document.addEventListener('DOMContentLoaded', () => {
     updateApkTargets(DIRECT_RELEASE_APK_URL, DIRECT_RELEASE_APK_URL, 'unknown');
   })();
 
-  const triggerDirectApkDownload = async () => {
-    await resolveApkSourcePromise;
+  const executeApkDownload = () => {
     if (apkStatus === 'missing') {
       showToast(t('toast.apkMissing'));
       return;
     }
-
     showToast(t('toast.downloadingApk'));
+    const targetHref = resolvedApkHref || DIRECT_RELEASE_APK_URL;
+    let isCrossOrigin = false;
+    try {
+      isCrossOrigin =
+        new URL(targetHref, window.location.href).origin !== window.location.origin;
+    } catch (_) {}
+
+    if (isCrossOrigin) {
+      window.location.assign(targetHref);
+      return;
+    }
+
     const link = document.createElement('a');
-    link.href = resolvedApkHref;
+    link.href = targetHref;
     link.download = 'SkillConnect.apk';
     link.style.display = 'none';
     document.body.appendChild(link);
     link.click();
-    link.remove();
+    setTimeout(() => link.remove(), 1500);
   };
+
+  const triggerDirectApkDownload = () => {
+    if (apkStatus === 'checking') {
+      resolveApkSourcePromise.then(executeApkDownload);
+      return;
+    }
+    executeApkDownload();
+  };
+
+  if (qrBox) {
+    qrBox.addEventListener('click', (e) => {
+      e.preventDefault();
+      triggerDirectApkDownload();
+    });
+    qrBox.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerDirectApkDownload();
+      }
+    });
+  }
 
   document.querySelectorAll('.apk-direct-download').forEach((btn) => {
     btn.addEventListener('click', (e) => {

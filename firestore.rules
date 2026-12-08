@@ -413,6 +413,22 @@ service cloud.firestore {
              data.acceptanceMethod in ['registration_checkbox', 'terms_dialog', 'policy_update_dialog'];
     }
 
+    function isValidSiteVisitDateKey(id) {
+      return id is string &&
+             id.size() == 10 &&
+             id.matches('^20[2-9][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$');
+    }
+
+    function isValidSiteVisitDay(data) {
+      return data.dateKey is string &&
+             isValidSiteVisitDateKey(data.dateKey) &&
+             data.count is int &&
+             data.count >= 1 &&
+             data.count <= 100000000 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
     // --- 1. Private User Profiles ---
     match /users/{userId} {
       allow get: if isSignedIn() && (request.auth.uid == userId || isAdmin());
@@ -1299,6 +1315,35 @@ service cloud.firestore {
                        ]);
 
       allow delete: if isAdmin() && isValidId(memberId);
+    }
+
+    // --- 19. Real-Time Daily Site Visitor Counter (Public Read & Atomic +1 Increment, Admin Delete) ---
+    match /site_visits/{dateKey} {
+      allow get: if isValidSiteVisitDateKey(dateKey);
+      allow list: if true;
+
+      allow create: if isValidSiteVisitDateKey(dateKey) &&
+                       incoming().dateKey == dateKey &&
+                       incoming().count == 1 &&
+                       incoming().keys().hasAll(['dateKey', 'count', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['dateKey', 'count', 'createdAt', 'updatedAt']) &&
+                       isValidSiteVisitDay(incoming());
+
+      allow update: if isValidSiteVisitDateKey(dateKey) &&
+                       isValidSiteVisitDay(incoming()) &&
+                       incoming().dateKey == existing().dateKey &&
+                       incoming().createdAt == existing().createdAt && (
+                         (
+                           incoming().count == existing().count + 1 &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['count', 'updatedAt'])
+                         ) ||
+                         (
+                           isAdmin() &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['count', 'updatedAt'])
+                         )
+                       );
+
+      allow delete: if isAdmin() && isValidSiteVisitDateKey(dateKey);
     }
   }
 }

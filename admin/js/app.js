@@ -2444,8 +2444,40 @@ function openBlogEditorModal(existingBlog = null) {
   let slugEditedManually = Boolean(existingBlog);
   let seoTitleEditedManually = Boolean(existingBlog && existingBlog.seoTitle);
 
-  const categoryChoices = BLOG_CATEGORIES.filter((c) => c !== 'All');
-  if (b.category && !categoryChoices.includes(b.category)) categoryChoices.push(b.category);
+  const CUSTOM_BLOG_CAT_KEY = 'skillconnect_custom_blog_categories';
+  const readSavedCustomCats = () => {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(CUSTOM_BLOG_CAT_KEY) || '[]');
+      return Array.isArray(parsed) ? parsed.map((x) => String(x || '').trim()).filter(Boolean) : [];
+    } catch (_) {
+      return [];
+    }
+  };
+  const saveCustomCat = (catName) => {
+    const clean = String(catName || '').trim().slice(0, 60);
+    if (clean.length < 2) return '';
+    try {
+      const existing = readSavedCustomCats();
+      if (!existing.some((c) => c.toLowerCase() === clean.toLowerCase())) {
+        existing.push(clean);
+        localStorage.setItem(CUSTOM_BLOG_CAT_KEY, JSON.stringify(existing));
+      }
+    } catch (_) {}
+    return clean;
+  };
+
+  const categoryChoices = [];
+  const pushUniqueCategory = (cat) => {
+    const clean = String(cat || '').trim();
+    if (!clean || clean === 'All') return;
+    if (!categoryChoices.some((c) => c.toLowerCase() === clean.toLowerCase())) {
+      categoryChoices.push(clean);
+    }
+  };
+  BLOG_CATEGORIES.forEach(pushUniqueCategory);
+  readSavedCustomCats().forEach(pushUniqueCategory);
+  getBlogs().forEach((item) => pushUniqueCategory(item.category));
+  pushUniqueCategory(b.category);
 
   openAdminModal(`
     <div class="modal-header">
@@ -2463,14 +2495,23 @@ function openBlogEditorModal(existingBlog = null) {
             Blog Title *
             <input type="text" id="blogTitleInput" class="field-input" value="${esc(b.title)}" maxlength="180" required placeholder="e.g., 5 Checks Before Booking an Electrician" />
           </label>
-          <label class="field-label">
-            Blog Category *
-            <select id="blogCategorySelect" class="field-input">
-              ${categoryChoices
-                .map((cat) => `<option value="${esc(cat)}" ${b.category === cat ? 'selected' : ''}>${esc(cat)}</option>`)
-                .join('')}
-            </select>
-          </label>
+          <div class="field-label">
+            <label for="blogCategorySelect">Blog Category *</label>
+            <div class="blog-cat-select-row">
+              <select id="blogCategorySelect" class="field-input">
+                ${categoryChoices
+                  .map((cat) => `<option value="${esc(cat)}" ${b.category === cat ? 'selected' : ''}>${esc(cat)}</option>`)
+                  .join('')}
+                <option value="__ADD_NEW__">+ Add New Category...</option>
+              </select>
+              <button type="button" class="btn btn-outline btn-sm" id="toggleNewBlogCatBtn" title="Add New Blog Category">+ New</button>
+            </div>
+            <div id="newBlogCatRow" class="blog-cat-new-row hidden">
+              <input type="text" id="newBlogCatInput" class="field-input" maxlength="60" placeholder="New category (e.g., AC &amp; HVAC Tips)" />
+              <button type="button" class="btn btn-primary btn-sm" id="confirmNewBlogCatBtn">Add</button>
+              <button type="button" class="btn btn-outline btn-sm" id="cancelNewBlogCatBtn" aria-label="Cancel new category">&times;</button>
+            </div>
+          </div>
         </div>
 
         <label class="field-label">
@@ -2529,7 +2570,7 @@ function openBlogEditorModal(existingBlog = null) {
 
         <div class="form-grid-2">
           <label class="field-label">
-            SEO Page Title (<span id="seoTitleCount">0</span>/60)
+            <span class="field-label-inline">SEO Page Title (<span id="seoTitleCount">0</span>/60)</span>
             <input type="text" id="blogSeoTitleInput" class="field-input" value="${esc(b.seoTitle)}" maxlength="160" placeholder="Optimized title for Google Search..." />
           </label>
           <label class="field-label">
@@ -2542,7 +2583,7 @@ function openBlogEditorModal(existingBlog = null) {
         </div>
 
         <label class="field-label">
-          Meta Description (<span id="metaDescCount">0</span>/160)
+          <span class="field-label-inline">Meta Description (<span id="metaDescCount">0</span>/160)</span>
           <textarea id="blogMetaDescInput" class="field-input" rows="2" maxlength="320" placeholder="Compelling 140–160 character search snippet...">${esc(b.metaDescription)}</textarea>
         </label>
 
@@ -2736,6 +2777,79 @@ function openBlogEditorModal(existingBlog = null) {
     }
   });
 
+  const blogCatSelectEl = document.getElementById('blogCategorySelect');
+  const newBlogCatRowEl = document.getElementById('newBlogCatRow');
+  const newBlogCatInputEl = document.getElementById('newBlogCatInput');
+  let lastValidBlogCat = blogCatSelectEl?.value && blogCatSelectEl.value !== '__ADD_NEW__' ? blogCatSelectEl.value : categoryChoices[0] || 'Home Maintenance';
+
+  const openNewCategoryInput = () => {
+    newBlogCatRowEl?.classList.remove('hidden');
+    newBlogCatInputEl?.focus();
+  };
+
+  const closeNewCategoryInput = () => {
+    newBlogCatRowEl?.classList.add('hidden');
+    if (newBlogCatInputEl) newBlogCatInputEl.value = '';
+    if (blogCatSelectEl && blogCatSelectEl.value === '__ADD_NEW__') {
+      blogCatSelectEl.value = lastValidBlogCat;
+    }
+  };
+
+  const applyNewCategory = () => {
+    const raw = (newBlogCatInputEl?.value || '').trim();
+    if (raw.length < 2 || raw.length > 60) {
+      showToast('Category name must be between 2 and 60 characters');
+      newBlogCatInputEl?.focus();
+      return '';
+    }
+    const existingOpt = Array.from(blogCatSelectEl.options).find(
+      (opt) => opt.value !== '__ADD_NEW__' && opt.value.toLowerCase() === raw.toLowerCase()
+    );
+    let chosenVal = raw;
+    if (existingOpt) {
+      chosenVal = existingOpt.value;
+    } else {
+      const opt = document.createElement('option');
+      opt.value = raw;
+      opt.textContent = raw;
+      const addNewOpt = blogCatSelectEl.querySelector('option[value="__ADD_NEW__"]');
+      blogCatSelectEl.insertBefore(opt, addNewOpt || null);
+      saveCustomCat(raw);
+    }
+    blogCatSelectEl.value = chosenVal;
+    lastValidBlogCat = chosenVal;
+    newBlogCatRowEl?.classList.add('hidden');
+    if (newBlogCatInputEl) newBlogCatInputEl.value = '';
+    showToast(`Category "${chosenVal}" selected`);
+    return chosenVal;
+  };
+
+  blogCatSelectEl?.addEventListener('change', () => {
+    if (blogCatSelectEl.value === '__ADD_NEW__') {
+      openNewCategoryInput();
+    } else {
+      lastValidBlogCat = blogCatSelectEl.value;
+    }
+  });
+  document.getElementById('toggleNewBlogCatBtn')?.addEventListener('click', () => {
+    if (newBlogCatRowEl?.classList.contains('hidden')) {
+      openNewCategoryInput();
+    } else {
+      closeNewCategoryInput();
+    }
+  });
+  document.getElementById('confirmNewBlogCatBtn')?.addEventListener('click', applyNewCategory);
+  document.getElementById('cancelNewBlogCatBtn')?.addEventListener('click', closeNewCategoryInput);
+  newBlogCatInputEl?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      applyNewCategory();
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      closeNewCategoryInput();
+    }
+  });
+
   const cleanupClose = () => {
     document.getElementById('adminModalCard')?.classList.remove('admin-modal-wide');
     closeAdminModal();
@@ -2746,6 +2860,19 @@ function openBlogEditorModal(existingBlog = null) {
 
   document.getElementById('blogEditorForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
+
+    let selectedCategory = blogCatSelectEl?.value || '';
+    const typedNewCat = (newBlogCatInputEl?.value || '').trim();
+    if (!newBlogCatRowEl?.classList.contains('hidden') && (selectedCategory === '__ADD_NEW__' || typedNewCat)) {
+      const addedCat = applyNewCategory();
+      if (!addedCat) return;
+      selectedCategory = addedCat;
+    } else if (selectedCategory === '__ADD_NEW__') {
+      showToast('Please enter a new category name or choose an existing one');
+      openNewCategoryInput();
+      return;
+    }
+
     const finalSlug = slugifyBlogTitle(slugEl.value || titleEl.value) || `blog-${Date.now()}`;
     const highlights = (document.getElementById('blogHighlightsInput').value || '')
       .split(/\r?\n/)
@@ -2755,7 +2882,7 @@ function openBlogEditorModal(existingBlog = null) {
     await performSaveBlogPost({
       blogId: existingBlog ? (existingBlog.blogId || existingBlog.id) : `blog_${Date.now()}`,
       title: titleEl.value.trim(),
-      category: document.getElementById('blogCategorySelect').value,
+      category: selectedCategory,
       excerpt: excerptEl.value.trim(),
       imageData: currentImg || imgUrlEl.value.trim() || BLOG_PRESET_IMAGES[0].path,
       imageAlt: document.getElementById('blogImageAltInput').value.trim() || titleEl.value.trim(),
@@ -5650,7 +5777,19 @@ function renderAdminBlogs(root) {
   const draftCount = blogs.filter((b) => b.status === 'DRAFT').length;
   const featuredCount = blogs.filter((b) => b.status === 'PUBLISHED' && b.featuredOnHome).length;
 
-  const categories = ['All', ...new Set([...BLOG_CATEGORIES.filter((c) => c !== 'All'), ...blogs.map((b) => b.category)])];
+  let savedCustomCats = [];
+  try {
+    const parsed = JSON.parse(localStorage.getItem('skillconnect_custom_blog_categories') || '[]');
+    if (Array.isArray(parsed)) savedCustomCats = parsed.map((x) => String(x || '').trim()).filter(Boolean);
+  } catch (_) {}
+  const categories = [
+    'All',
+    ...new Set([
+      ...BLOG_CATEGORIES.filter((c) => c !== 'All'),
+      ...savedCustomCats,
+      ...blogs.map((b) => b.category).filter(Boolean)
+    ])
+  ];
 
   const q = state.blogSearch.trim().toLowerCase();
   const filtered = blogs.filter((b) => {

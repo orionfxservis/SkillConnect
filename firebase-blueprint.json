@@ -494,6 +494,18 @@
         "linkedinUrl", "facebookUrl", "otherSocialUrl",
         "active", "featured", "sortOrder", "createdAt", "updatedAt"
       ]
+    },
+    "SiteVisitDay": {
+      "title": "SiteVisitDay",
+      "description": "Daily aggregate public website visitor count keyed by YYYY-MM-DD (PKT).",
+      "type": "object",
+      "properties": {
+        "dateKey": { "type": "string" },
+        "count": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateKey", "count", "createdAt", "updatedAt"]
     }
   },
   "firestore": {
@@ -568,6 +580,10 @@
     "/team_members/{memberId}": {
       "schema": { "$ref": "TeamMember" },
       "description": "Public leadership & team profiles managed dynamically from the Laptop Admin Console."
+    },
+    "/site_visits/{dateKey}": {
+      "schema": { "$ref": "SiteVisitDay" },
+      "description": "Daily aggregate website visitor counters for Today, Yesterday, and Last Week stats."
     }
   }
 }

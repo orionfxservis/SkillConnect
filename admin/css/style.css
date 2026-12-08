@@ -1119,6 +1119,38 @@ select {
   color: var(--sc-text-body);
 }
 
+.field-label-inline {
+  display: block;
+  white-space: nowrap;
+}
+
+.blog-cat-select-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.blog-cat-select-row .field-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.blog-cat-new-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.blog-cat-new-row.hidden {
+  display: none;
+}
+
+.blog-cat-new-row .field-input {
+  flex: 1;
+  min-width: 0;
+}
+
 .field-input {
   width: 100%;
   padding: 9px 11px;

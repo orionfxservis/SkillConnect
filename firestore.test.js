@@ -1220,4 +1220,98 @@ test("Public reads active team_members while only Super Admin can create, update
   await assertSucceeds(adminDb.collection("team_members").doc("member_hidden").delete());
 });
 
+test("Public site_visits counter allows atomic +1 daily increments and 7-day queries while blocking inflation, tampering, and deletes", async () => {
+  const unauthDb = testEnv.unauthenticatedContext().firestore();
+  const adminDb = testEnv.authenticatedContext(ADMIN_UID, {
+    email: "admin-skillconnect@orionfx.net",
+    email_verified: true,
+  }).firestore();
+  const ts = pastDate(2000);
+  const todayKey = "2026-12-08";
+  const yesterdayKey = "2026-12-07";
+
+  // Invalid date key or inflated initial count fails
+  await assertFails(
+    unauthDb.collection("site_visits").doc("bad_date").set({
+      dateKey: "bad_date",
+      count: 1,
+      createdAt: ts,
+      updatedAt: ts,
+    })
+  );
+  await assertFails(
+    unauthDb.collection("site_visits").doc(todayKey).set({
+      dateKey: todayKey,
+      count: 500,
+      createdAt: ts,
+      updatedAt: ts,
+    })
+  );
+  await assertFails(
+    unauthDb.collection("site_visits").doc(todayKey).set({
+      dateKey: todayKey,
+      count: 1,
+      extraField: "tamper",
+      createdAt: ts,
+      updatedAt: ts,
+    })
+  );
+
+  // First visit of the day initializes count == 1
+  await assertSucceeds(
+    unauthDb.collection("site_visits").doc(todayKey).set({
+      dateKey: todayKey,
+      count: 1,
+      createdAt: ts,
+      updatedAt: ts,
+    })
+  );
+
+  // Subsequent visit increments atomically by +1
+  await assertSucceeds(
+    unauthDb.collection("site_visits").doc(todayKey).update({
+      count: 2,
+      updatedAt: pastDate(1000),
+    })
+  );
+
+  // Jumping count by > 1, decrementing, or changing createdAt fails for public visitors
+  await assertFails(
+    unauthDb.collection("site_visits").doc(todayKey).update({
+      count: 10,
+      updatedAt: pastDate(500),
+    })
+  );
+  await assertFails(
+    unauthDb.collection("site_visits").doc(todayKey).update({
+      count: 1,
+      updatedAt: pastDate(500),
+    })
+  );
+  await assertFails(
+    unauthDb.collection("site_visits").doc(todayKey).update({
+      count: 3,
+      createdAt: pastDate(500),
+      updatedAt: pastDate(500),
+    })
+  );
+
+  // Seed yesterday and verify 7-day `in` query + single get succeed
+  await assertSucceeds(
+    unauthDb.collection("site_visits").doc(yesterdayKey).set({
+      dateKey: yesterdayKey,
+      count: 1,
+      createdAt: ts,
+      updatedAt: ts,
+    })
+  );
+  await assertSucceeds(unauthDb.collection("site_visits").doc(todayKey).get());
+  await assertSucceeds(
+    unauthDb.collection("site_visits").where("dateKey", "in", [todayKey, yesterdayKey]).get()
+  );
+
+  // Public cannot delete; Admin can delete
+  await assertFails(unauthDb.collection("site_visits").doc(todayKey).delete());
+  await assertSucceeds(adminDb.collection("site_visits").doc(yesterdayKey).delete());
+});
 
