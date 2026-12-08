@@ -23,6 +23,13 @@ export function sanitizeTeamUrl(rawUrl) {
   return '';
 }
 
+export function sanitizeTeamMobileNo(rawMobile) {
+  return String(rawMobile || '')
+    .trim()
+    .replace(/[^0-9+\-()\s]/g, '')
+    .slice(0, 24);
+}
+
 export function sanitizeTeamPhotoUrl(rawPhoto) {
   const val = String(rawPhoto || '').trim();
   if (!val) return '';
@@ -58,6 +65,7 @@ export function normalizeTeamMemberRecord(raw = {}) {
     name: String(raw.name || 'Team Member').trim().slice(0, 100),
     designation: String(raw.designation || 'Team Member').trim().slice(0, 100),
     designationUr: String(raw.designationUr || '').trim().slice(0, 100),
+    mobileNo: sanitizeTeamMobileNo(raw.mobileNo || raw.mobile || raw.phone || ''),
     bio: String(raw.bio || '').trim().slice(0, 280),
     bioUr: String(raw.bioUr || '').trim().slice(0, 280),
     photoData: sanitizeTeamPhotoUrl(raw.photoData || raw.photo || raw.imageData || ''),

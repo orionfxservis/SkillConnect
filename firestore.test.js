@@ -1172,6 +1172,7 @@ test("Public reads active team_members while only Super Admin can create, update
       name: "Tariq Ahmed",
       designation: "Founder & Project Director",
       designationUr: "بانی اور پروجیکٹ ڈائریکٹر",
+      mobileNo: "+92 300 1234567",
       bio: "Leading the vision, strategy and development of SkillConnect.",
       bioUr: "اسکل کنیکٹ کے وژن، حکمتِ عملی اور ترقی کی قیادت۔",
       photoData: "",

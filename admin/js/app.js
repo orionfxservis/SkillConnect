@@ -72,6 +72,7 @@ import {
   getTeamInitials,
   normalizeTeamGroup,
   normalizeTeamMemberRecord,
+  sanitizeTeamMobileNo,
   sanitizeTeamUrl,
   sanitizeTeamPhotoUrl
 } from '../../assets/js/team-data.js';
@@ -2950,6 +2951,7 @@ function openTeamMemberEditorModal(existingMember = null) {
         name: '',
         designation: '',
         designationUr: '',
+        mobileNo: '',
         bio: '',
         bioUr: '',
         photoData: '',
@@ -3037,10 +3039,16 @@ function openTeamMemberEditorModal(existingMember = null) {
         </label>
       </div>
 
-      <label class="field-label">
-        Other Social / Website URL (Optional)
-        <input type="url" id="teamOtherSocialInput" class="field-input" value="${esc(m.otherSocialUrl)}" maxlength="320" placeholder="https://..." />
-      </label>
+      <div class="form-grid-2">
+        <label class="field-label">
+          Mobile No (Optional)
+          <input type="tel" id="teamMobileInput" class="field-input" dir="ltr" value="${esc(m.mobileNo)}" maxlength="24" placeholder="e.g., +92 300 1234567 (Optional)" />
+        </label>
+        <label class="field-label">
+          Other Social / Website URL (Optional)
+          <input type="url" id="teamOtherSocialInput" class="field-input" value="${esc(m.otherSocialUrl)}" maxlength="320" placeholder="https://..." />
+        </label>
+      </div>
 
       <div class="form-grid-2">
         <label class="field-label">
@@ -3069,6 +3077,7 @@ function openTeamMemberEditorModal(existingMember = null) {
   const groupEl = document.getElementById('teamGroupSelect');
   const nameEl = document.getElementById('teamNameInput');
   const roleEl = document.getElementById('teamRoleInput');
+  const mobileEl = document.getElementById('teamMobileInput');
   const bioEl = document.getElementById('teamBioInput');
   const photoUrlEl = document.getElementById('teamPhotoUrlInput');
   const linkedinEl = document.getElementById('teamLinkedinInput');
@@ -3080,6 +3089,7 @@ function openTeamMemberEditorModal(existingMember = null) {
     const cleanGroup = normalizeTeamGroup(groupEl?.value);
     const cleanName = nameEl.value.trim() || 'Team Member Name';
     const cleanRole = roleEl.value.trim() || 'Founder & Project Director';
+    const cleanMobile = sanitizeTeamMobileNo(mobileEl?.value);
     const cleanBio = bioEl.value.trim() || 'Leading the vision, strategy and development of SkillConnect.';
     const safePhoto = sanitizeTeamPhotoUrl(currentPhoto);
     const links = [
@@ -3105,13 +3115,14 @@ function openTeamMemberEditorModal(existingMember = null) {
       </div>
       <strong>${esc(cleanName)}</strong>
       <div class="team-prev-role">${esc(cleanRole)}</div>
+      ${cleanMobile ? `<div style="font-size:12px;color:#475569;margin-top:2px;" dir="ltr">${esc(cleanMobile)}</div>` : ''}
       <div class="team-prev-bio">${esc(cleanBio)}</div>
       ${links ? `<div class="team-admin-social-pills">${links}</div>` : ''}
     `;
   };
   syncTeamPreview();
 
-  [nameEl, roleEl, bioEl, linkedinEl, facebookEl, otherEl].forEach((el) =>
+  [nameEl, roleEl, mobileEl, bioEl, linkedinEl, facebookEl, otherEl].forEach((el) =>
     el?.addEventListener('input', syncTeamPreview)
   );
   groupEl?.addEventListener('change', syncTeamPreview);
@@ -3160,6 +3171,7 @@ function openTeamMemberEditorModal(existingMember = null) {
       name: nameEl.value.trim(),
       designation: roleEl.value.trim(),
       designationUr: document.getElementById('teamRoleUrInput').value.trim(),
+      mobileNo: sanitizeTeamMobileNo(mobileEl?.value),
       bio: bioEl.value.trim(),
       bioUr: document.getElementById('teamBioUrInput').value.trim(),
       photoData: sanitizeTeamPhotoUrl(currentPhoto || photoUrlEl.value.trim()),
@@ -5996,7 +6008,7 @@ function renderAdminTeam(root) {
     if (state.teamStatusFilter === 'INACTIVE' && m.active !== false) return false;
     if (state.teamStatusFilter === 'FEATURED' && m.featured === false) return false;
     if (!q) return true;
-    return [m.name, m.designation, m.designationUr, m.bio, m.bioUr, m.teamGroup].join(' ').toLowerCase().includes(q);
+    return [m.name, m.designation, m.designationUr, m.mobileNo, m.bio, m.bioUr, m.teamGroup].join(' ').toLowerCase().includes(q);
   });
 
   root.innerHTML = `
@@ -6094,6 +6106,11 @@ function renderAdminTeam(root) {
                       ${
                         m.designationUr
                           ? `<div dir="rtl" style="font-size:12px;color:#027245;margin-top:2px;">${esc(m.designationUr)}</div>`
+                          : ''
+                      }
+                      ${
+                        m.mobileNo
+                          ? `<div dir="ltr" style="font-size:12px;font-weight:600;color:#475569;margin-top:4px;">Mobile: ${esc(m.mobileNo)}</div>`
                           : ''
                       }
                       <div style="font-size:12.5px;color:#475569;margin-top:6px;line-height:1.45;">${esc(m.bio || 'No bio added yet.')}</div>

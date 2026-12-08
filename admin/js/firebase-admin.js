@@ -1066,6 +1066,7 @@ function buildTeamMemberPayload(member) {
     name: String(member.name || 'Team Member').trim().slice(0, 100),
     designation: String(member.designation || 'Team Member').trim().slice(0, 100),
     designationUr: String(member.designationUr || '').trim().slice(0, 100),
+    mobileNo: String(member.mobileNo || '').trim().slice(0, 24),
     bio: String(member.bio || '').trim().slice(0, 280),
     bioUr: String(member.bioUr || '').trim().slice(0, 280),
     photoData: String(member.photoData || '').trim().slice(0, 240000),

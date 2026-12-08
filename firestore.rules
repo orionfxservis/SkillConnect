@@ -370,6 +370,7 @@ service cloud.firestore {
              data.name is string && data.name.size() >= 2 && data.name.size() <= 100 &&
              data.designation is string && data.designation.size() >= 2 && data.designation.size() <= 100 &&
              (!('designationUr' in data) || (data.designationUr is string && data.designationUr.size() <= 100)) &&
+             (!('mobileNo' in data) || (data.mobileNo is string && data.mobileNo.size() <= 24)) &&
              data.bio is string && data.bio.size() <= 280 &&
              (!('bioUr' in data) || (data.bioUr is string && data.bioUr.size() <= 280)) &&
              data.photoData is string && data.photoData.size() <= 240000 &&
@@ -1280,7 +1281,7 @@ service cloud.firestore {
                        ]) &&
                        incoming().keys().hasOnly([
                          'memberId', 'teamGroup', 'name', 'designation', 'designationUr',
-                         'bio', 'bioUr', 'photoData', 'linkedinUrl', 'facebookUrl',
+                         'mobileNo', 'bio', 'bioUr', 'photoData', 'linkedinUrl', 'facebookUrl',
                          'otherSocialUrl', 'active', 'featured', 'sortOrder',
                          'createdAt', 'updatedAt'
                        ]) &&
@@ -1292,7 +1293,7 @@ service cloud.firestore {
                        incoming().memberId == existing().memberId &&
                        incoming().createdAt == existing().createdAt &&
                        incoming().diff(existing()).affectedKeys().hasOnly([
-                         'teamGroup', 'name', 'designation', 'designationUr', 'bio', 'bioUr',
+                         'teamGroup', 'name', 'designation', 'designationUr', 'mobileNo', 'bio', 'bioUr',
                          'photoData', 'linkedinUrl', 'facebookUrl', 'otherSocialUrl',
                          'active', 'featured', 'sortOrder', 'updatedAt'
                        ]);

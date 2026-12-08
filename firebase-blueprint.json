@@ -476,6 +476,7 @@
         "name": { "type": "string" },
         "designation": { "type": "string" },
         "designationUr": { "type": "string" },
+        "mobileNo": { "type": "string" },
         "bio": { "type": "string" },
         "bioUr": { "type": "string" },
         "photoData": { "type": "string" },
