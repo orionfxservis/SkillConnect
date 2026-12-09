@@ -4304,6 +4304,24 @@ html[lang="ur"] .team-closing-motto {
   color: rgba(255, 255, 255, 0.65);
 }
 
+.footer-bottom.subpage-footer-bottom {
+  padding: 24px 0 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 4px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.6;
+}
+
+.footer-bottom.subpage-footer-bottom strong {
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
 /* ==================== MODAL & TOAST ==================== */
 .modal-backdrop {
   position: fixed;
@@ -4972,6 +4990,19 @@ html[lang="ur"] .team-closing-motto {
   color: #ffffff;
 }
 
+.pp-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.pp-header .lang-toggle-group {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
 .pp-back-btn {
   display: inline-flex;
   align-items: center;
@@ -4990,11 +5021,5 @@ html[lang="ur"] .team-closing-motto {
 
 .pp-back-btn:hover {
   background: rgba(255, 255, 255, 0.22);
-}
-
-.subpage-lang-bar {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 14px;
 }
 

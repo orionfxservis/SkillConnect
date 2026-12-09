@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="../assets/css/landing.css" />
@@ -28,7 +28,13 @@
           <p>Orion Fx / Orion Fx Services &bull; Insights, Checklists &amp; Service Guides</p>
         </div>
       </div>
-      <a href="../index.html" class="pp-back-btn">&larr; Back to SkillConnect</a>
+      <div class="pp-header-actions">
+        <div class="lang-toggle-group" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-toggle-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-toggle-btn" data-lang="ur" aria-pressed="false">اردو</button>
+        </div>
+        <a href="../index.html" class="pp-back-btn">&larr; Back to SkillConnect</a>
+      </div>
     </div>
   </header>
 
@@ -37,9 +43,9 @@
     <div id="blogDirectoryView">
       <section class="blog-page-hero">
         <div class="container">
-          <span class="eyebrow-pill">SkillConnect Editorial &amp; Guides</span>
-          <h1>Insights for Customers, Skilled Pros &amp; Advocates</h1>
-          <p>
+          <span class="eyebrow-pill" data-page-i18n="heroEyebrow">SkillConnect Editorial &amp; Guides</span>
+          <h1 data-page-i18n="heroH1">Insights for Customers, Skilled Pros &amp; Advocates</h1>
+          <p data-page-i18n="heroLead">
             Practical maintenance checklists, solar &amp; electrical tips, provider growth guides, and safety advice built for households and businesses in Karachi. Expanding to more cities soon.
           </p>
         </div>
@@ -63,9 +69,9 @@
           <div class="blogs-directory-grid" id="blogsDirectoryGrid"></div>
 
           <div class="blogs-empty-state hidden" id="blogsEmptyState">
-            <h3>No matching articles found</h3>
-            <p>Try clearing your search or choosing another topic category.</p>
-            <button type="button" class="btn btn-primary btn-sm" id="resetBlogFilterBtn">Show All Articles</button>
+            <h3 data-page-i18n="emptyTitle">No matching articles found</h3>
+            <p data-page-i18n="emptyDesc">Try clearing your search or choosing another topic category.</p>
+            <button type="button" class="btn btn-primary btn-sm" id="resetBlogFilterBtn" data-page-i18n="emptyReset">Show All Articles</button>
           </div>
         </div>
       </section>
@@ -95,7 +101,7 @@
               <span class="brand-tag" style="color:rgba(255,255,255,0.7);">Find &bull; Hire &bull; Get It Done</span>
             </div>
           </div>
-          <p style="margin:0;font-size:13.5px;color:rgba(255,255,255,0.75);max-width:340px;">
+          <p style="margin:0;font-size:13.5px;color:rgba(255,255,255,0.75);max-width:340px;" data-page-i18n="footerDesc">
             Connecting customers with verified local technicians, skilled tradespeople, printing services, and independent Advocates. Developed by Orion Fx / Orion Fx Services.
           </p>
           <div class="footer-social-row" aria-label="SkillConnect Social Media">
@@ -139,7 +145,7 @@
         </div>
 
         <div class="footer-col">
-          <h4>Platform</h4>
+          <h4 data-page-i18n="footerPlatform">Platform</h4>
           <ul>
             <li><a href="../index.html#services">Service Categories</a></li>
             <li><a href="../index.html#professionals">For Skilled Professionals</a></li>
@@ -150,7 +156,7 @@
         </div>
 
         <div class="footer-col">
-          <h4>Company &amp; Help</h4>
+          <h4 data-page-i18n="footerCompany">Company &amp; Help</h4>
           <ul>
             <li><a href="../index.html#about">About SkillConnect</a></li>
             <li><a href="../index.html#faqs">FAQs</a></li>
@@ -159,7 +165,7 @@
         </div>
 
         <div class="footer-col">
-          <h4>Legal &amp; Policies</h4>
+          <h4 data-page-i18n="footerLegal">Legal &amp; Policies</h4>
           <ul>
             <li><a href="../index.html#about">About Us</a></li>
             <li><a href="../privacy-policy.html">Privacy Policy</a></li>
@@ -185,7 +191,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12.04 2C6.51 2 2 6.48 2 12c0 1.95.55 3.77 1.52 5.32L2 22l4.84-1.46A10.02 10.02 0 0 0 12.04 22C17.56 22 22 17.52 22 12S17.56 2 12.04 2zm5.82 14.12c-.25.7-1.43 1.33-1.99 1.42-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.03-2.48c.27-.3.59-.38.79-.38.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.33.02.53-.1.2-.15.33-.3.51-.15.18-.31.4-.44.54-.15.15-.3.32-.13.62.18.3.78 1.29 1.67 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.47.12.65-.08.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.35.07.13.07.75-.18 1.45z" />
           </svg>
-          <span>Whatsapp</span>
+          <span data-page-i18n="btnWhatsapp">Whatsapp</span>
         </a>
 
         <button
@@ -210,16 +216,18 @@
             <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
             <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
           </svg>
-          <span>Online Support</span>
+          <span data-page-i18n="btnOnlineSupport">Online Support</span>
         </a>
       </div>
 
-      <div class="footer-bottom">
-        <span>&copy; 2026 SkillConnect &ndash; Orion Fx / Orion Fx Services. All rights reserved.</span>
-        <span>Website: https://orionfxservis.github.io/SkillConnect/</span>
+      <div class="footer-bottom subpage-footer-bottom">
+        <strong data-page-i18n="footerEndTitle">End of Blogs &amp; Guides</strong>
+        <span data-page-i18n="footerCopyright">&copy; 2026 SkillConnect &ndash; Orion Fx. All rights reserved.</span>
       </div>
     </div>
   </footer>
+
+  <div class="toast hidden" id="blogsToast" role="status"></div>
 
   <script type="module" src="../assets/js/blogs.js"></script>
 </body>

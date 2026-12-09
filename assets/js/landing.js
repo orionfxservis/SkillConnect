@@ -1615,12 +1615,13 @@ function initRealTimeVisitorCounter(db) {
 
   const todayKey = formatKarachiDateKey(0);
   const yesterdayKey = formatKarachiDateKey(-1);
-  const last7Keys = Array.from({ length: 7 }, (_, i) => formatKarachiDateKey(-i));
+  const pastWeekKeys = Array.from({ length: 7 }, (_, i) => formatKarachiDateKey(-(i + 1)));
+  const queryKeys = [todayKey, ...pastWeekKeys];
 
   const updateDomCounts = (countsByKey) => {
     const todayVal = countsByKey.get(todayKey) || 0;
     const yesterdayVal = countsByKey.get(yesterdayKey) || 0;
-    const lastWeekVal = last7Keys.reduce((sum, key) => sum + (countsByKey.get(key) || 0), 0);
+    const lastWeekVal = pastWeekKeys.reduce((sum, key) => sum + (countsByKey.get(key) || 0), 0);
     todayEl.textContent = todayVal.toLocaleString();
     yesterdayEl.textContent = yesterdayVal.toLocaleString();
     lastWeekEl.textContent = lastWeekVal.toLocaleString();
@@ -1628,7 +1629,7 @@ function initRealTimeVisitorCounter(db) {
   };
 
   try {
-    const visitsQuery = query(collection(db, 'site_visits'), where('dateKey', 'in', last7Keys));
+    const visitsQuery = query(collection(db, 'site_visits'), where('dateKey', 'in', queryKeys));
     onSnapshot(
       visitsQuery,
       (snap) => {

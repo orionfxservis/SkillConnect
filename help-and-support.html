@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap"
     rel="stylesheet"
   />
   <style>
@@ -32,6 +32,9 @@
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: var(--sc-bg);
       color: var(--sc-text);
@@ -95,6 +98,48 @@
       font-weight: 600;
     }
     .hs-back-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .lang-toggle-group {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      gap: 2px;
+      flex-shrink: 0;
+      direction: ltr;
+    }
+    .lang-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      min-height: 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      line-height: 1.1;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .lang-toggle-btn[data-lang="ur"] {
+      font-family: 'Noto Naskh Arabic', 'Inter', sans-serif;
+      font-size: 14px;
+      padding-top: 3px;
+      padding-bottom: 3px;
+    }
+    .lang-toggle-btn:hover { color: #022c22; }
+    .lang-toggle-btn.active {
+      background: #027245;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(2, 114, 69, 0.25);
+    }
     .hs-lang-badge {
       display: inline-flex;
       align-items: center;
@@ -132,6 +177,8 @@
       border-color: #a7f3d0;
     }
     .hs-container {
+      flex: 1 0 auto;
+      width: 100%;
       max-width: 900px;
       margin: 24px auto 48px;
       padding: 0 18px;
@@ -277,10 +324,24 @@
       font-weight: 600;
     }
     .hs-footer {
+      width: 100%;
+      background: #072226;
+      color: rgba(255, 255, 255, 0.72);
+      min-height: 92px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
+      gap: 4px;
       font-size: 13px;
-      color: var(--sc-muted);
-      padding: 20px 0 8px;
+      line-height: 1.6;
+    }
+    .hs-footer strong {
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
     }
     a { color: var(--sc-emerald); }
   </style>
@@ -295,14 +356,18 @@
           <p>Orion Fx / Orion Fx Services &bull; Integrated In-App Support &amp; Assistance Guide (English)</p>
         </div>
       </div>
-      <a href="index.html" class="hs-back-btn">&larr; Back to SkillConnect</a>
+      <div class="hs-header-actions">
+        <div class="lang-toggle-group" role="group" aria-label="Language Switcher">
+          <a href="help-and-support.html" class="lang-toggle-btn active" data-lang="en" lang="en" aria-current="page">EN</a>
+          <a href="help-and-support-ur.html" class="lang-toggle-btn" data-lang="ur" lang="ur">اردو</a>
+        </div>
+        <a href="index.html" class="hs-back-btn">&larr; Back to SkillConnect</a>
+      </div>
     </div>
   </header>
 
   <main class="hs-container">
-    <div class="hs-subbar" aria-label="Language switch and legal policies">
-      <span class="hs-lang-badge">English</span>
-      <a href="help-and-support-ur.html" class="hs-subbar-link" lang="ur" dir="rtl">اردو ورژن</a>
+    <div class="hs-subbar" aria-label="Legal policies">
       <a href="index.html#legal-policies" class="hs-subbar-link">Legal &amp; Privacy</a>
     </div>
     <section class="hs-meta-card" aria-label="Help & Support Overview">
@@ -372,10 +437,11 @@
       </div>
     </section>
 
-    <footer class="hs-footer">
-      <strong>SkillConnect Help &amp; Support (English)</strong><br />
-      &copy; 2026 SkillConnect – Orion FX. All rights reserved.
-    </footer>
   </main>
+
+  <footer class="hs-footer">
+    <strong>SkillConnect Help &amp; Support (English)</strong>
+    <span>&copy; 2026 SkillConnect – Orion FX. All rights reserved.</span>
+  </footer>
 </body>
 </html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SkillConnect – اکاؤنٹ حذف کریں | Orion Fx</title>
+  <link rel="canonical" href="https://orionfxservis.github.io/SkillConnect/delete-account-ur.html" />
+  <link rel="alternate" hreflang="en" href="https://orionfxservis.github.io/SkillConnect/delete-account.html" />
+  <link rel="alternate" hreflang="ur" href="https://orionfxservis.github.io/SkillConnect/delete-account-ur.html" />
+  <link rel="icon" type="image/png" href="assets/images/mobile/skillconnect_logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --sc-emerald: #027245;
+      --sc-emerald-dark: #022c22;
+      --sc-danger: #dc2626;
+      --sc-danger-soft: #fef2f2;
+      --sc-border: #e2e8f0;
+      --sc-text: #0f172a;
+      --sc-muted: #475569;
+      --sc-bg: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      direction: rtl;
+      text-align: right;
+      font-family: 'Noto Naskh Arabic', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--sc-bg);
+      color: var(--sc-text);
+      line-height: 1.85;
+    }
+    .da-header {
+      background: linear-gradient(135deg, var(--sc-emerald-dark), var(--sc-emerald));
+      color: #ffffff;
+      padding: 28px 20px;
+      direction: ltr;
+      text-align: left;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Naskh Arabic', sans-serif;
+      line-height: 1.5;
+    }
+    .da-header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .da-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .da-brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 4px;
+      object-fit: contain;
+    }
+    .da-brand h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+    }
+    .da-brand p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      opacity: 0.9;
+    }
+    .da-header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .da-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .da-back-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .lang-toggle-group {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      gap: 2px;
+      flex-shrink: 0;
+      direction: ltr;
+    }
+    .lang-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      min-height: 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      line-height: 1.1;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .lang-toggle-btn[data-lang="ur"] {
+      font-family: 'Noto Naskh Arabic', 'Inter', sans-serif;
+      font-size: 14px;
+      padding-top: 3px;
+      padding-bottom: 3px;
+    }
+    .lang-toggle-btn:hover { color: #022c22; }
+    .lang-toggle-btn.active {
+      background: #027245;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(2, 114, 69, 0.25);
+    }
+    .da-container {
+      flex: 1 0 auto;
+      width: 100%;
+      max-width: 860px;
+      margin: 24px auto 48px;
+      padding: 0 18px;
+    }
+    .da-alert {
+      background: var(--sc-danger-soft);
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .da-card {
+      background: #ffffff;
+      border: 1px solid var(--sc-border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 14px;
+    }
+    .da-card h2 {
+      margin: 0 0 10px;
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--sc-emerald-dark);
+    }
+    .da-card p, .da-card li {
+      font-size: 15px;
+      color: #1e293b;
+    }
+    .da-card ul, .da-card ol {
+      padding-right: 22px;
+      padding-left: 0;
+    }
+    .da-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: var(--sc-danger);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+    .da-footer {
+      width: 100%;
+      background: #072226;
+      color: rgba(255, 255, 255, 0.72);
+      min-height: 92px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+    .da-footer strong {
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .da-footer a {
+      color: #86efac;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .da-footer a:hover {
+      text-decoration: underline;
+    }
+    a { color: var(--sc-emerald); }
+  </style>
+</head>
+<body>
+  <header class="da-header" dir="ltr">
+    <div class="da-header-inner">
+      <div class="da-brand">
+        <img src="assets/images/mobile/skillconnect_logo.png" alt="SkillConnect Logo" />
+        <div>
+          <h1>SKILLCONNECT &ndash; <span dir="rtl">اکاؤنٹ حذف کریں</span> (ACCOUNT DELETION)</h1>
+          <p>Orion Fx / Orion Fx Services &bull; Official Data &amp; Account Controls</p>
+        </div>
+      </div>
+      <div class="da-header-actions">
+        <div class="lang-toggle-group" role="group" aria-label="Language Switcher">
+          <a href="delete-account.html" class="lang-toggle-btn" data-lang="en" lang="en">EN</a>
+          <a href="delete-account-ur.html" class="lang-toggle-btn active" data-lang="ur" lang="ur" aria-current="page">اردو</a>
+        </div>
+        <a href="index.html" class="da-back-btn">&larr; Back to SkillConnect</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="da-container">
+    <div class="da-alert">
+      <strong>اہم اطلاع:</strong> اپنے فون سے SkillConnect اینڈرائیڈ ایپ ان انسٹال کرنے یا سائن آؤٹ کرنے سے آپ کا اکاؤنٹ یا محفوظ شدہ ڈیٹا حذف <strong>نہیں</strong> ہوتا۔
+    </div>
+
+    <section class="da-card">
+      <h2>طریقہ 1: اینڈرائیڈ ایپ کے اندر سے براہِ راست حذف کریں (تجویز کردہ)</h2>
+      <ol>
+        <li>اپنے اینڈرائیڈ ڈیوائس پر <strong>SkillConnect</strong> کھولیں اور اپنے اکاؤنٹ میں سائن ان کریں۔</li>
+        <li>نیچے نیویگیشن بار میں <strong>پروفائل (Profile)</strong> ٹیب پر جائیں۔</li>
+        <li><strong>Settings &rarr; Delete Account</strong> کھولیں۔</li>
+        <li>حذف ہونے والے ڈیٹا کی تفصیل دیکھیں اور مستقل اکاؤنٹ ڈیلیٹ کرنے کی تصدیق کریں۔</li>
+      </ol>
+    </section>
+
+    <section class="da-card">
+      <h2>طریقہ 2: ایپ کے باہر سے اکاؤنٹ حذف کرنے کی درخواست دیں</h2>
+      <p>
+        اگر آپ کے پاس اب اینڈرائیڈ ایپ تک رسائی نہیں ہے، تو آپ SkillConnect پر رجسٹرڈ اپنے ای میل ایڈریس سے ہماری سپورٹ ٹیم کو براہِ راست مستقل اکاؤنٹ حذف کرنے کی درخواست بھیج سکتے ہیں:
+      </p>
+      <ul>
+        <li><strong>سپورٹ ای میل:</strong> <a href="mailto:support@skillconnect.orionfx.net" dir="ltr">support@skillconnect.orionfx.net</a></li>
+        <li><strong>ڈویلپر / آپریٹر:</strong> <span dir="ltr">Orion Fx / Orion Fx Services</span></li>
+        <li>براہِ کرم اپنا رجسٹرڈ ای میل ایڈریس اور فون نمبر شامل کریں تاکہ حذف کرنے سے پہلے اکاؤنٹ کی ملکیت کی تصدیق کی جا سکے۔</li>
+      </ul>
+      <a
+        href="mailto:support@skillconnect.orionfx.net?subject=SkillConnect%20Permanent%20Account%20Deletion%20Request&body=Registered%20Email%3A%20%0ARegistered%20Phone%3A%20%0ARequest%3A%20Please%20permanently%20delete%20my%20SkillConnect%20account%20and%20associated%20personal%20data."
+        class="da-btn"
+      >
+        اکاؤنٹ حذف کرنے کی ای میل درخواست بھیجیں
+      </a>
+    </section>
+
+    <section class="da-card">
+      <h2>حذف ہونے والا ڈیٹا بمقابلہ مختصر مدت کے لیے محفوظ ڈیٹا</h2>
+      <ul>
+        <li><strong>حذف / غیر شناخت شدہ ڈیٹا:</strong> آپ کا SkillConnect صارف پروفائل، محفوظ کردہ ٹیکنیشن ترجیحات، Firebase Cloud Messaging ٹوکنز، سروس فراہم کنندہ یا وکیل کی عوامی لسٹنگ، تصدیقی دستاویزات اور تصدیقی سائن ان لنک۔</li>
+        <li><strong>قانونی تقاضے پر مختصر مدت کے لیے محفوظ ڈیٹا:</strong> فعال/زیرِ التوا بکنگز، کھلی حفاظتی شکایات یا تنازعات حل کرنے، دھوکہ دہی روکنے یا قابلِ اطلاق قانون کے تحت قانونی اور مالی ذمہ داریاں پوری کرنے کے لیے ضروری ریکارڈز (ہماری <a href="privacy-policy-ur.html">پرائیویسی پالیسی</a> دیکھیں)۔</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="da-footer">
+    <strong>اکاؤنٹ حذف کرنے کی ہدایات کا اختتام</strong>
+    <span>&copy; 2026 SkillConnect &ndash; Orion Fx. جملہ حقوق محفوظ ہیں۔</span>
+    <div>
+      <a href="privacy-policy-ur.html">پرائیویسی پالیسی</a> &bull;
+      <a href="terms-and-conditions-ur.html">شرائط و ضوابط</a> &bull;
+      <a href="terms-of-service-ur.html">سروس کی شرائط</a>
+    </div>
+  </footer>
+</body>
+</html>

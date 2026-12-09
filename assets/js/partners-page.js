@@ -56,6 +56,8 @@ const PAGE_COPY = {
     btnWhatsapp: 'Whatsapp',
     btnGotoTop: 'Goto Top',
     btnOnlineSupport: 'Online Support',
+    footerEndTitle: 'End of Official Business Partners',
+    footerCopyright: '© 2026 SkillConnect – Orion Fx. All rights reserved.',
     toastLang: 'Language switched to English'
   },
   ur: {
@@ -88,6 +90,8 @@ const PAGE_COPY = {
     btnWhatsapp: 'واٹس ایپ',
     btnGotoTop: 'اوپر جائیں',
     btnOnlineSupport: 'آن لائن سپورٹ',
+    footerEndTitle: 'آفیشل بزنس پارٹنرز کا اختتام',
+    footerCopyright: '© 2026 SkillConnect – Orion Fx۔ جملہ حقوق محفوظ ہیں۔',
     toastLang: 'زبان اردو میں تبدیل ہو گئی ہے'
   }
 };

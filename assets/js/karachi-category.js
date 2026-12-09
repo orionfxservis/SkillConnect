@@ -12,6 +12,8 @@ import {
   query,
   where
 } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+import { getSavedLanguage, saveLanguage } from './landing-i18n.js';
+import { KARACHI_SHARED_UR, applyKarachiLanguage } from './karachi-i18n.js';
 
 const APK_RELATIVE_PATH = '../../assets/Android_APK/SkillConnect.apk';
 const DIRECT_RELEASE_APK_URL =
@@ -27,6 +29,9 @@ const FIREBASE_CONFIG = {
   messagingSenderId: '507428043401',
   appId: '1:507428043401:android:4e78827ed0ad239ca6a458'
 };
+
+let currentLang = getSavedLanguage();
+let liveVerifiedCount = null;
 
 function showToast(msg) {
   const el = document.getElementById('categoryToast');
@@ -53,6 +58,16 @@ function pickBestApkAsset(releases) {
   return null;
 }
 
+function renderLiveCountBadge() {
+  const textEl = document.getElementById('catLiveSyncText');
+  if (!textEl || !(liveVerifiedCount > 0)) return;
+  if (currentLang === 'ur') {
+    textEl.textContent = `ایپ میں ${liveVerifiedCount} تصدیق شدہ ماہرین دستیاب`;
+  } else {
+    textEl.textContent = `${liveVerifiedCount} Verified Pro${liveVerifiedCount === 1 ? '' : 's'} Listed in App`;
+  }
+}
+
 async function syncCategoryProviderStatus(categoryId) {
   const badge = document.getElementById('catLiveSyncBadge');
   const textEl = document.getElementById('catLiveSyncText');
@@ -70,9 +85,8 @@ async function syncCategoryProviderStatus(categoryId) {
     );
     const count = techSnap.size;
     if (count > 0) {
-      textEl.textContent = `${count} Verified Pro${count === 1 ? '' : 's'} Listed in App`;
-    } else {
-      textEl.textContent = 'ID & Trade Certificate Checked';
+      liveVerifiedCount = count;
+      renderLiveCountBadge();
     }
   } catch (_) {
     // Keep default verified label gracefully on offline or blocked network
@@ -80,6 +94,8 @@ async function syncCategoryProviderStatus(categoryId) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  const categoryId = document.body.dataset.categoryId || '';
+
   const navToggle = document.getElementById('navToggleBtn');
   const mobileDrawer = document.getElementById('mobileNavDrawer');
   navToggle?.addEventListener('click', () => {
@@ -89,6 +105,24 @@ document.addEventListener('DOMContentLoaded', () => {
   mobileDrawer?.querySelectorAll('a').forEach((a) =>
     a.addEventListener('click', () => mobileDrawer.classList.remove('open'))
   );
+
+  // Language toggle in header
+  const switchLang = (lang, announce = false) => {
+    currentLang = lang === 'ur' ? 'ur' : 'en';
+    saveLanguage(currentLang);
+    applyKarachiLanguage(currentLang, categoryId, { liveCountLoaded: liveVerifiedCount > 0 });
+    renderLiveCountBadge();
+    if (announce) {
+      showToast(currentLang === 'ur' ? KARACHI_SHARED_UR.toastUr : KARACHI_SHARED_UR.toastEn);
+    }
+  };
+
+  document.querySelectorAll('.lang-toggle-btn[data-lang]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = btn.dataset.lang === 'ur' ? 'ur' : 'en';
+      if (next !== currentLang) switchLang(next, true);
+    });
+  });
 
   // FAQ accordion
   document.querySelectorAll('.faq-trigger').forEach((trigger) => {
@@ -156,11 +190,19 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       await resolveApk;
       if (apkStatus === 'missing') {
-        showToast('Visit our Download section for APK availability.');
+        showToast(
+          currentLang === 'ur'
+            ? 'APK دستیابی کے لیے ڈاؤن لوڈ سیکشن دیکھیں۔'
+            : 'Visit our Download section for APK availability.'
+        );
         window.location.href = '../../index.html#download';
         return;
       }
-      showToast('Starting SkillConnect.apk download...');
+      showToast(
+        currentLang === 'ur'
+          ? 'SkillConnect.apk ڈاؤن لوڈ شروع ہو رہی ہے...'
+          : 'Starting SkillConnect.apk download...'
+      );
       const link = document.createElement('a');
       link.href = resolvedApkHref;
       link.download = 'SkillConnect.apk';
@@ -175,7 +217,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  const categoryId = document.body.dataset.categoryId || '';
+  switchLang(currentLang, false);
   if (categoryId) {
     syncCategoryProviderStatus(categoryId);
   }

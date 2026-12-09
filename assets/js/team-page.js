@@ -73,6 +73,8 @@ const TEAM_PAGE_COPY = {
       'Connecting customers in Karachi with verified local technicians, skilled tradespeople, printing services, and independent Advocates. Developed by Orion Fx / Orion Fx Services.',
     btnWhatsapp: 'Whatsapp',
     btnOnlineSupport: 'Online Support',
+    footerEndTitle: 'End of Meet Our Team',
+    footerCopyright: '© 2026 SkillConnect – Orion Fx. All rights reserved.',
     toastLang: 'Language switched to English'
   },
   ur: {
@@ -116,6 +118,8 @@ const TEAM_PAGE_COPY = {
       'کراچی میں صارفین کو تصدیق شدہ مقامی ٹیکنیشنز، ہنر مند افراد، پرنٹنگ سروسز اور آزاد وکلاء سے جوڑنے والا پلیٹ فارم۔ Orion Fx / Orion Fx Services کی پیشکش۔',
     btnWhatsapp: 'واٹس ایپ',
     btnOnlineSupport: 'آن لائن سپورٹ',
+    footerEndTitle: 'ہماری ٹیم کے تعارف کا اختتام',
+    footerCopyright: '© 2026 SkillConnect – Orion Fx۔ جملہ حقوق محفوظ ہیں۔',
     toastLang: 'زبان اردو میں تبدیل ہو گئی ہے'
   }
 };
