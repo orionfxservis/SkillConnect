@@ -95,12 +95,38 @@
     .spa-lang-badge {
       display: inline-flex;
       align-items: center;
-      padding: 7px 12px;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: #ffffff;
+      background: var(--sc-emerald-soft);
+      border: 1px solid #a7f3d0;
       color: var(--sc-emerald-dark);
       font-size: 12px;
       font-weight: 800;
+    }
+    .spa-subbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .spa-subbar-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--sc-border);
+      color: var(--sc-emerald-dark);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .spa-subbar-link:hover {
+      background: var(--sc-emerald-soft);
+      border-color: #a7f3d0;
     }
     .spa-container {
       max-width: 900px;
@@ -218,24 +244,24 @@
   </style>
 </head>
 <body>
-  <header class="spa-header">
+  <header class="spa-header" dir="ltr">
     <div class="spa-header-inner">
       <div class="spa-brand">
         <img src="assets/images/mobile/skillconnect_logo.png" alt="SkillConnect Logo" />
         <div>
-          <h1>SkillConnect – Service Provider Agreement</h1>
-          <p>Official Agreement for Independent Technicians, Skilled Workers &amp; Professionals (English)</p>
+          <h1>SKILLCONNECT &ndash; SERVICE PROVIDER AGREEMENT</h1>
+          <p>Orion Fx / Orion Fx Services &bull; Official Provider Agreement (English)</p>
         </div>
       </div>
-      <div class="spa-header-actions">
-        <span class="spa-lang-badge">English (Version 1.0)</span>
-        <a href="service-provider-agreement-ur.html" class="spa-back-btn" lang="ur" dir="rtl">اردو ورژن</a>
-        <a href="index.html" class="spa-back-btn">&larr; Back to SkillConnect</a>
-      </div>
+      <a href="index.html" class="spa-back-btn">&larr; Back to SkillConnect</a>
     </div>
   </header>
 
   <main class="spa-container">
+    <div class="spa-subbar" aria-label="Language switch">
+      <span class="spa-lang-badge">English (Version 1.0)</span>
+      <a href="service-provider-agreement-ur.html" class="spa-subbar-link" lang="ur" dir="rtl">اردو ورژن</a>
+    </div>
     <section class="spa-meta-card" aria-label="Agreement metadata">
       <div class="spa-meta-item">
         <span>Version</span>

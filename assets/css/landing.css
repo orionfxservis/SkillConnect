@@ -4922,3 +4922,79 @@ html[lang="ur"] .team-closing-motto {
     font-size: 12px;
   }
 }
+
+/* ==================== STANDARD SUBPAGE HEADER (PRIVACY POLICY STYLE) ==================== */
+.pp-header {
+  background: linear-gradient(135deg, #022c22, #027245);
+  color: #ffffff;
+  padding: 28px 20px;
+}
+
+.pp-header-inner {
+  width: min(1200px, calc(100% - 32px));
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pp-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pp-brand img {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 4px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.pp-brand h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.pp-brand p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  opacity: 0.9;
+  color: #ffffff;
+}
+
+.pp-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.16s ease;
+}
+
+.pp-back-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.subpage-lang-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 14px;
+}
+

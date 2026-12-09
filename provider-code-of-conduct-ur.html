@@ -40,6 +40,10 @@
       background: linear-gradient(135deg, var(--sc-emerald-dark), var(--sc-emerald));
       color: #ffffff;
       padding: 28px 20px;
+      direction: ltr;
+      text-align: left;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Naskh Arabic', sans-serif;
+      line-height: 1.5;
     }
     .pcc-header-inner {
       max-width: 900px;
@@ -98,10 +102,36 @@
       align-items: center;
       padding: 6px 12px;
       border-radius: 999px;
-      background: #ffffff;
+      background: var(--sc-emerald-soft);
+      border: 1px solid #a7f3d0;
       color: var(--sc-emerald-dark);
       font-size: 12.5px;
       font-weight: 800;
+    }
+    .pcc-subbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .pcc-subbar-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--sc-border);
+      color: var(--sc-emerald-dark);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .pcc-subbar-link:hover {
+      background: var(--sc-emerald-soft);
+      border-color: #a7f3d0;
     }
     .pcc-container {
       max-width: 900px;
@@ -223,25 +253,25 @@
   </style>
 </head>
 <body>
-  <header class="pcc-header">
+  <header class="pcc-header" dir="ltr">
     <div class="pcc-header-inner">
       <div class="pcc-brand">
-        <img src="assets/images/mobile/skillconnect_logo.png" alt="اسکل کنیکٹ لوگو" />
+        <img src="assets/images/mobile/skillconnect_logo.png" alt="SkillConnect Logo" />
         <div>
-          <h1>اسکل کنیکٹ – سروس فراہم کرنے والوں کے لیے ضابطۂ اخلاق</h1>
-          <p>پیشہ ورانہ رویہ، دیانت داری، حفاظت، ذمہ داری اور باہمی احترام کے بنیادی معیارات (اردو)</p>
+          <h1>SKILLCONNECT &ndash; <span dir="rtl">سروس فراہم کرنے والوں کے لیے ضابطۂ اخلاق</span></h1>
+          <p>Orion Fx / Orion Fx Services &bull; Official Code of Conduct (Urdu)</p>
         </div>
       </div>
-      <div class="pcc-header-actions">
-        <span class="pcc-lang-badge">اردو (ورژن: 1.0)</span>
-        <a href="provider-code-of-conduct.html" class="pcc-back-btn" lang="en" dir="ltr">English Version</a>
-        <a href="service-provider-agreement-ur.html" class="pcc-back-btn">سروس فراہم کنندہ معاہدہ</a>
-        <a href="index.html" class="pcc-back-btn">واپس اسکل کنیکٹ &larr;</a>
-      </div>
+      <a href="index.html" class="pcc-back-btn">&larr; Back to SkillConnect</a>
     </div>
   </header>
 
   <main class="pcc-container">
+    <div class="pcc-subbar" aria-label="زبان تبدیل کریں اور متعلقہ معاہدہ">
+      <span class="pcc-lang-badge">اردو (ورژن: 1.0)</span>
+      <a href="provider-code-of-conduct.html" class="pcc-subbar-link" lang="en" dir="ltr">English Version</a>
+      <a href="service-provider-agreement-ur.html" class="pcc-subbar-link">سروس فراہم کنندہ معاہدہ</a>
+    </div>
     <section class="pcc-meta-card" aria-label="ضابطۂ اخلاق کی بنیادی تفصیلات">
       <div class="pcc-meta-item">
         <span>ورژن</span>

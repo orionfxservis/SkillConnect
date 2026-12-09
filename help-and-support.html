@@ -98,12 +98,38 @@
     .hs-lang-badge {
       display: inline-flex;
       align-items: center;
-      padding: 7px 12px;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: #ffffff;
+      background: var(--sc-emerald-soft);
+      border: 1px solid #a7f3d0;
       color: var(--sc-emerald-dark);
       font-size: 12px;
       font-weight: 800;
+    }
+    .hs-subbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .hs-subbar-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--sc-border);
+      color: var(--sc-emerald-dark);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .hs-subbar-link:hover {
+      background: var(--sc-emerald-soft);
+      border-color: #a7f3d0;
     }
     .hs-container {
       max-width: 900px;
@@ -260,25 +286,25 @@
   </style>
 </head>
 <body>
-  <header class="hs-header">
+  <header class="hs-header" dir="ltr">
     <div class="hs-header-inner">
       <div class="hs-brand">
         <img src="assets/images/mobile/skillconnect_logo.png" alt="SkillConnect Logo" />
         <div>
-          <h1>SkillConnect – Help &amp; Support</h1>
-          <p>Integrated In-App Support &amp; User Assistance Guide (English)</p>
+          <h1>SKILLCONNECT &ndash; HELP &amp; SUPPORT</h1>
+          <p>Orion Fx / Orion Fx Services &bull; Integrated In-App Support &amp; Assistance Guide (English)</p>
         </div>
       </div>
-      <div class="hs-header-actions">
-        <span class="hs-lang-badge">English</span>
-        <a href="help-and-support-ur.html" class="hs-back-btn" lang="ur" dir="rtl">اردو ورژن</a>
-        <a href="index.html#legal-policies" class="hs-back-btn">Legal &amp; Privacy</a>
-        <a href="index.html" class="hs-back-btn">&larr; Back to SkillConnect</a>
-      </div>
+      <a href="index.html" class="hs-back-btn">&larr; Back to SkillConnect</a>
     </div>
   </header>
 
   <main class="hs-container">
+    <div class="hs-subbar" aria-label="Language switch and legal policies">
+      <span class="hs-lang-badge">English</span>
+      <a href="help-and-support-ur.html" class="hs-subbar-link" lang="ur" dir="rtl">اردو ورژن</a>
+      <a href="index.html#legal-policies" class="hs-subbar-link">Legal &amp; Privacy</a>
+    </div>
     <section class="hs-meta-card" aria-label="Help & Support Overview">
       <div class="hs-meta-item">
         <span>Platform</span>

@@ -52,6 +52,10 @@
       background: linear-gradient(135deg, var(--sc-emerald-dark), var(--sc-emerald));
       color: #ffffff;
       padding: 28px 20px;
+      direction: ltr;
+      text-align: left;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Naskh Arabic', sans-serif;
+      line-height: 1.5;
     }
     .tc-header-inner {
       max-width: 900px;
@@ -110,10 +114,36 @@
       align-items: center;
       padding: 6px 12px;
       border-radius: 999px;
-      background: #ffffff;
+      background: var(--sc-emerald-soft);
+      border: 1px solid #a7f3d0;
       color: var(--sc-emerald-dark);
       font-size: 12.5px;
       font-weight: 800;
+    }
+    .tc-subbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tc-subbar-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--sc-border);
+      color: var(--sc-emerald-dark);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .tc-subbar-link:hover {
+      background: var(--sc-emerald-soft);
+      border-color: #a7f3d0;
     }
     .tc-container {
       max-width: 900px;
@@ -184,24 +214,24 @@
   </style>
 </head>
 <body>
-  <header class="tc-header">
+  <header class="tc-header" dir="ltr">
     <div class="tc-header-inner">
       <div class="tc-brand">
-        <img src="assets/images/mobile/skillconnect_logo.png" alt="SkillConnect لوگو" />
+        <img src="assets/images/mobile/skillconnect_logo.png" alt="SkillConnect Logo" />
         <div>
-          <h1>SKILLCONNECT – شرائط و ضوابط</h1>
-          <p>لوگوں کو ہنر مند پیشہ ور افراد سے ملانے کا ایک مؤثر ذریعہ &bull; دستاویز کا ورژن: 1.1</p>
+          <h1>SKILLCONNECT &ndash; <span dir="rtl">شرائط و ضوابط</span></h1>
+          <p>Orion Fx / Orion Fx Services &bull; Official Hosted Policy (Version 1.1)</p>
         </div>
       </div>
-      <div class="tc-header-actions">
-        <span class="tc-lang-badge">اردو</span>
-        <a href="terms-and-conditions.html" class="tc-back-btn" lang="en" dir="ltr">English</a>
-        <a href="index.html" class="tc-back-btn">اسکل کنیکٹ پر واپس جائیں &rarr;</a>
-      </div>
+      <a href="index.html" class="tc-back-btn">&larr; Back to SkillConnect</a>
     </div>
   </header>
 
   <main class="tc-container">
+    <div class="tc-subbar" aria-label="زبان تبدیل کریں">
+      <span class="tc-lang-badge">اردو</span>
+      <a href="terms-and-conditions.html" class="tc-subbar-link" lang="en" dir="ltr">English Version</a>
+    </div>
     <div class="tc-meta-card">
       <div class="tc-meta-item">
         <span>پلیٹ فارم</span>

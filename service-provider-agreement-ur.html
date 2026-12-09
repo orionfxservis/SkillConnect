@@ -40,6 +40,10 @@
       background: linear-gradient(135deg, var(--sc-emerald-dark), var(--sc-emerald));
       color: #ffffff;
       padding: 28px 20px;
+      direction: ltr;
+      text-align: left;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Naskh Arabic', sans-serif;
+      line-height: 1.5;
     }
     .spa-header-inner {
       max-width: 900px;
@@ -98,10 +102,36 @@
       align-items: center;
       padding: 6px 12px;
       border-radius: 999px;
-      background: #ffffff;
+      background: var(--sc-emerald-soft);
+      border: 1px solid #a7f3d0;
       color: var(--sc-emerald-dark);
       font-size: 12.5px;
       font-weight: 800;
+    }
+    .spa-subbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .spa-subbar-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--sc-border);
+      color: var(--sc-emerald-dark);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .spa-subbar-link:hover {
+      background: var(--sc-emerald-soft);
+      border-color: #a7f3d0;
     }
     .spa-container {
       max-width: 900px;
@@ -219,24 +249,24 @@
   </style>
 </head>
 <body>
-  <header class="spa-header">
+  <header class="spa-header" dir="ltr">
     <div class="spa-header-inner">
       <div class="spa-brand">
         <img src="assets/images/mobile/skillconnect_logo.png" alt="SkillConnect Logo" />
         <div>
-          <h1>اسکل کنیکٹ – سروس فراہم کرنے والوں کا معاہدہ</h1>
-          <p>ٹیکنیشنز، ہنرمند کارکنوں اور آزاد پیشہ ور ماہرین کے لیے باضابطہ معاہدہ (اردو ورژن)</p>
+          <h1>SKILLCONNECT &ndash; <span dir="rtl">سروس فراہم کرنے والوں کا معاہدہ</span></h1>
+          <p>Orion Fx / Orion Fx Services &bull; Official Provider Agreement (Urdu)</p>
         </div>
       </div>
-      <div class="spa-header-actions">
-        <span class="spa-lang-badge">اردو (ورژن: 1.0)</span>
-        <a href="service-provider-agreement.html" class="spa-back-btn" lang="en" dir="ltr">English Version</a>
-        <a href="index.html" class="spa-back-btn">واپس اسکل کنیکٹ &larr;</a>
-      </div>
+      <a href="index.html" class="spa-back-btn">&larr; Back to SkillConnect</a>
     </div>
   </header>
 
   <main class="spa-container">
+    <div class="spa-subbar" aria-label="زبان تبدیل کریں">
+      <span class="spa-lang-badge">اردو (ورژن: 1.0)</span>
+      <a href="service-provider-agreement.html" class="spa-subbar-link" lang="en" dir="ltr">English Version</a>
+    </div>
     <section class="spa-meta-card" aria-label="معاہدے کی بنیادی تفصیلات">
       <div class="spa-meta-item">
         <span>ورژن</span>

@@ -43,6 +43,10 @@
       background: linear-gradient(135deg, var(--sc-emerald-dark), var(--sc-emerald));
       color: #ffffff;
       padding: 28px 20px;
+      direction: ltr;
+      text-align: left;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Naskh Arabic', sans-serif;
+      line-height: 1.5;
     }
     .hs-header-inner {
       max-width: 900px;
@@ -101,10 +105,36 @@
       align-items: center;
       padding: 6px 12px;
       border-radius: 999px;
-      background: #ffffff;
+      background: var(--sc-emerald-soft);
+      border: 1px solid #a7f3d0;
       color: var(--sc-emerald-dark);
       font-size: 12.5px;
       font-weight: 800;
+    }
+    .hs-subbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .hs-subbar-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--sc-border);
+      color: var(--sc-emerald-dark);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .hs-subbar-link:hover {
+      background: var(--sc-emerald-soft);
+      border-color: #a7f3d0;
     }
     .hs-container {
       max-width: 900px;
@@ -260,25 +290,25 @@
   </style>
 </head>
 <body>
-  <header class="hs-header">
+  <header class="hs-header" dir="ltr">
     <div class="hs-header-inner">
       <div class="hs-brand">
-        <img src="assets/images/mobile/skillconnect_logo.png" alt="اسکل کنیکٹ لوگو" />
+        <img src="assets/images/mobile/skillconnect_logo.png" alt="SkillConnect Logo" />
         <div>
-          <h1>مدد اور معاونت (Help &amp; Support)</h1>
-          <p>اسکل کنیکٹ ایپلی کیشن میں مربوط سپورٹ سسٹم کی مکمل رہنمائی (اردو)</p>
+          <h1>SKILLCONNECT &ndash; <span dir="rtl">مدد اور معاونت</span> (HELP &amp; SUPPORT)</h1>
+          <p>Orion Fx / Orion Fx Services &bull; Integrated In-App Support &amp; Assistance Guide (Urdu)</p>
         </div>
       </div>
-      <div class="hs-header-actions">
-        <span class="hs-lang-badge">اردو</span>
-        <a href="help-and-support.html" class="hs-back-btn" lang="en" dir="ltr">English Version</a>
-        <a href="index.html#legal-policies" class="hs-back-btn">قانونی پالیسیاں</a>
-        <a href="index.html" class="hs-back-btn">واپس اسکل کنیکٹ &larr;</a>
-      </div>
+      <a href="index.html" class="hs-back-btn">&larr; Back to SkillConnect</a>
     </div>
   </header>
 
   <main class="hs-container">
+    <div class="hs-subbar" aria-label="زبان تبدیل کریں اور قانونی پالیسیاں">
+      <span class="hs-lang-badge">اردو</span>
+      <a href="help-and-support.html" class="hs-subbar-link" lang="en" dir="ltr">English Version</a>
+      <a href="index.html#legal-policies" class="hs-subbar-link">قانونی پالیسیاں</a>
+    </div>
     <section class="hs-meta-card" aria-label="مدد اور معاونت کی تفصیلات">
       <div class="hs-meta-item">
         <span>پلیٹ فارم</span>
