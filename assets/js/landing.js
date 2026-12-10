@@ -335,9 +335,9 @@ const BASE_SERVICE_GROUPS = [
 
 const FALLBACK_HOME_BANNERS = [
   {
-    eyebrow: 'Verified Local Pros',
+    eyebrow: 'Skilled Local Pros',
     headline: 'Skilled Help. Just a Tap Away!',
-    description: 'Find verified professionals near your location.',
+    description: 'Find independent professionals near your location.',
     ctaLabel: 'Explore Now',
     imageData: 'assets/images/mobile/img_hero_technician.jpg',
     imageAlt: 'Electrician repairing residential electrical wiring in a Karachi home',
@@ -349,7 +349,7 @@ const FALLBACK_HOME_BANNERS = [
     description: 'Enroll free & connect with nearby customers.',
     ctaLabel: 'Join Pro Hub',
     imageData: 'assets/images/mobile/img_welcome_connect.jpg',
-    imageAlt: 'Karachi customer greeting a verified SkillConnect technician at the doorstep',
+    imageAlt: 'Karachi customer greeting a SkillConnect technician at the doorstep',
     placement: 'HOME'
   },
   {
@@ -358,7 +358,7 @@ const FALLBACK_HOME_BANNERS = [
     description: 'Track available pros near you with live distance.',
     ctaLabel: 'Open Map',
     imageData: 'assets/images/mobile/img_hero_dispatch.jpg',
-    imageAlt: 'Verified technician travelling with tools to a scheduled Karachi service visit',
+    imageAlt: 'Technician travelling with tools to a scheduled Karachi service visit',
     placement: 'HOME'
   }
 ];
@@ -372,8 +372,8 @@ const HOW_IT_WORKS_DATA = {
     },
     {
       step: 'Step 02',
-      title: 'Compare Verified Profiles',
-      desc: 'Review years of experience, transparent visit charges, service areas, customer ratings, and Admin-approved Verified Badges.'
+      title: 'Compare Provider Profiles',
+      desc: 'Review years of experience, transparent visit charges, service areas, and customer ratings before booking.'
     },
     {
       step: 'Step 03',
@@ -399,8 +399,8 @@ const HOW_IT_WORKS_DATA = {
     },
     {
       step: 'Step 03',
-      title: 'Get verified',
-      desc: 'Send your documents privately. Only our review team sees them.'
+      title: 'Complete your listing',
+      desc: 'Review your category, area, and visit fee so local customers can find you directly.'
     },
     {
       step: 'Step 04',
@@ -975,7 +975,7 @@ function openIntroGuidePreviewModal() {
     <div dir="rtl" style="background:#fffbeb;border:1px solid rgba(245,158,11,0.45);border-radius:14px;padding:14px;margin-bottom:14px;text-align:right;">
       <strong style="display:block;color:#78350f;margin-bottom:4px;">SkillConnect – مکمل تعارفی رہنما (اردو)</strong>
       <p style="margin:0;font-size:13.5px;color:#78350f;line-height:1.7;">
-        اس ایپ کا مقصد صارفین اور ہنر مند افراد کے درمیان رابطہ آسان بنانا ہے تاکہ لوگ اپنے علاقے میں قابل اور تصدیق شدہ ماہرین کی خدمات آسانی سے حاصل کر سکیں۔
+        اس ایپ کا مقصد صارفین اور ہنر مند افراد کے درمیان رابطہ آسان بنانا ہے تاکہ لوگ اپنے علاقے میں مقامی ماہرین سے براہِ راست رابطہ کر سکیں۔
       </p>
     </div>
     <div style="display:flex;justify-content:flex-end;gap:10px;">

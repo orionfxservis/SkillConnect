@@ -1164,7 +1164,7 @@ service cloud.firestore {
 
     // --- 14. Public Blog Articles & SEO Content (Public Read of Published, Admin Write) ---
     match /blogs/{blogId} {
-      allow get: if isValidId(blogId) && (existing().status == 'PUBLISHED' || isAdmin());
+      allow get: if isValidId(blogId) && ((resource != null && existing().status == 'PUBLISHED') || isAdmin());
       allow list: if isBootstrappedAdmin() || existing().status == 'PUBLISHED';
 
       allow create: if isAdmin() &&

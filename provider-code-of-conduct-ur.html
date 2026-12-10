@@ -295,7 +295,7 @@
       background: #072226;
       color: rgba(255, 255, 255, 0.72);
       min-height: 92px;
-      padding: 24px 20px;
+      padding: 26px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -311,6 +311,37 @@
       font-weight: 700;
     }
     a { color: var(--sc-emerald); }
+    .footer-goto-top-btn {
+      width: 50px;
+      height: 50px;
+      min-width: 50px;
+      min-height: 50px;
+      padding: 0;
+      margin-bottom: 6px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      background: linear-gradient(135deg, #144e54, #027245);
+      border: 1.5px solid #86efac;
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(2, 114, 69, 0.34);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+    .footer-goto-top-btn svg {
+      width: 21px;
+      height: 21px;
+      display: block;
+    }
+    .footer-goto-top-btn:hover,
+    .footer-goto-top-btn:focus-visible {
+      background: linear-gradient(135deg, #027245, #27b75e);
+      border-color: #ecfdf5;
+      color: #ffffff;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(39, 183, 94, 0.45);
+      outline: none;
+    }
   </style>
 </head>
 <body>
@@ -689,8 +720,25 @@
   </main>
 
   <footer class="pcc-footer">
+    <button
+      type="button"
+      class="footer-goto-top-btn"
+      id="footerGotoTopBtn"
+      aria-label="اوپر جائیں"
+      title="اوپر جائیں"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5" />
+        <path d="m5 12 7-7 7 7" />
+      </svg>
+    </button>
     <strong>سروس فراہم کرنے والوں کے لیے ضابطۂ اخلاق کا اختتام (ورژن: 1.0 – اردو)</strong>
     <span>&copy; 2026 SkillConnect – Orion FX. جملہ حقوق محفوظ ہیں۔</span>
   </footer>
+  <script>
+    document.getElementById('footerGotoTopBtn')?.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
 </body>
 </html>

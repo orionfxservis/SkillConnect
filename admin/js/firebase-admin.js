@@ -922,7 +922,7 @@ export async function deleteExpenseWeb(expenseId) {
 }
 
 /* ---------- Blog Articles & SEO Management (Landing Page + /pages/blogs.html) ---------- */
-function buildBlogFirestorePayload(blog) {
+function buildBlogFirestorePayload(blog, { omitEmptyUrdu = false } = {}) {
   const cleanTags = Array.isArray(blog.tags)
     ? blog.tags.map((t) => String(t || '').trim().slice(0, 40)).filter(Boolean).slice(0, 20)
     : [];
@@ -936,64 +936,108 @@ function buildBlogFirestorePayload(blog) {
     ? blog.highlightsUr.map((h) => String(h || '').trim().slice(0, 260)).filter(Boolean).slice(0, 8)
     : [];
 
-  return {
-    title: String(blog.title || 'Untitled Article').trim().slice(0, 180),
-    titleUr: String(blog.titleUr || '').trim().slice(0, 200),
-    category: String(blog.category || 'Home Maintenance').trim().slice(0, 60),
-    categoryUr: String(blog.categoryUr || '').trim().slice(0, 80),
-    excerpt: String(blog.excerpt || '').trim().slice(0, 500),
-    excerptUr: String(blog.excerptUr || '').trim().slice(0, 600),
-    imageData: String(blog.imageData || blog.image || '').trim().slice(0, 240000),
-    imageAlt: String(blog.imageAlt || blog.title || '').trim().slice(0, 200),
-    imageAltUr: String(blog.imageAltUr || '').trim().slice(0, 220),
+  let cleanTitle = String(blog.title || '').trim().slice(0, 180) || 'Untitled Article';
+  if (cleanTitle.length < 2) cleanTitle = `${cleanTitle} Article`;
+
+  let cleanCategory = String(blog.category || '').trim().slice(0, 60) || 'Home Maintenance';
+  if (cleanCategory.length < 2) cleanCategory = 'Home Maintenance';
+
+  const cleanExcerpt = String(blog.excerpt || '').trim().slice(0, 500);
+  const cleanImageData = String(blog.imageData || blog.image || '').trim();
+  if (cleanImageData.length > 240000) {
+    throw new Error('Featured image exceeds the 240 KB Firestore limit. Upload the image via the file picker to compress it automatically.');
+  }
+
+  const cleanSlug = String(blog.slug || '').trim().slice(0, 120) || `blog-${Date.now()}`;
+  const cleanAuthor = String(blog.author || '').trim().slice(0, 100) || 'SkillConnect Editorial Team';
+  const cleanDate = String(blog.date || '').trim().slice(0, 30) || new Date().toISOString().slice(0, 10);
+  const cleanReadTime = String(blog.readTime || '').trim().slice(0, 40) || '4 min read';
+
+  const payload = {
+    title: cleanTitle,
+    category: cleanCategory,
+    excerpt: cleanExcerpt,
+    imageData: cleanImageData,
+    imageAlt: String(blog.imageAlt || '').trim().slice(0, 200) || cleanTitle.slice(0, 200),
     content: String(blog.content || '').trim().slice(0, 24000),
-    contentUr: String(blog.contentUr || '').trim().slice(0, 24000),
     highlights: cleanHighlights,
-    highlightsUr: cleanHighlightsUr,
-    seoTitle: String(blog.seoTitle || blog.title || '').trim().slice(0, 160),
-    seoTitleUr: String(blog.seoTitleUr || '').trim().slice(0, 180),
-    metaDescription: String(blog.metaDescription || blog.excerpt || '').trim().slice(0, 320),
-    metaDescriptionUr: String(blog.metaDescriptionUr || '').trim().slice(0, 340),
-    slug: String(blog.slug || '').trim().slice(0, 120),
+    seoTitle: String(blog.seoTitle || '').trim().slice(0, 160) || cleanTitle.slice(0, 160),
+    metaDescription: String(blog.metaDescription || '').trim().slice(0, 320) || cleanExcerpt.slice(0, 320),
+    slug: cleanSlug,
     focusKeywords: String(blog.focusKeywords || '').trim().slice(0, 240),
-    focusKeywordsUr: String(blog.focusKeywordsUr || '').trim().slice(0, 260),
     canonicalUrl: String(blog.canonicalUrl || '').trim().slice(0, 320),
     tags: cleanTags,
-    tagsUr: cleanTagsUr,
-    author: String(blog.author || 'SkillConnect Editorial Team').trim().slice(0, 100),
-    authorUr: String(blog.authorUr || '').trim().slice(0, 120),
-    date: String(blog.date || new Date().toISOString().slice(0, 10)).trim().slice(0, 30),
-    readTime: String(blog.readTime || '4 min read').trim().slice(0, 40),
-    readTimeUr: String(blog.readTimeUr || '').trim().slice(0, 40),
+    author: cleanAuthor,
+    date: cleanDate,
+    readTime: cleanReadTime,
     status: ['PUBLISHED', 'DRAFT', 'SCHEDULED'].includes(String(blog.status || '').toUpperCase())
       ? String(blog.status).toUpperCase()
       : 'PUBLISHED',
     featuredOnHome: Boolean(blog.featuredOnHome),
     allowIndexing: blog.allowIndexing !== false,
-    sortOrder: Math.max(1, Math.min(1000, Number(blog.sortOrder) || 1)),
+    sortOrder: Math.max(1, Math.min(1000, Math.round(Number(blog.sortOrder) || 1))),
     updatedAt: serverTimestamp()
   };
+
+  const urduStringFields = {
+    titleUr: String(blog.titleUr || '').trim().slice(0, 200),
+    categoryUr: String(blog.categoryUr || '').trim().slice(0, 80),
+    excerptUr: String(blog.excerptUr || '').trim().slice(0, 600),
+    imageAltUr: String(blog.imageAltUr || '').trim().slice(0, 220),
+    contentUr: String(blog.contentUr || '').trim().slice(0, 24000),
+    seoTitleUr: String(blog.seoTitleUr || '').trim().slice(0, 180),
+    metaDescriptionUr: String(blog.metaDescriptionUr || '').trim().slice(0, 340),
+    focusKeywordsUr: String(blog.focusKeywordsUr || '').trim().slice(0, 260),
+    authorUr: String(blog.authorUr || '').trim().slice(0, 120),
+    readTimeUr: String(blog.readTimeUr || '').trim().slice(0, 40)
+  };
+
+  Object.entries(urduStringFields).forEach(([key, val]) => {
+    if (!omitEmptyUrdu || val.length > 0) {
+      payload[key] = val;
+    }
+  });
+  if (!omitEmptyUrdu || cleanHighlightsUr.length > 0) {
+    payload.highlightsUr = cleanHighlightsUr;
+  }
+  if (!omitEmptyUrdu || cleanTagsUr.length > 0) {
+    payload.tagsUr = cleanTagsUr;
+  }
+
+  return payload;
 }
 
 export async function saveBlogPostAdmin(blog) {
-  const blogId = String(blog.blogId || blog.id || `blog_${Date.now()}`)
-    .trim()
-    .replace(/[^a-zA-Z0-9_-]/g, '_')
-    .slice(0, 80);
-  const ref = doc(db, 'blogs', blogId);
-  const existing = await getDoc(ref);
-  const payload = buildBlogFirestorePayload(blog);
+  const cleanId =
+    String(blog.blogId || blog.id || '')
+      .trim()
+      .replace(/[^a-zA-Z0-9_-]/g, '_')
+      .slice(0, 80) || `blog_${Date.now()}`;
+  const ref = doc(db, 'blogs', cleanId);
 
+  if (blog.isNew === true) {
+    const payload = buildBlogFirestorePayload(blog, { omitEmptyUrdu: true });
+    await setDoc(ref, {
+      blogId: cleanId,
+      ...payload,
+      createdAt: serverTimestamp()
+    });
+    return cleanId;
+  }
+
+  const existing = await getDoc(ref);
   if (existing.exists()) {
+    const payload = buildBlogFirestorePayload(blog, { omitEmptyUrdu: false });
     await updateDoc(ref, payload);
   } else {
+    const payload = buildBlogFirestorePayload(blog, { omitEmptyUrdu: true });
     await setDoc(ref, {
-      blogId,
+      blogId: cleanId,
       ...payload,
       createdAt: serverTimestamp()
     });
   }
-  return blogId;
+  return cleanId;
 }
 
 export async function deleteBlogPostAdmin(blogId) {

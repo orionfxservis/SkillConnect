@@ -49,11 +49,11 @@ const TEAM_PAGE_COPY = {
     heroEyebrow: 'THE PEOPLE BEHIND OUR PLATFORM',
     heroH1: 'Meet the team behind SkillConnect',
     heroLead:
-      'Our leadership, department incharges, and dedicated staff work together every day to connect households and businesses with verified skilled professionals across Pakistan.',
+      'Our leadership, department incharges, and dedicated staff work together every day to connect households and businesses with skilled professionals across Pakistan.',
     execEyebrow: 'Leadership & Supervision',
     execHeading: 'Executive & Incharge Team Members',
     execSub:
-      'Founders, directors, and operational incharges guiding SkillConnect’s platform vision, verification standards, and partner network.',
+      'Founders, directors, and operational incharges guiding SkillConnect’s platform vision, quality standards, and partner network.',
     staffEyebrow: 'Operations & Support',
     staffHeading: 'Staff',
     staffSub:
@@ -70,8 +70,9 @@ const TEAM_PAGE_COPY = {
     footerTeam: 'Team Members',
     footerLegal: 'Legal & Policies',
     footerDesc:
-      'Connecting customers in Karachi with verified local technicians, skilled tradespeople, printing services, and independent Advocates. Developed by Orion Fx / Orion Fx Services.',
+      'Platform connecting customers in Karachi with local technicians, skilled tradespeople, printing services, and independent Advocates. Developed by Orion Fx / Orion Fx Services.',
     btnWhatsapp: 'Whatsapp',
+    btnGotoTop: 'Goto Top',
     btnOnlineSupport: 'Online Support',
     footerEndTitle: 'End of Meet Our Team',
     footerCopyright: '© 2026 SkillConnect – Orion Fx. All rights reserved.',
@@ -96,11 +97,11 @@ const TEAM_PAGE_COPY = {
     heroEyebrow: 'ہمارے پلیٹ فارم کے معمار',
     heroH1: 'SkillConnect کی ٹیم سے ملیں',
     heroLead:
-      'ہماری قیادت، شعبہ جاتی انچارجز اور سرشار اسٹاف روزانہ گھرانوں اور کاروباروں کو تصدیق شدہ ہنر مند ماہرین سے جوڑنے کے لیے مل کر کام کرتے ہیں۔',
+      'ہماری قیادت، شعبہ جاتی انچارجز اور سرشار اسٹاف روزانہ گھرانوں اور کاروباروں کو ہنر مند ماہرین سے جوڑنے کے لیے مل کر کام کرتے ہیں۔',
     execEyebrow: 'قیادت اور نگرانی',
     execHeading: 'ایگزیکٹو اور انچارج ٹیم ممبرز',
     execSub:
-      'بانیان، ڈائریکٹرز اور آپریشنل انچارجز جو SkillConnect کے وژن، تصدیقی معیار اور پارٹنر نیٹ ورک کی رہنمائی کرتے ہیں۔',
+      'بانیان، ڈائریکٹرز اور آپریشنل انچارجز جو SkillConnect کے وژن، معیار اور پارٹنر نیٹ ورک کی رہنمائی کرتے ہیں۔',
     staffEyebrow: 'آپریشنز اور سپورٹ',
     staffHeading: 'اسٹاف',
     staffSub:
@@ -115,8 +116,9 @@ const TEAM_PAGE_COPY = {
     footerTeam: 'ٹیم ممبرز',
     footerLegal: 'قانونی اور پالیسیاں',
     footerDesc:
-      'کراچی میں صارفین کو تصدیق شدہ مقامی ٹیکنیشنز، ہنر مند افراد، پرنٹنگ سروسز اور آزاد وکلاء سے جوڑنے والا پلیٹ فارم۔ Orion Fx / Orion Fx Services کی پیشکش۔',
+      'کراچی میں صارفین اور مقامی ٹیکنیشنز، ہنر مند افراد، پرنٹنگ سروسز اور آزاد وکلاء کو جوڑنے والا پلیٹ فارم۔ Orion Fx / Orion Fx Services کی پیشکش۔',
     btnWhatsapp: 'واٹس ایپ',
+    btnGotoTop: 'اوپر جائیں',
     btnOnlineSupport: 'آن لائن سپورٹ',
     footerEndTitle: 'ہماری ٹیم کے تعارف کا اختتام',
     footerCopyright: '© 2026 SkillConnect – Orion Fx۔ جملہ حقوق محفوظ ہیں۔',
@@ -344,6 +346,14 @@ function applyLanguage(lang, announce = false) {
   document.querySelectorAll('[data-page-i18n]').forEach((el) => {
     const val = copy[el.dataset.pageI18n];
     if (val) el.textContent = val;
+  });
+
+  document.querySelectorAll('[data-page-i18n-title]').forEach((el) => {
+    const val = copy[el.dataset.pageI18nTitle];
+    if (val) {
+      el.setAttribute('title', val);
+      el.setAttribute('aria-label', val);
+    }
   });
 
   renderTeamDirectory();

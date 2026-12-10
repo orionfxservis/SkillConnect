@@ -6,12 +6,12 @@
 export const DEFAULT_PROMO_VIDEOS = [
   {
     videoId: 'promo_video_1',
-    title: 'SkillConnect Karachi — Verified Technicians at Your Doorstep',
-    titleUr: 'اسکل کنیکٹ کراچی — آپ کی دہلیز پر تصدیق شدہ ماہرین',
+    title: 'SkillConnect Karachi — Local Technicians at Your Doorstep',
+    titleUr: 'اسکل کنیکٹ کراچی — آپ کی دہلیز پر مقامی ماہرین',
     description:
-      'See how Karachi homeowners find ID-checked electricians, plumbers, and AC technicians with upfront visit charges.',
+      'See how Karachi homeowners connect with electricians, plumbers, and AC technicians with upfront visit charges.',
     descriptionUr:
-      'دیکھیں کہ کراچی کے شہری واضح وزٹ فیس کے ساتھ تصدیق شدہ الیکٹریشن، پلمبر اور اے سی ٹیکنیشن کیسے تلاش کرتے ہیں۔',
+      'دیکھیں کہ کراچی کے شہری واضح وزٹ فیس کے ساتھ مقامی الیکٹریشن، پلمبر اور اے سی ٹیکنیشن کیسے تلاش کرتے ہیں۔',
     categoryLabel: 'Platform Intro',
     videoUrl: '',
     storagePath: '',
@@ -43,9 +43,9 @@ export const DEFAULT_PROMO_VIDEOS = [
     title: 'Solar, Automotive & Local Business Promotions',
     titleUr: 'سولر، آٹوموٹیو اور مقامی کاروباری پروموشنز',
     description:
-      'Grow your skilled trade or shop in Karachi with verified profiles, customer reviews, and spotlight placements.',
+      'Grow your skilled trade or shop in Karachi with detailed profiles, customer reviews, and spotlight placements.',
     descriptionUr:
-      'تصدیق شدہ پروفائل، کسٹمر ریویوز اور اسپاٹ لائٹ پلیسمنٹس کے ذریعے کراچی میں اپنا کاروبار بڑھائیں۔',
+      'پروفائل، کسٹمر ریویوز اور اسپاٹ لائٹ پلیسمنٹس کے ذریعے کراچی میں اپنا کاروبار بڑھائیں۔',
     categoryLabel: 'For Professionals',
     videoUrl: '',
     storagePath: '',

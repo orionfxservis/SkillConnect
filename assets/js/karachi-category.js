@@ -1,7 +1,7 @@
 /* ============================================================================
    SkillConnect Karachi Category Pages Controller
    Handles navigation drawer, FAQ accordion, direct APK download resolution,
-   and optional live verified provider count sync from shared Firestore.
+   and optional live provider count sync from shared Firestore.
    ============================================================================ */
 
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
@@ -62,9 +62,9 @@ function renderLiveCountBadge() {
   const textEl = document.getElementById('catLiveSyncText');
   if (!textEl || !(liveVerifiedCount > 0)) return;
   if (currentLang === 'ur') {
-    textEl.textContent = `ایپ میں ${liveVerifiedCount} تصدیق شدہ ماہرین دستیاب`;
+    textEl.textContent = `ایپ میں ${liveVerifiedCount} آزاد ماہرین دستیاب`;
   } else {
-    textEl.textContent = `${liveVerifiedCount} Verified Pro${liveVerifiedCount === 1 ? '' : 's'} Listed in App`;
+    textEl.textContent = `${liveVerifiedCount} Independent Pro${liveVerifiedCount === 1 ? '' : 's'} Listed in App`;
   }
 }
 
@@ -89,7 +89,7 @@ async function syncCategoryProviderStatus(categoryId) {
       renderLiveCountBadge();
     }
   } catch (_) {
-    // Keep default verified label gracefully on offline or blocked network
+    // Keep default directory label gracefully on offline or blocked network
   }
 }
 

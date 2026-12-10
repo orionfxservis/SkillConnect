@@ -6,7 +6,7 @@ export const STORAGE_LANG_KEY = 'skillconnect_landing_lang';
 
 export const TRANSLATIONS = {
   en: {
-    'meta.title': 'Find Verified Electricians, Plumbers & Technicians in Karachi | SkillConnect',
+    'meta.title': 'Find Electricians, Plumbers & Technicians in Karachi | SkillConnect',
     'brand.tag': 'Find • Hire • Get It Done',
     'nav.services': 'Services',
     'nav.professionals': 'For Professionals',
@@ -35,24 +35,22 @@ export const TRANSLATIONS = {
     'hero.chip': 'Karachi local services • Expanding soon • By Orion Fx',
     'hero.titleHtml': 'Need an Electrician, Plumber or Lawyer?<br /><span class="accent">Find someone you can trust, nearby.</span>',
     'hero.lead':
-      'SkillConnect shows you verified professionals in Karachi, how far away they are, and what they charge to visit, before you book. No more asking around or guessing prices.',
+      'SkillConnect is a platform connecting Customers and independent Technical Persons in Karachi. See distance and visit charges upfront before contacting a service provider directly.',
     'hero.ctaDownload': 'Get the free app',
     'hero.ctaJoinPro': 'Join as a professional',
     'hero.statGroups': 'Service categories',
-    'hero.statProsDefault': 'ID-checked',
-    'hero.statProsLabel': 'Professionals',
+    'hero.statProsDefault': 'Registered',
+    'hero.statProsLabel': 'Skill Persons',
     'hero.statGpsValue': 'Live GPS',
     'hero.statGpsLabel': 'Distance on a map',
-    'hero.statVerifyValue': 'Reviewed',
-    'hero.statVerifyLabel': 'Every profile checked by our team',
-    'hero.photo1Alt': 'Verified SkillConnect technician arriving with tools at a Karachi home',
+    'hero.statVerifyValue': 'Direct',
+    'hero.statVerifyLabel': 'Platform for Customer & Technical Person',
+    'hero.photo1Alt': 'Technician arriving with tools at a Karachi home',
     'hero.photo1Caption': 'Electrician in a Karachi home',
     'hero.photo2Alt': 'Plumber fixing kitchen sink plumbing and technician inspecting electrical panel',
     'hero.photo2Caption': 'Plumber fixing a tap',
     'hero.photo3Alt': 'Solar technician inspecting rooftop solar panels and hybrid inverter in Karachi',
     'hero.photo3Caption': 'Solar panel installation',
-    'hero.verifiedCardTitle': 'Ali Raza • Verified electrician',
-    'hero.verifiedCardMeta': '1.4 km away • Available now • Rs. 500 visit',
 
     'preview.tabHome': 'Home Screen',
     'preview.tabGroups': '11 Groups',
@@ -61,12 +59,12 @@ export const TRANSLATIONS = {
     'preview.searchMock': 'Search electricians, plumbers',
     'preview.citySample': 'Karachi, Sindh',
     'preview.registeredPros': 'Registered Skill Persons',
-    'preview.registeredCountDefault': 'Verified',
+    'preview.registeredCountDefault': 'Active',
     'preview.serviceCategories': 'Service categories',
     'preview.allServiceCategories': 'All Service Categories',
     'preview.radarTitle': 'Live Radar Discovery',
-    'preview.radarDesc': 'Scanning verified providers near your GPS location',
-    'preview.radarSampleTitle': 'Ali Raza • Verified electrician',
+    'preview.radarDesc': 'Scanning nearby providers near your GPS location',
+    'preview.radarSampleTitle': 'Ali Raza • Electrician',
     'preview.radarSampleDesc': '1.4 km away • Available Now • Rs. 500 visit',
     'preview.spotlightMeta': '1.4 km away • Available now',
     'preview.liveCaption': 'Live app preview',
@@ -90,7 +88,7 @@ export const TRANSLATIONS = {
     'services.eyebrow': 'Explore services in Karachi',
     'services.heading': "Whatever needs fixing, we've probably got someone for it",
     'services.lead':
-      'Browse verified professionals across 11 categories in Karachi. Expanding to more cities soon.',
+      'Browse independent Skill Persons across 11 categories in Karachi. SkillConnect provides the platform only and is not responsible for Customers or Technical Persons.',
     'services.searchPlaceholder': 'Search electricians, plumbers, area',
     'services.areasTitle': 'Karachi Neighborhoods We Cover',
     'services.areasExample': 'e.g. "AC technician in Gulshan-e-Iqbal, Karachi" • Expanding to more cities soon',
@@ -129,16 +127,16 @@ export const TRANSLATIONS = {
     'services.priorityMore': 'More Services',
     'services.allCategoriesTitle': 'All Service Categories',
     'services.modalSelectedBadge': 'Selected Service',
-    'services.modalEmptyService': 'No verified professional is currently listed for this specialty right now. Explore all Home & Technical services or check back soon in the app.',
-    'services.modalAvailableProsSingular': 'verified professional currently available in Karachi',
-    'services.modalAvailableProsPlural': 'verified professionals currently available in Karachi',
+    'services.modalEmptyService': 'No professional is currently listed for this specialty right now. Explore all Home & Technical services or check back soon in the app.',
+    'services.modalAvailableProsSingular': 'professional currently available in Karachi',
+    'services.modalAvailableProsPlural': 'professionals currently available in Karachi',
 
     'pros.eyebrow': 'For Technicians, Trades & Advocates',
     'pros.heading': 'Good work deserves to be found',
     'pros.lead':
-      "If you're a technician, workshop owner, tutor, designer or advocate, SkillConnect gives you a profile customers can trust. You set your rates, your hours and when you're free. You decide which jobs to take.",
+      "If you're a technician, workshop owner, tutor, designer or advocate, SkillConnect gives you a profile customers can browse directly. You set your rates, your hours and when you're free. You decide which jobs to take.",
     'pros.feat1Html':
-      'A <strong>verified badge</strong> after our team checks your CNIC and certificates (or Bar Council details).',
+      '<strong>Skill Profile</strong> showcasing your experience, trade specialties, and Karachi service areas.',
     'pros.feat2Html':
       '<strong>Your prices, your schedule.</strong> Switch between Available and Busy with one tap.',
     'pros.feat3Html':
@@ -151,8 +149,8 @@ export const TRANSLATIONS = {
     'pros.step1Desc': 'Confirm your email and phone number with a code.',
     'pros.step2Title': 'Build your profile',
     'pros.step2Desc': 'Add your skills, experience, area, rates and a photo.',
-    'pros.step3Title': 'Get verified',
-    'pros.step3Desc': 'Send your documents privately. Only our review team sees them.',
+    'pros.step3Title': 'Complete your listing',
+    'pros.step3Desc': 'Review your category, area, and visit fee so local customers can find you directly.',
     'pros.step4Title': 'Start getting jobs',
     'pros.step4Desc': "Show up in nearby searches and on the map when you're available.",
 
@@ -183,7 +181,7 @@ export const TRANSLATIONS = {
     'videos.eyebrow': '16:9 720p Promotional Videos',
     'videos.heading': 'Watch SkillConnect in Action',
     'videos.lead':
-      'Explore 720p widescreen guides and business promo highlights showing verified professionals, live GPS discovery, and local partner offers.',
+      'Explore 720p widescreen guides and business promo highlights showing local professionals, live GPS discovery, and local partner offers.',
     'videos.empty': 'No promotional videos are currently published. Upload 16:9 720p videos in Manage Videos from the Admin Console.',
     'videos.awaitingUpload': '720p 16:9 slot ready — upload video in Admin Console',
     'videos.awaitingToast': 'This 720p 16:9 video slot is ready. Upload or link a video from Admin Console → Manage Videos.',
@@ -195,7 +193,7 @@ export const TRANSLATIONS = {
     'download.versionPill': 'SkillConnect v1.0 • Android 7.0+',
     'download.boxTitle': 'Ready to Find, Hire & Get It Done?',
     'download.boxDesc':
-      'Download SkillConnect for Android (7.0 and above), or scan the QR code with your phone camera. Powered by Google Firebase for fast real-time bookings, notifications, and verified profiles.',
+      'Download SkillConnect for Android (7.0 and above), or scan the QR code with your phone camera. Powered by Google Firebase for fast real-time bookings, notifications, and provider profiles.',
     'download.playLabel': 'Google Play / Android Release',
     'download.getApp': 'Get SkillConnect App',
     'download.apkBtn': 'Download Android APK',
@@ -220,20 +218,20 @@ export const TRANSLATIONS = {
     'shot2.barRight': 'Live GPS',
     'shot2.m1Title': 'Near-to-Far Sorting',
     'shot2.m1Desc': 'Distance in km • Live Available status',
-    'shot2.m2Title': 'Verified Badge & Ratings',
+    'shot2.m2Title': 'Customer Ratings & Reviews',
     'shot2.m2Desc': 'Tap Call or Book Now directly from the map card',
     'shot2.title': '2. Live GPS Radar & Filtering',
     'shot2.desc': 'Spot nearby technicians and suppliers on the radar map sorted from closest to farthest.',
 
     'shot3.barLeft': 'Pro & Advocate Hub',
-    'shot3.barRight': 'Verified',
-    'shot3.m1Title': 'Professional Credentials',
+    'shot3.barRight': 'Independent',
+    'shot3.m1Title': 'Professional Details',
     'shot3.m1Desc': 'Skills, visit fees, hours & Bar Council details',
-    'shot3.m2': 'Status: Approved • Verified Badge Active',
+    'shot3.m2': 'Status: Active • Profile Listed',
     'shot3.m3Title': 'Availability Toggle',
     'shot3.m3Desc': 'Switch Available / Busy in one tap',
     'shot3.title': '3. Provider & Advocate Profiles',
-    'shot3.desc': 'Dedicated verification workflows for skilled trades and legal Advocates with clear credentials.',
+    'shot3.desc': 'Dedicated profile views for skilled trades and independent legal Advocates with clear details.',
 
     'shot4.barLeft': 'Bookings & Support',
     'shot4.barRight': 'Real-Time',
@@ -248,7 +246,7 @@ export const TRANSLATIONS = {
     'blogs.eyebrow': 'SkillConnect Blog & Guides',
     'blogs.heading': 'Tips, Checklists & Service Insights',
     'blogs.lead':
-      'Explore practical guides on solar backup prep, hiring verified technicians safely, growing your trade profile, and choosing an independent Advocate.',
+      'Explore practical guides on solar backup prep, hiring technicians safely, growing your trade profile, and choosing an independent Advocate.',
     'blogs.viewAll': 'View All Articles →',
     'blogs.readMore': 'Read Full Article →',
 
@@ -270,12 +268,12 @@ export const TRANSLATIONS = {
     'faqs.eyebrow': 'Frequently Asked Questions',
     'faqs.heading': 'Common Questions Answered',
     'faqs.lead': 'Quick answers for customers, skilled professionals, Advocates, and local advertisers.',
-    'faqs.q1': 'How do you verify professionals?',
+    'faqs.q1': 'What is SkillConnect’s role between Customers and Technical Persons?',
     'faqs.a1':
-      'Every professional confirms their email and phone number, then submits their CNIC and trade certificates (or Bar Council details for advocates). Our team reviews them by hand before a Verified badge is given.',
+      'SkillConnect strictly provides a digital platform connecting Customers and independent Technical Persons / Service Providers. We do not endorse, verify, guarantee, or take responsibility for any Customer or Technical Person. Both parties coordinate terms, pricing, and work directly at their own discretion.',
     'faqs.q2': 'Are technicians and Advocates employees of SkillConnect or Orion Fx?',
     'faqs.a2':
-      'No. Technicians, service providers, and Advocates listed on SkillConnect are independent professionals. SkillConnect provides the discovery and booking platform and does not itself provide legal advice or act as a law firm.',
+      'No. Technicians, service providers, and Advocates listed on SkillConnect are independent professionals. SkillConnect and Orion Fx only provide the connection platform and are not responsible for any Customer or Technical Person, workmanship, payments, safety, or legal advice.',
     'faqs.q3': 'Is it free to join?',
     'faqs.a3':
       "Yes. Registration is free for the first 6 months. If paid options come later, we'll tell you clearly in the app first.",
@@ -284,7 +282,7 @@ export const TRANSLATIONS = {
       'Local shops, service centers, printing presses, and suppliers can request Home Screen or Category Page promotional banners by contacting Orion Fx Services at support@skillconnect.orionfx.net. Approved banners sync directly to the Android app.',
     'faqs.q5': 'Can I switch from a Customer account to a Service Provider profile?',
     'faqs.a5':
-      'Yes. Inside the Android app, open Profile → Pro Hub (Register as Skilled Person), complete your category, experience, area, and verification details, and submit your profile for Admin review.',
+      'Yes. Inside the Android app, open Profile → Pro Hub (Register as Skilled Person), complete your category, experience, area, and profile details, and submit your listing.',
     'faqs.q6': 'Does uninstalling the Android app delete my SkillConnect account?',
     'faqs.a6':
       'No. Uninstalling the app or signing out does not delete your stored account or profile. Use Settings → Delete Account inside the app or follow our web Account Deletion page for permanent removal.',
@@ -304,7 +302,7 @@ export const TRANSLATIONS = {
     'team.eyebrow': 'THE PEOPLE BEHIND OUR PLATFORM',
     'team.heading': 'Meet Our Team',
     'team.lead':
-      'Dedicated leaders guiding SkillConnect’s technology, verification standards, and trusted local service network.',
+      'Dedicated leaders guiding SkillConnect’s technology, operations, and local service discovery platform.',
     'team.motto': '"Together, We Connect Skills with Opportunities."',
     'team.viewAllBtn': 'Team Members →',
     'team.viewProfile': 'View Profile',
@@ -316,17 +314,17 @@ export const TRANSLATIONS = {
     'contact.eyebrow': 'Support & Inquiries',
     'contact.heading': 'Contact Us',
     'contact.lead':
-      'Direct support from Orion Fx Services for customer inquiries, provider verification, and business advertising.',
+      'Direct support from Orion Fx Services for customer inquiries, provider listing support, and business advertising.',
     'contact.cardTitle': 'Contact Orion Fx Support',
     'contact.cardDesc':
-      'Questions about SkillConnect, provider verification, bookings, or business banner advertising? Reach our team anytime.',
+      'Questions about SkillConnect, provider listings, bookings, or business banner advertising? Reach our team anytime.',
     'contact.devHtml': '<strong>Developer:</strong> Orion Fx / Orion Fx Services',
     'contact.emailHtml': '<strong>Email:</strong> <a href="mailto:support@skillconnect.orionfx.net" dir="ltr">support@skillconnect.orionfx.net</a>',
     'contact.inAppHtml': '<strong>In-App:</strong> Support tab (Text, Voice, Image &amp; PDF)',
     'contact.namePh': 'Your Name',
     'contact.topic1': 'General Support',
     'contact.topic2': 'Business Banner Advertising',
-    'contact.topic3': 'Provider / Advocate Verification',
+    'contact.topic3': 'Provider / Advocate Listing Support',
     'contact.topic4': 'Account Deletion Request',
     'contact.msgPh': 'How can we help?',
     'contact.sendBtn': 'Send Email',
@@ -366,7 +364,7 @@ export const TRANSLATIONS = {
     'delete.emailBtn': 'Request via Email',
 
     'footer.desc':
-      'Connecting customers in Karachi with verified local technicians, skilled tradespeople, printing services, and independent Advocates. Expanding soon. Developed by Orion Fx / Orion Fx Services.',
+      'Platform connecting customers in Karachi with independent local technicians, skilled tradespeople, printing services, and Advocates. Expanding soon. Developed by Orion Fx / Orion Fx Services.',
     'footer.colPlatform': 'Platform',
     'footer.colCompany': 'Company & Help',
     'footer.colLegal': 'Legal & Policies',
@@ -410,7 +408,7 @@ export const TRANSLATIONS = {
   },
 
   ur: {
-    'meta.title': 'کراچی میں تصدیق شدہ الیکٹریشن، پلمبر اور ٹیکنیشن تلاش کریں | SkillConnect',
+    'meta.title': 'کراچی میں الیکٹریشن، پلمبر اور ٹیکنیشن تلاش کریں | SkillConnect',
     'brand.tag': 'تلاش کریں • ہائر کریں • کام مکمل کروائیں',
     'nav.services': 'خدمات',
     'nav.professionals': 'ماہرین کے لیے',
@@ -439,24 +437,22 @@ export const TRANSLATIONS = {
     'hero.chip': 'کراچی لوکل سروسز • جلد مزید شہروں میں توسیع • Orion Fx',
     'hero.titleHtml': 'الیکٹریشن، پلمبر یا وکیل چاہیے؟<br /><span class="accent">اپنے قریب قابلِ اعتماد ماہر تلاش کریں۔</span>',
     'hero.lead':
-      'اسکل کنیکٹ آپ کو بکنگ سے پہلے کراچی کے تصدیق شدہ ماہرین، ان کا فاصلہ اور وزٹ فیس دکھاتا ہے۔ اب ادھر ادھر پوچھنے یا نرخوں کا اندازہ لگانے کی ضرورت نہیں۔',
+      'اسکل کنیکٹ کراچی میں صارفین اور آزاد ٹیکنیکل افراد کو آپس میں جوڑنے کا پلیٹ فارم ہے۔ براہِ راست رابطے سے پہلے فاصلہ اور وزٹ فیس دیکھیں۔',
     'hero.ctaDownload': 'مفت ایپ حاصل کریں',
     'hero.ctaJoinPro': 'بطور پروفیشنل شامل ہوں',
     'hero.statGroups': 'سروس کیٹیگریز',
-    'hero.statProsDefault': 'شناخت تصدیق شدہ',
-    'hero.statProsLabel': 'ماہرین',
+    'hero.statProsDefault': 'رجسٹرڈ',
+    'hero.statProsLabel': 'ہنر مند افراد',
     'hero.statGpsValue': 'لائیو GPS',
     'hero.statGpsLabel': 'میپ پر فاصلہ',
-    'hero.statVerifyValue': 'جانچ پڑتال',
-    'hero.statVerifyLabel': 'ہر پروفائل ٹیم کی تصدیق شدہ',
-    'hero.photo1Alt': 'کراچی کے گھر پر اوزاروں کے ساتھ آنے والا تصدیق شدہ اسکل کنیکٹ ٹیکنیشن',
+    'hero.statVerifyValue': 'براہِ راست',
+    'hero.statVerifyLabel': 'صارف اور ٹیکنیکل فرد کے لیے پلیٹ فارم',
+    'hero.photo1Alt': 'کراچی کے گھر پر اوزاروں کے ساتھ آنے والا اسکل کنیکٹ ٹیکنیشن',
     'hero.photo1Caption': 'کراچی کے گھر میں الیکٹریشن',
     'hero.photo2Alt': 'کچن سنک کی مرمت کرتا پلمبر اور الیکٹریکل پینل چیک کرتا ٹیکنیشن',
     'hero.photo2Caption': 'نلکی مرمت کرتا پلمبر',
     'hero.photo3Alt': 'کراچی کی چھت پر سولر پینلز اور ہائبرڈ انورٹر کا معائنہ کرتا سولر ماہر',
     'hero.photo3Caption': 'سولر پینل انسٹالیشن',
-    'hero.verifiedCardTitle': 'علی رضا • تصدیق شدہ الیکٹریشن',
-    'hero.verifiedCardMeta': '1.4 کلومیٹر دور • ابھی دستیاب • 500 روپے وزٹ',
 
     'preview.tabHome': 'ہوم اسکرین',
     'preview.tabGroups': '11 گروپس',
@@ -465,12 +461,12 @@ export const TRANSLATIONS = {
     'preview.searchMock': 'الیکٹریشن، پلمبر تلاش کریں',
     'preview.citySample': 'کراچی، سندھ',
     'preview.registeredPros': 'رجسٹرڈ ہنر مند افراد',
-    'preview.registeredCountDefault': 'تصدیق شدہ',
+    'preview.registeredCountDefault': 'فعال',
     'preview.serviceCategories': 'سروس کیٹیگریز',
     'preview.allServiceCategories': 'تمام سروس کیٹیگریز',
     'preview.radarTitle': 'لائیو ریڈار تلاش',
-    'preview.radarDesc': 'آپ کے جی پی ایس مقام کے قریب تصدیق شدہ ماہرین کی تلاش',
-    'preview.radarSampleTitle': 'علی رضا • تصدیق شدہ الیکٹریشن',
+    'preview.radarDesc': 'آپ کے جی پی ایس مقام کے قریب ماہرین کی تلاش',
+    'preview.radarSampleTitle': 'علی رضا • الیکٹریشن',
     'preview.radarSampleDesc': '1.4 کلومیٹر دور • ابھی دستیاب • 500 روپے وزٹ',
     'preview.spotlightMeta': '1.4 کلومیٹر دور • ابھی دستیاب',
     'preview.liveCaption': 'لائیو ایپ پیش نظارہ',
@@ -494,7 +490,7 @@ export const TRANSLATIONS = {
     'services.eyebrow': 'کراچی میں خدمات دیکھیں',
     'services.heading': 'جو بھی کام یا مرمت ہو، ہمارے پاس اس کا ماہر موجود ہے',
     'services.lead':
-      'کراچی میں 11 سروس کیٹیگریز کے تصدیق شدہ ماہرین دیکھیں۔ جلد مزید شہروں میں توسیع۔',
+      'کراچی میں 11 سروس کیٹیگریز کے آزاد ہنر مند افراد دیکھیں۔ اسکل کنیکٹ صرف رابطہ پلیٹ فارم فراہم کرتا ہے اور صارف یا ٹیکنیکل فرد کا ذمہ دار نہیں ہے۔',
     'services.searchPlaceholder': 'الیکٹریشن، پلمبر یا علاقہ تلاش کریں',
     'services.areasTitle': 'کراچی کے وہ علاقے جہاں خدمات دستیاب ہیں',
     'services.areasExample': 'مثال: "گلشنِ اقبال، کراچی میں اے سی ٹیکنیشن" • جلد مزید شہروں میں توسیع',
@@ -533,16 +529,16 @@ export const TRANSLATIONS = {
     'services.priorityMore': 'مزید سروسز',
     'services.allCategoriesTitle': 'تمام سروس کیٹیگریز',
     'services.modalSelectedBadge': 'منتخب سروس',
-    'services.modalEmptyService': 'اس سروس کے لیے فی الحال کوئی تصدیق شدہ ماہر دستیاب نہیں ہے۔ آپ دیگر گھریلو اور تکنیکی خدمات دیکھ سکتے ہیں یا ایپ میں جلد دوبارہ چیک کریں۔',
-    'services.modalAvailableProsSingular': 'تصدیق شدہ ماہر کراچی میں دستیاب ہے',
-    'services.modalAvailableProsPlural': 'تصدیق شدہ ماہرین کراچی میں دستیاب ہیں',
+    'services.modalEmptyService': 'اس سروس کے لیے فی الحال کوئی ماہر دستیاب نہیں ہے۔ آپ دیگر گھریلو اور تکنیکی خدمات دیکھ سکتے ہیں یا ایپ میں جلد دوبارہ چیک کریں۔',
+    'services.modalAvailableProsSingular': 'ماہر کراچی میں دستیاب ہے',
+    'services.modalAvailableProsPlural': 'ماہرین کراچی میں دستیاب ہیں',
 
     'pros.eyebrow': 'ٹیکنیشنز، ہنر مند افراد اور وکلاء کے لیے',
     'pros.heading': 'اچھے کام کی پہچان ہونی چاہیے',
     'pros.lead':
-      'اگر آپ ٹیکنیشن، ورکشاپ کے مالک، ٹیوٹر، ڈیزائنر یا وکیل ہیں تو اسکل کنیکٹ آپ کو ایک قابلِ اعتماد پروفائل فراہم کرتا ہے۔ اپنے نرخ، اوقات اور دستیابی خود طے کریں، اور خود فیصلہ کریں کہ کون سا کام لینا ہے۔',
+      'اگر آپ ٹیکنیشن، ورکشاپ کے مالک، ٹیوٹر، ڈیزائنر یا وکیل ہیں تو اسکل کنیکٹ آپ کو ایک واضح پروفائل فراہم کرتا ہے۔ اپنے نرخ، اوقات اور دستیابی خود طے کریں، اور خود فیصلہ کریں کہ کون سا کام لینا ہے۔',
     'pros.feat1Html':
-      'ہماری ٹیم کی جانب سے آپ کے شناختی کارڈ (CNIC) اور سرٹیفکیٹس (یا بار کونسل تفصیلات) کی جانچ کے بعد <strong>تصدیق شدہ بیج</strong>۔',
+      '<strong>اسکل پروفائل</strong> جس میں آپ کا تجربہ، مہارتیں اور کراچی کے سروس علاقے شامل ہوں۔',
     'pros.feat2Html':
       '<strong>آپ کی قیمتیں، آپ کا شیڈول۔</strong> ایک ٹیپ سے دستیاب اور مصروف کے درمیان تبدیل کریں۔',
     'pros.feat3Html':
@@ -555,8 +551,8 @@ export const TRANSLATIONS = {
     'pros.step1Desc': 'کوڈ کے ذریعے اپنے ای میل اور فون نمبر کی تصدیق کریں۔',
     'pros.step2Title': 'اپنی پروفائل بنائیں',
     'pros.step2Desc': 'اپنی مہارتیں، تجربہ، علاقہ، نرخ اور تصویر شامل کریں۔',
-    'pros.step3Title': 'تصدیق کروائیں',
-    'pros.step3Desc': 'اپنی دستاویزات خفیہ طور پر بھیجیں۔ انہیں صرف ہماری ریویو ٹیم دیکھتی ہے۔',
+    'pros.step3Title': 'اپنی لسٹنگ مکمل کریں',
+    'pros.step3Desc': 'اپنی کیٹیگری، علاقہ اور وزٹ فیس درج کریں تاکہ مقامی صارفین آپ سے براہِ راست رابطہ کر سکیں۔',
     'pros.step4Title': 'کام حاصل کرنا شروع کریں',
     'pros.step4Desc': 'جب آپ دستیاب ہوں تو قریبی تلاش اور میپ پر نظر آئیں۔',
 
@@ -587,7 +583,7 @@ export const TRANSLATIONS = {
     'videos.eyebrow': '16:9 720p پروموشنل ویڈیوز',
     'videos.heading': 'اسکل کنیکٹ کو عملی طور پر دیکھیں',
     'videos.lead':
-      'تصدیق شدہ ماہرین، لائیو GPS تلاش اور مقامی پارٹنرز کی پیشکشیں دکھانے والی 720p وائیڈ اسکرین ویڈیوز دیکھیں۔',
+      'مقامی ماہرین، لائیو GPS تلاش اور مقامی پارٹنرز کی پیشکشیں دکھانے والی 720p وائیڈ اسکرین ویڈیوز دیکھیں۔',
     'videos.empty': 'فی الحال کوئی پروموشنل ویڈیو شائع نہیں ہے۔ ایڈمن کنسول میں Manage Videos سے 16:9 720p ویڈیوز اپلوڈ کریں۔',
     'videos.awaitingUpload': '720p 16:9 سلاٹ تیار ہے — ایڈمن کنسول سے ویڈیو اپلوڈ کریں',
     'videos.awaitingToast': 'یہ 720p 16:9 ویڈیو سلاٹ تیار ہے۔ Admin Console → Manage Videos سے ویڈیو اپلوڈ یا لنک کریں۔',
@@ -599,7 +595,7 @@ export const TRANSLATIONS = {
     'download.versionPill': 'اسکل کنیکٹ v1.0 • اینڈرائیڈ 7.0+',
     'download.boxTitle': 'تلاش کرنے، ہائر کرنے اور کام مکمل کروانے کے لیے تیار ہیں؟',
     'download.boxDesc':
-      'اینڈرائیڈ (7.0 اور اس سے جدید) کے لیے اسکل کنیکٹ ڈاؤن لوڈ کریں، یا اپنے فون کے کیمرے سے QR کوڈ اسکین کریں۔ تیز رئیل ٹائم بکنگز، نوٹیفکیشنز اور تصدیق شدہ پروفائلز کے لیے گوگل فائر بیس سے منسلک۔',
+      'اینڈرائیڈ (7.0 اور اس سے جدید) کے لیے اسکل کنیکٹ ڈاؤن لوڈ کریں، یا اپنے فون کے کیمرے سے QR کوڈ اسکین کریں۔ تیز رئیل ٹائم بکنگز، نوٹیفکیشنز اور پرووائیڈر پروفائلز کے لیے گوگل فائر بیس سے منسلک۔',
     'download.playLabel': 'گوگل پلے / اینڈرائیڈ ریلیز',
     'download.getApp': 'اسکل کنیکٹ ایپ حاصل کریں',
     'download.apkBtn': 'اینڈرائیڈ APK ڈاؤن لوڈ کریں',
@@ -624,20 +620,20 @@ export const TRANSLATIONS = {
     'shot2.barRight': 'لائیو GPS',
     'shot2.m1Title': 'قریب سے دور کی ترتیب',
     'shot2.m1Desc': 'کلومیٹر میں فاصلہ • لائیو دستیابی کا اسٹیٹس',
-    'shot2.m2Title': 'تصدیق شدہ بیج اور ریٹنگز',
+    'shot2.m2Title': 'صارفین کی ریٹنگز اور ریویوز',
     'shot2.m2Desc': 'میپ کارڈ سے براہِ راست کال یا بک ناؤ پر ٹیپ کریں',
     'shot2.title': '2. لائیو GPS ریڈار اور فلٹرنگ',
     'shot2.desc': 'قریبی ٹیکنیشنز اور سپلائرز کو ریڈار میپ پر قریب سے دور کے لحاظ سے دیکھیں۔',
 
     'shot3.barLeft': 'پرو اور ایڈووکیٹ حب',
-    'shot3.barRight': 'تصدیق شدہ',
-    'shot3.m1Title': 'پروفیشنل اسناد و تفصیلات',
+    'shot3.barRight': 'آزاد پروفائل',
+    'shot3.m1Title': 'پروفیشنل تفصیلات',
     'shot3.m1Desc': 'مہارتیں، وزٹ فیس، اوقات اور بار کونسل تفصیلات',
-    'shot3.m2': 'اسٹیٹس: منظور شدہ • تصدیق شدہ بیج فعال',
+    'shot3.m2': 'اسٹیٹس: فعال • پروفائل درج شدہ',
     'shot3.m3Title': 'دستیابی کا بٹن',
     'shot3.m3Desc': 'ایک ٹیپ میں دستیاب / مصروف تبدیل کریں',
     'shot3.title': '3. پرووائیڈر اور ایڈووکیٹ پروفائلز',
-    'shot3.desc': 'ہنر مند ماہرین اور قانونی وکلاء کے لیے واضح اسناد اور الگ تصدیقی نظام۔',
+    'shot3.desc': 'ہنر مند ماہرین اور آزاد وکلاء کے لیے واضح پروفائل تفصیلات۔',
 
     'shot4.barLeft': 'بکنگز اور سپورٹ',
     'shot4.barRight': 'رئیل ٹائم',
@@ -652,7 +648,7 @@ export const TRANSLATIONS = {
     'blogs.eyebrow': 'اسکل کنیکٹ بلاگ اور گائیڈز',
     'blogs.heading': 'مشورے، چیک لسٹس اور سروس معلومات',
     'blogs.lead':
-      'سولر بیک اپ کی تیاری، تصدیق شدہ ٹیکنیشنز کی محفوظ ہائرنگ، اپنی پروفائل بڑھانے اور آزاد وکیل کے انتخاب پر مفید مضامین پڑھیں۔',
+      'سولر بیک اپ کی تیاری، ٹیکنیشنز کی محفوظ ہائرنگ، اپنی پروفائل بڑھانے اور آزاد وکیل کے انتخاب پر مفید مضامین پڑھیں۔',
     'blogs.viewAll': 'تمام مضامین دیکھیں ←',
     'blogs.readMore': 'مکمل مضمون پڑھیں ←',
 
@@ -674,12 +670,12 @@ export const TRANSLATIONS = {
     'faqs.eyebrow': 'اکثر پوچھے گئے سوالات',
     'faqs.heading': 'عام سوالات کے جوابات',
     'faqs.lead': 'صارفین، ہنر مند ماہرین، وکلاء اور مقامی اشتہار دہندگان کے لیے فوری جوابات۔',
-    'faqs.q1': 'آپ ماہرین کی تصدیق کیسے کرتے ہیں؟',
+    'faqs.q1': 'صارفین اور ٹیکنیکل افراد کے درمیان اسکل کنیکٹ کا کیا کردار ہے؟',
     'faqs.a1':
-      'ہر ماہر اپنا ای میل اور فون نمبر تصدیق کرتا ہے، پھر اپنا شناختی کارڈ (CNIC) اور ہنر کے سرٹیفکیٹس (یا وکلاء کے لیے بار کونسل کی تفصیلات) جمع کراتا ہے۔ تصدیق شدہ بیج دینے سے پہلے ہماری ٹیم خود ہاتھ سے ان کی جانچ کرتی ہے۔',
+      'اسکل کنیکٹ صرف ایک ڈیجیٹل پلیٹ فارم فراہم کرتا ہے جو صارفین اور آزاد ٹیکنیکل افراد / سروس فراہم کنندگان کو آپس میں جوڑتا ہے۔ ہم نہ تو کسی صارف کی ذمہ داری لیتے ہیں اور نہ ہی ٹیکنیکل فرد کی، اور نہ ہی کسی کی تصدیق یا ضمانت دیتے ہیں۔ فریقین اپنی ذمہ داری پر براہِ راست معاملات طے کرتے ہیں۔',
     'faqs.q2': 'کیا ٹیکنیشنز اور وکلاء اسکل کنیکٹ یا Orion Fx کے ملازم ہیں؟',
     'faqs.a2':
-      'نہیں۔ اسکل کنیکٹ پر درج تمام ٹیکنیشنز، سروس فراہم کنندگان اور وکلاء آزاد پیشہ ور افراد ہیں۔ اسکل کنیکٹ صرف تلاش اور بکنگ کا پلیٹ فارم فراہم کرتا ہے اور خود قانونی مشورہ نہیں دیتا۔',
+      'نہیں۔ اسکل کنیکٹ پر درج تمام ٹیکنیشنز، سروس فراہم کنندگان اور وکلاء آزاد پیشہ ور افراد ہیں۔ اسکل کنیکٹ اور Orion Fx صرف رابطے کا پلیٹ فارم فراہم کرتے ہیں اور صارف یا ٹیکنیکل فرد کے عمل، کام کے معیار، ادائیگی یا قانونی مشورے کے ذمہ دار نہیں ہیں۔',
     'faqs.q3': 'کیا شامل ہونا مفت ہے؟',
     'faqs.a3':
       'جی ہاں۔ ابتدائی 6 ماہ کے لیے رجسٹریشن مفت ہے۔ اگر بعد میں ادائیگی کے آپشنز آئے تو ہم پہلے ایپ کے اندر واضح طور پر بتائیں گے۔',
@@ -688,7 +684,7 @@ export const TRANSLATIONS = {
       'مقامی دکانیں، سروس سینٹرز، پرنٹنگ پریس اور سپلائرز support@skillconnect.orionfx.net پر Orion Fx Services سے رابطہ کر کے ہوم اسکرین یا کیٹیگری پیج بینرز کی درخواست کر سکتے ہیں۔ منظور شدہ بینرز براہِ راست اینڈرائیڈ ایپ میں سنک ہو جاتے ہیں۔',
     'faqs.q5': 'کیا میں کسٹمر اکاؤنٹ سے سروس پرووائیڈر پروفائل پر منتقل ہو سکتا ہوں؟',
     'faqs.a5':
-      'جی ہاں۔ اینڈرائیڈ ایپ کے اندر Profile → Pro Hub (Register as Skilled Person) کھولیں، اپنی کیٹیگری، تجربہ، علاقہ اور تصدیقی تفصیلات مکمل کریں اور ایڈمن کے جائزے کے لیے جمع کروائیں۔',
+      'جی ہاں۔ اینڈرائیڈ ایپ کے اندر Profile → Pro Hub (Register as Skilled Person) کھولیں، اپنی کیٹیگری، تجربہ، علاقہ اور پروفائل کی تفصیلات مکمل کر کے جمع کروائیں۔',
     'faqs.q6': 'کیا اینڈرائیڈ ایپ ان انسٹال کرنے سے میرا اسکل کنیکٹ اکاؤنٹ حذف ہو جاتا ہے؟',
     'faqs.a6':
       'نہیں۔ ایپ ان انسٹال کرنے یا سائن آؤٹ کرنے سے آپ کا محفوظ شدہ اکاؤنٹ حذف نہیں ہوتا۔ مستقل طور پر حذف کرنے کے لیے ایپ میں Settings → Delete Account استعمال کریں یا ہمارا ویب اکاؤنٹ ڈیلیشن پیج دیکھیں۔',
@@ -708,7 +704,7 @@ export const TRANSLATIONS = {
     'team.eyebrow': 'ہمارے پلیٹ فارم کے پیچھے کام کرنے والی ٹیم',
     'team.heading': 'ہماری ٹیم سے ملیں',
     'team.lead':
-      'اسکل کنیکٹ کی ٹیکنالوجی، تصدیقی معیار اور قابلِ اعتماد مقامی سروس نیٹ ورک کی رہنمائی کرنے والی ٹیم۔',
+      'اسکل کنیکٹ کی ٹیکنالوجی، آپریشنز اور مقامی سروس ڈسکوری پلیٹ فارم کی رہنمائی کرنے والی ٹیم۔',
     'team.motto': '"مل کر، ہم ہنر کو مواقع سے جوڑتے ہیں۔"',
     'team.viewAllBtn': 'ٹیم ممبرز ←',
     'team.viewProfile': 'پروفائل دیکھیں',
@@ -720,17 +716,17 @@ export const TRANSLATIONS = {
     'contact.eyebrow': 'سپورٹ اور رابطہ',
     'contact.heading': 'ہم سے رابطہ کریں',
     'contact.lead':
-      'صارفین کے سوالات، پرووائیڈر تصدیق اور کاروباری اشتہارات کے لیے Orion Fx Services سے براہِ راست رابطہ اور سپورٹ۔',
+      'صارفین کے سوالات، پرووائیڈر لسٹنگ سپورٹ اور کاروباری اشتہارات کے لیے Orion Fx Services سے براہِ راست رابطہ اور سپورٹ۔',
     'contact.cardTitle': 'Orion Fx سپورٹ سے رابطہ کریں',
     'contact.cardDesc':
-      'اسکل کنیکٹ، پرووائیڈر تصدیق، بکنگز یا کاروباری بینر اشتہارات کے بارے میں سوالات ہیں؟ کسی بھی وقت ہماری ٹیم سے رابطہ کریں۔',
+      'اسکل کنیکٹ، پرووائیڈر لسٹنگز، بکنگز یا کاروباری بینر اشتہارات کے بارے میں سوالات ہیں؟ کسی بھی وقت ہماری ٹیم سے رابطہ کریں۔',
     'contact.devHtml': '<strong>ڈویلپر:</strong> Orion Fx / Orion Fx Services',
     'contact.emailHtml': '<strong>ای میل:</strong> <a href="mailto:support@skillconnect.orionfx.net" dir="ltr">support@skillconnect.orionfx.net</a>',
     'contact.inAppHtml': '<strong>ایپ میں:</strong> سپورٹ ٹیب (ٹیکسٹ، وائس، تصویر اور PDF)',
     'contact.namePh': 'آپ کا نام',
     'contact.topic1': 'عمومی سپورٹ',
     'contact.topic2': 'کاروباری بینر اشتہار',
-    'contact.topic3': 'پرووائیڈر / وکیل تصدیق',
+    'contact.topic3': 'پرووائیڈر / وکیل لسٹنگ سپورٹ',
     'contact.topic4': 'اکاؤنٹ حذف کرنے کی درخواست',
     'contact.msgPh': 'ہم آپ کی کیا مدد کر سکتے ہیں؟',
     'contact.sendBtn': 'ای میل بھیجیں',
@@ -770,7 +766,7 @@ export const TRANSLATIONS = {
     'delete.emailBtn': 'ای میل کے ذریعے درخواست',
 
     'footer.desc':
-      'کراچی میں صارفین کو تصدیق شدہ مقامی ٹیکنیشنز، ہنر مند افراد، پرنٹنگ سروسز اور آزاد وکلاء سے جوڑنے والا پلیٹ فارم۔ جلد مزید شہروں میں توسیع۔ Orion Fx / Orion Fx Services کی پیشکش۔',
+      'کراچی میں صارفین کو مقامی ٹیکنیشنز، ہنر مند افراد، پرنٹنگ سروسز اور آزاد وکلاء سے جوڑنے والا پلیٹ فارم۔ جلد مزید شہروں میں توسیع۔ Orion Fx / Orion Fx Services کی پیشکش۔',
     'footer.colPlatform': 'پلیٹ فارم',
     'footer.colCompany': 'کمپنی اور مدد',
     'footer.colLegal': 'قانونی دستاویزات اور پالیسیاں',
@@ -907,8 +903,8 @@ export const HOW_IT_WORKS_I18N = {
       },
       {
         step: 'Step 02',
-        title: 'Compare Verified Profiles',
-        desc: 'Review years of experience, transparent visit charges, service areas, customer ratings, and Admin-approved Verified Badges.'
+        title: 'Compare Provider Profiles',
+        desc: 'Review years of experience, transparent visit charges, service areas, and customer ratings before booking.'
       },
       {
         step: 'Step 03',
@@ -934,8 +930,8 @@ export const HOW_IT_WORKS_I18N = {
       },
       {
         step: 'Step 03',
-        title: 'Get verified',
-        desc: 'Send your documents privately. Only our review team sees them.'
+        title: 'Complete your listing',
+        desc: 'Review your category, area, and visit fee so local customers can find you directly.'
       },
       {
         step: 'Step 04',
@@ -953,8 +949,8 @@ export const HOW_IT_WORKS_I18N = {
       },
       {
         step: 'مرحلہ 02',
-        title: 'تصدیق شدہ پروفائلز کا موازنہ کریں',
-        desc: 'تجربہ، واضح وزٹ فیس، کام کے علاقے، صارفین کی ریٹنگز اور ایڈمن کے منظور شدہ تصدیقی بیجز دیکھیں۔'
+        title: 'ماہرین کے پروفائلز کا موازنہ کریں',
+        desc: 'تجربہ، واضح وزٹ فیس، کام کے علاقے اور صارفین کی ریٹنگز دیکھ کر انتخاب کریں۔'
       },
       {
         step: 'مرحلہ 03',
@@ -980,8 +976,8 @@ export const HOW_IT_WORKS_I18N = {
       },
       {
         step: 'مرحلہ 03',
-        title: 'تصدیق کروائیں',
-        desc: 'اپنی دستاویزات خفیہ طور پر بھیجیں۔ انہیں صرف ہماری ریویو ٹیم دیکھتی ہے۔'
+        title: 'اپنی لسٹنگ مکمل کریں',
+        desc: 'اپنی کیٹیگری، علاقہ اور وزٹ فیس درج کریں تاکہ مقامی صارفین آپ سے براہِ راست رابطہ کر سکیں۔'
       },
       {
         step: 'مرحلہ 04',

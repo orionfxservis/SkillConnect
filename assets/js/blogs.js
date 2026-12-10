@@ -49,7 +49,7 @@ const BLOG_PAGE_COPY = {
     keyTakeaways: 'Key Takeaways',
     tagsLabel: 'Tags:',
     ctaEyebrow: 'Ready to Get Started?',
-    ctaHeading: 'Find Verified Professionals or Register Your Skills',
+    ctaHeading: 'Find Local Professionals or Register Your Skills',
     ctaDesc:
       'Download SkillConnect for Android to browse local technicians, service providers, and independent Advocates near you.',
     ctaDownload: 'Get SkillConnect App',
@@ -60,8 +60,9 @@ const BLOG_PAGE_COPY = {
     footerCompany: 'Company & Help',
     footerLegal: 'Legal & Policies',
     footerDesc:
-      'Connecting customers with verified local technicians, skilled tradespeople, printing services, and independent Advocates. Developed by Orion Fx / Orion Fx Services.',
+      'Platform connecting customers with local technicians, skilled tradespeople, printing services, and independent Advocates. Developed by Orion Fx / Orion Fx Services.',
     btnWhatsapp: 'Whatsapp',
+    btnGotoTop: 'Goto Top',
     btnOnlineSupport: 'Online Support',
     footerEndTitle: 'End of Blogs & Guides',
     footerCopyright: '© 2026 SkillConnect – Orion Fx. All rights reserved.',
@@ -83,7 +84,7 @@ const BLOG_PAGE_COPY = {
     keyTakeaways: 'اہم نکات',
     tagsLabel: 'ٹیگز:',
     ctaEyebrow: 'شروع کرنے کے لیے تیار ہیں؟',
-    ctaHeading: 'تصدیق شدہ ماہرین تلاش کریں یا اپنی مہارت رجسٹر کروائیں',
+    ctaHeading: 'مقامی ماہرین تلاش کریں یا اپنی مہارت رجسٹر کروائیں',
     ctaDesc:
       'اپنے قریبی مقامی ٹیکنیشنز، سروس فراہم کرنے والوں اور آزاد وکلاء کو دیکھنے کے لیے اینڈرائیڈ کے لیے SkillConnect ایپ ڈاؤن لوڈ کریں۔',
     ctaDownload: 'SkillConnect ایپ حاصل کریں',
@@ -94,8 +95,9 @@ const BLOG_PAGE_COPY = {
     footerCompany: 'کمپنی اور مدد',
     footerLegal: 'قانونی اور پالیسیاں',
     footerDesc:
-      'صارفین کو تصدیق شدہ مقامی ٹیکنیشنز، ہنر مند افراد، پرنٹنگ سروسز اور آزاد وکلاء سے جوڑنے والا پلیٹ فارم۔ Orion Fx / Orion Fx Services کی پیشکش۔',
+      'صارفین اور مقامی ٹیکنیشنز، ہنر مند افراد، پرنٹنگ سروسز اور آزاد وکلاء کو جوڑنے والا پلیٹ فارم۔ Orion Fx / Orion Fx Services کی پیشکش۔',
     btnWhatsapp: 'واٹس ایپ',
+    btnGotoTop: 'اوپر جائیں',
     btnOnlineSupport: 'آن لائن سپورٹ',
     footerEndTitle: 'بلاگز اور گائیڈز کا اختتام',
     footerCopyright: '© 2026 SkillConnect – Orion Fx۔ جملہ حقوق محفوظ ہیں۔',
@@ -500,6 +502,14 @@ function applyLanguage(lang, announce = false) {
   document.querySelectorAll('[data-page-i18n]').forEach((el) => {
     const val = copy[el.dataset.pageI18n];
     if (val) el.textContent = val;
+  });
+
+  document.querySelectorAll('[data-page-i18n-title]').forEach((el) => {
+    const val = copy[el.dataset.pageI18nTitle];
+    if (val) {
+      el.setAttribute('title', val);
+      el.setAttribute('aria-label', val);
+    }
   });
 
   const searchInput = document.getElementById('blogSearchInput');

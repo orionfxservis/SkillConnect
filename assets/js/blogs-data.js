@@ -201,7 +201,7 @@ export const DEFAULT_BLOG_URDU_MAP = {
     imageAltUr: 'کراچی کا سولر اور الیکٹریکل ٹیکنیشن چھت پر سولر پینلز اور ہائبرڈ انورٹر کا معائنہ کرتے ہوئے',
     seoTitleUr: 'کراچی کے گھروں کے لیے سولر اور یو پی ایس چیک لسٹ | SkillConnect',
     metaDescriptionUr:
-      'سولر پینل کی صفائی، ڈی سی بریکر، ارتھنگ اور SkillConnect کے ذریعے کراچی میں تصدیق شدہ سولر و یو پی ایس ٹیکنیشن بک کرنے کا عملی رہنما۔',
+      'سولر پینل کی صفائی، ڈی سی بریکر، ارتھنگ اور SkillConnect کے ذریعے کراچی میں سولر و یو پی ایس ٹیکنیشن سے رابطے کا عملی رہنما۔',
     focusKeywordsUr: 'سولر انسٹالر کراچی، سولر پینل انسٹالیشن، انورٹر مرمت کراچی، SkillConnect سولر',
     tagsUr: ['سولر پینلز', 'ہائبرڈ انورٹر', 'یو پی ایس بیک اپ', 'گھریلو حفاظت'],
     authorUr: 'طارق محمود • SkillConnect ٹیکنیکل ڈیسک',
@@ -209,7 +209,7 @@ export const DEFAULT_BLOG_URDU_MAP = {
     highlightsUr: [
       'پینلز یا بیٹریاں اپ گریڈ کرنے سے پہلے پنکھوں، انورٹر اے سی، فریج اور لائٹس کا حقیقی لوڈ حساب لگائیں۔',
       'ہمیشہ معیاری ڈی سی سرکٹ بریکرز، ایس پی ڈی سرج پروٹیکشن اور علیحدہ ارتھنگ راڈ استعمال کریں۔',
-      'گرمیوں سے قبل SkillConnect کے تصدیق شدہ سولر اور الیکٹریکل ماہر سے معائنہ کروائیں۔'
+      'گرمیوں سے قبل SkillConnect پر مقامی سولر اور الیکٹریکل ماہر سے معائنہ کروائیں۔'
     ],
     sectionsUr: [
       {
@@ -232,9 +232,9 @@ export const DEFAULT_BLOG_URDU_MAP = {
         ]
       },
       {
-        heading: '3۔ اپنے قریبی تصدیق شدہ سولر یا یو پی ایس ماہر کو بک کریں',
+        heading: '3۔ اپنے قریبی سولر یا یو پی ایس ماہر سے رابطہ کریں',
         paragraphs: [
-          'SkillConnect کی سولر اور الیکٹریکل سسٹمز کیٹیگری کے ذریعے آپ تصدیق شدہ سولر انسٹالرز اور انورٹر انجینئرز کو فاصلے اور وزٹ فیس کے ساتھ دیکھ کر فوری بک کر سکتے ہیں۔'
+          'SkillConnect کی سولر اور الیکٹریکل سسٹمز کیٹیگری کے ذریعے آپ آزاد سولر انسٹالرز اور انورٹر ٹیکنیشنز کو فاصلے اور وزٹ فیس کے ساتھ دیکھ کر براہِ راست رابطہ کر سکتے ہیں۔'
         ]
       }
     ]
@@ -243,25 +243,25 @@ export const DEFAULT_BLOG_URDU_MAP = {
     titleUr: 'اپنے قریبی ہوم ریپیئر ٹیکنیشن کو بک کرنے سے پہلے جانچنے کے 5 اہم نکات',
     categoryUr: 'صارف کی حفاظت',
     excerptUr:
-      'جانیے کہ کراچی کے گھرانے SkillConnect کے ذریعے ٹیکنیشن بیجز کی تصدیق، پیشگی وزٹ ریٹ کا موازنہ اور محفوظ آمد کی ٹریکنگ کیسے کرتے ہیں۔',
-    imageAltUr: 'گھر کے دروازے پر تصدیق شدہ ہوم ریپیئر ٹیکنیشن کا استقبال کرتے ہوئے صارف',
+      'جانیے کہ کراچی کے گھرانے SkillConnect کے ذریعے ٹیکنیشن کی پروفائل تفصیلات، پیشگی وزٹ ریٹ اور صارفین کے ریویوز کا جائزہ کیسے لیتے ہیں۔',
+    imageAltUr: 'گھر کے دروازے پر ہوم ریپیئر ٹیکنیشن کا استقبال کرتے ہوئے صارف',
     seoTitleUr: 'کراچی میں ہوم ریپیئر ٹیکنیشن بک کرنے سے پہلے 5 حفاظتی نکات | SkillConnect',
     metaDescriptionUr:
-      'کراچی میں تصدیق شدہ الیکٹریشنز، پلمبرز اور اے سی ٹیکنیشنز بک کرتے وقت اپنے خاندان اور بجٹ کو محفوظ رکھنے کے 5 اہم نکات۔',
-    focusKeywordsUr: 'الیکٹریشن کراچی، پلمبر کراچی، اے سی ٹیکنیشن کراچی، تصدیق شدہ ٹیکنیشن',
-    tagsUr: ['گھریلو حفاظت', 'تصدیق شدہ ماہرین', 'صارف رہنما', 'پلمبنگ اور اے سی'],
-    authorUr: 'عائشہ صدیقی • SkillConnect ٹرسٹ اینڈ سیفٹی',
+      'کراچی میں الیکٹریشنز، پلمبرز اور اے سی ٹیکنیشنز سے رابطہ کرتے وقت اپنے خاندان اور بجٹ کو محفوظ رکھنے کے 5 اہم نکات۔',
+    focusKeywordsUr: 'الیکٹریشن کراچی، پلمبر کراچی، اے سی ٹیکنیشن کراچی، ہوم ریپیئر کراچی',
+    tagsUr: ['گھریلو حفاظت', 'مقامی ماہرین', 'صارف رہنما', 'پلمبنگ اور اے سی'],
+    authorUr: 'عائشہ صدیقی • SkillConnect رہنمائی ڈیسک',
     readTimeUr: '4 منٹ مطالعہ',
     highlightsUr: [
-      'بکنگ کنفرم کرنے سے پہلے پرووائیڈر پروفائل پر ایڈمن کی جانب سے تصدیق شدہ بیج دیکھیں۔',
+      'بکنگ کنفرم کرنے سے پہلے پرووائیڈر پروفائل پر درج مہارتیں، تجربہ اور گزشتہ ریویوز خود چیک کریں۔',
       'معائنہ وزٹ فیس اور پرزوں یا مکمل کام کے تخمینے کو علیحدہ علیحدہ واضح کریں۔',
-      'پینڈنگ سے تکمیل تک تمام بکنگ اپ ڈیٹس SkillConnect ایپ کے اندر رکھیں۔'
+      'SkillConnect صرف رابطے کا پلیٹ فارم ہے—کام اور قیمت کی تمام شرائط براہِ راست طے کریں۔'
     ],
     sectionsUr: [
       {
-        heading: '1۔ تصدیق شدہ بیج اور مہارتیں چیک کریں',
+        heading: '1۔ پروفائل کی مہارتیں اور تجربہ خود دیکھیں',
         paragraphs: [
-          'SkillConnect پر ٹیکنیشنز ایڈمن کے جائزے کے لیے شناختی تفصیلات اور پیشہ ورانہ اسناد جمع کرواتے ہیں۔ نجی دستاویزات پوشیدہ رہتی ہیں جبکہ منظور شدہ پروفائلز پر واضح Verified بیج نظر آتا ہے۔'
+          'SkillConnect صارفین اور آزاد ٹیکنیشنز کو آپس میں ملانے کا پلیٹ فارم ہے۔ بکنگ سے پہلے پروفائل پر درج مہارتیں، کام کا تجربہ اور صارفین کی آراء ضرور پڑھیں، اور اپنی تسلی کے مطابق براہِ راست تفصیلات معلوم کریں۔'
         ]
       },
       {
@@ -292,14 +292,14 @@ export const DEFAULT_BLOG_URDU_MAP = {
     seoTitleUr: 'کراچی میں آزاد وکیل منتخب کرنے کا طریقہ | SkillConnect',
     metaDescriptionUr:
       'بار کونسل اندراج کی جانچ، پراپرٹی یا فیملی کیس کے کاغذات کی تیاری اور SkillConnect کے ذریعے وکیل سے رابطہ کرنے کی مکمل رہنمائی۔',
-    focusKeywordsUr: 'وکیل کراچی، فیملی وکیل کراچی، پراپرٹی لائر، بار کونسل تصدیق',
+    focusKeywordsUr: 'وکیل کراچی، فیملی وکیل کراچی، پراپرٹی لائر، آزاد وکیل',
     tagsUr: ['وکلاء', 'فیملی لا', 'پراپرٹی رجسٹری', 'بار کونسل'],
     authorUr: 'حنا خان • SkillConnect لیگل ڈائریکٹری ڈیسک',
     readTimeUr: '5 منٹ مطالعہ',
     highlightsUr: [
       'یقین کر لیں کہ وکیل کا شعبہ (سول، فوجداری، فیملی، پراپرٹی، ٹیکس یا کارپوریٹ) آپ کے کیس سے مطابقت رکھتا ہو۔',
-      'تصدیق شدہ پروفائلز پر صوبائی بار کونسل اندراج اور چیمبر کا پتہ چیک کریں۔',
-      'SkillConnect ایک ڈسکوری پلیٹ فارم ہے—وکلاء آزادانہ طور پر اپنا قانونی مشورہ فراہم کرتے ہیں۔'
+      'صوبائی بار کونسل اندراج اور چیمبر کا پتہ وکیل سے براہِ راست کنفرم کریں۔',
+      'SkillConnect صرف ایک ڈسکوری پلیٹ فارم ہے—وکلاء آزادانہ طور پر اپنا قانونی مشورہ فراہم کرتے ہیں۔'
     ],
     sectionsUr: [
       {
@@ -309,9 +309,9 @@ export const DEFAULT_BLOG_URDU_MAP = {
         ]
       },
       {
-        heading: '2۔ بار کونسل اسناد اور مشاورت کی شرائط کی تصدیق کریں',
+        heading: '2۔ بار کونسل تفصیلات اور مشاورت کی شرائط چیک کریں',
         paragraphs: [
-          'SkillConnect پر شامل وکلاء ایڈمن جائزے کے لیے اپنی بار کونسل رجسٹریشن کی تفصیلات فراہم کرتے ہیں۔ وقت طے کرنے سے پہلے مشاورتی فیس اور چیمبر کے اوقات دیکھ لیں۔'
+          'وقت طے کرنے سے پہلے وکیل کی مشاورتی فیس، چیمبر کے اوقات اور صوبائی بار کونسل رجسٹریشن براہِ راست چیک کر لیں۔'
         ],
         bullets: [
           'معاہدوں، نوٹسز یا رجسٹری دستاویزات کی کاپیاں یا واضح پی ڈی ایف پہلے سے تیار رکھیں۔',
@@ -322,7 +322,7 @@ export const DEFAULT_BLOG_URDU_MAP = {
       {
         heading: '3۔ پلیٹ فارم کی غیر جانبداری کا نوٹس',
         paragraphs: [
-          'SkillConnect اور Orion Fx صرف ایک ٹیکنالوجی ڈائریکٹری اور رابطہ پل کے طور پر کام کرتے ہیں۔ آزاد وکلاء اپنے پیشہ ورانہ لائسنس، مشورے اور فیس کے خود ذمہ دار ہوتے ہیں۔'
+          'SkillConnect اور Orion Fx صرف ایک ٹیکنالوجی ڈائریکٹری اور رابطہ پل کے طور پر کام کرتے ہیں۔ ہم صارف یا وکیل کے ذمہ دار نہیں ہیں؛ آزاد وکلاء اپنے پیشہ ورانہ لائسنس، مشورے اور فیس کے خود ذمہ دار ہوتے ہیں۔'
         ]
       }
     ]
@@ -331,7 +331,7 @@ export const DEFAULT_BLOG_URDU_MAP = {
     titleUr: 'الیکٹریشنز، مکینکس اور پرنٹرز SkillConnect پر روزانہ زیادہ بکنگز کیسے حاصل کریں',
     categoryUr: 'ماہرین کے لیے',
     excerptUr:
-      'کراچی کی ورکشاپس، ٹیکنیشنز اور پرنٹنگ پریس کے لیے عملی رہنمائی تاکہ وہ اپنی مرئیت بڑھائیں، تصدیقی بیج حاصل کریں اور قریبی گاہکوں تک پہنچیں۔',
+      'کراچی کی ورکشاپس، ٹیکنیشنز اور پرنٹنگ پریس کے لیے عملی رہنمائی تاکہ وہ اپنی مرئیت بڑھائیں اور قریبی گاہکوں تک پہنچیں۔',
     imageAltUr: 'کراچی کے آٹو مکینک اور ورکشاپ ماہر اوزاروں کے ساتھ مسکراتے ہوئے',
     seoTitleUr: 'کراچی میں اپنی ٹریڈ اور ورکشاپ بکنگز بڑھائیں | SkillConnect',
     metaDescriptionUr:
@@ -347,9 +347,9 @@ export const DEFAULT_BLOG_URDU_MAP = {
     ],
     sectionsUr: [
       {
-        heading: '1۔ مکمل اور قابلِ اعتماد پرو پروفائل بنائیں',
+        heading: '1۔ مکمل اور واضح پرو پروفائل بنائیں',
         paragraphs: [
-          'قریبی دو ٹیکنیشنز کا موازنہ کرتے وقت صارفین عموماً واضح تصویر، تفصیلی مہارتوں، مناسب وزٹ فیس اور مکمل تصدیق والے ماہر کو ترجیح دیتے ہیں۔'
+          'قریبی دو ٹیکنیشنز کا موازنہ کرتے وقت صارفین عموماً واضح تصویر، تفصیلی مہارتوں اور مناسب وزٹ فیس والے ماہر کو ترجیح دیتے ہیں۔'
         ]
       },
       {
@@ -446,7 +446,7 @@ const RAW_DEFAULT_BLOG_ARTICLES = [
     imageAlt: 'Karachi solar and electrical technician inspecting rooftop solar panels and hybrid inverter',
     seoTitle: 'Summer Solar & UPS Checklist for Karachi Homes | SkillConnect',
     metaDescription:
-      'Practical guide on solar panel cleaning, DC breakers, earthing, and booking verified solar & UPS technicians in Karachi via SkillConnect.',
+      'Practical guide on solar panel cleaning, DC breakers, earthing, and finding solar & UPS technicians in Karachi via SkillConnect.',
     focusKeywords: 'solar installer Karachi, solar panel installation Karachi, inverter repair Karachi, SkillConnect solar',
     canonicalUrl: 'https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=solar-ups-guide',
     tags: ['Solar Panels', 'Hybrid Inverter', 'UPS Backup', 'Home Safety'],
@@ -460,7 +460,7 @@ const RAW_DEFAULT_BLOG_ARTICLES = [
     highlights: [
       'Calculate real running wattage (fans, inverter ACs, fridge, lights) before upgrading panels or batteries.',
       'Always use properly rated DC circuit breakers, SPD surge protection, and dedicated earthing rods.',
-      'Schedule a pre-summer inspection with a verified Solar & Electrical Specialist via SkillConnect.'
+      'Schedule a pre-summer inspection with a local Solar & Electrical Specialist via SkillConnect.'
     ],
     sections: [
       {
@@ -483,9 +483,9 @@ const RAW_DEFAULT_BLOG_ARTICLES = [
         ]
       },
       {
-        heading: '3. Book a Verified Solar or UPS Specialist Nearby',
+        heading: '3. Connect with a Solar or UPS Specialist Nearby',
         paragraphs: [
-          'Through SkillConnect’s Solar & Electrical Systems category, you can filter verified Solar Installers, Hybrid Inverter Engineers, and UPS Technicians by city and live GPS distance, check visit fees upfront, and track booking updates right from your phone.'
+          'Through SkillConnect’s Solar & Electrical Systems category, you can browse independent Solar Installers, Hybrid Inverter Technicians, and UPS Specialists by city and live GPS distance, compare visit fees upfront, and coordinate directly from your phone.'
         ]
       }
     ],
@@ -497,16 +497,16 @@ const RAW_DEFAULT_BLOG_ARTICLES = [
     title: '5 Things to Check Before Booking a Home Repair Technician Near You',
     category: 'Customer Safety',
     excerpt:
-      'Learn how households in Karachi verify technician badges, compare upfront visit rates, and track doorstep arrival safely with SkillConnect.',
+      'Learn how households in Karachi review technician profiles, compare upfront visit rates, and coordinate safely with local service providers.',
     image: 'assets/images/blogs/blog_home_repair.jpg',
-    imageAlt: 'Karachi homeowner greeting a verified home repair technician at her doorstep',
+    imageAlt: 'Karachi homeowner greeting a home repair technician at her doorstep',
     seoTitle: '5 Safety Checks Before Hiring a Home Repair Technician in Karachi | SkillConnect',
     metaDescription:
-      'Protect your family and budget with 5 quick checks for hiring verified electricians, plumbers, and AC technicians in Karachi.',
-    focusKeywords: 'electrician in Karachi, plumber in Karachi, AC technician Karachi, verified technician Karachi',
+      'Protect your family and budget with 5 quick checks when connecting with electricians, plumbers, and AC technicians in Karachi.',
+    focusKeywords: 'electrician in Karachi, plumber in Karachi, AC technician Karachi, home repair technician Karachi',
     canonicalUrl: 'https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=hire-verified-technician-safely',
-    tags: ['Home Safety', 'Verified Pros', 'Customer Guide', 'Plumbing & AC'],
-    author: 'Ayesha Siddiqui • SkillConnect Trust & Safety',
+    tags: ['Home Safety', 'Local Pros', 'Customer Guide', 'Plumbing & AC'],
+    author: 'Ayesha Siddiqui • SkillConnect Guide Desk',
     date: '2026-12-02',
     readTime: '4 min read',
     status: 'PUBLISHED',
@@ -514,15 +514,15 @@ const RAW_DEFAULT_BLOG_ARTICLES = [
     allowIndexing: true,
     sortOrder: 2,
     highlights: [
-      'Look for the Admin-approved Verified Badge on provider profiles before confirming.',
+      'Review the technician’s stated skills, experience, and customer ratings before confirming a job.',
       'Confirm the standard inspection visit fee separately from replacement parts or full job estimates.',
-      'Keep booking status updates inside SkillConnect from Pending to Completed.'
+      'SkillConnect only provides the connection platform—always verify details and agree terms directly.'
     ],
     sections: [
       {
-        heading: '1. Check the Verified Badge & Specialties',
+        heading: '1. Review Profile Specialties & Experience',
         paragraphs: [
-          'SkillConnect runs a multi-stage verification process where technicians submit CNIC identity details and trade certificates confidentially for Admin review. While customers never see private ID documents, approved profiles display a clear Verified Badge alongside their core specialties and years of experience.'
+          'SkillConnect operates as a digital platform connecting Customers and independent Technical Persons. Before booking, review each technician’s listed specialties, years of experience, and past customer feedback, and confirm details directly with the provider.'
         ]
       },
       {
@@ -539,7 +539,7 @@ const RAW_DEFAULT_BLOG_ARTICLES = [
       {
         heading: '3. Track Your Job Timeline Inside the App',
         paragraphs: [
-          'Once submitted, your booking moves cleanly through Pending, Accepted, On the Way, and Completed stages. If you ever need help with an issue or report, SkillConnect’s in-app Support tab lets you send messages, screenshots, voice notes, or documents directly to Orion Fx Support.'
+          'Once submitted, your booking moves cleanly through Pending, Accepted, On the Way, and Completed stages. Remember that both Customers and Technical Persons deal directly at their own responsibility.'
         ]
       }
     ],
@@ -551,13 +551,13 @@ const RAW_DEFAULT_BLOG_ARTICLES = [
     title: 'Civil, Family & Property Legal Help: Choosing an Independent Advocate Wisely',
     category: 'Legal Insights',
     excerpt:
-      'Understand what Bar Council credentials to review, how to organize paperwork before consultation, and how to connect with local Advocates.',
+      'Understand what Bar Council details to confirm directly, how to organize paperwork before consultation, and how to connect with local Advocates.',
     image: 'assets/images/blogs/blog_advocate.jpg',
     imageAlt: 'Pakistani female Advocate lawyer seated at her law chamber desk with legal reference books',
     seoTitle: 'How to Choose an Independent Advocate in Karachi | SkillConnect',
     metaDescription:
-      'Checklist for checking Bar Council enrolment, organizing property or family case documents, and booking independent Advocates in Karachi through SkillConnect.',
-    focusKeywords: 'lawyer in Karachi, family lawyer Karachi, property lawyer Karachi, bar council verified',
+      'Checklist for checking Bar Council enrolment directly, organizing property or family case documents, and connecting with independent Advocates in Karachi.',
+    focusKeywords: 'lawyer in Karachi, family lawyer Karachi, property lawyer Karachi, independent advocate Karachi',
     canonicalUrl: 'https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=finding-the-right-advocate',
     tags: ['Legal Advocates', 'Family Law', 'Property Registry', 'Bar Council'],
     author: 'Hina Khan • SkillConnect Legal Directory Desk',
@@ -569,7 +569,7 @@ const RAW_DEFAULT_BLOG_ARTICLES = [
     sortOrder: 3,
     highlights: [
       'Confirm the Advocate’s practice area (Civil, Criminal, Family, Property, Tax, or Corporate) matches your matter.',
-      'Check Provincial Bar Council enrolment details and chamber address on verified profiles.',
+      'Confirm Provincial Bar Council enrolment details and chamber address directly with the Advocate.',
       'SkillConnect is a discovery platform—Advocates operate independently and provide their own legal counsel.'
     ],
     sections: [
@@ -580,9 +580,9 @@ const RAW_DEFAULT_BLOG_ARTICLES = [
         ]
       },
       {
-        heading: '2. Verify Bar Credentials & Consultation Terms',
+        heading: '2. Confirm Bar Details & Consultation Terms Directly',
         paragraphs: [
-          'Advocates listed on SkillConnect submit their Provincial Bar Council enrolment details for Admin review during onboarding. Before scheduling an in-chamber or phone consultation, review the stated consultation fee, chamber location, and court jurisdictions they practice in.'
+          'Before scheduling an in-chamber or phone consultation, confirm the Advocate’s Provincial Bar Council enrolment details, consultation fee, chamber location, and court jurisdictions directly with them.'
         ],
         bullets: [
           'Prepare photocopies or clear PDFs of contracts, notices, or registry deeds beforehand.',
@@ -593,7 +593,7 @@ const RAW_DEFAULT_BLOG_ARTICLES = [
       {
         heading: '3. Platform Independence Notice',
         paragraphs: [
-          'SkillConnect and Orion Fx act solely as a technology directory and booking bridge. Independent Advocates manage their own professional licensing, advice, fees, and client representation.'
+          'SkillConnect and Orion Fx act solely as a technology directory and connection platform and are not responsible for Customers or independent Advocates. Advocates manage their own professional licensing, advice, fees, and client representation.'
         ]
       }
     ],
@@ -605,7 +605,7 @@ const RAW_DEFAULT_BLOG_ARTICLES = [
     title: 'How Electricians, Mechanics & Printers Get More Daily Bookings on SkillConnect',
     category: 'For Skilled Pros',
     excerpt:
-      'A practical growth guide for Karachi workshops, technicians, and printing presses to boost visibility, earn trust badges, and convert nearby searches.',
+      'A practical growth guide for Karachi workshops, technicians, and printing presses to boost visibility and connect with nearby customers.',
     image: 'assets/images/blogs/blog_workshop_pro.jpg',
     imageAlt: 'Karachi automotive and technical workshop specialist smiling beside diagnostic tools',
     seoTitle: 'Grow Your Trade & Workshop Bookings in Karachi | SkillConnect',
@@ -628,9 +628,9 @@ const RAW_DEFAULT_BLOG_ARTICLES = [
     ],
     sections: [
       {
-        heading: '1. Build a Complete, Credible Pro Profile',
+        heading: '1. Build a Complete, Clear Pro Profile',
         paragraphs: [
-          'Customers comparing two technicians nearby almost always choose the one with a clear profile photo, detailed skill list, realistic visit fee, and completed verification. Take five minutes in Profile → Pro Hub to describe what tools you bring, neighborhoods you cover, and years on the job.'
+          'Customers comparing two technicians nearby almost always choose the one with a clear profile photo, detailed skill list, and realistic visit fee. Take five minutes in Profile → Pro Hub to describe what tools you bring, neighborhoods you cover, and years on the job.'
         ]
       },
       {

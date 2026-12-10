@@ -43,7 +43,7 @@ const PAGE_COPY = {
       'Discover SkillConnect’s official business partners in Karachi, Pakistan. We collaborate with trusted local suppliers, technical distributors, service providers, and established brands to connect customers with reliable products and professional services.',
     seoH2: 'Official Business Partners in Karachi',
     seoSub:
-      'Every partner below is approved and maintained from the SkillConnect Admin Console with verified branding, logo, and business description.',
+      'Every partner below is approved and maintained from the SkillConnect Admin Console with official branding, logo, and business description.',
     searchPh: 'Search partners by name or specialty...',
     emptyMsg: 'No matching official business partners found.',
     visitSite: 'Visit Website →',
@@ -52,7 +52,7 @@ const PAGE_COPY = {
       'Supply electrical gear, solar hardware, HVAC spares, plumbing tools, printing, or local services in Karachi? Feature your brand logo and description here.',
     ctaBtn: 'Contact Partner Team',
     footerDesc:
-      'Connecting customers in Karachi with verified local technicians, skilled tradespeople, printing services, and independent Advocates. Developed by Orion Fx / Orion Fx Services.',
+      'Platform connecting customers in Karachi with local technicians, skilled tradespeople, printing services, and independent Advocates. Developed by Orion Fx / Orion Fx Services.',
     btnWhatsapp: 'Whatsapp',
     btnGotoTop: 'Goto Top',
     btnOnlineSupport: 'Online Support',
@@ -86,7 +86,7 @@ const PAGE_COPY = {
       'اگر آپ کراچی میں الیکٹریکل، سولر، اے سی، پلمبنگ، پرنٹنگ یا مقامی سروسز فراہم کرتے ہیں تو اپنا برانڈ لوگو اور تعارف یہاں شامل کروائیں۔',
     ctaBtn: 'پارٹنر ٹیم سے رابطہ کریں',
     footerDesc:
-      'کراچی میں صارفین کو تصدیق شدہ مقامی ٹیکنیشنز، ہنر مند افراد، پرنٹنگ سروسز اور آزاد وکلاء سے جوڑنے والا پلیٹ فارم۔ Orion Fx / Orion Fx Services کی پیشکش۔',
+      'کراچی میں صارفین اور مقامی ٹیکنیشنز، ہنر مند افراد، پرنٹنگ سروسز اور آزاد وکلاء کو جوڑنے والا پلیٹ فارم۔ Orion Fx / Orion Fx Services کی پیشکش۔',
     btnWhatsapp: 'واٹس ایپ',
     btnGotoTop: 'اوپر جائیں',
     btnOnlineSupport: 'آن لائن سپورٹ',

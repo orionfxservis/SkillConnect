@@ -118,13 +118,13 @@ export const ABOUT_US_CONTENT = {
           },
           {
             type: 'p',
-            text: "SkillConnect may provide platform features for provider registration, profile information, verification, bookings, communication, reviews, complaints, and account management. The availability of these features does not constitute a guarantee of a provider's identity, qualifications, performance, or suitability unless a specific verification is expressly identified by SkillConnect."
+            text: "SkillConnect provides a digital platform for provider registration, profile listings, bookings, communication, reviews, complaints, and account management. SkillConnect is not responsible for Customers or Technical Persons / Service Providers and does not verify or guarantee any provider's identity, qualifications, performance, or suitability."
           }
         ]
       },
       {
         id: 'qualifications-verification',
-        title: 'Professional Qualifications and Verification',
+        title: 'Professional Qualifications and Responsibility',
         blocks: [
           {
             type: 'p',
@@ -136,7 +136,7 @@ export const ABOUT_US_CONTENT = {
           },
           {
             type: 'p',
-            text: 'SkillConnect may request documents or conduct verification checks according to its policies. Any verification is limited to the checks expressly carried out and communicated by the platform. Customers should independently confirm professional credentials and suitability where necessary.'
+            text: 'SkillConnect only provides the platform connecting Customers and Technical Persons / Service Providers and takes no responsibility for either party. Customers should independently confirm professional credentials, pricing, and suitability before engaging any provider.'
           }
         ]
       },
@@ -330,13 +330,13 @@ export const ABOUT_US_CONTENT = {
           },
           {
             type: 'p',
-            text: 'SkillConnect پلیٹ فارم پر رجسٹریشن، پروفائل کی معلومات، تصدیق، بکنگ، رابطے، ریویوز، شکایات اور اکاؤنٹ مینجمنٹ جیسی سہولیات فراہم کر سکتا ہے۔ تاہم، ان سہولیات کی دستیابی بذاتِ خود کسی سروس فراہم کرنے والے کی شناخت، قابلیت، کارکردگی یا موزونیت کی ضمانت نہیں ہوتی، جب تک SkillConnect کسی مخصوص تصدیقی عمل کو واضح طور پر مکمل شدہ قرار نہ دے۔'
+            text: 'SkillConnect پلیٹ فارم پر رجسٹریشن، پروفائل لسٹنگ، بکنگ، رابطے، ریویوز، شکایات اور اکاؤنٹ مینجمنٹ جیسی سہولیات فراہم کرتا ہے۔ SkillConnect صارفین یا ٹیکنیکل / سروس فراہم کرنے والے افراد کا ذمہ دار نہیں ہے اور نہ ہی کسی سروس فراہم کرنے والے کی شناخت، قابلیت، کارکردگی یا موزونیت کی تصدیق یا ضمانت دیتا ہے۔'
           }
         ]
       },
       {
         id: 'qualifications-verification',
-        title: 'پیشہ ورانہ قابلیت اور تصدیق',
+        title: 'پیشہ ورانہ قابلیت اور ذمہ داری',
         blocks: [
           {
             type: 'p',
@@ -348,7 +348,7 @@ export const ABOUT_US_CONTENT = {
           },
           {
             type: 'p',
-            text: 'SkillConnect اپنی پالیسیوں کے مطابق سروس فراہم کرنے والوں سے دستاویزات طلب کر سکتا ہے یا ان کی معلومات کی تصدیق کر سکتا ہے۔ کسی بھی تصدیق کی حدود صرف ان اقدامات تک محدود ہوں گی جو پلیٹ فارم نے حقیقتاً انجام دیے ہوں اور جنہیں واضح طور پر بیان کیا گیا ہو۔ صارفین کو ضرورت کے مطابق پیشہ ورانہ اسناد اور قابلیت کی خود بھی تصدیق کرنی چاہیے۔'
+            text: 'SkillConnect صرف صارفین اور ٹیکنیکل / سروس فراہم کرنے والے افراد کو آپس میں ملانے کا پلیٹ فارم فراہم کرتا ہے اور کسی بھی فریق کی ذمہ داری نہیں لیتا۔ صارفین کو کسی بھی سروس فراہم کرنے والے کی خدمات حاصل کرنے سے پہلے اس کی پیشہ ورانہ اسناد، نرخ اور موزونیت کا جائزہ خود لینا چاہیے۔'
           }
         ]
       },

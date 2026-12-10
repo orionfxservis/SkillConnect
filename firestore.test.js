@@ -1315,3 +1315,90 @@ test("Public site_visits counter allows atomic +1 daily increments and 7-day que
   await assertSucceeds(adminDb.collection("site_visits").doc(yesterdayKey).delete());
 });
 
+test("Public reads PUBLISHED blogs while only verified Super Admin can create, update, or delete bilingual EN/Urdu blogs", async () => {
+  const unauthDb = testEnv.unauthenticatedContext().firestore();
+  const nonAdminDb = testEnv.authenticatedContext(CLIENT_UID, {
+    email: "orionfxservis@gmail.com",
+    email_verified: true,
+  }).firestore();
+  const adminDb = testEnv.authenticatedContext(ADMIN_UID, {
+    email: "admin-skillconnect@orionfx.net",
+    email_verified: true,
+  }).firestore();
+  const ts = pastDate(2000);
+
+  const baseEnBlog = {
+    blogId: "blog_en_only",
+    title: "How to Choose a Solar Inverter in Karachi",
+    category: "Solar & Electrical",
+    excerpt: "Compare hybrid and on-grid inverters for Karachi homes.",
+    imageData: "assets/images/blogs/blog_solar_tech.jpg",
+    imageAlt: "Solar inverter checklist",
+    content: "## Choosing the Right Inverter\n\nMatch wattage to your backup load.",
+    highlights: ["Size your backup load", "Verify DC surge protection"],
+    seoTitle: "How to Choose a Solar Inverter in Karachi | SkillConnect",
+    metaDescription: "Compare hybrid and on-grid inverters for Karachi homes.",
+    slug: "how-to-choose-solar-inverter-karachi",
+    focusKeywords: "solar inverter karachi, hybrid inverter",
+    canonicalUrl: "https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=how-to-choose-solar-inverter-karachi",
+    tags: ["Solar", "Karachi"],
+    author: "SkillConnect Editorial Team",
+    date: "2026-12-10",
+    readTime: "4 min read",
+    status: "PUBLISHED",
+    featuredOnHome: true,
+    allowIndexing: true,
+    sortOrder: 1,
+    createdAt: ts,
+    updatedAt: ts,
+  };
+
+  // Non-admin cannot create blog
+  await assertFails(nonAdminDb.collection("blogs").doc("blog_en_only").set(baseEnBlog));
+
+  // Admin can check non-existent doc and create EN-only blog
+  await assertSucceeds(adminDb.collection("blogs").doc("blog_en_only").get());
+  await assertSucceeds(adminDb.collection("blogs").doc("blog_en_only").set(baseEnBlog));
+
+  // Admin can create full bilingual EN + Urdu blog (Draft)
+  await assertSucceeds(
+    adminDb.collection("blogs").doc("blog_bilingual_draft").set({
+      ...baseEnBlog,
+      blogId: "blog_bilingual_draft",
+      titleUr: "کراچی میں سولر انورٹر منتخب کرنے کا طریقہ",
+      categoryUr: "سولر اور الیکٹریکل",
+      excerptUr: "کراچی کے گھروں کے لیے ہائبرڈ اور آن گرڈ انورٹرز کا موازنہ۔",
+      imageAltUr: "سولر انورٹر چیک لسٹ",
+      contentUr: "## صحیح انورٹر کا انتخاب\n\nاپنے بیک اپ لوڈ کے مطابق واٹ کا انتخاب کریں۔",
+      highlightsUr: ["بیک اپ لوڈ کا حساب لگائیں"],
+      seoTitleUr: "کراچی میں سولر انورٹر گائیڈ | SkillConnect",
+      metaDescriptionUr: "کراچی کے گھروں کے لیے ہائبرڈ انورٹر گائیڈ۔",
+      focusKeywordsUr: "سولر انورٹر کراچی",
+      tagsUr: ["سولر", "کراچی"],
+      authorUr: "طارق محمود",
+      readTimeUr: "4 منٹ مطالعہ",
+      status: "DRAFT",
+      featuredOnHome: false,
+      sortOrder: 2,
+    })
+  );
+
+  // Public reads PUBLISHED blog and queries PUBLISHED list, but cannot get DRAFT or non-existent docs
+  await assertSucceeds(unauthDb.collection("blogs").where("status", "==", "PUBLISHED").get());
+  await assertSucceeds(unauthDb.collection("blogs").doc("blog_en_only").get());
+  await assertFails(unauthDb.collection("blogs").doc("blog_bilingual_draft").get());
+  await assertFails(unauthDb.collection("blogs").doc("blog_does_not_exist").get());
+
+  // Admin lists all, updates bilingual fields, and deletes draft
+  await assertSucceeds(adminDb.collection("blogs").get());
+  await assertSucceeds(
+    adminDb.collection("blogs").doc("blog_bilingual_draft").update({
+      status: "PUBLISHED",
+      titleUr: "اپڈیٹ شدہ سولر انورٹر گائیڈ",
+      updatedAt: pastDate(1000),
+    })
+  );
+  await assertSucceeds(adminDb.collection("blogs").doc("blog_bilingual_draft").delete());
+});
+
+
