@@ -17,7 +17,7 @@ import {
   where
 } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
 import { renderQrSvg } from './qr-svg.js';
-import { BLOG_ARTICLES, normalizeBlogRecord, pickLandingBlogs } from './blogs-data.js';
+import { BLOG_ARTICLES, getLocalizedBlogRecord, normalizeBlogRecord, pickLandingBlogs } from './blogs-data.js';
 import { DEFAULT_BUSINESS_PARTNERS, normalizePartnerRecord } from './partners-data.js';
 import { DEFAULT_TEAM_MEMBERS, getTeamInitials, normalizeTeamMemberRecord } from './team-data.js';
 import { DEFAULT_PROMO_VIDEOS, normalizeVideoRecord, parseVideoSource } from './videos-data.js';
@@ -1036,16 +1036,17 @@ function renderLandingBlogs() {
   const featuredThree = pickLandingBlogs(activeBlogs, 3);
   const readMoreLabel = t('blogs.readMore');
   grid.innerHTML = featuredThree
-    .map(
-      (post) => `
+    .map((rawPost) => {
+      const post = getLocalizedBlogRecord(rawPost, currentLang);
+      return `
       <article class="blog-card">
         <div class="blog-card-thumb">
-          <img src="${esc(post.image)}" alt="${esc(post.imageAlt || post.title)}" loading="lazy" />
-          <span class="blog-cat-pill">${esc(post.category)}</span>
+          <img src="${esc(rawPost.image)}" alt="${esc(post.imageAlt || post.title)}" loading="lazy" />
+          <span class="blog-cat-pill">${esc(post.categoryDisplay || post.category)}</span>
         </div>
         <div class="blog-card-body">
           <div class="blog-meta-row">
-            <span>${esc(post.date)}</span>
+            <span>${esc(rawPost.date)}</span>
             <span>&bull;</span>
             <span>${esc(post.readTime)}</span>
           </div>
@@ -1053,7 +1054,7 @@ function renderLandingBlogs() {
           <p>${esc(post.excerpt)}</p>
           <div class="blog-card-footer">
             <a
-              href="pages/blogs.html?article=${encodeURIComponent(post.slug || post.id)}"
+              href="pages/blogs.html?article=${encodeURIComponent(rawPost.slug || rawPost.id)}"
               class="btn btn-primary btn-sm blog-read-btn"
             >
               ${esc(readMoreLabel)}
@@ -1061,8 +1062,8 @@ function renderLandingBlogs() {
           </div>
         </div>
       </article>
-    `
-    )
+    `;
+    })
     .join('');
 }
 

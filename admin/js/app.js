@@ -56,9 +56,13 @@ import {
 import {
   BLOG_ARTICLES,
   BLOG_CATEGORIES,
+  BLOG_CATEGORY_LABELS_UR,
+  DEFAULT_BLOG_URDU_MAP,
   normalizeBlogRecord,
   slugifyBlogTitle,
-  estimateReadingTime
+  estimateReadingTime,
+  estimateUrduReadingTime,
+  sectionsToArticleContent
 } from '../../assets/js/blogs-data.js';
 import {
   DEFAULT_BUSINESS_PARTNERS,
@@ -2415,34 +2419,80 @@ function openBannerEditorModal(existingBanner = null) {
 }
 
 function openBlogEditorModal(existingBlog = null) {
-  const b = existingBlog
+  const rawNormalized = existingBlog
     ? normalizeBlogRecord(existingBlog)
     : normalizeBlogRecord({
         blogId: `blog_${Date.now()}`,
         title: '',
+        titleUr: '',
         category: 'Solar & Electrical',
+        categoryUr: BLOG_CATEGORY_LABELS_UR['Solar & Electrical'] || '',
         excerpt: '',
+        excerptUr: '',
         imageData: BLOG_PRESET_IMAGES[0].path,
         imageAlt: '',
+        imageAltUr: '',
         content: '## Introduction\n\nWrite helpful insights for SkillConnect readers here.\n\n## Key Steps\n\n- Practical point 1\n- Practical point 2',
+        contentUr: '',
+        highlightsUr: [],
         seoTitle: '',
+        seoTitleUr: '',
         metaDescription: '',
+        metaDescriptionUr: '',
         slug: '',
         focusKeywords: '',
+        focusKeywordsUr: '',
         canonicalUrl: '',
         tags: [],
+        tagsUr: [],
         author: 'SkillConnect Editorial Team',
+        authorUr: '',
         date: new Date().toISOString().slice(0, 10),
         readTime: '4 min read',
+        readTimeUr: '',
         status: 'PUBLISHED',
         featuredOnHome: true,
         allowIndexing: true,
         sortOrder: getBlogs().length + 1
       });
 
+  const staticUrFallback = existingBlog
+    ? DEFAULT_BLOG_URDU_MAP[rawNormalized.blogId] || DEFAULT_BLOG_URDU_MAP[rawNormalized.slug] || {}
+    : {};
+  const b = {
+    ...rawNormalized,
+    titleUr: rawNormalized.titleUr || staticUrFallback.titleUr || '',
+    categoryUr:
+      rawNormalized.categoryUr ||
+      staticUrFallback.categoryUr ||
+      BLOG_CATEGORY_LABELS_UR[rawNormalized.category] ||
+      '',
+    excerptUr: rawNormalized.excerptUr || staticUrFallback.excerptUr || '',
+    imageAltUr: rawNormalized.imageAltUr || staticUrFallback.imageAltUr || '',
+    contentUr: rawNormalized.contentUr || sectionsToArticleContent(staticUrFallback.sectionsUr || []),
+    highlightsUr:
+      Array.isArray(rawNormalized.highlightsUr) && rawNormalized.highlightsUr.length
+        ? rawNormalized.highlightsUr
+        : staticUrFallback.highlightsUr || [],
+    seoTitleUr: rawNormalized.seoTitleUr || staticUrFallback.seoTitleUr || '',
+    metaDescriptionUr: rawNormalized.metaDescriptionUr || staticUrFallback.metaDescriptionUr || '',
+    focusKeywordsUr: rawNormalized.focusKeywordsUr || staticUrFallback.focusKeywordsUr || '',
+    tagsUr:
+      Array.isArray(rawNormalized.tagsUr) && rawNormalized.tagsUr.length
+        ? rawNormalized.tagsUr
+        : staticUrFallback.tagsUr || [],
+    authorUr: rawNormalized.authorUr || staticUrFallback.authorUr || '',
+    readTimeUr: rawNormalized.readTimeUr || staticUrFallback.readTimeUr || ''
+  };
+
   let currentImg = b.imageData || BLOG_PRESET_IMAGES[0].path;
   let slugEditedManually = Boolean(existingBlog);
   let seoTitleEditedManually = Boolean(existingBlog && existingBlog.seoTitle);
+  let seoTitleUrEditedManually = Boolean(b.seoTitleUr);
+  let categoryUrEditedManually = Boolean(
+    b.categoryUr && b.categoryUr !== (BLOG_CATEGORY_LABELS_UR[b.category] || '')
+  );
+  let serpPreviewLang = 'en';
 
   const CUSTOM_BLOG_CAT_KEY = 'skillconnect_custom_blog_categories';
   const readSavedCustomCats = () => {
@@ -2481,22 +2531,29 @@ function openBlogEditorModal(existingBlog = null) {
 
   openAdminModal(`
     <div class="modal-header">
-      <h3>${existingBlog ? 'Edit Blog Article &amp; SEO' : 'Create New Blog Article'}</h3>
+      <h3>${existingBlog ? 'Edit Blog Article &amp; SEO (EN + اردو)' : 'Create New Blog Article (EN + اردو)'}</h3>
       <button type="button" class="modal-close-btn" id="closeAdminModalBtn">&times;</button>
     </div>
 
     <form id="blogEditorForm" style="display:flex;flex-direction:column;gap:14px;">
-      <!-- A. CORE BLOG FIELDS -->
+      <!-- A. CORE BLOG FIELDS (ENGLISH + URDU) -->
       <div class="admin-blog-fieldset">
-        <div class="admin-blog-fieldset-title">1. Blog Content &amp; Featured Media</div>
+        <div class="admin-blog-fieldset-title">1. Blog Content &amp; Featured Media (English + اردو)</div>
 
         <div class="form-grid-2">
           <label class="field-label">
-            Blog Title *
+            <span>Blog Title (English) *</span>
             <input type="text" id="blogTitleInput" class="field-input" value="${esc(b.title)}" maxlength="180" required placeholder="e.g., 5 Checks Before Booking an Electrician" />
           </label>
+          <label class="field-label">
+            <span>Blog Title (Urdu — اردو عنوان)</span>
+            <input type="text" id="blogTitleUrInput" class="field-input" dir="rtl" value="${esc(b.titleUr)}" maxlength="200" placeholder="مثلاً: الیکٹریشن بک کرنے سے پہلے 5 اہم نکات" />
+          </label>
+        </div>
+
+        <div class="form-grid-2">
           <div class="field-label">
-            <label for="blogCategorySelect">Blog Category *</label>
+            <label for="blogCategorySelect">Blog Category (English) *</label>
             <div class="blog-cat-select-row">
               <select id="blogCategorySelect" class="field-input">
                 ${categoryChoices
@@ -2512,61 +2569,91 @@ function openBlogEditorModal(existingBlog = null) {
               <button type="button" class="btn btn-outline btn-sm" id="cancelNewBlogCatBtn" aria-label="Cancel new category">&times;</button>
             </div>
           </div>
+          <label class="field-label">
+            <span>Blog Category (Urdu — اردو کیٹیگری)</span>
+            <input type="text" id="blogCategoryUrInput" class="field-input" dir="rtl" value="${esc(b.categoryUr)}" maxlength="80" placeholder="مثلاً: سولر اور الیکٹریکل" />
+          </label>
         </div>
 
-        <label class="field-label">
-          Short Description / Excerpt *
-          <textarea id="blogExcerptInput" class="field-input" rows="2" maxlength="500" required placeholder="Short 1–2 sentence summary shown on landing page &amp; blog cards...">${esc(b.excerpt)}</textarea>
-        </label>
+        <div class="form-grid-2">
+          <label class="field-label">
+            <span>Short Description / Excerpt (English) *</span>
+            <textarea id="blogExcerptInput" class="field-input" rows="2" maxlength="500" required placeholder="Short 1–2 sentence summary shown on landing page &amp; blog cards...">${esc(b.excerpt)}</textarea>
+          </label>
+          <label class="field-label">
+            <span>Short Description / Excerpt (Urdu — مختصر خلاصہ)</span>
+            <textarea id="blogExcerptUrInput" class="field-input" dir="rtl" rows="2" maxlength="600" placeholder="لینڈنگ پیج اور بلاگ کارڈ کے لیے 1 تا 2 جملوں کا اردو خلاصہ...">${esc(b.excerptUr)}</textarea>
+          </label>
+        </div>
 
         <div class="form-grid-2" style="align-items:start;">
-          <div>
-            <div style="font-size:12px;font-weight:600;color:#334155;margin-bottom:6px;">
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="font-size:12px;font-weight:600;color:#334155;">
               Featured Image (Local Faces Presets or Upload)
             </div>
             <img src="${esc(resolveAdminAssetUrl(currentImg))}" alt="${esc(b.imageAlt || b.title)}" class="blog-admin-thumb" id="blogImgPreviewTag" />
-            <div class="preset-thumb-row" id="blogPresetsRow" style="margin-top:8px;">
+            <div class="preset-thumb-row" id="blogPresetsRow">
               ${BLOG_PRESET_IMAGES.map(
                 (p) => `<button type="button" class="preset-thumb-btn ${currentImg === p.path ? 'active' : ''}" data-blog-preset="${esc(p.path)}" title="${esc(p.label)}">
                           <img src="${esc(resolveAdminAssetUrl(p.path))}" alt="${esc(p.label)}"/>
                         </button>`
               ).join('')}
             </div>
-            <input type="file" id="blogImageUpload" accept="image/*" style="margin-top:8px;font-size:12px;" />
-          </div>
-
-          <div style="display:flex;flex-direction:column;gap:10px;">
+            <input type="file" id="blogImageUpload" accept="image/*" style="font-size:12px;" />
             <label class="field-label">
               Featured Image Path / URL
               <input type="text" id="blogImageUrlInput" class="field-input" value="${esc(currentImg)}" placeholder="assets/images/blogs/blog_solar_tech.jpg or https://..." />
             </label>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;">
             <label class="field-label">
-              Image Alt Text *
-              <input type="text" id="blogImageAltInput" class="field-input" value="${esc(b.imageAlt)}" maxlength="200" required placeholder="Describe the local person/scene shown in the photo for SEO &amp; accessibility" />
+              Image Alt Text (English) *
+              <input type="text" id="blogImageAltInput" class="field-input" value="${esc(b.imageAlt)}" maxlength="200" required placeholder="Describe the photo shown in English for SEO &amp; accessibility" />
             </label>
             <label class="field-label">
-              Key Takeaways (1 per line, optional)
-              <textarea id="blogHighlightsInput" class="field-input" rows="3" placeholder="Highlight 1&#10;Highlight 2">${esc((b.highlights || []).join('\n'))}</textarea>
+              Image Alt Text (Urdu — تصویر کی تفصیل)
+              <input type="text" id="blogImageAltUrInput" class="field-input" dir="rtl" value="${esc(b.imageAltUr)}" maxlength="220" placeholder="تصویر کی مختصر اردو تفصیل..." />
+            </label>
+            <label class="field-label">
+              Key Takeaways (English, 1 per line, optional)
+              <textarea id="blogHighlightsInput" class="field-input" rows="2" placeholder="Highlight 1&#10;Highlight 2">${esc((b.highlights || []).join('\n'))}</textarea>
+            </label>
+            <label class="field-label">
+              Key Takeaways (Urdu — اہم نکات، ہر سطر میں ایک)
+              <textarea id="blogHighlightsUrInput" class="field-input" dir="rtl" rows="2" placeholder="اہم نکتہ 1&#10;اہم نکتہ 2">${esc((b.highlightsUr || []).join('\n'))}</textarea>
             </label>
           </div>
         </div>
 
         <div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px;">
-            <span style="font-size:12px;font-weight:600;color:#334155;">Article Content * (Supports <code>## Heading</code> &amp; <code>- Bullet</code>)</span>
+            <span style="font-size:12px;font-weight:600;color:#334155;">Article Content (English) * (Supports <code>## Heading</code> &amp; <code>- Bullet</code>)</span>
             <div style="display:flex;gap:6px;">
               <button type="button" class="btn btn-outline btn-sm" id="insertHeadingBtn">+ ## Heading</button>
               <button type="button" class="btn btn-outline btn-sm" id="insertBulletBtn">+ Bullet</button>
             </div>
           </div>
-          <textarea id="blogContentInput" class="field-input" rows="8" required placeholder="## Section Heading&#10;&#10;Write full article paragraphs...">${esc(b.content)}</textarea>
+          <textarea id="blogContentInput" class="field-input" rows="7" required placeholder="## Section Heading&#10;&#10;Write full English article paragraphs...">${esc(b.content)}</textarea>
           <div style="font-size:11px;color:#64748b;margin-top:4px;" id="blogContentStats">0 words</div>
+        </div>
+
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px;">
+            <span style="font-size:12px;font-weight:600;color:#334155;">Article Content (Urdu — مضمون کا اردو متن) (Supports <code>## سرخی</code> &amp; <code>- نکتہ</code>)</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-outline btn-sm" id="insertHeadingUrBtn">+ ## سرخی</button>
+              <button type="button" class="btn btn-outline btn-sm" id="insertBulletUrBtn">+ نکتہ</button>
+            </div>
+          </div>
+          <textarea id="blogContentUrInput" class="field-input" dir="rtl" rows="7" placeholder="## سیکشن کی سرخی&#10;&#10;مضمون کے مکمل اردو پیراگراف یہاں لکھیں...">${esc(b.contentUr)}</textarea>
+          <div style="font-size:11px;color:#64748b;margin-top:4px;" id="blogContentUrStats">0 words</div>
         </div>
       </div>
 
-      <!-- B. SEO & METADATA -->
+      <!-- B. SEO & METADATA (ENGLISH + URDU) -->
       <div class="admin-blog-fieldset">
-        <div class="admin-blog-fieldset-title">2. SEO &amp; Search Discovery</div>
+        <div class="admin-blog-fieldset-title">2. SEO &amp; Search Discovery (English + اردو)</div>
 
         <div class="form-grid-2">
           <label class="field-label">
@@ -2574,36 +2661,66 @@ function openBlogEditorModal(existingBlog = null) {
             <input type="text" id="blogSeoTitleInput" class="field-input" value="${esc(b.seoTitle)}" maxlength="160" placeholder="Optimized title for Google Search..." />
           </label>
           <label class="field-label">
+            <span class="field-label-inline">Urdu SEO Title (<span id="seoTitleUrCount">0</span>/60)</span>
+            <input type="text" id="blogSeoTitleUrInput" class="field-input" dir="rtl" value="${esc(b.seoTitleUr)}" maxlength="180" placeholder="گوگل سرچ کے لیے اردو عنوان..." />
+          </label>
+        </div>
+
+        <div class="form-grid-2">
+          <label class="field-label">
+            <span class="field-label-inline">Meta Description (<span id="metaDescCount">0</span>/160)</span>
+            <textarea id="blogMetaDescInput" class="field-input" rows="2" maxlength="320" placeholder="Compelling 140–160 character search snippet...">${esc(b.metaDescription)}</textarea>
+          </label>
+          <label class="field-label">
+            <span class="field-label-inline">Urdu Meta Description (<span id="metaDescUrCount">0</span>/160)</span>
+            <textarea id="blogMetaDescUrInput" class="field-input" dir="rtl" rows="2" maxlength="340" placeholder="اردو سرچ کے لیے مختصر اور مؤثر تفصیل...">${esc(b.metaDescriptionUr)}</textarea>
+          </label>
+        </div>
+
+        <div class="form-grid-2">
+          <label class="field-label">
             URL Slug *
             <div style="display:flex;gap:6px;">
               <input type="text" id="blogSlugInput" class="field-input" value="${esc(b.slug)}" maxlength="120" required placeholder="url-friendly-slug" />
               <button type="button" class="btn btn-outline btn-sm" id="regenSlugBtn">Auto</button>
             </div>
           </label>
+          <label class="field-label">
+            Canonical URL
+            <input type="url" id="blogCanonicalUrlInput" class="field-input" value="${esc(b.canonicalUrl)}" maxlength="320" placeholder="https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=..." />
+          </label>
         </div>
-
-        <label class="field-label">
-          <span class="field-label-inline">Meta Description (<span id="metaDescCount">0</span>/160)</span>
-          <textarea id="blogMetaDescInput" class="field-input" rows="2" maxlength="320" placeholder="Compelling 140–160 character search snippet...">${esc(b.metaDescription)}</textarea>
-        </label>
 
         <div class="form-grid-2">
           <label class="field-label">
-            Focus Keywords (comma separated)
+            Focus Keywords (English, comma separated)
             <input type="text" id="blogFocusKeywordsInput" class="field-input" value="${esc(b.focusKeywords)}" maxlength="240" placeholder="e.g., solar technician pakistan, hybrid inverter" />
           </label>
           <label class="field-label">
-            Tags (comma separated)
-            <input type="text" id="blogTagsInput" class="field-input" value="${esc((b.tags || []).join(', '))}" maxlength="240" placeholder="e.g., Solar Panels, Safety, Karachi" />
+            Focus Keywords (Urdu — اردو کلیدی الفاظ)
+            <input type="text" id="blogFocusKeywordsUrInput" class="field-input" dir="rtl" value="${esc(b.focusKeywordsUr)}" maxlength="260" placeholder="مثلاً: سولر ٹیکنیشن کراچی، انورٹر مرمت" />
           </label>
         </div>
 
-        <label class="field-label">
-          Canonical URL
-          <input type="url" id="blogCanonicalUrlInput" class="field-input" value="${esc(b.canonicalUrl)}" maxlength="320" placeholder="https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=..." />
-        </label>
+        <div class="form-grid-2">
+          <label class="field-label">
+            Tags (English, comma separated)
+            <input type="text" id="blogTagsInput" class="field-input" value="${esc((b.tags || []).join(', '))}" maxlength="240" placeholder="e.g., Solar Panels, Safety, Karachi" />
+          </label>
+          <label class="field-label">
+            Tags (Urdu — اردو ٹیگز)
+            <input type="text" id="blogTagsUrInput" class="field-input" dir="rtl" value="${esc((b.tagsUr || []).join(', '))}" maxlength="260" placeholder="مثلاً: سولر پینلز، گھریلو حفاظت، کراچی" />
+          </label>
+        </div>
 
         <div class="seo-serp-preview">
+          <div class="seo-serp-preview-head">
+            <span style="font-size:11px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:0.04em;">Google Search Preview</span>
+            <div class="seo-serp-toggle-group">
+              <button type="button" class="seo-serp-toggle-btn active" id="serpLangEnBtn">English</button>
+              <button type="button" class="seo-serp-toggle-btn" id="serpLangUrBtn">اردو</button>
+            </div>
+          </div>
           <div class="seo-serp-url" id="serpPreviewUrl"></div>
           <div class="seo-serp-title" id="serpPreviewTitle"></div>
           <div class="seo-serp-desc" id="serpPreviewDesc"></div>
@@ -2616,19 +2733,33 @@ function openBlogEditorModal(existingBlog = null) {
 
         <div class="form-grid-2">
           <label class="field-label">
-            Author Name *
+            Author Name (English) *
             <input type="text" id="blogAuthorInput" class="field-input" value="${esc(b.author)}" maxlength="100" required />
+          </label>
+          <label class="field-label">
+            Author Name (Urdu — مصنف کا نام)
+            <input type="text" id="blogAuthorUrInput" class="field-input" dir="rtl" value="${esc(b.authorUr)}" maxlength="120" placeholder="مثلاً: طارق محمود • SkillConnect ڈیسک" />
+          </label>
+        </div>
+
+        <div class="form-grid-2">
+          <label class="field-label">
+            Publish Date *
+            <input type="date" id="blogDateInput" class="field-input" value="${esc(/^\d{4}-\d{2}-\d{2}$/.test(b.date) ? b.date : new Date().toISOString().slice(0, 10))}" required />
           </label>
           <div class="form-grid-2">
             <label class="field-label">
-              Publish Date *
-              <input type="date" id="blogDateInput" class="field-input" value="${esc(/^\d{4}-\d{2}-\d{2}$/.test(b.date) ? b.date : new Date().toISOString().slice(0, 10))}" required />
-            </label>
-            <label class="field-label">
-              Reading Time
+              Reading Time (EN)
               <div style="display:flex;gap:6px;">
                 <input type="text" id="blogReadTimeInput" class="field-input" value="${esc(b.readTime)}" maxlength="40" required />
                 <button type="button" class="btn btn-outline btn-sm" id="autoReadTimeBtn">Auto</button>
+              </div>
+            </label>
+            <label class="field-label">
+              Reading Time (اردو)
+              <div style="display:flex;gap:6px;">
+                <input type="text" id="blogReadTimeUrInput" class="field-input" dir="rtl" value="${esc(b.readTimeUr)}" maxlength="40" placeholder="4 منٹ مطالعہ" />
+                <button type="button" class="btn btn-outline btn-sm" id="autoReadTimeUrBtn">Auto</button>
               </div>
             </label>
           </div>
@@ -2671,14 +2802,22 @@ function openBlogEditorModal(existingBlog = null) {
   document.getElementById('adminModalCard')?.classList.add('admin-modal-wide');
 
   const titleEl = document.getElementById('blogTitleInput');
+  const titleUrEl = document.getElementById('blogTitleUrInput');
+  const categoryUrEl = document.getElementById('blogCategoryUrInput');
   const slugEl = document.getElementById('blogSlugInput');
   const seoTitleEl = document.getElementById('blogSeoTitleInput');
+  const seoTitleUrEl = document.getElementById('blogSeoTitleUrInput');
   const metaDescEl = document.getElementById('blogMetaDescInput');
+  const metaDescUrEl = document.getElementById('blogMetaDescUrInput');
   const canonicalEl = document.getElementById('blogCanonicalUrlInput');
   const excerptEl = document.getElementById('blogExcerptInput');
+  const excerptUrEl = document.getElementById('blogExcerptUrInput');
   const contentEl = document.getElementById('blogContentInput');
+  const contentUrEl = document.getElementById('blogContentUrInput');
   const imgUrlEl = document.getElementById('blogImageUrlInput');
   const imgPrevEl = document.getElementById('blogImgPreviewTag');
+  const serpTitleEl = document.getElementById('serpPreviewTitle');
+  const serpDescEl = document.getElementById('serpPreviewDesc');
 
   const syncBlogHelpers = () => {
     const slugVal = slugifyBlogTitle(slugEl.value || titleEl.value || 'article');
@@ -2688,17 +2827,53 @@ function openBlogEditorModal(existingBlog = null) {
     const seoTitleVal = seoTitleEl.value.trim() || `${titleEl.value.trim() || 'SkillConnect Blog'} | SkillConnect`;
     const metaVal = metaDescEl.value.trim() || excerptEl.value.trim() || 'SkillConnect guide for customers and skilled professionals.';
 
+    const urTitleRaw = titleUrEl.value.trim();
+    const seoTitleUrVal =
+      seoTitleUrEl.value.trim() || (urTitleRaw ? `${urTitleRaw} | SkillConnect بلاگ` : '');
+    const metaUrVal = metaDescUrEl.value.trim() || excerptUrEl.value.trim();
+
     document.getElementById('seoTitleCount').textContent = String(seoTitleVal.length);
     document.getElementById('metaDescCount').textContent = String(metaVal.length);
+    document.getElementById('seoTitleUrCount').textContent = String(seoTitleUrVal.length);
+    document.getElementById('metaDescUrCount').textContent = String(metaUrVal.length);
     document.getElementById('serpPreviewUrl').textContent = canonicalVal;
-    document.getElementById('serpPreviewTitle').textContent = seoTitleVal;
-    document.getElementById('serpPreviewDesc').textContent = metaVal;
+
+    if (serpPreviewLang === 'ur') {
+      serpTitleEl.dir = 'rtl';
+      serpDescEl.dir = 'rtl';
+      serpTitleEl.textContent = seoTitleUrVal || seoTitleVal;
+      serpDescEl.textContent = metaUrVal || metaVal;
+    } else {
+      serpTitleEl.dir = 'ltr';
+      serpDescEl.dir = 'ltr';
+      serpTitleEl.textContent = seoTitleVal;
+      serpDescEl.textContent = metaVal;
+    }
 
     const words = (contentEl.value || '').trim().split(/\s+/).filter(Boolean).length;
     document.getElementById('blogContentStats').textContent = `${words} words • Est. ${estimateReadingTime(contentEl.value)}`;
+
+    const wordsUr = (contentUrEl.value || '').trim().split(/\s+/).filter(Boolean).length;
+    document.getElementById('blogContentUrStats').textContent = wordsUr
+      ? `${wordsUr} words • اندازاً ${estimateUrduReadingTime(contentUrEl.value)}`
+      : '0 words (اختیاری اردو مضمون)';
   };
 
   syncBlogHelpers();
+
+  document.getElementById('serpLangEnBtn')?.addEventListener('click', () => {
+    serpPreviewLang = 'en';
+    document.getElementById('serpLangEnBtn')?.classList.add('active');
+    document.getElementById('serpLangUrBtn')?.classList.remove('active');
+    syncBlogHelpers();
+  });
+
+  document.getElementById('serpLangUrBtn')?.addEventListener('click', () => {
+    serpPreviewLang = 'ur';
+    document.getElementById('serpLangUrBtn')?.classList.add('active');
+    document.getElementById('serpLangEnBtn')?.classList.remove('active');
+    syncBlogHelpers();
+  });
 
   titleEl?.addEventListener('input', () => {
     if (!slugEditedManually) {
@@ -2711,6 +2886,17 @@ function openBlogEditorModal(existingBlog = null) {
     syncBlogHelpers();
   });
 
+  titleUrEl?.addEventListener('input', () => {
+    if (!seoTitleUrEditedManually) {
+      seoTitleUrEl.value = titleUrEl.value.trim() ? `${titleUrEl.value.trim()} | SkillConnect بلاگ` : '';
+    }
+    syncBlogHelpers();
+  });
+
+  categoryUrEl?.addEventListener('input', () => {
+    categoryUrEditedManually = Boolean(categoryUrEl.value.trim());
+  });
+
   slugEl?.addEventListener('input', () => {
     slugEditedManually = true;
     syncBlogHelpers();
@@ -2721,7 +2907,12 @@ function openBlogEditorModal(existingBlog = null) {
     syncBlogHelpers();
   });
 
-  [metaDescEl, canonicalEl, excerptEl, contentEl].forEach((el) =>
+  seoTitleUrEl?.addEventListener('input', () => {
+    seoTitleUrEditedManually = Boolean(seoTitleUrEl.value.trim());
+    syncBlogHelpers();
+  });
+
+  [metaDescEl, metaDescUrEl, canonicalEl, excerptEl, excerptUrEl, contentEl, contentUrEl].forEach((el) =>
     el?.addEventListener('input', syncBlogHelpers)
   );
 
@@ -2736,6 +2927,10 @@ function openBlogEditorModal(existingBlog = null) {
     document.getElementById('blogReadTimeInput').value = estimateReadingTime(contentEl.value);
   });
 
+  document.getElementById('autoReadTimeUrBtn')?.addEventListener('click', () => {
+    document.getElementById('blogReadTimeUrInput').value = estimateUrduReadingTime(contentUrEl.value);
+  });
+
   document.getElementById('insertHeadingBtn')?.addEventListener('click', () => {
     contentEl.value = `${contentEl.value.trim()}\n\n## New Section Heading\n\n`;
     contentEl.focus();
@@ -2745,6 +2940,18 @@ function openBlogEditorModal(existingBlog = null) {
   document.getElementById('insertBulletBtn')?.addEventListener('click', () => {
     contentEl.value = `${contentEl.value.trim()}\n- Bullet item`;
     contentEl.focus();
+    syncBlogHelpers();
+  });
+
+  document.getElementById('insertHeadingUrBtn')?.addEventListener('click', () => {
+    contentUrEl.value = `${contentUrEl.value.trim() ? `${contentUrEl.value.trim()}\n\n` : ''}## نئے سیکشن کی سرخی\n\n`;
+    contentUrEl.focus();
+    syncBlogHelpers();
+  });
+
+  document.getElementById('insertBulletUrBtn')?.addEventListener('click', () => {
+    contentUrEl.value = `${contentUrEl.value.trim() ? `${contentUrEl.value.trim()}\n` : ''}- اہم نکتہ`;
+    contentUrEl.focus();
     syncBlogHelpers();
   });
 
@@ -2818,6 +3025,9 @@ function openBlogEditorModal(existingBlog = null) {
     }
     blogCatSelectEl.value = chosenVal;
     lastValidBlogCat = chosenVal;
+    if (!categoryUrEditedManually && categoryUrEl) {
+      categoryUrEl.value = BLOG_CATEGORY_LABELS_UR[chosenVal] || '';
+    }
     newBlogCatRowEl?.classList.add('hidden');
     if (newBlogCatInputEl) newBlogCatInputEl.value = '';
     showToast(`Category "${chosenVal}" selected`);
@@ -2829,6 +3039,9 @@ function openBlogEditorModal(existingBlog = null) {
       openNewCategoryInput();
     } else {
       lastValidBlogCat = blogCatSelectEl.value;
+      if (!categoryUrEditedManually && categoryUrEl) {
+        categoryUrEl.value = BLOG_CATEGORY_LABELS_UR[lastValidBlogCat] || '';
+      }
     }
   });
   document.getElementById('toggleNewBlogCatBtn')?.addEventListener('click', () => {
@@ -2878,30 +3091,51 @@ function openBlogEditorModal(existingBlog = null) {
       .split(/\r?\n/)
       .map((l) => l.trim())
       .filter(Boolean);
+    const highlightsUr = (document.getElementById('blogHighlightsUrInput').value || '')
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter(Boolean);
+    const contentUrVal = contentUrEl.value.trim();
+    const readTimeUrInputVal = document.getElementById('blogReadTimeUrInput').value.trim();
 
     await performSaveBlogPost({
       blogId: existingBlog ? (existingBlog.blogId || existingBlog.id) : `blog_${Date.now()}`,
       title: titleEl.value.trim(),
+      titleUr: titleUrEl.value.trim(),
       category: selectedCategory,
+      categoryUr: categoryUrEl.value.trim(),
       excerpt: excerptEl.value.trim(),
+      excerptUr: excerptUrEl.value.trim(),
       imageData: currentImg || imgUrlEl.value.trim() || BLOG_PRESET_IMAGES[0].path,
       imageAlt: document.getElementById('blogImageAltInput').value.trim() || titleEl.value.trim(),
+      imageAltUr: document.getElementById('blogImageAltUrInput').value.trim(),
       content: contentEl.value.trim(),
+      contentUr: contentUrVal,
       highlights,
+      highlightsUr,
       seoTitle: seoTitleEl.value.trim() || `${titleEl.value.trim()} | SkillConnect Blog`,
+      seoTitleUr: seoTitleUrEl.value.trim(),
       metaDescription: metaDescEl.value.trim() || excerptEl.value.trim(),
+      metaDescriptionUr: metaDescUrEl.value.trim(),
       slug: finalSlug,
       focusKeywords: document.getElementById('blogFocusKeywordsInput').value.trim(),
+      focusKeywordsUr: document.getElementById('blogFocusKeywordsUrInput').value.trim(),
       canonicalUrl:
         canonicalEl.value.trim() ||
         `https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=${finalSlug}`,
       tags: (document.getElementById('blogTagsInput').value || '')
-        .split(',')
+        .split(/[,،]/)
+        .map((t) => t.trim())
+        .filter(Boolean),
+      tagsUr: (document.getElementById('blogTagsUrInput').value || '')
+        .split(/[,،]/)
         .map((t) => t.trim())
         .filter(Boolean),
       author: document.getElementById('blogAuthorInput').value.trim() || 'SkillConnect Editorial Team',
+      authorUr: document.getElementById('blogAuthorUrInput').value.trim(),
       date: document.getElementById('blogDateInput').value || new Date().toISOString().slice(0, 10),
       readTime: document.getElementById('blogReadTimeInput').value.trim() || estimateReadingTime(contentEl.value),
+      readTimeUr: readTimeUrInputVal || (contentUrVal ? estimateUrduReadingTime(contentUrVal) : ''),
       status: document.getElementById('blogStatusSelect').value,
       featuredOnHome: document.getElementById('blogFeaturedCheck').checked,
       allowIndexing: document.getElementById('blogAllowIndexCheck').checked,
@@ -5799,7 +6033,23 @@ function renderAdminBlogs(root) {
     if (state.blogStatusFilter === 'FEATURED' && (!b.featuredOnHome || b.status !== 'PUBLISHED')) return false;
     if (state.blogCategoryFilter !== 'All' && b.category !== state.blogCategoryFilter) return false;
     if (!q) return true;
-    const hay = [b.title, b.category, b.slug, b.author, b.focusKeywords, ...(b.tags || [])].join(' ').toLowerCase();
+    const hay = [
+      b.title,
+      b.titleUr,
+      b.category,
+      b.categoryUr,
+      b.excerpt,
+      b.excerptUr,
+      b.slug,
+      b.author,
+      b.authorUr,
+      b.focusKeywords,
+      b.focusKeywordsUr,
+      ...(b.tags || []),
+      ...(b.tagsUr || [])
+    ]
+      .join(' ')
+      .toLowerCase();
     return hay.includes(q);
   });
 
@@ -5807,7 +6057,7 @@ function renderAdminBlogs(root) {
     <div class="pane-header">
       <div>
         <h2>Blog &amp; SEO Content Manager</h2>
-        <p>Manage public blog posts, featured Pakistani portraits, full SEO metadata, URL slugs, tags &amp; landing page 3-card selection</p>
+        <p>Manage bilingual English &amp; Urdu blog posts, featured Pakistani portraits, full SEO metadata, URL slugs, tags &amp; landing page 3-card selection</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         ${
@@ -5856,7 +6106,7 @@ function renderAdminBlogs(root) {
             .map((cat) => `<option value="${esc(cat)}" ${state.blogCategoryFilter === cat ? 'selected' : ''}>${esc(cat)}</option>`)
             .join('')}
         </select>
-        <input type="search" id="adminBlogSearchInput" class="search-box" value="${esc(state.blogSearch)}" placeholder="Search title, slug, keywords..." />
+        <input type="search" id="adminBlogSearchInput" class="search-box" value="${esc(state.blogSearch)}" placeholder="Search EN/Urdu title, slug, keywords..." />
       </div>
     </div>
 
@@ -5867,11 +6117,15 @@ function renderAdminBlogs(root) {
               .map((b) => {
                 const statusBadgeCls =
                   b.status === 'PUBLISHED' ? 'badge-green' : b.status === 'SCHEDULED' ? 'badge-amber' : 'badge-gray';
+                const urStatic = DEFAULT_BLOG_URDU_MAP[b.blogId] || DEFAULT_BLOG_URDU_MAP[b.slug] || {};
+                const urTitle = b.titleUr || urStatic.titleUr || '';
+                const hasUrdu = Boolean(urTitle || b.contentUr || b.excerptUr);
                 return `
                   <div class="admin-card">
                     <div class="info-card-top">
                       <span class="badge badge-blue">${esc(b.category)}</span>
                       <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        <span class="badge ${hasUrdu ? 'badge-green' : 'badge-gray'}">${hasUrdu ? 'EN + اردو' : 'EN Only'}</span>
                         ${b.featuredOnHome ? '<span class="badge badge-amber">Home Featured</span>' : ''}
                         <span class="badge ${statusBadgeCls}">${esc(b.status)}</span>
                       </div>
@@ -5881,6 +6135,11 @@ function renderAdminBlogs(root) {
 
                     <div>
                       <strong style="font-size:14.5px;display:block;line-height:1.35;">${esc(b.title)}</strong>
+                      ${
+                        urTitle
+                          ? `<div class="urdu-rtl-text" dir="rtl" style="font-size:13.5px;font-weight:700;color:#0f766e;margin-top:4px;">${esc(urTitle)}</div>`
+                          : ''
+                      }
                       <div style="font-size:11.5px;color:#64748b;margin-top:4px;">
                         ${esc(b.author)} &bull; ${esc(b.date)} &bull; ${esc(b.readTime)}
                       </div>

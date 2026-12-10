@@ -22,6 +22,16 @@ export const BLOG_CATEGORIES = [
   'Printing & Business'
 ];
 
+export const BLOG_CATEGORY_LABELS_UR = {
+  All: 'سب',
+  'Solar & Electrical': 'سولر اور الیکٹریکل',
+  'Customer Safety': 'صارف کی حفاظت',
+  'Legal Insights': 'قانونی رہنمائی',
+  'For Skilled Pros': 'ماہرین کے لیے',
+  'Home Maintenance': 'گھریلو مرمت',
+  'Printing & Business': 'پرنٹنگ اور کاروبار'
+};
+
 export function slugifyBlogTitle(raw) {
   return String(raw || '')
     .toLowerCase()
@@ -39,6 +49,15 @@ export function estimateReadingTime(text) {
     .filter(Boolean).length;
   const mins = Math.max(2, Math.ceil(words / 180));
   return `${mins} min read`;
+}
+
+export function estimateUrduReadingTime(text) {
+  const words = String(text || '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+  const mins = Math.max(2, Math.ceil(words / 160));
+  return `${mins} منٹ مطالعہ`;
 }
 
 export function parseArticleContentToSections(contentText, fallbackSections = []) {
@@ -90,6 +109,16 @@ export function sectionsToArticleContent(sections = []) {
     .join('\n\n');
 }
 
+function parseTagList(rawTags) {
+  if (Array.isArray(rawTags)) {
+    return rawTags.map((t) => String(t || '').trim()).filter(Boolean);
+  }
+  return String(rawTags || '')
+    .split(/[,،]/)
+    .map((t) => t.trim())
+    .filter(Boolean);
+}
+
 export function normalizeBlogRecord(raw = {}) {
   const title = String(raw.title || 'Untitled Article').trim();
   const slug = slugifyBlogTitle(raw.slug || raw.blogId || raw.id || title) || `blog-${Date.now()}`;
@@ -98,35 +127,47 @@ export function normalizeBlogRecord(raw = {}) {
     .replace(/[^a-zA-Z0-9_-]/g, '_')
     .slice(0, 80);
   const content = String(raw.content || sectionsToArticleContent(raw.sections || [])).trim();
+  const contentUr = String(raw.contentUr || sectionsToArticleContent(raw.sectionsUr || [])).trim();
   const image = String(raw.imageData || raw.image || 'assets/images/blogs/blog_solar_tech.jpg').trim();
-  const tags = Array.isArray(raw.tags)
-    ? raw.tags.map((t) => String(t || '').trim()).filter(Boolean)
-    : String(raw.tags || '')
-        .split(',')
-        .map((t) => t.trim())
-        .filter(Boolean);
+  const tags = parseTagList(raw.tags);
+  const tagsUr = parseTagList(raw.tagsUr);
 
   return {
     id: blogId,
     blogId,
     title,
+    titleUr: String(raw.titleUr || '').trim(),
     category: String(raw.category || 'Home Maintenance').trim(),
+    categoryUr: String(raw.categoryUr || '').trim(),
     excerpt: String(raw.excerpt || '').trim(),
+    excerptUr: String(raw.excerptUr || '').trim(),
     image,
     imageData: image,
     imageAlt: String(raw.imageAlt || title).trim(),
+    imageAltUr: String(raw.imageAltUr || '').trim(),
     content,
+    contentUr,
     sections: parseArticleContentToSections(content, raw.sections || []),
-    highlights: Array.isArray(raw.highlights) ? raw.highlights.filter(Boolean) : [],
+    sectionsUr: parseArticleContentToSections(contentUr, raw.sectionsUr || []),
+    highlights: Array.isArray(raw.highlights) ? raw.highlights.map((h) => String(h || '').trim()).filter(Boolean) : [],
+    highlightsUr: Array.isArray(raw.highlightsUr)
+      ? raw.highlightsUr.map((h) => String(h || '').trim()).filter(Boolean)
+      : [],
     seoTitle: String(raw.seoTitle || `${title} | SkillConnect Blog`).trim(),
+    seoTitleUr: String(raw.seoTitleUr || '').trim(),
     metaDescription: String(raw.metaDescription || raw.excerpt || '').trim(),
+    metaDescriptionUr: String(raw.metaDescriptionUr || '').trim(),
     slug,
     focusKeywords: String(raw.focusKeywords || '').trim(),
+    focusKeywordsUr: String(raw.focusKeywordsUr || '').trim(),
     canonicalUrl: String(raw.canonicalUrl || `https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=${slug}`).trim(),
     tags,
+    tagsUr,
     author: String(raw.author || 'SkillConnect Editorial Team').trim(),
+    authorUr: String(raw.authorUr || '').trim(),
     date: String(raw.date || raw.publishDate || '2026-12-03').trim(),
     readTime: String(raw.readTime || estimateReadingTime(content)).trim(),
+    readTimeUr: String(raw.readTimeUr || '').trim(),
     status: ['PUBLISHED', 'DRAFT', 'SCHEDULED'].includes(String(raw.status || '').toUpperCase())
       ? String(raw.status).toUpperCase()
       : 'PUBLISHED',
@@ -149,6 +190,248 @@ export function pickLandingBlogs(blogs = [], limit = 3) {
   });
 
   return sorted.slice(0, limit);
+}
+
+export const DEFAULT_BLOG_URDU_MAP = {
+  'solar-ups-guide': {
+    titleUr: 'گرمیوں کی لوڈشیڈنگ کی تیاری کیسے کریں: سولر، ہائبرڈ انورٹر اور یو پی ایس چیک لسٹ',
+    categoryUr: 'سولر اور الیکٹریکل',
+    excerptUr:
+      'کراچی میں شدید گرمی شروع ہونے سے پہلے، مستند مقامی سولر ٹیکنیشنز کی مدد سے بیٹری کی حالت، ڈی سی بریکر وائرنگ، ارتھنگ اور انورٹر لوڈ کا معائنہ کروائیں۔',
+    imageAltUr: 'کراچی کا سولر اور الیکٹریکل ٹیکنیشن چھت پر سولر پینلز اور ہائبرڈ انورٹر کا معائنہ کرتے ہوئے',
+    seoTitleUr: 'کراچی کے گھروں کے لیے سولر اور یو پی ایس چیک لسٹ | SkillConnect',
+    metaDescriptionUr:
+      'سولر پینل کی صفائی، ڈی سی بریکر، ارتھنگ اور SkillConnect کے ذریعے کراچی میں تصدیق شدہ سولر و یو پی ایس ٹیکنیشن بک کرنے کا عملی رہنما۔',
+    focusKeywordsUr: 'سولر انسٹالر کراچی، سولر پینل انسٹالیشن، انورٹر مرمت کراچی، SkillConnect سولر',
+    tagsUr: ['سولر پینلز', 'ہائبرڈ انورٹر', 'یو پی ایس بیک اپ', 'گھریلو حفاظت'],
+    authorUr: 'طارق محمود • SkillConnect ٹیکنیکل ڈیسک',
+    readTimeUr: '5 منٹ مطالعہ',
+    highlightsUr: [
+      'پینلز یا بیٹریاں اپ گریڈ کرنے سے پہلے پنکھوں، انورٹر اے سی، فریج اور لائٹس کا حقیقی لوڈ حساب لگائیں۔',
+      'ہمیشہ معیاری ڈی سی سرکٹ بریکرز، ایس پی ڈی سرج پروٹیکشن اور علیحدہ ارتھنگ راڈ استعمال کریں۔',
+      'گرمیوں سے قبل SkillConnect کے تصدیق شدہ سولر اور الیکٹریکل ماہر سے معائنہ کروائیں۔'
+    ],
+    sectionsUr: [
+      {
+        heading: '1۔ سب سے پہلے اپنے پیک اور بیک اپ لوڈ کا جائزہ لیں',
+        paragraphs: [
+          'بہت سے گھر مالکان اندازے کی بنیاد پر انورٹر یا بیٹری خرید لیتے ہیں، جس کے نتیجے میں واٹر پمپ، فریج اور پنکھے ایک ساتھ چلنے پر سسٹم بار بار ٹرپ کر جاتا ہے۔',
+          'بجلی بند ہونے پر چلنے والے ضروری آلات کی فہرست بنائیں اور بھاری آلات (استری، گیزر یا موٹر) کو نان بیک اپ لائن پر علیحدہ رکھیں۔'
+        ],
+        bullets: [
+          'اسٹینڈرڈ ڈی سی انورٹر اے سی (1.5 ٹن): تقریباً 900 سے 1,600 واٹ متغیر لوڈ',
+          'چھت کا پنکھا (عام بمقابلہ انورٹر پنکھا): 75 واٹ بمقابلہ 30 تا 35 واٹ',
+          'گھریلو فریج اور وائی فائی راؤٹر: تقریباً 180 تا 250 واٹ اوسط لوڈ'
+        ]
+      },
+      {
+        heading: '2۔ ڈی سی بریکرز، ارتھنگ اور پینل کی صفائی کا معائنہ کریں',
+        paragraphs: [
+          'کراچی کے ساحلی ماحول میں نمی اور گردوغبار چند ہفتوں میں سولر پینلز کی کارکردگی کو 15 تا 25 فیصد کم کر سکتا ہے۔ پینلز کو صبح سویرے نرم پانی سے صاف کریں—تپتی دوپہر میں ٹھنڈا پانی ہرگز نہ ڈالیں۔',
+          'الیکٹریکل تحفظ بھی اتنا ہی اہم ہے: کسی مستند سولر ٹیکنیشن سے ڈی سی سرج پروٹیکشن ڈیوائسز، ڈھیلے MC4 کنیکٹرز اور اے سی/ڈی سی ارتھنگ چیک کروائیں۔'
+        ]
+      },
+      {
+        heading: '3۔ اپنے قریبی تصدیق شدہ سولر یا یو پی ایس ماہر کو بک کریں',
+        paragraphs: [
+          'SkillConnect کی سولر اور الیکٹریکل سسٹمز کیٹیگری کے ذریعے آپ تصدیق شدہ سولر انسٹالرز اور انورٹر انجینئرز کو فاصلے اور وزٹ فیس کے ساتھ دیکھ کر فوری بک کر سکتے ہیں۔'
+        ]
+      }
+    ]
+  },
+  'hire-verified-technician-safely': {
+    titleUr: 'اپنے قریبی ہوم ریپیئر ٹیکنیشن کو بک کرنے سے پہلے جانچنے کے 5 اہم نکات',
+    categoryUr: 'صارف کی حفاظت',
+    excerptUr:
+      'جانیے کہ کراچی کے گھرانے SkillConnect کے ذریعے ٹیکنیشن بیجز کی تصدیق، پیشگی وزٹ ریٹ کا موازنہ اور محفوظ آمد کی ٹریکنگ کیسے کرتے ہیں۔',
+    imageAltUr: 'گھر کے دروازے پر تصدیق شدہ ہوم ریپیئر ٹیکنیشن کا استقبال کرتے ہوئے صارف',
+    seoTitleUr: 'کراچی میں ہوم ریپیئر ٹیکنیشن بک کرنے سے پہلے 5 حفاظتی نکات | SkillConnect',
+    metaDescriptionUr:
+      'کراچی میں تصدیق شدہ الیکٹریشنز، پلمبرز اور اے سی ٹیکنیشنز بک کرتے وقت اپنے خاندان اور بجٹ کو محفوظ رکھنے کے 5 اہم نکات۔',
+    focusKeywordsUr: 'الیکٹریشن کراچی، پلمبر کراچی، اے سی ٹیکنیشن کراچی، تصدیق شدہ ٹیکنیشن',
+    tagsUr: ['گھریلو حفاظت', 'تصدیق شدہ ماہرین', 'صارف رہنما', 'پلمبنگ اور اے سی'],
+    authorUr: 'عائشہ صدیقی • SkillConnect ٹرسٹ اینڈ سیفٹی',
+    readTimeUr: '4 منٹ مطالعہ',
+    highlightsUr: [
+      'بکنگ کنفرم کرنے سے پہلے پرووائیڈر پروفائل پر ایڈمن کی جانب سے تصدیق شدہ بیج دیکھیں۔',
+      'معائنہ وزٹ فیس اور پرزوں یا مکمل کام کے تخمینے کو علیحدہ علیحدہ واضح کریں۔',
+      'پینڈنگ سے تکمیل تک تمام بکنگ اپ ڈیٹس SkillConnect ایپ کے اندر رکھیں۔'
+    ],
+    sectionsUr: [
+      {
+        heading: '1۔ تصدیق شدہ بیج اور مہارتیں چیک کریں',
+        paragraphs: [
+          'SkillConnect پر ٹیکنیشنز ایڈمن کے جائزے کے لیے شناختی تفصیلات اور پیشہ ورانہ اسناد جمع کرواتے ہیں۔ نجی دستاویزات پوشیدہ رہتی ہیں جبکہ منظور شدہ پروفائلز پر واضح Verified بیج نظر آتا ہے۔'
+        ]
+      },
+      {
+        heading: '2۔ وزٹ فیس اور سروس ایریا دیکھیں',
+        paragraphs: [
+          'واضح قیمتیں دروازے پر کسی بھی ناخوشگوار بحث سے بچاتی ہیں۔ ہر پرووائیڈر اپنی بنیادی وزٹ یا مشاورتی فیس اور کام کے اوقات درج کرتا ہے۔'
+        ],
+        bullets: [
+          'قریب ترین ٹیکنیشنز دیکھنے کے لیے ریڈار میپ ٹیب استعمال کریں۔',
+          'فوری درخواست سے پہلے دستیابی کا اسٹیٹس (دستیاب / مصروف) دیکھیں۔',
+          'پابندیِ وقت اور کام کے معیار کے لیے گزشتہ صارفین کی ریٹنگ پڑھیں۔'
+        ]
+      },
+      {
+        heading: '3۔ ایپ کے اندر اپنے کام کا اسٹیٹس ٹریک کریں',
+        paragraphs: [
+          'درخواست جمع ہونے کے بعد بکنگ پینڈنگ، منظور شدہ، راستے میں اور مکمل مراحل سے گزرتی ہے۔ کسی بھی شکایت یا مدد کے لیے ان ایپ سپورٹ ٹیب سے براہِ راست رابطہ کیا جا سکتا ہے۔'
+        ]
+      }
+    ]
+  },
+  'finding-the-right-advocate': {
+    titleUr: 'دیوانی، خاندانی اور پراپرٹی قانونی مدد: آزاد وکیل کا دانشمندانہ انتخاب',
+    categoryUr: 'قانونی رہنمائی',
+    excerptUr:
+      'جانیے کہ کون سی بار کونسل اسناد دیکھنی چاہئیں، مشاورت سے پہلے کاغذات کیسے ترتیب دیں اور مقامی وکلاء سے رابطہ کیسے کریں۔',
+    imageAltUr: 'پاکستانی خاتون وکیل اپنے چیمبر میں قانونی کتب کے ساتھ بیٹھی ہوئی',
+    seoTitleUr: 'کراچی میں آزاد وکیل منتخب کرنے کا طریقہ | SkillConnect',
+    metaDescriptionUr:
+      'بار کونسل اندراج کی جانچ، پراپرٹی یا فیملی کیس کے کاغذات کی تیاری اور SkillConnect کے ذریعے وکیل سے رابطہ کرنے کی مکمل رہنمائی۔',
+    focusKeywordsUr: 'وکیل کراچی، فیملی وکیل کراچی، پراپرٹی لائر، بار کونسل تصدیق',
+    tagsUr: ['وکلاء', 'فیملی لا', 'پراپرٹی رجسٹری', 'بار کونسل'],
+    authorUr: 'حنا خان • SkillConnect لیگل ڈائریکٹری ڈیسک',
+    readTimeUr: '5 منٹ مطالعہ',
+    highlightsUr: [
+      'یقین کر لیں کہ وکیل کا شعبہ (سول، فوجداری، فیملی، پراپرٹی، ٹیکس یا کارپوریٹ) آپ کے کیس سے مطابقت رکھتا ہو۔',
+      'تصدیق شدہ پروفائلز پر صوبائی بار کونسل اندراج اور چیمبر کا پتہ چیک کریں۔',
+      'SkillConnect ایک ڈسکوری پلیٹ فارم ہے—وکلاء آزادانہ طور پر اپنا قانونی مشورہ فراہم کرتے ہیں۔'
+    ],
+    sectionsUr: [
+      {
+        heading: '1۔ اپنے معاملے کے مطابق درست قانونی شعبہ منتخب کریں',
+        paragraphs: [
+          'پراپرٹی رجسٹری، خاندانی مقدمات (نکاح، خلع، سرپرستی)، کارپوریٹ و ٹیکس اور فوجداری مقدمات کے طریقہ کار مختلف ہوتے ہیں۔ SkillConnect کی لیگل ایڈووکیٹ سروسز کیٹیگری آپ کو متعلقہ ماہر تلاش کرنے میں مدد دیتی ہے۔'
+        ]
+      },
+      {
+        heading: '2۔ بار کونسل اسناد اور مشاورت کی شرائط کی تصدیق کریں',
+        paragraphs: [
+          'SkillConnect پر شامل وکلاء ایڈمن جائزے کے لیے اپنی بار کونسل رجسٹریشن کی تفصیلات فراہم کرتے ہیں۔ وقت طے کرنے سے پہلے مشاورتی فیس اور چیمبر کے اوقات دیکھ لیں۔'
+        ],
+        bullets: [
+          'معاہدوں، نوٹسز یا رجسٹری دستاویزات کی کاپیاں یا واضح پی ڈی ایف پہلے سے تیار رکھیں۔',
+          'اہم تاریخوں اور واقعات کی مختصر ترتیب لکھ لیں۔',
+          'مشاورتی فیس اور مکمل مقدمے کی فیس کے درمیان فرق پہلے واضح کر لیں۔'
+        ]
+      },
+      {
+        heading: '3۔ پلیٹ فارم کی غیر جانبداری کا نوٹس',
+        paragraphs: [
+          'SkillConnect اور Orion Fx صرف ایک ٹیکنالوجی ڈائریکٹری اور رابطہ پل کے طور پر کام کرتے ہیں۔ آزاد وکلاء اپنے پیشہ ورانہ لائسنس، مشورے اور فیس کے خود ذمہ دار ہوتے ہیں۔'
+        ]
+      }
+    ]
+  },
+  'grow-your-trade-business': {
+    titleUr: 'الیکٹریشنز، مکینکس اور پرنٹرز SkillConnect پر روزانہ زیادہ بکنگز کیسے حاصل کریں',
+    categoryUr: 'ماہرین کے لیے',
+    excerptUr:
+      'کراچی کی ورکشاپس، ٹیکنیشنز اور پرنٹنگ پریس کے لیے عملی رہنمائی تاکہ وہ اپنی مرئیت بڑھائیں، تصدیقی بیج حاصل کریں اور قریبی گاہکوں تک پہنچیں۔',
+    imageAltUr: 'کراچی کے آٹو مکینک اور ورکشاپ ماہر اوزاروں کے ساتھ مسکراتے ہوئے',
+    seoTitleUr: 'کراچی میں اپنی ٹریڈ اور ورکشاپ بکنگز بڑھائیں | SkillConnect',
+    metaDescriptionUr:
+      'الیکٹریشنز، آٹو مکینکس اور پرنٹنگ پریس کے لیے SkillConnect پر زیادہ گاہک اور روزانہ بکنگز حاصل کرنے کی عملی رہنمائی۔',
+    focusKeywordsUr: 'کار مکینک کراچی، پرنٹنگ پریس کراچی، الیکٹریشن بکنگ، SkillConnect ماہرین',
+    tagsUr: ['ماہرین کے لیے', 'ورکشاپس', 'پرنٹنگ پریس', 'کاروباری ترقی'],
+    authorUr: 'کامران قریشی • Orion Fx پارٹنر سکسس',
+    readTimeUr: '6 منٹ مطالعہ',
+    highlightsUr: [
+      'واضح تصویر، درست GPS پن اور مکمل مہارتوں والے پروفائلز 3 گنا زیادہ بکنگز حاصل کرتے ہیں۔',
+      'دستیابی (Available) ٹوگل کو اپ ڈیٹ رکھنے سے گاہکوں کا اعتماد اور بار بار بکنگ بڑھتی ہے۔',
+      'مقامی دکانیں اور سروس سینٹرز فوری علاقائی تشہیر کے لیے ہوم اور کیٹیگری بینرز چلا سکتے ہیں۔'
+    ],
+    sectionsUr: [
+      {
+        heading: '1۔ مکمل اور قابلِ اعتماد پرو پروفائل بنائیں',
+        paragraphs: [
+          'قریبی دو ٹیکنیشنز کا موازنہ کرتے وقت صارفین عموماً واضح تصویر، تفصیلی مہارتوں، مناسب وزٹ فیس اور مکمل تصدیق والے ماہر کو ترجیح دیتے ہیں۔'
+        ]
+      },
+      {
+        heading: '2۔ اپنی ریڈار لوکیشن اور دستیابی اپ ڈیٹ رکھیں',
+        paragraphs: [
+          'SkillConnect کا ریڈار میپ فعال ماہرین کو قریب سے دور کی ترتیب میں دکھاتا ہے۔ دستیاب ہونے پر اسٹیٹس آن رکھنے سے قریبی صارفین فوری رابطہ کر سکتے ہیں۔'
+        ],
+        bullets: [
+          'کسی لمبے کام میں مصروف ہونے پر اسٹیٹس Busy کر دیں تاکہ مس کالز سے بچا جا سکے۔',
+          'آنے والی Pending بکنگز پر فوری جواب دیں۔',
+          'کام مکمل ہونے پر مطمئن صارفین سے ایماندارانہ ریٹنگ دینے کی درخواست کریں۔'
+        ]
+      },
+      {
+        heading: '3۔ SkillConnect بزنس بینرز کے ذریعے رسائی بڑھائیں',
+        paragraphs: [
+          'اگر آپ پرنٹنگ پریس، آٹو ورکشاپ، منرل واٹر پلانٹ یا سولر شوروم چلاتے ہیں تو ہوم اسکرین اور کیٹیگری بینرز کے ذریعے صارفین براہِ راست آپ کی پیشکش تک پہنچ سکتے ہیں۔'
+        ]
+      }
+    ]
+  }
+};
+
+export function getLocalizedBlogRecord(article, lang = 'en') {
+  const base = normalizeBlogRecord(article || {});
+  if (lang !== 'ur') {
+    return {
+      ...base,
+      categoryDisplay: base.category,
+      isUrduAvailable: Boolean(
+        base.titleUr || base.contentUr || base.excerptUr || DEFAULT_BLOG_URDU_MAP[base.blogId] || DEFAULT_BLOG_URDU_MAP[base.slug]
+      )
+    };
+  }
+  const urStatic = DEFAULT_BLOG_URDU_MAP[base.blogId] || DEFAULT_BLOG_URDU_MAP[base.slug] || {};
+  const urSectionsStatic = urStatic.sectionsUr || [];
+  const sectionsUr =
+    Array.isArray(base.sectionsUr) && base.sectionsUr.length
+      ? base.sectionsUr
+      : urSectionsStatic.length
+        ? urSectionsStatic
+        : base.sections;
+  const contentUr = base.contentUr || sectionsToArticleContent(urSectionsStatic);
+  const titleUr = base.titleUr || urStatic.titleUr || base.title;
+  const categoryDisplay = base.categoryUr || urStatic.categoryUr || BLOG_CATEGORY_LABELS_UR[base.category] || base.category;
+  const excerptUr = base.excerptUr || urStatic.excerptUr || base.excerpt;
+  const authorUr = base.authorUr || urStatic.authorUr || base.author;
+  const readTimeUr =
+    base.readTimeUr ||
+    urStatic.readTimeUr ||
+    (contentUr ? estimateUrduReadingTime(contentUr) : base.readTime);
+  const highlightsUr =
+    Array.isArray(base.highlightsUr) && base.highlightsUr.length
+      ? base.highlightsUr
+      : urStatic.highlightsUr || base.highlights;
+  const imageAltUr = base.imageAltUr || urStatic.imageAltUr || base.imageAlt || titleUr;
+  const seoTitleUr = base.seoTitleUr || urStatic.seoTitleUr || (titleUr ? `${titleUr} | SkillConnect بلاگ` : base.seoTitle);
+  const metaDescriptionUr = base.metaDescriptionUr || urStatic.metaDescriptionUr || excerptUr || base.metaDescription;
+  const focusKeywordsUr = base.focusKeywordsUr || urStatic.focusKeywordsUr || base.focusKeywords;
+  const tagsUr =
+    Array.isArray(base.tagsUr) && base.tagsUr.length
+      ? base.tagsUr
+      : Array.isArray(urStatic.tagsUr) && urStatic.tagsUr.length
+        ? urStatic.tagsUr
+        : base.tags;
+
+  return {
+    ...base,
+    title: titleUr,
+    categoryDisplay,
+    excerpt: excerptUr,
+    imageAlt: imageAltUr,
+    content: contentUr || base.content,
+    sections: sectionsUr,
+    highlights: highlightsUr,
+    seoTitle: seoTitleUr,
+    metaDescription: metaDescriptionUr,
+    focusKeywords: focusKeywordsUr,
+    tags: tagsUr,
+    author: authorUr,
+    readTime: readTimeUr
+  };
 }
 
 const RAW_DEFAULT_BLOG_ARTICLES = [
@@ -205,7 +488,8 @@ const RAW_DEFAULT_BLOG_ARTICLES = [
           'Through SkillConnect’s Solar & Electrical Systems category, you can filter verified Solar Installers, Hybrid Inverter Engineers, and UPS Technicians by city and live GPS distance, check visit fees upfront, and track booking updates right from your phone.'
         ]
       }
-    ]
+    ],
+    ...DEFAULT_BLOG_URDU_MAP['solar-ups-guide']
   },
   {
     blogId: 'hire-verified-technician-safely',
@@ -258,7 +542,8 @@ const RAW_DEFAULT_BLOG_ARTICLES = [
           'Once submitted, your booking moves cleanly through Pending, Accepted, On the Way, and Completed stages. If you ever need help with an issue or report, SkillConnect’s in-app Support tab lets you send messages, screenshots, voice notes, or documents directly to Orion Fx Support.'
         ]
       }
-    ]
+    ],
+    ...DEFAULT_BLOG_URDU_MAP['hire-verified-technician-safely']
   },
   {
     blogId: 'finding-the-right-advocate',
@@ -311,7 +596,8 @@ const RAW_DEFAULT_BLOG_ARTICLES = [
           'SkillConnect and Orion Fx act solely as a technology directory and booking bridge. Independent Advocates manage their own professional licensing, advice, fees, and client representation.'
         ]
       }
-    ]
+    ],
+    ...DEFAULT_BLOG_URDU_MAP['finding-the-right-advocate']
   },
   {
     blogId: 'grow-your-trade-business',
@@ -364,7 +650,8 @@ const RAW_DEFAULT_BLOG_ARTICLES = [
           'Running a panaflex printing press, auto workshop, mineral water plant, or solar showroom? Promotional banners on SkillConnect’s Home Screen and Category pages link customers straight to your category or offer—synced live without waiting for an app store update.'
         ]
       }
-    ]
+    ],
+    ...DEFAULT_BLOG_URDU_MAP['grow-your-trade-business']
   }
 ];
 

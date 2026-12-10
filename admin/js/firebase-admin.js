@@ -926,27 +926,45 @@ function buildBlogFirestorePayload(blog) {
   const cleanTags = Array.isArray(blog.tags)
     ? blog.tags.map((t) => String(t || '').trim().slice(0, 40)).filter(Boolean).slice(0, 20)
     : [];
+  const cleanTagsUr = Array.isArray(blog.tagsUr)
+    ? blog.tagsUr.map((t) => String(t || '').trim().slice(0, 50)).filter(Boolean).slice(0, 20)
+    : [];
   const cleanHighlights = Array.isArray(blog.highlights)
     ? blog.highlights.map((h) => String(h || '').trim().slice(0, 220)).filter(Boolean).slice(0, 8)
+    : [];
+  const cleanHighlightsUr = Array.isArray(blog.highlightsUr)
+    ? blog.highlightsUr.map((h) => String(h || '').trim().slice(0, 260)).filter(Boolean).slice(0, 8)
     : [];
 
   return {
     title: String(blog.title || 'Untitled Article').trim().slice(0, 180),
+    titleUr: String(blog.titleUr || '').trim().slice(0, 200),
     category: String(blog.category || 'Home Maintenance').trim().slice(0, 60),
+    categoryUr: String(blog.categoryUr || '').trim().slice(0, 80),
     excerpt: String(blog.excerpt || '').trim().slice(0, 500),
+    excerptUr: String(blog.excerptUr || '').trim().slice(0, 600),
     imageData: String(blog.imageData || blog.image || '').trim().slice(0, 240000),
     imageAlt: String(blog.imageAlt || blog.title || '').trim().slice(0, 200),
+    imageAltUr: String(blog.imageAltUr || '').trim().slice(0, 220),
     content: String(blog.content || '').trim().slice(0, 24000),
+    contentUr: String(blog.contentUr || '').trim().slice(0, 24000),
     highlights: cleanHighlights,
+    highlightsUr: cleanHighlightsUr,
     seoTitle: String(blog.seoTitle || blog.title || '').trim().slice(0, 160),
+    seoTitleUr: String(blog.seoTitleUr || '').trim().slice(0, 180),
     metaDescription: String(blog.metaDescription || blog.excerpt || '').trim().slice(0, 320),
+    metaDescriptionUr: String(blog.metaDescriptionUr || '').trim().slice(0, 340),
     slug: String(blog.slug || '').trim().slice(0, 120),
     focusKeywords: String(blog.focusKeywords || '').trim().slice(0, 240),
+    focusKeywordsUr: String(blog.focusKeywordsUr || '').trim().slice(0, 260),
     canonicalUrl: String(blog.canonicalUrl || '').trim().slice(0, 320),
     tags: cleanTags,
+    tagsUr: cleanTagsUr,
     author: String(blog.author || 'SkillConnect Editorial Team').trim().slice(0, 100),
+    authorUr: String(blog.authorUr || '').trim().slice(0, 120),
     date: String(blog.date || new Date().toISOString().slice(0, 10)).trim().slice(0, 30),
     readTime: String(blog.readTime || '4 min read').trim().slice(0, 40),
+    readTimeUr: String(blog.readTimeUr || '').trim().slice(0, 40),
     status: ['PUBLISHED', 'DRAFT', 'SCHEDULED'].includes(String(blog.status || '').toUpperCase())
       ? String(blog.status).toUpperCase()
       : 'PUBLISHED',

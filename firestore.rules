@@ -328,21 +328,33 @@ service cloud.firestore {
     function isValidBlog(data) {
       return data.blogId is string && isValidId(data.blogId) &&
              data.title is string && data.title.size() >= 2 && data.title.size() <= 180 &&
+             (!('titleUr' in data) || (data.titleUr is string && data.titleUr.size() <= 200)) &&
              data.category is string && data.category.size() >= 2 && data.category.size() <= 60 &&
+             (!('categoryUr' in data) || (data.categoryUr is string && data.categoryUr.size() <= 80)) &&
              data.excerpt is string && data.excerpt.size() <= 500 &&
+             (!('excerptUr' in data) || (data.excerptUr is string && data.excerptUr.size() <= 600)) &&
              data.imageData is string && data.imageData.size() <= 240000 &&
              data.imageAlt is string && data.imageAlt.size() <= 200 &&
+             (!('imageAltUr' in data) || (data.imageAltUr is string && data.imageAltUr.size() <= 220)) &&
              data.content is string && data.content.size() <= 24000 &&
+             (!('contentUr' in data) || (data.contentUr is string && data.contentUr.size() <= 24000)) &&
              data.highlights is list && data.highlights.size() <= 8 &&
+             (!('highlightsUr' in data) || (data.highlightsUr is list && data.highlightsUr.size() <= 8)) &&
              data.seoTitle is string && data.seoTitle.size() <= 160 &&
+             (!('seoTitleUr' in data) || (data.seoTitleUr is string && data.seoTitleUr.size() <= 180)) &&
              data.metaDescription is string && data.metaDescription.size() <= 320 &&
+             (!('metaDescriptionUr' in data) || (data.metaDescriptionUr is string && data.metaDescriptionUr.size() <= 340)) &&
              data.slug is string && data.slug.size() >= 1 && data.slug.size() <= 120 &&
              data.focusKeywords is string && data.focusKeywords.size() <= 240 &&
+             (!('focusKeywordsUr' in data) || (data.focusKeywordsUr is string && data.focusKeywordsUr.size() <= 260)) &&
              data.canonicalUrl is string && data.canonicalUrl.size() <= 320 &&
              data.tags is list && data.tags.size() <= 20 &&
+             (!('tagsUr' in data) || (data.tagsUr is list && data.tagsUr.size() <= 20)) &&
              data.author is string && data.author.size() >= 1 && data.author.size() <= 100 &&
+             (!('authorUr' in data) || (data.authorUr is string && data.authorUr.size() <= 120)) &&
              data.date is string && data.date.size() >= 1 && data.date.size() <= 30 &&
              data.readTime is string && data.readTime.size() >= 1 && data.readTime.size() <= 40 &&
+             (!('readTimeUr' in data) || (data.readTimeUr is string && data.readTimeUr.size() <= 40)) &&
              data.status in ['PUBLISHED', 'DRAFT', 'SCHEDULED'] &&
              data.featuredOnHome is bool &&
              data.allowIndexing is bool &&
@@ -1166,10 +1178,13 @@ service cloud.firestore {
                          'sortOrder', 'createdAt', 'updatedAt'
                        ]) &&
                        incoming().keys().hasOnly([
-                         'blogId', 'title', 'category', 'excerpt', 'imageData', 'imageAlt',
-                         'content', 'highlights', 'seoTitle', 'metaDescription', 'slug',
-                         'focusKeywords', 'canonicalUrl', 'tags', 'author', 'date',
-                         'readTime', 'status', 'featuredOnHome', 'allowIndexing',
+                         'blogId', 'title', 'titleUr', 'category', 'categoryUr', 'excerpt', 'excerptUr',
+                         'imageData', 'imageAlt', 'imageAltUr', 'content', 'contentUr',
+                         'highlights', 'highlightsUr', 'seoTitle', 'seoTitleUr',
+                         'metaDescription', 'metaDescriptionUr', 'slug',
+                         'focusKeywords', 'focusKeywordsUr', 'canonicalUrl',
+                         'tags', 'tagsUr', 'author', 'authorUr', 'date',
+                         'readTime', 'readTimeUr', 'status', 'featuredOnHome', 'allowIndexing',
                          'sortOrder', 'createdAt', 'updatedAt'
                        ]) &&
                        isValidBlog(incoming());
@@ -1180,10 +1195,13 @@ service cloud.firestore {
                        incoming().blogId == existing().blogId &&
                        incoming().createdAt == existing().createdAt &&
                        incoming().diff(existing()).affectedKeys().hasOnly([
-                         'title', 'category', 'excerpt', 'imageData', 'imageAlt',
-                         'content', 'highlights', 'seoTitle', 'metaDescription', 'slug',
-                         'focusKeywords', 'canonicalUrl', 'tags', 'author', 'date',
-                         'readTime', 'status', 'featuredOnHome', 'allowIndexing',
+                         'title', 'titleUr', 'category', 'categoryUr', 'excerpt', 'excerptUr',
+                         'imageData', 'imageAlt', 'imageAltUr', 'content', 'contentUr',
+                         'highlights', 'highlightsUr', 'seoTitle', 'seoTitleUr',
+                         'metaDescription', 'metaDescriptionUr', 'slug',
+                         'focusKeywords', 'focusKeywordsUr', 'canonicalUrl',
+                         'tags', 'tagsUr', 'author', 'authorUr', 'date',
+                         'readTime', 'readTimeUr', 'status', 'featuredOnHome', 'allowIndexing',
                          'sortOrder', 'updatedAt'
                        ]);
 
