@@ -18,9 +18,12 @@ import {
   BLOG_CATEGORY_LABELS_UR,
   escBlogHtml,
   getLocalizedBlogRecord,
+  mergePublishedBlogs,
   normalizeBlogRecord
 } from './blogs-data.js';
 import { getSavedLanguage, saveLanguage } from './landing-i18n.js';
+
+const SITE_BASE_URL = 'https://orionfxservis.github.io/SkillConnect';
 
 const FIRESTORE_DATABASE_ID = 'ai-studio-android-fixnear-1e2833ef-438f-432a-bea1-b8878edb9181';
 const FIREBASE_CONFIG = {
@@ -46,7 +49,12 @@ const BLOG_PAGE_COPY = {
     backAll: '← All Blog Articles',
     backMain: 'Back to Main Page',
     byPrefix: 'By:',
+    publishedLabel: 'Published:',
+    updatedLabel: 'Updated:',
     keyTakeaways: 'Key Takeaways',
+    faqHeading: 'Frequently Asked Questions',
+    relatedHeading: 'Related Karachi Services & Guides',
+    relatedDesc: 'Explore relevant SkillConnect service guides and Karachi trade hubs:',
     tagsLabel: 'Tags:',
     ctaEyebrow: 'Ready to Get Started?',
     ctaHeading: 'Find Local Professionals or Register Your Skills',
@@ -81,7 +89,12 @@ const BLOG_PAGE_COPY = {
     backAll: '← تمام مضامین دیکھیں',
     backMain: 'مرکزی صفحے پر واپس',
     byPrefix: 'مصنف:',
+    publishedLabel: 'اشاعت:',
+    updatedLabel: 'اپ ڈیٹ:',
     keyTakeaways: 'اہم نکات',
+    faqHeading: 'اکثر پوچھے جانے والے سوالات',
+    relatedHeading: 'متعلقہ کراچی سروسز اور گائیڈز',
+    relatedDesc: 'متعلقہ SkillConnect سروس گائیڈز اور کراچی کیٹیگریز دیکھیں:',
     tagsLabel: 'ٹیگز:',
     ctaEyebrow: 'شروع کرنے کے لیے تیار ہیں؟',
     ctaHeading: 'مقامی ماہرین تلاش کریں یا اپنی مہارت رجسٹر کروائیں',
@@ -149,6 +162,92 @@ function setHeadMeta(nameOrRel, attrName, attrVal, content) {
   }
 }
 
+function syncArticleJsonLd(rawArticle = null, locArticle = null) {
+  const existing = document.getElementById('dynamicArticleSchema');
+  if (!rawArticle || !locArticle) {
+    existing?.remove();
+    return;
+  }
+
+  const rawImg = String(rawArticle.image || '').trim();
+  const absImage = rawImg.startsWith('http')
+    ? rawImg
+    : `${SITE_BASE_URL}/${rawImg.replace(/^(\.\.\/|\/)+/, '')}`;
+  const articleUrl =
+    rawArticle.canonicalUrl ||
+    `${SITE_BASE_URL}/pages/blogs.html?article=${encodeURIComponent(rawArticle.slug || rawArticle.id)}`;
+
+  const graph = [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_BASE_URL}/#organization`,
+      name: 'Orion Fx / Orion Fx Services',
+      url: `${SITE_BASE_URL}/`,
+      email: 'support@skillconnect.orionfx.net',
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_BASE_URL}/assets/images/mobile/skillconnect_logo.png`
+      }
+    },
+    {
+      '@type': 'WebPage',
+      '@id': articleUrl,
+      url: articleUrl,
+      name: locArticle.seoTitle || locArticle.title,
+      description: locArticle.metaDescription || locArticle.excerpt
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_BASE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'Blog & Guides', item: `${SITE_BASE_URL}/pages/blogs.html` },
+        { '@type': 'ListItem', position: 3, name: locArticle.title, item: articleUrl }
+      ]
+    },
+    {
+      '@type': 'BlogPosting',
+      headline: locArticle.title,
+      description: locArticle.metaDescription || locArticle.excerpt,
+      image: absImage,
+      datePublished: rawArticle.date,
+      dateModified: rawArticle.updatedDate || rawArticle.date,
+      author: {
+        '@type': 'Person',
+        name: locArticle.author || rawArticle.author || 'SkillConnect Editorial Desk'
+      },
+      publisher: {
+        '@id': `${SITE_BASE_URL}/#organization`
+      },
+      mainEntityOfPage: {
+        '@id': articleUrl
+      }
+    }
+  ];
+
+  if (Array.isArray(locArticle.faqs) && locArticle.faqs.length) {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: locArticle.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.a
+        }
+      }))
+    });
+  }
+
+  let el = existing;
+  if (!el) {
+    el = document.createElement('script');
+    el.id = 'dynamicArticleSchema';
+    el.type = 'application/ld+json';
+    document.head.appendChild(el);
+  }
+  el.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+}
+
 function applySeoHead(article = null) {
   if (!article) {
     document.title =
@@ -161,9 +260,10 @@ function applySeoHead(article = null) {
       'description',
       'Practical home repair checklists, solar & UPS tips, provider growth guides, and legal consultation insights from SkillConnect.'
     );
-    setHeadMeta('meta', 'name', 'keywords', 'SkillConnect blog, technician safety Pakistan, solar checklist, Advocate guide');
+    setHeadMeta('meta', 'name', 'keywords', 'SkillConnect blog, Karachi electricians, Karachi plumbers, solar checklist, Advocate guide');
     setHeadMeta('meta', 'name', 'robots', 'index, follow');
-    setHeadMeta('link', 'rel', 'canonical', 'https://orionfxservis.github.io/SkillConnect/pages/blogs.html');
+    setHeadMeta('link', 'rel', 'canonical', `${SITE_BASE_URL}/pages/blogs.html`);
+    syncArticleJsonLd(null, null);
     return;
   }
 
@@ -181,8 +281,9 @@ function applySeoHead(article = null) {
     'link',
     'rel',
     'canonical',
-    article.canonicalUrl || `https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=${encodeURIComponent(article.slug || article.id)}`
+    article.canonicalUrl || `${SITE_BASE_URL}/pages/blogs.html?article=${encodeURIComponent(article.slug || article.id)}`
   );
+  syncArticleJsonLd(article, loc);
 }
 
 function navigateToArticle(articleKey, push = true) {
@@ -242,6 +343,10 @@ function renderBlogCardHtml(rawPost, isFeatured = false) {
   const post = getLocalizedArticle(rawPost);
   const copy = BLOG_PAGE_COPY[currentLang] || BLOG_PAGE_COPY.en;
   const slugOrId = rawPost.slug || rawPost.id;
+  const updatedStr =
+    rawPost.updatedDate && rawPost.updatedDate !== rawPost.date
+      ? `<span>&bull;</span><span>${escBlogHtml(copy.updatedLabel)} ${escBlogHtml(rawPost.updatedDate)}</span>`
+      : '';
   return `
     <article class="blog-card ${isFeatured ? 'blog-card-featured' : ''}">
       <div class="blog-card-thumb">
@@ -251,6 +356,7 @@ function renderBlogCardHtml(rawPost, isFeatured = false) {
       <div class="blog-card-body">
         <div class="blog-meta-row">
           <span>${escBlogHtml(rawPost.date)}</span>
+          ${updatedStr}
           <span>&bull;</span>
           <span>${escBlogHtml(post.readTime)}</span>
         </div>
@@ -323,12 +429,30 @@ function renderDirectoryView() {
   });
 
   if (!filtered.length) {
+    const copy = BLOG_PAGE_COPY[currentLang] || BLOG_PAGE_COPY.en;
     gridEl.innerHTML = '';
-    emptyEl?.classList.remove('hidden');
+    if (emptyEl) {
+      emptyEl.innerHTML = `
+        <h3>${escBlogHtml(copy.emptyTitle)}</h3>
+        <p>${escBlogHtml(copy.emptyDesc)}</p>
+        <button type="button" class="btn btn-primary btn-sm" id="resetBlogFilterBtn">${escBlogHtml(copy.emptyReset)}</button>
+      `;
+      emptyEl.classList.remove('hidden');
+      document.getElementById('resetBlogFilterBtn')?.addEventListener('click', () => {
+        selectedCategory = 'All';
+        searchTerm = '';
+        const input = document.getElementById('blogSearchInput');
+        if (input) input.value = '';
+        renderDirectoryView();
+      });
+    }
     return;
   }
 
-  emptyEl?.classList.add('hidden');
+  if (emptyEl) {
+    emptyEl.classList.add('hidden');
+    emptyEl.innerHTML = '';
+  }
   gridEl.innerHTML = filtered
     .map((post, idx) => renderBlogCardHtml(post, idx === 0 && !q && selectedCategory === 'All'))
     .join('');
@@ -365,7 +489,9 @@ function renderArticleReaderView(rawArticle) {
         <div class="article-meta-bar">
           <span><strong>${escBlogHtml(copy.byPrefix)}</strong> ${escBlogHtml(article.author)}</span>
           <span>&bull;</span>
-          <span>${escBlogHtml(rawArticle.date)}</span>
+          <span><strong>${escBlogHtml(copy.publishedLabel)}</strong> ${escBlogHtml(rawArticle.date)}</span>
+          <span>&bull;</span>
+          <span><strong>${escBlogHtml(copy.updatedLabel)}</strong> ${escBlogHtml(rawArticle.updatedDate || rawArticle.date)}</span>
           <span>&bull;</span>
           <span>${escBlogHtml(article.readTime)}</span>
         </div>
@@ -409,6 +535,53 @@ function renderArticleReaderView(rawArticle) {
       </div>
 
       ${
+        Array.isArray(article.faqs) && article.faqs.length
+          ? `
+        <section class="article-faq-wrap" aria-label="${escBlogHtml(copy.faqHeading)}">
+          <h2>${escBlogHtml(copy.faqHeading)}</h2>
+          <div class="faq-list">
+            ${article.faqs
+              .map(
+                (faq, idx) => `
+              <div class="faq-item ${idx === 0 ? 'open' : ''}">
+                <button type="button" class="faq-trigger" aria-expanded="${idx === 0 ? 'true' : 'false'}">
+                  <span>${escBlogHtml(faq.q)}</span>
+                  <span class="faq-chevron" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer">${escBlogHtml(faq.a)}</div>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        </section>
+      `
+          : ''
+      }
+
+      ${
+        Array.isArray(article.relatedLinks) && article.relatedLinks.length
+          ? `
+        <aside class="geo-related-box article-related-box">
+          <h3>${escBlogHtml(copy.relatedHeading)}</h3>
+          <p>${escBlogHtml(copy.relatedDesc)}</p>
+          <div class="service-guide-links">
+            ${article.relatedLinks
+              .map((item) => {
+                const isInternalBlog = String(item.href || '').startsWith('?article=');
+                const slugTarget = isInternalBlog ? decodeURIComponent(item.href.slice('?article='.length)) : '';
+                return `<a href="${escBlogHtml(item.href)}" class="service-guide-pill" ${
+                  isInternalBlog ? `data-open-article="${escBlogHtml(slugTarget)}"` : ''
+                }>${escBlogHtml(item.label)}</a>`;
+              })
+              .join('')}
+          </div>
+        </aside>
+      `
+          : ''
+      }
+
+      ${
         Array.isArray(article.tags) && article.tags.length
           ? `
         <div class="article-tags-row" aria-label="Article Tags">
@@ -450,6 +623,14 @@ function renderArticleReaderView(rawArticle) {
 
   document.getElementById('backToAllBlogsBtn')?.addEventListener('click', () => navigateToArticle(''));
   document.getElementById('viewAllArticlesInlineBtn')?.addEventListener('click', () => navigateToArticle(''));
+  readerInner.querySelectorAll('.article-faq-wrap .faq-trigger').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const parent = trigger.closest('.faq-item');
+      if (!parent) return;
+      const isOpen = parent.classList.toggle('open');
+      trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  });
   readerInner.querySelectorAll('[data-filter-tag]').forEach((btn) => {
     btn.addEventListener('click', () => {
       searchTerm = btn.dataset.filterTag || '';
@@ -527,10 +708,9 @@ async function syncPublishedBlogsFromFirebase() {
     if (!snap.empty) {
       const liveBlogs = snap.docs
         .map((docSnap) => normalizeBlogRecord({ id: docSnap.id, ...docSnap.data() }))
-        .filter((b) => b.status === 'PUBLISHED')
-        .sort((a, b) => (a.sortOrder || 99) - (b.sortOrder || 99));
+        .filter((b) => b.status === 'PUBLISHED');
       if (liveBlogs.length) {
-        allArticles = liveBlogs;
+        allArticles = mergePublishedBlogs(BLOG_ARTICLES, liveBlogs);
         renderBlogPage();
       }
     }

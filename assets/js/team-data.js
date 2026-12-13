@@ -3,12 +3,52 @@
    Used by landing page (/index.html), /pages/team.html, and Admin Console.
    ============================================================================ */
 
-export const DEFAULT_TEAM_MEMBERS = [];
-
 export const TEAM_GROUPS = {
   EXECUTIVE: 'EXECUTIVE',
   STAFF: 'STAFF'
 };
+
+export const DEFAULT_TEAM_MEMBERS = [
+  {
+    memberId: 'tariq_ziad',
+    teamGroup: TEAM_GROUPS.EXECUTIVE,
+    name: 'Tariq Ziad',
+    designation: 'Marketing Incharge',
+    designationUr: 'مارکیٹنگ انچارج',
+    bio: 'Leads SkillConnect marketing, outreach campaigns, and local service partner engagement across Karachi.',
+    bioUr: 'کراچی بھر میں اسکل کنیکٹ کی مارکیٹنگ، عوامی رابطہ مہمات اور مقامی سروس پارٹنرز کے روابط کی قیادت کرتے ہیں۔',
+    photoData: '',
+    sortOrder: 1,
+    active: true,
+    featured: true
+  },
+  {
+    memberId: 'jahangir_hussin',
+    teamGroup: TEAM_GROUPS.STAFF,
+    name: 'Jahangir Hussin',
+    designation: 'Social Media Marketer',
+    designationUr: 'سوشل میڈیا مارکیٹر',
+    bio: 'Manages social media outreach, trade awareness content, and digital community engagement for SkillConnect.',
+    bioUr: 'اسکل کنیکٹ کے لیے سوشل میڈیا مہمات، آگاہی مواد اور ڈیجیٹل کمیونٹی رابطے سنبھالتے ہیں۔',
+    photoData: '',
+    sortOrder: 2,
+    active: true,
+    featured: true
+  },
+  {
+    memberId: 'hafsah_hussain',
+    teamGroup: TEAM_GROUPS.STAFF,
+    name: 'Hafsah Hussain',
+    designation: 'Social Media Marketer',
+    designationUr: 'سوشل میڈیا مارکیٹر',
+    bio: 'Coordinates digital campaigns, informative homeowner guides, and brand storytelling across SkillConnect channels.',
+    bioUr: 'اسکل کنیکٹ کے پلیٹ فارمز پر ڈیجیٹل مہمات، صارفین کے لیے معلوماتی گائیڈز اور برانڈ آگاہی کو منظم کرتی ہیں۔',
+    photoData: '',
+    sortOrder: 3,
+    active: true,
+    featured: true
+  }
+];
 
 export function normalizeTeamGroup(rawGroup) {
   const clean = String(rawGroup || '').trim().toUpperCase();

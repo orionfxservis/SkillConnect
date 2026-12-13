@@ -17,7 +17,13 @@ import {
   where
 } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
 import { renderQrSvg } from './qr-svg.js';
-import { BLOG_ARTICLES, getLocalizedBlogRecord, normalizeBlogRecord, pickLandingBlogs } from './blogs-data.js';
+import {
+  BLOG_ARTICLES,
+  getLocalizedBlogRecord,
+  mergePublishedBlogs,
+  normalizeBlogRecord,
+  pickLandingBlogs
+} from './blogs-data.js';
 import { DEFAULT_BUSINESS_PARTNERS, normalizePartnerRecord } from './partners-data.js';
 import { DEFAULT_TEAM_MEMBERS, getTeamInitials, normalizeTeamMemberRecord } from './team-data.js';
 import { DEFAULT_PROMO_VIDEOS, normalizeVideoRecord, parseVideoSource } from './videos-data.js';
@@ -1748,7 +1754,7 @@ async function syncFromSharedFirebase() {
         .map((docSnap) => normalizeBlogRecord({ id: docSnap.id, ...docSnap.data() }))
         .filter((b) => b.status === 'PUBLISHED');
       if (liveBlogs.length) {
-        activeBlogs = liveBlogs;
+        activeBlogs = mergePublishedBlogs(BLOG_ARTICLES, liveBlogs);
         renderLandingBlogs();
       }
     }
@@ -1780,8 +1786,10 @@ async function syncFromSharedFirebase() {
         .map((docSnap) => normalizeTeamMemberRecord({ id: docSnap.id, ...docSnap.data() }))
         .filter((m) => m.active !== false && m.featured !== false)
         .sort((a, b) => (a.sortOrder || 99) - (b.sortOrder || 99));
-      activeTeamMembers = liveMembers;
-      renderLandingTeam();
+      if (liveMembers.length) {
+        activeTeamMembers = liveMembers;
+        renderLandingTeam();
+      }
     }
 
     const anyFulfilled = [catSnap, bannerSnap, techSnap, blogSnap, partnerSnap, videoSnap, teamSnap].some(

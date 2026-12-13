@@ -367,11 +367,16 @@ async function syncTeamMembersFromFirebase() {
     const snap = await getDocs(
       query(collection(db, 'team_members'), where('active', '==', true))
     );
-    teamMembersList = snap.docs
-      .map((docSnap) => normalizeTeamMemberRecord({ id: docSnap.id, ...docSnap.data() }))
-      .filter((m) => m.active !== false)
-      .sort((a, b) => (a.sortOrder || 99) - (b.sortOrder || 99));
-    renderTeamDirectory();
+    if (!snap.empty) {
+      const liveMembers = snap.docs
+        .map((docSnap) => normalizeTeamMemberRecord({ id: docSnap.id, ...docSnap.data() }))
+        .filter((m) => m.active !== false)
+        .sort((a, b) => (a.sortOrder || 99) - (b.sortOrder || 99));
+      if (liveMembers.length) {
+        teamMembersList = liveMembers;
+        renderTeamDirectory();
+      }
+    }
   } catch (err) {
     console.warn('Team directory Firestore sync notice:', err?.message || err);
   }

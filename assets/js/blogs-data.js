@@ -3,6 +3,8 @@
    Used by index.html (3 Landing Cards), /pages/blogs.html, and Admin Console
    ============================================================================ */
 
+import { KARACHI_PRIORITY_BLOGS } from './blogs-karachi-guides.js';
+
 export function escBlogHtml(value) {
   return String(value ?? '')
     .replaceAll('&', '&amp;')
@@ -119,6 +121,27 @@ function parseTagList(rawTags) {
     .filter(Boolean);
 }
 
+function normalizeFaqList(rawFaqs) {
+  if (!Array.isArray(rawFaqs)) return [];
+  return rawFaqs
+    .map((item) => ({
+      q: String(item?.q || item?.question || '').trim(),
+      a: String(item?.a || item?.answer || '').trim()
+    }))
+    .filter((item) => item.q && item.a);
+}
+
+function normalizeRelatedLinks(rawLinks) {
+  if (!Array.isArray(rawLinks)) return [];
+  return rawLinks
+    .map((item) => ({
+      label: String(item?.label || '').trim(),
+      labelUr: String(item?.labelUr || '').trim(),
+      href: String(item?.href || '').trim()
+    }))
+    .filter((item) => item.label && item.href);
+}
+
 export function normalizeBlogRecord(raw = {}) {
   const title = String(raw.title || 'Untitled Article').trim();
   const slug = slugifyBlogTitle(raw.slug || raw.blogId || raw.id || title) || `blog-${Date.now()}`;
@@ -131,6 +154,8 @@ export function normalizeBlogRecord(raw = {}) {
   const image = String(raw.imageData || raw.image || 'assets/images/blogs/blog_solar_tech.jpg').trim();
   const tags = parseTagList(raw.tags);
   const tagsUr = parseTagList(raw.tagsUr);
+  const publishedDate = String(raw.date || raw.publishDate || '2026-12-03').trim();
+  const updatedDate = String(raw.updatedDate || publishedDate).trim();
 
   return {
     id: blogId,
@@ -153,6 +178,9 @@ export function normalizeBlogRecord(raw = {}) {
     highlightsUr: Array.isArray(raw.highlightsUr)
       ? raw.highlightsUr.map((h) => String(h || '').trim()).filter(Boolean)
       : [],
+    faqs: normalizeFaqList(raw.faqs),
+    faqsUr: normalizeFaqList(raw.faqsUr),
+    relatedLinks: normalizeRelatedLinks(raw.relatedLinks),
     seoTitle: String(raw.seoTitle || `${title} | SkillConnect Blog`).trim(),
     seoTitleUr: String(raw.seoTitleUr || '').trim(),
     metaDescription: String(raw.metaDescription || raw.excerpt || '').trim(),
@@ -165,7 +193,8 @@ export function normalizeBlogRecord(raw = {}) {
     tagsUr,
     author: String(raw.author || 'SkillConnect Editorial Team').trim(),
     authorUr: String(raw.authorUr || '').trim(),
-    date: String(raw.date || raw.publishDate || '2026-12-03').trim(),
+    date: publishedDate,
+    updatedDate,
     readTime: String(raw.readTime || estimateReadingTime(content)).trim(),
     readTimeUr: String(raw.readTimeUr || '').trim(),
     status: ['PUBLISHED', 'DRAFT', 'SCHEDULED'].includes(String(raw.status || '').toUpperCase())
@@ -237,6 +266,16 @@ export const DEFAULT_BLOG_URDU_MAP = {
           'SkillConnect کی سولر اور الیکٹریکل سسٹمز کیٹیگری کے ذریعے آپ آزاد سولر انسٹالرز اور انورٹر ٹیکنیشنز کو فاصلے اور وزٹ فیس کے ساتھ دیکھ کر براہِ راست رابطہ کر سکتے ہیں۔'
         ]
       }
+    ],
+    faqsUr: [
+      {
+        q: 'کراچی میں سولر پینل کب صاف کرنے چاہئیں؟',
+        a: 'ساحلی گردوغبار کی وجہ سے ہر 10 سے 15 دن بعد صبح سویرے ٹھنڈے شیشے پر نرم پانی سے صفائی کریں۔'
+      },
+      {
+        q: 'کیا ہائبرڈ انورٹر کے لیے ارتھنگ ضروری ہے؟',
+        a: 'جی ہاں، سولر پینل فریم، ایس پی ڈی اور انورٹر کے لیے علیحدہ ارتھنگ سرج اور کرنٹ سے بچاؤ کے لیے بے حد ضروری ہے۔'
+      }
     ]
   },
   'hire-verified-technician-safely': {
@@ -280,6 +319,12 @@ export const DEFAULT_BLOG_URDU_MAP = {
         paragraphs: [
           'درخواست جمع ہونے کے بعد بکنگ پینڈنگ، منظور شدہ، راستے میں اور مکمل مراحل سے گزرتی ہے۔ کسی بھی شکایت یا مدد کے لیے ان ایپ سپورٹ ٹیب سے براہِ راست رابطہ کیا جا سکتا ہے۔'
         ]
+      }
+    ],
+    faqsUr: [
+      {
+        q: 'کیا SkillConnect ٹیکنیشن کے کام کی ضمانت دیتا ہے؟',
+        a: 'نہیں۔ SkillConnect صارفین اور آزاد ٹیکنیشنز کو جوڑنے کا پلیٹ فارم ہے؛ کام اور قیمت کی تمام شرائط فریقین اپنی ذمہ داری پر براہِ راست طے کرتے ہیں۔'
       }
     ]
   },
@@ -325,6 +370,12 @@ export const DEFAULT_BLOG_URDU_MAP = {
           'SkillConnect اور Orion Fx صرف ایک ٹیکنالوجی ڈائریکٹری اور رابطہ پل کے طور پر کام کرتے ہیں۔ ہم صارف یا وکیل کے ذمہ دار نہیں ہیں؛ آزاد وکلاء اپنے پیشہ ورانہ لائسنس، مشورے اور فیس کے خود ذمہ دار ہوتے ہیں۔'
         ]
       }
+    ],
+    faqsUr: [
+      {
+        q: 'پہلی قانونی مشاورت میں کون سے کاغذات ساتھ لائیں؟',
+        a: 'معاہدے، پراپرٹی رجسٹری یا نوٹس کی کاپیاں اور تاریخوں کی مختصر تحریری ترتیب ساتھ لانا وقت بچاتا ہے۔'
+      }
     ]
   },
   'grow-your-trade-business': {
@@ -369,6 +420,12 @@ export const DEFAULT_BLOG_URDU_MAP = {
           'اگر آپ پرنٹنگ پریس، آٹو ورکشاپ، منرل واٹر پلانٹ یا سولر شوروم چلاتے ہیں تو ہوم اسکرین اور کیٹیگری بینرز کے ذریعے صارفین براہِ راست آپ کی پیشکش تک پہنچ سکتے ہیں۔'
         ]
       }
+    ],
+    faqsUr: [
+      {
+        q: 'زیادہ کسٹمر بکنگز کے لیے سب سے اہم چیز کیا ہے؟',
+        a: 'درست GPS لوکیشن، واضح وزٹ فیس، اصل پروفائل تصویر اور دستیاب ہونے پر آن لائن اسٹیٹس رکھنا سب سے مؤثر ہے۔'
+      }
     ]
   }
 };
@@ -379,6 +436,10 @@ export function getLocalizedBlogRecord(article, lang = 'en') {
     return {
       ...base,
       categoryDisplay: base.category,
+      relatedLinks: (base.relatedLinks || []).map((l) => ({
+        label: l.label,
+        href: l.href
+      })),
       isUrduAvailable: Boolean(
         base.titleUr || base.contentUr || base.excerptUr || DEFAULT_BLOG_URDU_MAP[base.blogId] || DEFAULT_BLOG_URDU_MAP[base.slug]
       )
@@ -405,6 +466,16 @@ export function getLocalizedBlogRecord(article, lang = 'en') {
     Array.isArray(base.highlightsUr) && base.highlightsUr.length
       ? base.highlightsUr
       : urStatic.highlightsUr || base.highlights;
+  const faqsUr =
+    Array.isArray(base.faqsUr) && base.faqsUr.length
+      ? base.faqsUr
+      : Array.isArray(urStatic.faqsUr) && urStatic.faqsUr.length
+        ? urStatic.faqsUr
+        : base.faqs;
+  const relatedLinksUr = (base.relatedLinks || []).map((l) => ({
+    label: l.labelUr || l.label,
+    href: l.href
+  }));
   const imageAltUr = base.imageAltUr || urStatic.imageAltUr || base.imageAlt || titleUr;
   const seoTitleUr = base.seoTitleUr || urStatic.seoTitleUr || (titleUr ? `${titleUr} | SkillConnect بلاگ` : base.seoTitle);
   const metaDescriptionUr = base.metaDescriptionUr || urStatic.metaDescriptionUr || excerptUr || base.metaDescription;
@@ -425,6 +496,8 @@ export function getLocalizedBlogRecord(article, lang = 'en') {
     content: contentUr || base.content,
     sections: sectionsUr,
     highlights: highlightsUr,
+    faqs: faqsUr,
+    relatedLinks: relatedLinksUr,
     seoTitle: seoTitleUr,
     metaDescription: metaDescriptionUr,
     focusKeywords: focusKeywordsUr,
@@ -452,11 +525,26 @@ const RAW_DEFAULT_BLOG_ARTICLES = [
     tags: ['Solar Panels', 'Hybrid Inverter', 'UPS Backup', 'Home Safety'],
     author: 'Tariq Mahmood • SkillConnect Technical Desk',
     date: '2026-12-01',
+    updatedDate: '2026-12-12',
     readTime: '5 min read',
     status: 'PUBLISHED',
-    featuredOnHome: true,
+    featuredOnHome: false,
     allowIndexing: true,
-    sortOrder: 1,
+    sortOrder: 11,
+    faqs: [
+      {
+        q: 'How often should solar panels be cleaned in Karachi?',
+        a: 'Coastal humidity and dust usually require gentle morning washing every 10–15 days using soft water on cool glass.'
+      },
+      {
+        q: 'Do hybrid inverters require dedicated earthing?',
+        a: 'Yes, separate AC/DC earthing and DC surge protection devices (SPDs) help protect panels, inverters, and home appliances.'
+      }
+    ],
+    relatedLinks: [
+      { label: 'Solar Services in Karachi', labelUr: 'کراچی سولر سروسز', href: '../solar-services-in-karachi.html' },
+      { label: 'Solar & Electrical Hub', labelUr: 'سولر اور الیکٹریکل سروسز', href: '../karachi/solar-electrical-systems/' }
+    ],
     highlights: [
       'Calculate real running wattage (fans, inverter ACs, fridge, lights) before upgrading panels or batteries.',
       'Always use properly rated DC circuit breakers, SPD surge protection, and dedicated earthing rods.',
@@ -508,11 +596,23 @@ const RAW_DEFAULT_BLOG_ARTICLES = [
     tags: ['Home Safety', 'Local Pros', 'Customer Guide', 'Plumbing & AC'],
     author: 'Ayesha Siddiqui • SkillConnect Guide Desk',
     date: '2026-12-02',
+    updatedDate: '2026-12-12',
     readTime: '4 min read',
     status: 'PUBLISHED',
-    featuredOnHome: true,
+    featuredOnHome: false,
     allowIndexing: true,
-    sortOrder: 2,
+    sortOrder: 12,
+    faqs: [
+      {
+        q: 'Does SkillConnect guarantee a technician’s work?',
+        a: 'No. SkillConnect provides a discovery and booking platform only and is not responsible for Customers or Technical Persons.'
+      }
+    ],
+    relatedLinks: [
+      { label: 'Electricians in Karachi', labelUr: 'کراچی الیکٹریشنز', href: '../electricians-in-karachi.html' },
+      { label: 'Plumbers in Karachi', labelUr: 'کراچی پلمبرز', href: '../plumbers-in-karachi.html' },
+      { label: 'Compare Providers Guide', labelUr: 'پرووائیڈر موازنہ گائیڈ', href: '?article=how-to-compare-service-providers-before-booking' }
+    ],
     highlights: [
       'Review the technician’s stated skills, experience, and customer ratings before confirming a job.',
       'Confirm the standard inspection visit fee separately from replacement parts or full job estimates.',
@@ -562,11 +662,22 @@ const RAW_DEFAULT_BLOG_ARTICLES = [
     tags: ['Legal Advocates', 'Family Law', 'Property Registry', 'Bar Council'],
     author: 'Hina Khan • SkillConnect Legal Directory Desk',
     date: '2026-12-03',
+    updatedDate: '2026-12-12',
     readTime: '5 min read',
     status: 'PUBLISHED',
-    featuredOnHome: true,
+    featuredOnHome: false,
     allowIndexing: true,
-    sortOrder: 3,
+    sortOrder: 13,
+    faqs: [
+      {
+        q: 'What should I bring to an initial Advocate consultation?',
+        a: 'Bring copies of property deeds, contracts, notices, and a short chronological list of dates so the Advocate can review facts efficiently.'
+      }
+    ],
+    relatedLinks: [
+      { label: 'Legal Advocates in Karachi', labelUr: 'کراچی وکلاء گائیڈ', href: '../advocates-in-karachi.html' },
+      { label: 'Legal Services Hub', labelUr: 'قانونی خدمات', href: '../karachi/legal-advocate-services/' }
+    ],
     highlights: [
       'Confirm the Advocate’s practice area (Civil, Criminal, Family, Property, Tax, or Corporate) matches your matter.',
       'Confirm Provincial Bar Council enrolment details and chamber address directly with the Advocate.',
@@ -616,11 +727,22 @@ const RAW_DEFAULT_BLOG_ARTICLES = [
     tags: ['For Pros', 'Workshops', 'Printing Press', 'Business Growth'],
     author: 'Kamran Qureshi • Orion Fx Partner Success',
     date: '2026-12-03',
+    updatedDate: '2026-12-12',
     readTime: '6 min read',
     status: 'PUBLISHED',
     featuredOnHome: false,
     allowIndexing: true,
-    sortOrder: 4,
+    sortOrder: 14,
+    faqs: [
+      {
+        q: 'What helps a local technician rank well on SkillConnect?',
+        a: 'Keep your profile photo clear, visit fee transparent, GPS area updated, and availability toggle accurate when ready for nearby jobs.'
+      }
+    ],
+    relatedLinks: [
+      { label: 'Mechanics in Karachi', labelUr: 'کراچی مکینکس', href: '../mechanics-in-karachi.html' },
+      { label: 'Printing & Business Hub', labelUr: 'پرنٹنگ اور کاروبار', href: '../karachi/printing-advertising-services/' }
+    ],
     highlights: [
       'Complete profiles with clear local photos, accurate GPS pins, and full specialty tags convert up to 3x better.',
       'Keeping your Availability toggle accurate improves customer trust and repeat bookings.',
@@ -655,4 +777,44 @@ const RAW_DEFAULT_BLOG_ARTICLES = [
   }
 ];
 
-export const BLOG_ARTICLES = RAW_DEFAULT_BLOG_ARTICLES.map(normalizeBlogRecord);
+export const BLOG_ARTICLES = [
+  ...KARACHI_PRIORITY_BLOGS,
+  ...RAW_DEFAULT_BLOG_ARTICLES
+]
+  .map(normalizeBlogRecord)
+  .sort((a, b) => (a.sortOrder || 99) - (b.sortOrder || 99));
+
+export function mergePublishedBlogs(defaultBlogs = BLOG_ARTICLES, liveBlogs = []) {
+  const bySlugOrId = new Map();
+
+  for (const item of defaultBlogs || []) {
+    const norm = normalizeBlogRecord(item);
+    bySlugOrId.set(norm.slug || norm.blogId || norm.id, norm);
+  }
+
+  for (const rawLive of liveBlogs || []) {
+    const live = normalizeBlogRecord(rawLive);
+    const existing =
+      bySlugOrId.get(live.slug) ||
+      bySlugOrId.get(live.blogId) ||
+      [...bySlugOrId.values()].find((x) => x.blogId === live.blogId || x.id === live.id || x.slug === live.slug);
+
+    if (existing) {
+      const key = existing.slug || existing.blogId || existing.id;
+      bySlugOrId.set(key, {
+        ...existing,
+        ...live,
+        updatedDate: live.updatedDate || existing.updatedDate || live.date,
+        faqs: live.faqs && live.faqs.length ? live.faqs : existing.faqs,
+        faqsUr: live.faqsUr && live.faqsUr.length ? live.faqsUr : existing.faqsUr,
+        relatedLinks: live.relatedLinks && live.relatedLinks.length ? live.relatedLinks : existing.relatedLinks
+      });
+    } else {
+      bySlugOrId.set(live.slug || live.blogId || live.id, live);
+    }
+  }
+
+  return [...bySlugOrId.values()]
+    .filter((b) => b.status === 'PUBLISHED')
+    .sort((a, b) => (a.sortOrder || 99) - (b.sortOrder || 99));
+}

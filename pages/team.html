@@ -9,6 +9,14 @@
     content="Meet the Executive, Incharge, and Staff team members powering SkillConnect across Karachi and Pakistan."
   />
   <link rel="canonical" href="https://orionfxservis.github.io/SkillConnect/pages/team.html" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SkillConnect" />
+  <meta property="og:title" content="Team Members | SkillConnect – Executive, Incharge &amp; Staff" />
+  <meta property="og:description" content="Meet the Executive, Incharge, and Staff team members powering SkillConnect across Karachi and Pakistan." />
+  <meta property="og:url" content="https://orionfxservis.github.io/SkillConnect/pages/team.html" />
+  <meta property="og:image" content="https://orionfxservis.github.io/SkillConnect/assets/images/mobile/skillconnect_logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="../assets/images/mobile/skillconnect_logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,6 +25,59 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="../assets/css/landing.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://orionfxservis.github.io/SkillConnect/#organization",
+        "name": "Orion Fx / Orion Fx Services",
+        "url": "https://orionfxservis.github.io/SkillConnect/",
+        "email": "support@skillconnect.orionfx.net",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://orionfxservis.github.io/SkillConnect/assets/images/mobile/skillconnect_logo.png"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://orionfxservis.github.io/SkillConnect/pages/team.html",
+        "url": "https://orionfxservis.github.io/SkillConnect/pages/team.html",
+        "name": "Team Members | SkillConnect – Executive, Incharge & Staff",
+        "description": "Meet the Executive, Incharge, and Staff team members powering SkillConnect across Karachi and Pakistan.",
+        "isPartOf": {
+          "@id": "https://orionfxservis.github.io/SkillConnect/#website"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://orionfxservis.github.io/SkillConnect/" },
+          { "@type": "ListItem", "position": 2, "name": "Team Members", "item": "https://orionfxservis.github.io/SkillConnect/pages/team.html" }
+        ]
+      },
+      {
+        "@type": "Person",
+        "name": "Tariq Ziad",
+        "jobTitle": "Marketing Incharge",
+        "worksFor": { "@id": "https://orionfxservis.github.io/SkillConnect/#organization" }
+      },
+      {
+        "@type": "Person",
+        "name": "Jahangir Hussin",
+        "jobTitle": "Social Media Marketer",
+        "worksFor": { "@id": "https://orionfxservis.github.io/SkillConnect/#organization" }
+      },
+      {
+        "@type": "Person",
+        "name": "Hafsah Hussain",
+        "jobTitle": "Social Media Marketer",
+        "worksFor": { "@id": "https://orionfxservis.github.io/SkillConnect/#organization" }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <!-- ==================== STANDARD SUBPAGE HEADER ==================== -->
@@ -25,7 +86,7 @@
       <div class="pp-brand">
         <img src="../assets/images/mobile/skillconnect_logo.png" alt="SkillConnect Logo" />
         <div>
-          <h1>SKILLCONNECT &ndash; MEET OUR TEAM</h1>
+          <span class="pp-brand-title">SKILLCONNECT &ndash; MEET OUR TEAM</span>
           <p>Orion Fx / Orion Fx Services &bull; Executive, Incharge &amp; Staff Directory</p>
         </div>
       </div>
@@ -66,10 +127,17 @@
               Founders, directors, and operational incharges guiding SkillConnect&rsquo;s platform vision, quality standards, and partner network.
             </p>
           </div>
-          <span class="team-group-count" id="executiveCountPill">0 Members</span>
+          <span class="team-group-count" id="executiveCountPill">1 Member</span>
         </div>
 
-        <div class="team-directory-grid" id="executiveTeamGrid"></div>
+        <div class="team-directory-grid" id="executiveTeamGrid">
+          <article class="team-card">
+            <div class="team-avatar-ring"><span class="team-avatar-monogram" aria-hidden="true">TZ</span></div>
+            <h3 class="team-member-name">Tariq Ziad</h3>
+            <p class="team-member-role">Marketing Incharge</p>
+            <p class="team-member-bio">Leads SkillConnect marketing, outreach campaigns, and local service partner engagement across Karachi.</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -84,10 +152,21 @@
               Specialists, coordinators, and support personnel keeping onboarding, customer care, and daily operations running smoothly.
             </p>
           </div>
-          <span class="team-group-count" id="staffCountPill">0 Members</span>
+          <span class="team-group-count" id="staffCountPill">2 Members</span>
         </div>
 
-        <div class="team-directory-grid team-staff-grid" id="staffTeamGrid"></div>
+        <div class="team-directory-grid team-staff-grid" id="staffTeamGrid">
+          <article class="team-card">
+            <div class="team-avatar-ring"><span class="team-avatar-monogram" aria-hidden="true">JH</span></div>
+            <h3 class="team-member-name">Jahangir Hussin</h3>
+            <p class="team-member-role">Social Media Marketer</p>
+          </article>
+          <article class="team-card">
+            <div class="team-avatar-ring"><span class="team-avatar-monogram" aria-hidden="true">HH</span></div>
+            <h3 class="team-member-name">Hafsah Hussain</h3>
+            <p class="team-member-role">Social Media Marketer</p>
+          </article>
+        </div>
       </div>
     </section>
   </main>
