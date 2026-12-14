@@ -3467,3 +3467,181 @@ select {
   font-weight: 400;
 }
 
+/* ==================== ADMIN LOGIN GATE ==================== */
+.auth-gate-overlay {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: radial-gradient(circle at top right, #065f46 0%, #022c22 52%, #011f18 100%);
+}
+
+.auth-gate-card {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 28px 26px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.auth-gate-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.auth-gate-logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  object-fit: contain;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  padding: 5px;
+  flex-shrink: 0;
+}
+
+.auth-gate-badge {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #065f46;
+  background: #dcfce7;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+
+.auth-gate-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.auth-gate-subtitle {
+  margin: 0 0 18px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #475569;
+}
+
+.auth-gate-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #065f46;
+}
+
+.auth-gate-spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2.5px solid #bbf7d0;
+  border-top-color: #027245;
+  animation: authGateSpin 0.8s linear infinite;
+}
+
+@keyframes authGateSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.auth-gate-notice {
+  margin-bottom: 14px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auth-gate-notice.info {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.auth-gate-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-gate-submit {
+  width: 100%;
+  padding: 11px 16px;
+  font-size: 13.5px;
+  margin-top: 4px;
+}
+
+.auth-gate-divider {
+  position: relative;
+  text-align: center;
+  margin: 16px 0;
+}
+
+.auth-gate-divider::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+.auth-gate-divider span {
+  position: relative;
+  background: #ffffff;
+  padding: 0 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.auth-gate-google-btn {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 13px;
+}
+
+.auth-gate-signedin-actions {
+  margin-top: 12px;
+}
+
+.auth-gate-footer {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #f1f5f9;
+  text-align: center;
+}
+
+.auth-gate-back-link {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #027245;
+  text-decoration: none;
+}
+
+.auth-gate-back-link:hover {
+  text-decoration: underline;
+}

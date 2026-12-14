@@ -811,6 +811,7 @@ function loadLocalData() {
 
 /* ==================== APPLICATION STATE ==================== */
 const state = {
+  authChecked: false,
   authUser: null,
   isLiveAdmin: false,
   publicSynced: false,
@@ -1444,38 +1445,64 @@ async function processTeamPhotoFileToDataUrl(file) {
 }
 
 /* ==================== FIREBASE AUTH & REAL-TIME SYNC ==================== */
+function showAuthGateNotice(html, isInfo = false) {
+  const el = document.getElementById('authGateNotice');
+  if (!el) return;
+  el.innerHTML = html;
+  el.classList.toggle('info', Boolean(isInfo));
+  el.classList.remove('hidden');
+}
+
+function hideAuthGateNotice() {
+  const el = document.getElementById('authGateNotice');
+  if (!el) return;
+  el.innerHTML = '';
+  el.classList.add('hidden');
+  el.classList.remove('info');
+}
+
 function updateAuthUi() {
+  const gateEl = document.getElementById('adminAuthGate');
+  const gateLoading = document.getElementById('authGateLoading');
+  const gateBody = document.getElementById('authGateBody');
+  const gateSignedInActions = document.getElementById('authGateSignedInActions');
+  const portalShell = document.getElementById('portalShell');
+
   const pillDot = document.getElementById('firebaseStatusDot');
   const pillText = document.getElementById('firebaseStatusText');
-  const googleBtn = document.getElementById('adminGoogleSignInBtn');
-  const emailBtn = document.getElementById('adminEmailSignInBtn');
   const signOutBtn = document.getElementById('adminSignOutBtn');
   const summaryEl = document.getElementById('adminAccountSummary');
 
+  if (!state.authChecked) {
+    gateEl?.classList.remove('hidden');
+    gateLoading?.classList.remove('hidden');
+    gateBody?.classList.add('hidden');
+    portalShell?.classList.add('hidden');
+    return;
+  }
+
+  gateLoading?.classList.add('hidden');
+
   if (state.isLiveAdmin && state.authUser) {
-    pillDot.classList.remove('offline');
-    pillText.textContent = `Live Firestore Admin (${state.authUser.email})`;
-    googleBtn?.classList.add('hidden');
-    emailBtn?.classList.add('hidden');
+    gateEl?.classList.add('hidden');
+    portalShell?.classList.remove('hidden');
+    pillDot?.classList.remove('offline');
+    if (pillText) pillText.textContent = `Live Firestore Admin (${state.authUser.email})`;
     signOutBtn?.classList.remove('hidden');
-    summaryEl.textContent = `${state.authUser.email} • Live`;
+    if (summaryEl) summaryEl.textContent = `${state.authUser.email} • Live`;
     hideNotice();
-  } else if (state.authUser) {
-    pillDot.classList.add('offline');
-    pillText.textContent = `Signed in (${state.authUser.email}) — Not Admin`;
-    googleBtn?.classList.add('hidden');
-    emailBtn?.classList.add('hidden');
-    signOutBtn?.classList.remove('hidden');
-    summaryEl.textContent = `Admin: ${ADMIN_EMAIL}`;
+    hideAuthGateNotice();
   } else {
-    pillDot.classList.add('offline');
-    pillText.textContent = state.publicSynced
-      ? 'Live Public Read + Local Preview Admin'
-      : 'Preview Mode (Sign in to sync Firestore)';
-    googleBtn?.classList.remove('hidden');
-    emailBtn?.classList.remove('hidden');
+    gateEl?.classList.remove('hidden');
+    gateBody?.classList.remove('hidden');
+    portalShell?.classList.add('hidden');
+    pillDot?.classList.add('offline');
     signOutBtn?.classList.add('hidden');
-    summaryEl.textContent = `${ADMIN_EMAIL} (Preview Mode)`;
+    if (state.authUser) {
+      gateSignedInActions?.classList.remove('hidden');
+    } else {
+      gateSignedInActions?.classList.add('hidden');
+    }
   }
 }
 
@@ -1687,142 +1714,133 @@ function startUserSupportListener(user) {
 
 function initFirebaseAuth() {
   subscribeAuthState((user) => {
+    state.authChecked = true;
     state.authUser = user || null;
     state.isLiveAdmin = isAdminUser(user);
-    startUserSupportListener(user);
 
     if (state.isLiveAdmin) {
       state.localBlogSaved = {};
       state.localBlogDeleted = new Set();
       hideNotice();
+      hideAuthGateNotice();
+      startUserSupportListener(user);
       startAdminListeners();
+      updateAuthUi();
+      renderAll();
       showToast('Connected as Live Firebase Admin');
-    } else {
-      state.liveCollections = {
-        categories: null,
-        banners: null,
-        technicians: null,
-        users: null,
-        subscriptions: null,
-        payments: null,
-        bookings: null,
-        complaints: null,
-        supportConversations: null,
-        expenseHeads: null,
-        expenses: null,
-        blogs: null,
-        partners: null,
-        teamMembers: null,
-        promoVideos: null
-      };
-      startPublicListeners();
-      if (user) {
-        const isUnverifiedAdminEmail =
-          String(user.email || '').toLowerCase() === ADMIN_EMAIL && !user.emailVerified;
-        if (isUnverifiedAdminEmail) {
-          showNotice(
-            `<span>Signed in as <strong>${esc(user.email)}</strong>, but email verification is pending. Verify your email so Firestore Admin rules unlock.</span>
-             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-               <button type="button" class="btn btn-outline btn-sm" id="sendAdminVerifyBtn">Send Verification Email</button>
-               <button type="button" class="btn btn-primary btn-sm" id="refreshVerifyStateBtn">I've Verified — Refresh</button>
-             </div>`
-          );
-          document.getElementById('sendAdminVerifyBtn')?.addEventListener('click', async () => {
-            await sendAdminVerificationEmail(user);
-            showToast(`Verification link sent to ${user.email}`);
-          });
-          document.getElementById('refreshVerifyStateBtn')?.addEventListener('click', async () => {
-            const refreshed = await refreshAdminSession();
-            state.authUser = refreshed;
-            state.isLiveAdmin = isAdminUser(refreshed);
-            updateAuthUi();
-            if (state.isLiveAdmin) {
-              hideNotice();
-              startAdminListeners();
-              renderAll();
-              showToast('Connected as Live Firebase Admin');
-            } else {
-              showToast('Email verification not confirmed yet. Click the link in your inbox first.');
-            }
-          });
-        } else {
-          showNotice(
-            `<span>Signed in as <strong>${esc(user.email)}</strong> (Technician / Customer test account kept separate). To unlock live Admin writes, sign out and sign in with <strong>${ADMIN_EMAIL}</strong>.</span>`
-          );
-        }
-      } else {
-        hideNotice();
-      }
+      return;
     }
+
+    stopLiveListeners();
+    startUserSupportListener(null);
+    state.liveCollections = {
+      categories: null,
+      banners: null,
+      technicians: null,
+      users: null,
+      subscriptions: null,
+      payments: null,
+      bookings: null,
+      complaints: null,
+      supportConversations: null,
+      expenseHeads: null,
+      expenses: null,
+      blogs: null,
+      partners: null,
+      teamMembers: null,
+      promoVideos: null
+    };
+
+    if (user) {
+      const isUnverifiedAdminEmail =
+        String(user.email || '').toLowerCase() === ADMIN_EMAIL && !user.emailVerified;
+      if (isUnverifiedAdminEmail) {
+        showAuthGateNotice(
+          `<span>Signed in as <strong>${esc(user.email)}</strong>, but email verification is pending. Verify your email to unlock the Admin Console.</span>
+           <div style="display:flex;gap:8px;flex-wrap:wrap;">
+             <button type="button" class="btn btn-outline btn-sm" id="sendAdminVerifyBtn">Send Verification Email</button>
+             <button type="button" class="btn btn-primary btn-sm" id="refreshVerifyStateBtn">I've Verified — Refresh</button>
+           </div>`,
+          true
+        );
+        document.getElementById('sendAdminVerifyBtn')?.addEventListener('click', async () => {
+          await sendAdminVerificationEmail(user);
+          showToast(`Verification link sent to ${user.email}`);
+        });
+        document.getElementById('refreshVerifyStateBtn')?.addEventListener('click', async () => {
+          const refreshed = await refreshAdminSession();
+          state.authUser = refreshed;
+          state.isLiveAdmin = isAdminUser(refreshed);
+          updateAuthUi();
+          if (state.isLiveAdmin) {
+            hideAuthGateNotice();
+            startAdminListeners();
+            renderAll();
+            showToast('Connected as Live Firebase Admin');
+          } else {
+            showToast('Email verification not confirmed yet. Click the link in your inbox first.');
+          }
+        });
+      } else {
+        showAuthGateNotice(
+          `<span>Signed in as <strong>${esc(user.email)}</strong>, which does not have Admin Console access. Sign out and sign in with an authorized administrator account (such as <strong>${esc(ADMIN_EMAIL)}</strong>).</span>`
+        );
+      }
+    } else {
+      hideAuthGateNotice();
+    }
+
     updateAuthUi();
-    renderAll();
   });
 }
 
 async function handleGoogleSignIn() {
+  hideAuthGateNotice();
   try {
     await signInAdminWithGoogle();
   } catch (err) {
     const code = err?.code || '';
     if (code === 'auth/unauthorized-domain') {
       const host = window.location.hostname || 'www.skillconnect.orionfx.net';
-      showNotice(
-        `<div><strong>Google Sign-In domain authorization needed:</strong> Add <code>${esc(host)}</code> in <strong>Firebase Console &rarr; Authentication &rarr; Settings &rarr; Authorized domains</strong> to enable live Firestore Admin writes on this domain.</div>
+      showAuthGateNotice(
+        `<div><strong>Google Sign-In domain authorization needed:</strong> Add <code>${esc(host)}</code> in <strong>Firebase Console &rarr; Authentication &rarr; Settings &rarr; Authorized domains</strong>, or sign in with your Admin Email &amp; Password above.</div>
          <button type="button" class="btn btn-outline btn-sm" id="copyAuthDomainBtn">Copy ${esc(host)}</button>`,
-        false
+        true
       );
       document.getElementById('copyAuthDomainBtn')?.addEventListener('click', () => {
         navigator.clipboard?.writeText(host);
         showToast(`Copied ${host}`);
       });
     } else if (code !== 'auth/popup-closed-by-user') {
-      showNotice(`Google Sign-In failed: ${esc(err.message || code)}`, true);
+      showAuthGateNotice(`Google Sign-In failed: ${esc(err.message || code)}`);
     }
   }
 }
 
-function openAdminEmailLoginModal() {
-  openAdminModal(`
-    <div class="modal-header">
-      <h3>Laptop Admin Sign-In</h3>
-      <button type="button" class="modal-close-btn" id="closeAdminModalBtn">&times;</button>
-    </div>
-    <p style="margin:0;font-size:12.5px;color:#475569;">
-      Sign in with the dedicated Admin account <strong>${esc(ADMIN_EMAIL)}</strong> to keep your mobile technician test account (<code>orionfxservis@gmail.com</code>) separate.
-    </p>
-    <form id="adminEmailLoginForm" style="display:flex;flex-direction:column;gap:10px;">
-      <label class="field-label">
-        Admin Email
-        <input type="email" id="adminLoginEmail" class="field-input" value="${esc(ADMIN_EMAIL)}" required />
-      </label>
-      <label class="field-label">
-        Password
-        <input type="password" id="adminLoginPassword" class="field-input" placeholder="Enter Firebase Auth password" required />
-      </label>
-      <div id="adminLoginErr" style="font-size:12px;color:#b91c1c;" class="hidden"></div>
-      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
-        <button type="button" class="btn btn-outline" id="cancelAdminLoginBtn">Cancel</button>
-        <button type="submit" class="btn btn-primary">Sign In as Admin</button>
-      </div>
-    </form>
-  `);
-  document.getElementById('closeAdminModalBtn')?.addEventListener('click', closeAdminModal);
-  document.getElementById('cancelAdminLoginBtn')?.addEventListener('click', closeAdminModal);
-  document.getElementById('adminEmailLoginForm')?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const errBox = document.getElementById('adminLoginErr');
-    errBox.classList.add('hidden');
-    try {
-      await signInAdminWithEmailPassword(
-        document.getElementById('adminLoginEmail').value,
-        document.getElementById('adminLoginPassword').value
-      );
-      closeAdminModal();
-    } catch (err) {
-      errBox.textContent = err?.message || 'Sign-in failed. Ensure Email/Password user exists in Firebase Console Authentication.';
-      errBox.classList.remove('hidden');
+async function handleGateEmailLoginSubmit(e) {
+  e.preventDefault();
+  hideAuthGateNotice();
+  const submitBtn = document.getElementById('gateEmailSubmitBtn');
+  const emailVal = document.getElementById('gateLoginEmail')?.value?.trim() || '';
+  const passVal = document.getElementById('gateLoginPassword')?.value || '';
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Signing in...';
+  }
+  try {
+    await signInAdminWithEmailPassword(emailVal, passVal);
+    const pwInput = document.getElementById('gateLoginPassword');
+    if (pwInput) pwInput.value = '';
+  } catch (err) {
+    showAuthGateNotice(
+      esc(err?.message || 'Sign-in failed. Verify your Admin email and password.')
+    );
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Sign In to Admin Console';
     }
-  });
+  }
 }
 
 /* ==================== ADMIN MODALS ==================== */
@@ -9291,9 +9309,10 @@ function renderAll() {
 }
 
 function bindStaticListeners() {
-  /* Auth & Topbar */
-  document.getElementById('adminGoogleSignInBtn')?.addEventListener('click', handleGoogleSignIn);
-  document.getElementById('adminEmailSignInBtn')?.addEventListener('click', openAdminEmailLoginModal);
+  /* Auth Gate & Topbar */
+  document.getElementById('authGateEmailForm')?.addEventListener('submit', handleGateEmailLoginSubmit);
+  document.getElementById('gateGoogleSignInBtn')?.addEventListener('click', handleGoogleSignIn);
+  document.getElementById('gateSignOutSwitchBtn')?.addEventListener('click', () => signOutAdmin());
   document.getElementById('adminSignOutBtn')?.addEventListener('click', () => signOutAdmin());
   document.getElementById('toggleMobileShowcaseBtn')?.addEventListener('click', () => {
     const pane = document.getElementById('mobileShowcasePane');
@@ -9407,7 +9426,7 @@ function bindStaticListeners() {
 
 /* Boot */
 bindStaticListeners();
-renderAll();
+updateAuthUi();
 initFirebaseAuth();
 (async () => {
   try {

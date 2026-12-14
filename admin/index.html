@@ -14,7 +14,84 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <div class="portal-shell">
+  <!-- ==================== ADMIN LOGIN GATE (SHOWN ONLY UNTIL ADMIN AUTHENTICATES) ==================== -->
+  <div class="auth-gate-overlay" id="adminAuthGate" role="main" aria-label="SkillConnect Admin Login">
+    <div class="auth-gate-card">
+      <div class="auth-gate-brand">
+        <img
+          src="../assets/images/mobile/skillconnect_logo.png"
+          alt="SkillConnect Logo"
+          class="auth-gate-logo"
+        />
+        <div>
+          <span class="auth-gate-badge">Authorized Admin Access Only</span>
+          <h1 class="auth-gate-title">SkillConnect Admin Console</h1>
+        </div>
+      </div>
+
+      <p class="auth-gate-subtitle">
+        Sign in with your administrator account to manage approvals, banners, payments, blogs, and platform operations.
+      </p>
+
+      <div id="authGateLoading" class="auth-gate-loading">
+        <span class="auth-gate-spinner" aria-hidden="true"></span>
+        <span>Checking admin session...</span>
+      </div>
+
+      <div id="authGateBody" class="hidden">
+        <div id="authGateNotice" class="auth-gate-notice hidden" role="alert"></div>
+
+        <form id="authGateEmailForm" class="auth-gate-form">
+          <label class="field-label">
+            Admin Email
+            <input
+              type="email"
+              id="gateLoginEmail"
+              class="field-input"
+              value="admin-skillconnect@orionfx.net"
+              autocomplete="username"
+              required
+            />
+          </label>
+          <label class="field-label">
+            Password
+            <input
+              type="password"
+              id="gateLoginPassword"
+              class="field-input"
+              placeholder="Enter admin password"
+              autocomplete="current-password"
+              required
+            />
+          </label>
+          <button type="submit" id="gateEmailSubmitBtn" class="btn btn-primary auth-gate-submit">
+            Sign In to Admin Console
+          </button>
+        </form>
+
+        <div class="auth-gate-divider"><span>or</span></div>
+
+        <button type="button" id="gateGoogleSignInBtn" class="btn btn-outline auth-gate-google-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.3-1.5 3.8-5.4 3.8-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.3 14.6 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12S6.7 21.6 12 21.6c6.9 0 9.6-4.8 9.6-7.3 0-.5-.1-.9-.1-1.3H12z"/>
+          </svg>
+          <span>Continue with Google Admin Account</span>
+        </button>
+
+        <div id="authGateSignedInActions" class="auth-gate-signedin-actions hidden">
+          <button type="button" id="gateSignOutSwitchBtn" class="btn btn-outline" style="width:100%;">
+            Sign Out &amp; Switch Account
+          </button>
+        </div>
+      </div>
+
+      <div class="auth-gate-footer">
+        <a href="../index.html" class="auth-gate-back-link">&larr; Back to Public Website</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="portal-shell hidden" id="portalShell">
     <!-- ==================== TOP BAR (LAPTOP ADMIN + MOBILE PREVIEW CONTROLS) ==================== -->
     <header class="portal-topbar">
       <div class="topbar-brand">
@@ -37,15 +114,9 @@
       <div class="topbar-actions">
         <div class="sync-status-pill" id="firebaseStatusPill">
           <span class="sync-dot offline" id="firebaseStatusDot"></span>
-          <span id="firebaseStatusText">Preview Mode (Sign in to sync Firestore)</span>
+          <span id="firebaseStatusText">Live Firestore Admin</span>
         </div>
 
-        <button type="button" id="adminGoogleSignInBtn" class="btn btn-primary">
-          Google Admin Sign-In
-        </button>
-        <button type="button" id="adminEmailSignInBtn" class="btn btn-soft">
-          Admin Email Login
-        </button>
         <button type="button" id="adminSignOutBtn" class="btn btn-outline hidden">
           Sign Out
         </button>
