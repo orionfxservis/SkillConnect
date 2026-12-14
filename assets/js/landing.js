@@ -28,6 +28,7 @@ import { DEFAULT_BUSINESS_PARTNERS, normalizePartnerRecord } from './partners-da
 import { DEFAULT_TEAM_MEMBERS, getTeamInitials, normalizeTeamMemberRecord } from './team-data.js';
 import { DEFAULT_PROMO_VIDEOS, normalizeVideoRecord, parseVideoSource } from './videos-data.js';
 import { ABOUT_US_CONTENT } from './about-data.js';
+import { installMediaFallbackListener, resolveMediaSource } from './media-fallback.js';
 import {
   CATEGORY_TRANSLATIONS_EN,
   CATEGORY_TRANSLATIONS_UR,
@@ -1044,10 +1045,12 @@ function renderLandingBlogs() {
   grid.innerHTML = featuredThree
     .map((rawPost) => {
       const post = getLocalizedBlogRecord(rawPost, currentLang);
+      const blogMedia = resolveMediaSource(rawPost.image);
+      const ghAttr = blogMedia.fallback ? ` data-gh-fallback="${esc(blogMedia.fallback)}"` : '';
       return `
       <article class="blog-card">
         <div class="blog-card-thumb">
-          <img src="${esc(rawPost.image)}" alt="${esc(post.imageAlt || post.title)}" loading="lazy" />
+          <img src="${esc(blogMedia.primary)}"${ghAttr} data-final-fallback="assets/images/blogs/blog_electrician_karachi.jpg" alt="${esc(post.imageAlt || post.title)}" loading="lazy" />
           <span class="blog-cat-pill">${esc(post.categoryDisplay || post.category)}</span>
         </div>
         <div class="blog-card-body">
@@ -1270,8 +1273,9 @@ function openTeamProfileModal(member) {
   const roleText = currentLang === 'ur' && member.designationUr ? member.designationUr : member.designation;
   const bioText = currentLang === 'ur' && member.bioUr ? member.bioUr : member.bio;
 
-  const avatarHtml = member.photoData
-    ? `<img src="${esc(member.photoData)}" alt="${esc(member.name)}" />`
+  const photoMedia = resolveMediaSource(member.photoData);
+  const avatarHtml = photoMedia.primary
+    ? `<img src="${esc(photoMedia.primary)}"${photoMedia.fallback ? ` data-gh-fallback="${esc(photoMedia.fallback)}"` : ''} data-monogram="${esc(getTeamInitials(member.name))}" alt="${esc(member.name)}" />`
     : `<span class="team-avatar-monogram" aria-hidden="true">${esc(getTeamInitials(member.name))}</span>`;
 
   const socialButtons = [
@@ -1350,8 +1354,9 @@ function renderLandingTeam() {
       const bioText = currentLang === 'ur' && member.bioUr ? member.bioUr : member.bio;
       const mobileNo = String(member.mobileNo || '').trim();
       const telHref = mobileNo ? `tel:${mobileNo.replace(/[^0-9+]/g, '')}` : '';
-      const avatarMarkup = member.photoData
-        ? `<img src="${esc(member.photoData)}" alt="${esc(member.name)}" loading="lazy" />`
+      const photoMedia = resolveMediaSource(member.photoData);
+      const avatarMarkup = photoMedia.primary
+        ? `<img src="${esc(photoMedia.primary)}"${photoMedia.fallback ? ` data-gh-fallback="${esc(photoMedia.fallback)}"` : ''} data-monogram="${esc(getTeamInitials(member.name))}" alt="${esc(member.name)}" loading="lazy" />`
         : `<span class="team-avatar-monogram" aria-hidden="true">${esc(getTeamInitials(member.name))}</span>`;
 
       const socialIcons = [
@@ -1421,8 +1426,9 @@ function renderLandingPartners() {
     .map((partner) => {
       const tagline =
         currentLang === 'ur' && partner.taglineUr ? partner.taglineUr : partner.tagline;
-      const logoMarkup = partner.logoData
-        ? `<img src="${esc(partner.logoData)}" alt="${esc(partner.name)} logo" loading="lazy" />`
+      const logoMedia = resolveMediaSource(partner.logoData);
+      const logoMarkup = logoMedia.primary
+        ? `<img src="${esc(logoMedia.primary)}"${logoMedia.fallback ? ` data-gh-fallback="${esc(logoMedia.fallback)}"` : ''} alt="${esc(partner.name)} logo" loading="lazy" />`
         : `<span class="partner-logo-monogram" aria-hidden="true">${esc(partnerMonogram(partner.name))}</span>`;
       const inner = `
         <div class="partner-logo-frame">${logoMarkup}</div>
@@ -1460,17 +1466,21 @@ function renderLandingVideos() {
       const title = currentLang === 'ur' && video.titleUr ? video.titleUr : video.title;
       const desc = currentLang === 'ur' && video.descriptionUr ? video.descriptionUr : video.description;
       const parsed = parseVideoSource(video.videoUrl);
-      const posterSrc = video.posterData || 'assets/images/mobile/img_hero_technician.jpg';
+      const posterMedia = resolveMediaSource(
+        video.posterData || 'assets/images/mobile/img_hero_technician.jpg'
+      );
+      const posterAttr = posterMedia.primary;
 
       let mediaMarkup = '';
       if (parsed.type === 'direct') {
-        mediaMarkup = `<video controls preload="metadata" playsinline poster="${esc(posterSrc)}" src="${esc(parsed.src)}"></video>`;
+        const videoMedia = resolveMediaSource(parsed.src);
+        mediaMarkup = `<video controls preload="metadata" playsinline poster="${esc(posterAttr)}" src="${esc(videoMedia.primary)}"${videoMedia.fallback ? ` data-gh-fallback="${esc(videoMedia.fallback)}"` : ''}></video>`;
       } else if (parsed.type === 'youtube' || parsed.type === 'vimeo') {
         mediaMarkup = `<iframe src="${esc(parsed.embedUrl)}" title="${esc(title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
       } else {
         mediaMarkup = `
           <button type="button" class="video-poster-trigger" data-video-awaiting="${esc(video.videoId)}" aria-label="${esc(title)}">
-            <img src="${esc(posterSrc)}" alt="${esc(title)}" loading="lazy" />
+            <img src="${esc(posterMedia.primary)}"${posterMedia.fallback ? ` data-gh-fallback="${esc(posterMedia.fallback)}"` : ''} alt="${esc(title)}" loading="lazy" />
             <div class="video-poster-overlay">
               <span class="video-play-circle" aria-hidden="true">&#9654;</span>
               <span class="video-poster-hint">${esc(t('videos.awaitingUpload'))}</span>
@@ -1819,6 +1829,7 @@ async function syncFromSharedFirebase() {
 }
 
 /* ==================== INIT ==================== */
+installMediaFallbackListener();
 document.addEventListener('DOMContentLoaded', () => {
   // Mobile menu drawer
   const navToggle = document.getElementById('navToggleBtn');

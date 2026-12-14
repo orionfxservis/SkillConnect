@@ -22,6 +22,9 @@ import {
   normalizeBlogRecord
 } from './blogs-data.js';
 import { getSavedLanguage, saveLanguage } from './landing-i18n.js';
+import { installMediaFallbackListener, resolveMediaSource } from './media-fallback.js';
+
+installMediaFallbackListener();
 
 const SITE_BASE_URL = 'https://www.skillconnect.orionfx.net';
 
@@ -347,10 +350,12 @@ function renderBlogCardHtml(rawPost, isFeatured = false) {
     rawPost.updatedDate && rawPost.updatedDate !== rawPost.date
       ? `<span>&bull;</span><span>${escBlogHtml(copy.updatedLabel)} ${escBlogHtml(rawPost.updatedDate)}</span>`
       : '';
+  const blogMedia = resolveMediaSource(rawPost.image, { prefix: '../' });
+  const ghAttr = blogMedia.fallback ? ` data-gh-fallback="${escBlogHtml(blogMedia.fallback)}"` : '';
   return `
     <article class="blog-card ${isFeatured ? 'blog-card-featured' : ''}">
       <div class="blog-card-thumb">
-        <img src="${escBlogHtml(assetUrl(rawPost.image))}" alt="${escBlogHtml(post.imageAlt || post.title)}" loading="lazy" />
+        <img src="${escBlogHtml(blogMedia.primary)}"${ghAttr} data-final-fallback="../assets/images/blogs/blog_electrician_karachi.jpg" alt="${escBlogHtml(post.imageAlt || post.title)}" loading="lazy" />
         <span class="blog-cat-pill">${escBlogHtml(post.categoryDisplay || post.category)}</span>
       </div>
       <div class="blog-card-body">
@@ -498,7 +503,13 @@ function renderArticleReaderView(rawArticle) {
       </div>
 
       <div class="article-hero-img">
-        <img src="${escBlogHtml(assetUrl(rawArticle.image))}" alt="${escBlogHtml(article.imageAlt || article.title)}" />
+        ${(() => {
+          const heroMedia = resolveMediaSource(rawArticle.image, { prefix: '../' });
+          const ghAttr = heroMedia.fallback
+            ? ` data-gh-fallback="${escBlogHtml(heroMedia.fallback)}"`
+            : '';
+          return `<img src="${escBlogHtml(heroMedia.primary)}"${ghAttr} data-final-fallback="../assets/images/blogs/blog_electrician_karachi.jpg" alt="${escBlogHtml(article.imageAlt || article.title)}" />`;
+        })()}
       </div>
 
       <p class="article-lead-copy">${escBlogHtml(article.excerpt)}</p>

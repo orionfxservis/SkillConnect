@@ -14,6 +14,9 @@ import {
 } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
 import { DEFAULT_BUSINESS_PARTNERS, normalizePartnerRecord } from './partners-data.js';
 import { getSavedLanguage, saveLanguage } from './landing-i18n.js';
+import { installMediaFallbackListener, resolveMediaSource } from './media-fallback.js';
+
+installMediaFallbackListener();
 
 const FIRESTORE_DATABASE_ID = 'ai-studio-android-fixnear-1e2833ef-438f-432a-bea1-b8878edb9181';
 const FIREBASE_CONFIG = {
@@ -153,9 +156,9 @@ function renderPartnersGrid() {
     .map((partner) => {
       const tagline =
         currentLang === 'ur' && partner.taglineUr ? partner.taglineUr : partner.tagline;
-      const logoUrl = resolvePageAsset(partner.logoData);
-      const logoMarkup = logoUrl
-        ? `<img src="${esc(logoUrl)}" alt="${esc(partner.name)} logo" loading="lazy" />`
+      const logoMedia = resolveMediaSource(partner.logoData, { prefix: '../' });
+      const logoMarkup = logoMedia.primary
+        ? `<img src="${esc(logoMedia.primary)}"${logoMedia.fallback ? ` data-gh-fallback="${esc(logoMedia.fallback)}"` : ''} alt="${esc(partner.name)} logo" loading="lazy" />`
         : `<span class="partner-logo-monogram" aria-hidden="true">${esc(partnerMonogram(partner.name))}</span>`;
       const inner = `
         <div class="partner-logo-frame">${logoMarkup}</div>

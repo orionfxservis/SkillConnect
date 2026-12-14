@@ -18,6 +18,9 @@ import {
   normalizeTeamMemberRecord
 } from './team-data.js';
 import { getSavedLanguage, saveLanguage } from './landing-i18n.js';
+import { installMediaFallbackListener, resolveMediaSource } from './media-fallback.js';
+
+installMediaFallbackListener();
 
 const FIRESTORE_DATABASE_ID = 'ai-studio-android-fixnear-1e2833ef-438f-432a-bea1-b8878edb9181';
 const FIREBASE_CONFIG = {
@@ -163,9 +166,9 @@ function openTeamProfileModal(member) {
   const roleText =
     currentLang === 'ur' && member.designationUr ? member.designationUr : member.designation;
   const bioText = currentLang === 'ur' && member.bioUr ? member.bioUr : member.bio;
-  const photoUrl = resolvePageAsset(member.photoData);
-  const avatarHtml = photoUrl
-    ? `<img src="${esc(photoUrl)}" alt="${esc(member.name)}" />`
+  const photoMedia = resolveMediaSource(member.photoData, { prefix: '../' });
+  const avatarHtml = photoMedia.primary
+    ? `<img src="${esc(photoMedia.primary)}"${photoMedia.fallback ? ` data-gh-fallback="${esc(photoMedia.fallback)}"` : ''} data-monogram="${esc(getTeamInitials(member.name))}" alt="${esc(member.name)}" />`
     : `<span class="team-avatar-monogram" aria-hidden="true">${esc(getTeamInitials(member.name))}</span>`;
 
   const socialButtons = [
@@ -235,9 +238,9 @@ function renderTeamGroupGrid(gridEl, members, emptyMessage, options = {}) {
       const bioText = currentLang === 'ur' && member.bioUr ? member.bioUr : member.bio;
       const mobileNo = String(member.mobileNo || '').trim();
       const telHref = mobileNo ? `tel:${mobileNo.replace(/[^0-9+]/g, '')}` : '';
-      const photoUrl = resolvePageAsset(member.photoData);
-      const photoMarkup = photoUrl
-        ? `<img src="${esc(photoUrl)}" alt="${esc(member.name)}" loading="lazy" />`
+      const photoMedia = resolveMediaSource(member.photoData, { prefix: '../' });
+      const photoMarkup = photoMedia.primary
+        ? `<img src="${esc(photoMedia.primary)}"${photoMedia.fallback ? ` data-gh-fallback="${esc(photoMedia.fallback)}"` : ''} data-monogram="${esc(getTeamInitials(member.name))}" data-monogram-class="team-directory-monogram" alt="${esc(member.name)}" loading="lazy" />`
         : `<span class="team-directory-monogram" aria-hidden="true">${esc(getTeamInitials(member.name))}</span>`;
 
       const socialIcons = [

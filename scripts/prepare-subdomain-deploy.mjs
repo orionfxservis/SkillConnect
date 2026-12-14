@@ -24,6 +24,8 @@ const INCLUDE_DIRS = [
   'assets/css',
   'assets/js',
   'assets/icons',
+  'assets/blogs',
+  'assets/team_members',
   'assets/images/blogs',
   'assets/images/mobile'
 ];
