@@ -1,6 +1,23 @@
 name: Deploy Website to Subdomain (www.skillconnect.orionfx.net)
 
 on:
+  push:
+    paths:
+      - '*.html'
+      - 'pages/**'
+      - 'karachi/**'
+      - 'business-partners/**'
+      - 'admin/**'
+      - 'assets/css/**'
+      - 'assets/js/**'
+      - 'assets/icons/**'
+      - 'assets/images/blogs/**'
+      - 'assets/images/mobile/**'
+      - 'robots.txt'
+      - 'sitemap.xml'
+      - '.htaccess'
+      - 'scripts/prepare-subdomain-deploy.mjs'
+      - '.github/workflows/deploy-subdomain.yml'
   workflow_dispatch:
     inputs:
       deploy_via_ftp:
@@ -52,7 +69,7 @@ jobs:
           fi
 
       - name: Sync subdomain-deploy/ to www.skillconnect.orionfx.net via FTPS
-        if: inputs.deploy_via_ftp == 'true' && steps.check_ftp.outputs.has_ftp == 'true'
+        if: (github.event_name == 'push' || inputs.deploy_via_ftp == 'true') && steps.check_ftp.outputs.has_ftp == 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
