@@ -37,8 +37,22 @@ jobs:
           include-hidden-files: true
           retention-days: 30
 
+      - name: Check FTP deployment secrets
+        id: check_ftp
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          if [ -n "$FTP_SERVER" ] && [ -n "$FTP_USERNAME" ] && [ -n "$FTP_PASSWORD" ]; then
+            echo "has_ftp=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_ftp=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping FTP upload: configure FTP_SERVER, FTP_USERNAME, and FTP_PASSWORD secrets to enable automated upload."
+          fi
+
       - name: Sync subdomain-deploy/ to www.skillconnect.orionfx.net via FTPS
-        if: inputs.deploy_via_ftp == 'true' && secrets.FTP_SERVER != '' && secrets.FTP_USERNAME != '' && secrets.FTP_PASSWORD != ''
+        if: inputs.deploy_via_ftp == 'true' && steps.check_ftp.outputs.has_ftp == 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -47,3 +61,4 @@ jobs:
           local-dir: ./subdomain-deploy/
           server-dir: ${{ secrets.FTP_REMOTE_DIR || '/' }}
           dangerous-clean-slate: false
+
