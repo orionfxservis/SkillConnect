@@ -14,7 +14,7 @@ export const DEFAULT_BUSINESS_PARTNERS = [
     tagline: 'Technology & platform operations partner powering SkillConnect.',
     taglineUr: 'اسکل کنیکٹ پلیٹ فارم کا ٹیکنالوجی اور آپریشنز پارٹنر۔',
     logoData: 'assets/images/mobile/skillconnect_logo.png',
-    websiteUrl: 'https://skillconnect.orionfx.net',
+    websiteUrl: 'https://www.skillconnect.orionfx.net/',
     active: true,
     sortOrder: 1
   },

@@ -1340,7 +1340,7 @@ test("Public reads PUBLISHED blogs while only verified Super Admin can create, u
     metaDescription: "Compare hybrid and on-grid inverters for Karachi homes.",
     slug: "how-to-choose-solar-inverter-karachi",
     focusKeywords: "solar inverter karachi, hybrid inverter",
-    canonicalUrl: "https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=how-to-choose-solar-inverter-karachi",
+    canonicalUrl: "https://www.skillconnect.orionfx.net/pages/blogs.html?article=how-to-choose-solar-inverter-karachi",
     tags: ["Solar", "Karachi"],
     author: "SkillConnect Editorial Team",
     date: "2026-12-10",

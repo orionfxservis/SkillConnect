@@ -1,0 +1,49 @@
+name: Deploy Website to Subdomain (www.skillconnect.orionfx.net)
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy_via_ftp:
+        description: 'Upload subdomain-deploy/ via FTP/FTPS (requires FTP_SERVER, FTP_USERNAME, FTP_PASSWORD secrets)'
+        required: true
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+
+jobs:
+  package-and-deploy:
+    name: Package & Sync Subdomain Web Files
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Assemble necessary website files into subdomain-deploy/
+        run: node scripts/prepare-subdomain-deploy.mjs
+
+      - name: Upload subdomain-ready web bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: skillconnect-www-deploy
+          path: subdomain-deploy/
+          include-hidden-files: true
+          retention-days: 30
+
+      - name: Sync subdomain-deploy/ to www.skillconnect.orionfx.net via FTPS
+        if: inputs.deploy_via_ftp == 'true' && secrets.FTP_SERVER != '' && secrets.FTP_USERNAME != '' && secrets.FTP_PASSWORD != ''
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./subdomain-deploy/
+          server-dir: ${{ secrets.FTP_REMOTE_DIR || '/' }}
+          dangerous-clean-slate: false

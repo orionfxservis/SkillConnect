@@ -188,7 +188,7 @@ export function normalizeBlogRecord(raw = {}) {
     slug,
     focusKeywords: String(raw.focusKeywords || '').trim(),
     focusKeywordsUr: String(raw.focusKeywordsUr || '').trim(),
-    canonicalUrl: String(raw.canonicalUrl || `https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=${slug}`).trim(),
+    canonicalUrl: String(raw.canonicalUrl || `https://www.skillconnect.orionfx.net/pages/blogs.html?article=${slug}`).trim(),
     tags,
     tagsUr,
     author: String(raw.author || 'SkillConnect Editorial Team').trim(),
@@ -521,7 +521,7 @@ const RAW_DEFAULT_BLOG_ARTICLES = [
     metaDescription:
       'Practical guide on solar panel cleaning, DC breakers, earthing, and finding solar & UPS technicians in Karachi via SkillConnect.',
     focusKeywords: 'solar installer Karachi, solar panel installation Karachi, inverter repair Karachi, SkillConnect solar',
-    canonicalUrl: 'https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=solar-ups-guide',
+    canonicalUrl: 'https://www.skillconnect.orionfx.net/pages/blogs.html?article=solar-ups-guide',
     tags: ['Solar Panels', 'Hybrid Inverter', 'UPS Backup', 'Home Safety'],
     author: 'Tariq Mahmood • SkillConnect Technical Desk',
     date: '2026-12-01',
@@ -592,7 +592,7 @@ const RAW_DEFAULT_BLOG_ARTICLES = [
     metaDescription:
       'Protect your family and budget with 5 quick checks when connecting with electricians, plumbers, and AC technicians in Karachi.',
     focusKeywords: 'electrician in Karachi, plumber in Karachi, AC technician Karachi, home repair technician Karachi',
-    canonicalUrl: 'https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=hire-verified-technician-safely',
+    canonicalUrl: 'https://www.skillconnect.orionfx.net/pages/blogs.html?article=hire-verified-technician-safely',
     tags: ['Home Safety', 'Local Pros', 'Customer Guide', 'Plumbing & AC'],
     author: 'Ayesha Siddiqui • SkillConnect Guide Desk',
     date: '2026-12-02',
@@ -658,7 +658,7 @@ const RAW_DEFAULT_BLOG_ARTICLES = [
     metaDescription:
       'Checklist for checking Bar Council enrolment directly, organizing property or family case documents, and connecting with independent Advocates in Karachi.',
     focusKeywords: 'lawyer in Karachi, family lawyer Karachi, property lawyer Karachi, independent advocate Karachi',
-    canonicalUrl: 'https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=finding-the-right-advocate',
+    canonicalUrl: 'https://www.skillconnect.orionfx.net/pages/blogs.html?article=finding-the-right-advocate',
     tags: ['Legal Advocates', 'Family Law', 'Property Registry', 'Bar Council'],
     author: 'Hina Khan • SkillConnect Legal Directory Desk',
     date: '2026-12-03',
@@ -723,7 +723,7 @@ const RAW_DEFAULT_BLOG_ARTICLES = [
     metaDescription:
       'Step-by-step guide for electricians, auto mechanics, and printing presses in Karachi to rank higher and earn consistent bookings on SkillConnect.',
     focusKeywords: 'car mechanic Karachi, printing press Karachi, electrician in Karachi, SkillConnect bookings',
-    canonicalUrl: 'https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=grow-your-trade-business',
+    canonicalUrl: 'https://www.skillconnect.orionfx.net/pages/blogs.html?article=grow-your-trade-business',
     tags: ['For Pros', 'Workshops', 'Printing Press', 'Business Growth'],
     author: 'Kamran Qureshi • Orion Fx Partner Success',
     date: '2026-12-03',

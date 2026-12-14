@@ -15,7 +15,7 @@ export const ABOUT_US_CONTENT = {
     expandAllLabel: 'Expand All Sections',
     collapseAllLabel: 'Collapse All Sections',
     websiteLabel: 'Website:',
-    websiteUrl: 'https://orionfxservis.github.io/SkillConnect/',
+    websiteUrl: 'https://www.skillconnect.orionfx.net/',
     tagline: 'SkillConnect – Connecting People with Skilled Professionals.',
     sections: [
       {
@@ -196,8 +196,8 @@ export const ABOUT_US_CONTENT = {
               },
               {
                 label: 'Website:',
-                value: 'https://orionfxservis.github.io/SkillConnect/',
-                href: 'https://orionfxservis.github.io/SkillConnect/'
+                value: 'https://www.skillconnect.orionfx.net/',
+                href: 'https://www.skillconnect.orionfx.net/'
               },
               {
                 label: 'GitHub Repository:',
@@ -227,7 +227,7 @@ export const ABOUT_US_CONTENT = {
     expandAllLabel: 'تمام حصے کھولیں',
     collapseAllLabel: 'تمام حصے بند کریں',
     websiteLabel: 'ویب سائٹ:',
-    websiteUrl: 'https://orionfxservis.github.io/SkillConnect/',
+    websiteUrl: 'https://www.skillconnect.orionfx.net/',
     tagline: 'SkillConnect – لوگوں کو ہنر مند پیشہ ور افراد سے ملانے کا ایک آسان ذریعہ۔',
     sections: [
       {
@@ -408,8 +408,8 @@ export const ABOUT_US_CONTENT = {
               },
               {
                 label: 'ویب سائٹ:',
-                value: 'https://orionfxservis.github.io/SkillConnect/',
-                href: 'https://orionfxservis.github.io/SkillConnect/'
+                value: 'https://www.skillconnect.orionfx.net/',
+                href: 'https://www.skillconnect.orionfx.net/'
               }
             ]
           },

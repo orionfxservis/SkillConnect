@@ -81,28 +81,28 @@ object SkillConnectPlatformInfo {
   const val DEVELOPER_NAME = "Orion Fx / Orion Fx Services"
   const val PLATFORM_LABEL = "Android Mobile Application and Web-Based Admin Console"
   const val SUPPORT_EMAIL = "support@skillconnect.orionfx.net"
-  const val WEBSITE_URL = "https://orionfxservis.github.io/SkillConnect/"
+  const val WEBSITE_URL = "https://www.skillconnect.orionfx.net/"
   const val GITHUB_REPO_URL = "https://github.com/orionfxservis/SkillConnect"
   const val HOSTED_PRIVACY_POLICY_URL =
-    "https://orionfxservis.github.io/SkillConnect/privacy-policy.html"
+    "https://www.skillconnect.orionfx.net/privacy-policy.html"
   const val HOSTED_TERMS_CONDITIONS_URL =
-    "https://orionfxservis.github.io/SkillConnect/terms-and-conditions.html"
+    "https://www.skillconnect.orionfx.net/terms-and-conditions.html"
   const val HOSTED_TERMS_CONDITIONS_UR_URL =
-    "https://orionfxservis.github.io/SkillConnect/terms-and-conditions-ur.html"
+    "https://www.skillconnect.orionfx.net/terms-and-conditions-ur.html"
   const val HOSTED_TERMS_SERVICE_URL =
-    "https://orionfxservis.github.io/SkillConnect/terms-of-service.html"
+    "https://www.skillconnect.orionfx.net/terms-of-service.html"
   const val HOSTED_SERVICE_PROVIDER_AGREEMENT_URL =
-    "https://orionfxservis.github.io/SkillConnect/service-provider-agreement.html"
+    "https://www.skillconnect.orionfx.net/service-provider-agreement.html"
   const val HOSTED_SERVICE_PROVIDER_AGREEMENT_UR_URL =
-    "https://orionfxservis.github.io/SkillConnect/service-provider-agreement-ur.html"
+    "https://www.skillconnect.orionfx.net/service-provider-agreement-ur.html"
   const val HOSTED_PROVIDER_CODE_OF_CONDUCT_URL =
-    "https://orionfxservis.github.io/SkillConnect/provider-code-of-conduct.html"
+    "https://www.skillconnect.orionfx.net/provider-code-of-conduct.html"
   const val HOSTED_PROVIDER_CODE_OF_CONDUCT_UR_URL =
-    "https://orionfxservis.github.io/SkillConnect/provider-code-of-conduct-ur.html"
+    "https://www.skillconnect.orionfx.net/provider-code-of-conduct-ur.html"
   const val HOSTED_HELP_AND_SUPPORT_URL =
-    "https://orionfxservis.github.io/SkillConnect/help-and-support.html"
+    "https://www.skillconnect.orionfx.net/help-and-support.html"
   const val HOSTED_HELP_AND_SUPPORT_UR_URL =
-    "https://orionfxservis.github.io/SkillConnect/help-and-support-ur.html"
+    "https://www.skillconnect.orionfx.net/help-and-support-ur.html"
   const val CURRENT_TERMS_VERSION = TermsConsentTracker.CURRENT_TERMS_VERSION
   const val PROVIDER_AGREEMENT_VERSION = "1.0"
   const val PROVIDER_CODE_OF_CONDUCT_VERSION = "1.0"
@@ -2381,7 +2381,7 @@ object SkillConnectDocuments {
                 "Application Version: SkillConnect v1.0",
                 "Developer / Operator: Orion Fx / Orion Fx Services",
                 "Support Email: support@skillconnect.orionfx.net",
-                "Website: https://orionfxservis.github.io/SkillConnect/",
+                "Website: https://www.skillconnect.orionfx.net/",
                 "GitHub Repository: https://github.com/orionfxservis/SkillConnect",
               ),
             closingParagraphs =
@@ -2512,7 +2512,7 @@ object SkillConnectDocuments {
                 "ایپلی کیشن ورژن: SkillConnect v1.0",
                 "ڈویلپر / آپریٹر: Orion Fx / Orion Fx Services",
                 "سپورٹ ای میل: support@skillconnect.orionfx.net",
-                "ویب سائٹ: https://orionfxservis.github.io/SkillConnect/",
+                "ویب سائٹ: https://www.skillconnect.orionfx.net/",
               ),
             closingParagraphs =
               listOf("SkillConnect – لوگوں کو ہنر مند پیشہ ور افراد سے ملانے کا ایک آسان ذریعہ۔"),

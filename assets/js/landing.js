@@ -38,7 +38,7 @@ import {
 } from './landing-i18n.js';
 
 const APK_RELATIVE_PATH = 'assets/Android_APK/SkillConnect.apk';
-const LIVE_PUBLIC_APK_URL = 'https://orionfxservis.github.io/SkillConnect/assets/Android_APK/SkillConnect.apk';
+const LIVE_PUBLIC_APK_URL = 'https://www.skillconnect.orionfx.net/assets/Android_APK/SkillConnect.apk';
 const DIRECT_RELEASE_APK_URL =
   'https://github.com/orionfxservis/SkillConnect/releases/latest/download/SkillConnect.apk';
 const GITHUB_RELEASES_API = 'https://api.github.com/repos/orionfxservis/SkillConnect/releases?per_page=8';

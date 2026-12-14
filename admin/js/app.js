@@ -1765,7 +1765,7 @@ async function handleGoogleSignIn() {
   } catch (err) {
     const code = err?.code || '';
     if (code === 'auth/unauthorized-domain') {
-      const host = window.location.hostname || 'orionfxservis.github.io';
+      const host = window.location.hostname || 'www.skillconnect.orionfx.net';
       showNotice(
         `<div><strong>Google Sign-In domain authorization needed:</strong> Add <code>${esc(host)}</code> in <strong>Firebase Console &rarr; Authentication &rarr; Settings &rarr; Authorized domains</strong> to enable live Firestore Admin writes on this domain.</div>
          <button type="button" class="btn btn-outline btn-sm" id="copyAuthDomainBtn">Copy ${esc(host)}</button>`,
@@ -2753,7 +2753,7 @@ function openBlogEditorModal(existingBlog = null) {
           </label>
           <label class="field-label">
             Canonical URL
-            <input type="text" id="blogCanonicalUrlInput" class="field-input" value="${esc(b.canonicalUrl)}" maxlength="320" placeholder="https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=..." />
+            <input type="text" id="blogCanonicalUrlInput" class="field-input" value="${esc(b.canonicalUrl)}" maxlength="320" placeholder="https://www.skillconnect.orionfx.net/pages/blogs.html?article=..." />
           </label>
         </div>
 
@@ -2891,7 +2891,7 @@ function openBlogEditorModal(existingBlog = null) {
     const slugVal = slugifyBlogTitle(slugEl.value || titleEl.value || 'article');
     const canonicalVal =
       canonicalEl.value.trim() ||
-      `https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=${slugVal}`;
+      `https://www.skillconnect.orionfx.net/pages/blogs.html?article=${slugVal}`;
     const seoTitleVal = seoTitleEl.value.trim() || `${titleEl.value.trim() || 'SkillConnect Blog'} | SkillConnect`;
     const metaVal = metaDescEl.value.trim() || excerptEl.value.trim() || 'SkillConnect guide for customers and skilled professionals.';
 
@@ -2948,7 +2948,7 @@ function openBlogEditorModal(existingBlog = null) {
       const nextSlug = slugifyBlogTitle(titleEl.value) || (titleEl.value.trim() ? `article-${Date.now().toString(36)}` : '');
       slugEl.value = nextSlug;
       canonicalEl.value = nextSlug
-        ? `https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=${nextSlug}`
+        ? `https://www.skillconnect.orionfx.net/pages/blogs.html?article=${nextSlug}`
         : '';
     }
     if (!seoTitleEditedManually) {
@@ -2990,7 +2990,7 @@ function openBlogEditorModal(existingBlog = null) {
   document.getElementById('regenSlugBtn')?.addEventListener('click', () => {
     slugEditedManually = false;
     slugEl.value = slugifyBlogTitle(titleEl.value);
-    canonicalEl.value = `https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=${slugEl.value}`;
+    canonicalEl.value = `https://www.skillconnect.orionfx.net/pages/blogs.html?article=${slugEl.value}`;
     syncBlogHelpers();
   });
 
@@ -3210,7 +3210,7 @@ function openBlogEditorModal(existingBlog = null) {
       finalCanonical = `https://${finalCanonical.replace(/^\/+/, '')}`;
     }
     if (!finalCanonical) {
-      finalCanonical = `https://orionfxservis.github.io/SkillConnect/pages/blogs.html?article=${finalSlug}`;
+      finalCanonical = `https://www.skillconnect.orionfx.net/pages/blogs.html?article=${finalSlug}`;
     }
 
     const highlights = (document.getElementById('blogHighlightsInput').value || '')
@@ -8879,7 +8879,7 @@ const SKILLCONNECT_LEGAL_DOCS = {
           'Platform: SkillConnect',
           'Developer / Operator: Orion Fx / Orion Fx Services',
           'Email: support@skillconnect.orionfx.net',
-          'Website: https://orionfxservis.github.io/SkillConnect/',
+          'Website: https://www.skillconnect.orionfx.net/',
           'Support: SkillConnect Help & Support section'
         ]
       },
@@ -9053,7 +9053,7 @@ const SKILLCONNECT_LEGAL_DOCS = {
           'Platform: SkillConnect',
           'Developer / Operator: Orion Fx / Orion Fx Services',
           'Email: support@skillconnect.orionfx.net',
-          'Website: https://orionfxservis.github.io/SkillConnect/',
+          'Website: https://www.skillconnect.orionfx.net/',
           'In-App Support: SkillConnect → Help & Support'
         ]
       }
@@ -9119,7 +9119,7 @@ const SKILLCONNECT_LEGAL_DOCS = {
   about: {
     title: 'About SkillConnect',
     updated: 'Version 1.0',
-    hostedUrl: 'https://orionfxservis.github.io/SkillConnect/',
+    hostedUrl: 'https://www.skillconnect.orionfx.net/',
     hostedLabel: 'Open Official Website',
     banner:
       'SkillConnect helps neighborhoods quickly find, verify, and book trusted local technicians and Advocates with transparent profiles and live availability.',
@@ -9130,7 +9130,7 @@ const SKILLCONNECT_LEGAL_DOCS = {
           'Application: SkillConnect (Android & Web Admin Console)',
           'App Version: 1.0',
           'Developer: Orion Fx / Orion Fx Services',
-          'Website: https://orionfxservis.github.io/SkillConnect/',
+          'Website: https://www.skillconnect.orionfx.net/',
           'Support Email: support@skillconnect.orionfx.net'
         ]
       }

@@ -23,7 +23,7 @@ import {
 } from './blogs-data.js';
 import { getSavedLanguage, saveLanguage } from './landing-i18n.js';
 
-const SITE_BASE_URL = 'https://orionfxservis.github.io/SkillConnect';
+const SITE_BASE_URL = 'https://www.skillconnect.orionfx.net';
 
 const FIRESTORE_DATABASE_ID = 'ai-studio-android-fixnear-1e2833ef-438f-432a-bea1-b8878edb9181';
 const FIREBASE_CONFIG = {

@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /public/
 
-Sitemap: https://orionfxservis.github.io/SkillConnect/sitemap.xml
+Sitemap: https://www.skillconnect.orionfx.net/sitemap.xml
