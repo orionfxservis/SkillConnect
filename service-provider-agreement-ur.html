@@ -3,6 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script>
+    if (/\.github\.io$/i.test(window.location.hostname)) {
+      try { window.stop(); } catch (_) {}
+      var s = document.createElement('style');
+      s.textContent = 'body{display:none!important}';
+      document.head.appendChild(s);
+      var showDeactivated = function () {
+        document.documentElement.innerHTML =
+          '<head><meta charset="UTF-8"><meta name="robots" content="noindex, nofollow"><title>Site Deactivated – SkillConnect</title>' +
+          '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a;text-align:center;padding:24px}.box{max-width:480px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px;box-shadow:0 8px 24px rgba(15,23,42,.06)}h1{margin:0 0 10px;font-size:20px}p{margin:0 0 18px;color:#475569;font-size:14px;line-height:1.6}a{display:inline-block;padding:10px 18px;border-radius:10px;background:#027245;color:#fff;text-decoration:none;font-weight:700;font-size:14px}</style></head>' +
+          '<body><div class="box"><h1>Site Deactivated on GitHub Pages</h1><p>This GitHub Pages link has been inactivated. The SkillConnect website does not load on this URL.</p><a href="https://www.skillconnect.orionfx.net/" rel="noopener">Open www.skillconnect.orionfx.net</a></div></body>';
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', showDeactivated);
+      } else {
+        showDeactivated();
+      }
+    }
+  </script>
   <title>اسکل کنیکٹ – سروس فراہم کرنے والوں کا معاہدہ (اردو) | Orion FX</title>
   <meta name="description" content="پاکستان میں اسکل کنیکٹ استعمال کرنے والے ٹیکنیشنز، ہنر مند افراد اور آزاد ماہرین کے لیے باضابطہ سروس پرووائیڈر معاہدہ۔" />
   <meta name="robots" content="index, follow" />
@@ -214,6 +233,14 @@
     .spa-meta-item strong {
       font-size: 14.5px;
       color: var(--sc-text);
+      word-break: break-word;
+    }
+    .spa-meta-item a {
+      color: var(--sc-emerald-dark);
+      text-decoration: none;
+    }
+    .spa-meta-item a:hover {
+      text-decoration: underline;
     }
     .spa-conduct-banner {
       background: var(--sc-emerald-soft);
@@ -434,6 +461,14 @@
         <span>قانونی دائرہ اختیار</span>
         <strong>پاکستان</strong>
       </div>
+      <div class="spa-meta-item">
+        <span>آفیشل ویب سائٹ</span>
+        <strong dir="ltr"><a href="https://www.skillconnect.orionfx.net/" target="_blank" rel="noopener">https://www.skillconnect.orionfx.net/</a></strong>
+      </div>
+      <div class="spa-meta-item">
+        <span>سپورٹ ای میل</span>
+        <strong dir="ltr"><a href="mailto:support@skillconnect.orionfx.net">support@skillconnect.orionfx.net</a></strong>
+      </div>
     </section>
 
     <section class="spa-conduct-banner" id="conduct" aria-label="پرووائیڈر ضابطہ اخلاق کا خلاصہ">
@@ -454,7 +489,7 @@
       <h2>1۔ تعارف اور معاہدے کی منظوری</h2>
       <p>یہ سروس فراہم کرنے والوں کا معاہدہ ("معاہدہ") اسکل کنیکٹ پلیٹ فارم پر ٹیکنیشنز، ہنرمند کارکنوں، آزادانہ پیشہ ور ماہرین اور دیگر سروس فراہم کرنے والوں ("سروس فراہم کرنے والا"، "فراہم کنندہ" یا "آپ") کی رجسٹریشن اور پلیٹ فارم کے استعمال کی شرائط متعین کرتا ہے۔</p>
       <p>اسکل کنیکٹ ایک ڈیجیٹل پلیٹ فارم ہے جسے اورین ایف ایکس چلاتا ہے۔ اس کا مقصد گاہکوں کو مختلف خدمات فراہم کرنے والے آزادانہ ماہرین اور ہنرمند افراد سے منسلک کرنا ہے۔</p>
-      <p>سروس فراہم کرنے والے کی حیثیت سے رجسٹریشن کرتے وقت، منظوری کے چیک باکس کو منتخب کرکے اور رجسٹریشن جمع کروانے سے آپ تصدیق کرتے ہیں کہ آپ نے یہ معاہدہ، قابلِ اطلاق <a href="terms-and-conditions.html">شرائط و ضوابط</a>، <a href="privacy-policy.html">پرائیویسی پالیسی</a> اور پلیٹ فارم کی دیگر متعلقہ پالیسیوں کو پڑھ اور سمجھ لیا ہے اور ان سے اتفاق کرتے ہیں۔</p>
+      <p>سروس فراہم کرنے والے کی حیثیت سے رجسٹریشن کرتے وقت، منظوری کے چیک باکس کو منتخب کرکے اور رجسٹریشن جمع کروانے سے آپ تصدیق کرتے ہیں کہ آپ نے یہ معاہدہ، قابلِ اطلاق <a href="terms-and-conditions-ur.html">شرائط و ضوابط</a>، <a href="privacy-policy-ur.html">پرائیویسی پالیسی</a> اور پلیٹ فارم کی دیگر متعلقہ پالیسیوں کو پڑھ اور سمجھ لیا ہے اور ان سے اتفاق کرتے ہیں۔</p>
       <p>اگر آپ اس معاہدے سے اتفاق نہیں کرتے تو آپ کو سروس فراہم کرنے والے کی رجسٹریشن مکمل نہیں کرنی چاہیے اور نہ ہی رجسٹرڈ سروس فراہم کرنے والے کی حیثیت سے پلیٹ فارم استعمال کرنا چاہیے۔</p>
     </section>
 
@@ -761,7 +796,7 @@
       </ul>
       <div class="spa-callout">
         <strong>اسکل کنیکٹ — ہنر کو مواقع سے جوڑنے کا ذریعہ۔</strong><br />
-        پلیٹ فارم سپورٹ: ایپلیکیشن میں موجود Help &amp; Support سیکشن یا اسکل کنیکٹ کے شائع کردہ آفیشل سپورٹ رابطے (<a href="mailto:support@skillconnect.orionfx.net" dir="ltr">support@skillconnect.orionfx.net</a>) کے ذریعے رابطہ کریں۔
+        پلیٹ فارم سپورٹ: <a href="help-and-support-ur.html">ہیلپ اینڈ سپورٹ</a> سیکشن یا آفیشل سپورٹ ای میل (<a href="mailto:support@skillconnect.orionfx.net" dir="ltr">support@skillconnect.orionfx.net</a>) کے ذریعے رابطہ کریں &bull; آفیشل ویب سائٹ: <a href="https://www.skillconnect.orionfx.net/" target="_blank" rel="noopener" dir="ltr">https://www.skillconnect.orionfx.net/</a>۔
       </div>
     </section>
 

@@ -3,6 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script>
+    if (/\.github\.io$/i.test(window.location.hostname)) {
+      try { window.stop(); } catch (_) {}
+      var s = document.createElement('style');
+      s.textContent = 'body{display:none!important}';
+      document.head.appendChild(s);
+      var showDeactivated = function () {
+        document.documentElement.innerHTML =
+          '<head><meta charset="UTF-8"><meta name="robots" content="noindex, nofollow"><title>Site Deactivated – SkillConnect</title>' +
+          '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a;text-align:center;padding:24px}.box{max-width:480px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px;box-shadow:0 8px 24px rgba(15,23,42,.06)}h1{margin:0 0 10px;font-size:20px}p{margin:0 0 18px;color:#475569;font-size:14px;line-height:1.6}a{display:inline-block;padding:10px 18px;border-radius:10px;background:#027245;color:#fff;text-decoration:none;font-weight:700;font-size:14px}</style></head>' +
+          '<body><div class="box"><h1>Site Deactivated on GitHub Pages</h1><p>This GitHub Pages link has been inactivated. The SkillConnect website does not load on this URL.</p><a href="https://www.skillconnect.orionfx.net/" rel="noopener">Open www.skillconnect.orionfx.net</a></div></body>';
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', showDeactivated);
+      } else {
+        showDeactivated();
+      }
+    }
+  </script>
   <title>SkillConnect – Privacy Policy | Orion Fx</title>
   <meta name="description" content="Official Privacy Policy for SkillConnect by Orion Fx / Orion Fx Services explaining data collection, GPS usage, security, and user rights in Pakistan." />
   <meta name="robots" content="index, follow" />
@@ -175,6 +194,14 @@
     .pp-meta-item strong {
       font-size: 14px;
       color: var(--sc-text);
+      word-break: break-word;
+    }
+    .pp-meta-item a {
+      color: var(--sc-emerald-dark);
+      text-decoration: none;
+    }
+    .pp-meta-item a:hover {
+      text-decoration: underline;
     }
     .pp-section {
       background: #ffffff;
@@ -355,6 +382,14 @@
       <div class="pp-meta-item">
         <span>Platform</span>
         <strong>Android Mobile Application &amp; Web-Based Admin Console</strong>
+      </div>
+      <div class="pp-meta-item">
+        <span>Official Website</span>
+        <strong><a href="https://www.skillconnect.orionfx.net/" target="_blank" rel="noopener">https://www.skillconnect.orionfx.net/</a></strong>
+      </div>
+      <div class="pp-meta-item">
+        <span>Support Email</span>
+        <strong><a href="mailto:support@skillconnect.orionfx.net">support@skillconnect.orionfx.net</a></strong>
       </div>
     </div>
 
@@ -746,7 +781,7 @@
         <li><strong>Developer / Operator:</strong> Orion Fx / Orion Fx Services</li>
         <li><strong>Email:</strong> <a href="mailto:support@skillconnect.orionfx.net">support@skillconnect.orionfx.net</a></li>
         <li><strong>Website:</strong> <a href="https://www.skillconnect.orionfx.net/" target="_blank" rel="noopener">https://www.skillconnect.orionfx.net/</a></li>
-        <li><strong>Support:</strong> Available through the SkillConnect Help &amp; Support section.</li>
+        <li><strong>Support:</strong> Available through the <a href="help-and-support.html">SkillConnect Help &amp; Support</a> section.</li>
       </ul>
       <p>Please include sufficient information for us to understand and respond to your request. Do not send your password or unnecessary identity documents by email.</p>
     </section>

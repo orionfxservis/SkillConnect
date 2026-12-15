@@ -4,28 +4,59 @@
 
 export const ABOUT_US_CONTENT = {
   en: {
-    eyebrow: 'ABOUT US – SKILLCONNECT',
+    eyebrow: 'About Us – SkillConnect',
     heading: 'Connecting People with Skilled Professionals',
     introParagraphs: [
-      'SkillConnect is a digital service-discovery and connection platform developed to make it easier for individuals, households, and businesses to discover and connect with skilled professionals, independent technicians, and local service providers.',
-      'Whether you need an electrician, plumber, AC technician, carpenter, home painter, welder, generator technician, solar expert, IT specialist, mechanic, doctor, teacher, legal advocate, printing service, or another professional, SkillConnect helps you explore relevant service categories and discover service providers in your area.',
-      'Our goal is to make finding local services simpler, more accessible, and more convenient while giving skilled individuals and independent professionals an opportunity to showcase their skills, experience, and services to potential customers.'
+      'SkillConnect is a digital service-discovery and connection platform developed to help individuals, households, and businesses discover and connect with independent skilled professionals, technicians, and local service providers.',
+      'Initially focused on Karachi, Sindh, Pakistan, SkillConnect brings a wide range of service categories together in one convenient platform. Whether you are looking for an electrician, plumber, AC technician, carpenter, home painter, welder, generator technician, solar expert, IT specialist, mechanic, teacher, doctor, legal Advocate, printing service, or another professional, SkillConnect helps you explore relevant categories and discover service providers in your area.',
+      'Our goal is to make finding local services simpler, more accessible, and more convenient. Through professional profiles, service information, location-based discovery, and booking features, customers can explore available providers and connect with professionals who match their requirements.',
+      'SkillConnect also provides independent technicians, skilled individuals, professionals, shops, and service businesses with an opportunity to showcase their skills, experience, services, and availability to potential customers.'
     ],
     toolbarHeading: 'About SkillConnect',
     expandAllLabel: 'Expand All Sections',
     collapseAllLabel: 'Collapse All Sections',
-    websiteLabel: 'Website:',
+    websiteLabel: 'Official Website:',
     websiteUrl: 'https://www.skillconnect.orionfx.net/',
-    tagline: 'SkillConnect – Connecting People with Skilled Professionals.',
+    tagline: 'SkillConnect – Find • Hire • Get It Done — Developed and operated by Orion Fx.',
     sections: [
       {
-        id: 'our-mission',
-        title: 'Our Mission',
+        id: 'our-platform',
+        title: 'Our Platform',
         defaultOpen: true,
         blocks: [
           {
             type: 'p',
-            text: 'Our mission is to connect people with relevant service providers through an accessible digital platform, encourage opportunities for skilled individuals, and support the growth of local service businesses and professional services.'
+            text: 'SkillConnect is a technology platform that facilitates connections between customers and independent service providers. Service providers, businesses, healthcare professionals, teachers, and Advocates operate independently and are responsible for their own services, professional conduct, qualifications, pricing, and service arrangements. SkillConnect does not act as their employer or guarantee any particular service outcome.'
+          }
+        ]
+      },
+      {
+        id: 'platform-information',
+        title: 'Platform Information',
+        defaultOpen: true,
+        blocks: [
+          {
+            type: 'kv',
+            items: [
+              { label: 'Platform Name:', value: 'SkillConnect' },
+              { label: 'Application Version:', value: 'SkillConnect v1.0' },
+              { label: 'Developer / Operator:', value: 'Orion Fx' },
+              { label: 'Initial Service Market:', value: 'Karachi, Sindh, Pakistan' },
+              {
+                label: 'Support Email:',
+                value: 'support@skillconnect.orionfx.net',
+                href: 'mailto:support@skillconnect.orionfx.net'
+              },
+              {
+                label: 'Official Website:',
+                value: 'https://www.skillconnect.orionfx.net/',
+                href: 'https://www.skillconnect.orionfx.net/'
+              }
+            ]
+          },
+          {
+            type: 'tagline',
+            text: 'SkillConnect – Find • Hire • Get It Done • Developed and operated by Orion Fx.'
           }
         ]
       },
@@ -88,7 +119,7 @@ export const ABOUT_US_CONTENT = {
         blocks: [
           {
             type: 'p',
-            text: 'SkillConnect provides an opportunity for technicians, skilled workers, independent professionals, and eligible service businesses to showcase their services and connect with potential customers.'
+            text: 'SkillConnect provides an opportunity for technicians, skilled workers, independent professionals, shops, and eligible service businesses to showcase their skills, experience, services, and availability to potential customers.'
           },
           {
             type: 'p',
@@ -97,28 +128,6 @@ export const ABOUT_US_CONTENT = {
           {
             type: 'p',
             text: 'Registration does not guarantee employment, a minimum number of bookings, customers, or income.'
-          }
-        ]
-      },
-      {
-        id: 'platform-role',
-        title: "Our Platform's Role and Responsibilities",
-        blocks: [
-          {
-            type: 'p',
-            text: 'SkillConnect operates as a digital discovery and connection platform. Unless expressly stated otherwise in a separate written agreement, SkillConnect does not directly employ registered service providers and does not itself perform the services offered by them.'
-          },
-          {
-            type: 'p',
-            text: 'Service providers generally operate independently and are responsible for their own services, professional conduct, qualifications, licences, pricing, work arrangements, and compliance with applicable laws.'
-          },
-          {
-            type: 'p',
-            text: 'Customers are responsible for evaluating the suitability of a provider and agreeing on the scope, price, schedule, and conditions of a service before work begins.'
-          },
-          {
-            type: 'p',
-            text: "SkillConnect provides a digital platform for provider registration, profile listings, bookings, communication, reviews, complaints, and account management. SkillConnect is not responsible for Customers or Technical Persons / Service Providers and does not verify or guarantee any provider's identity, qualifications, performance, or suitability."
           }
         ]
       },
@@ -162,20 +171,6 @@ export const ABOUT_US_CONTENT = {
         ]
       },
       {
-        id: 'important-information',
-        title: 'Important Information',
-        blocks: [
-          {
-            type: 'p',
-            text: 'SkillConnect facilitates connections between customers and independent service providers. The actual service agreement, work arrangements, pricing, payments, and performance are subject to the arrangements made between the customer and the relevant provider, together with applicable platform terms and policies.'
-          },
-          {
-            type: 'p',
-            text: "SkillConnect does not guarantee the availability, quality, completion, or outcome of any service. The platform's role and any responsibilities it accepts are governed by its published Terms & Conditions, Terms of Service, Privacy Policy, and other applicable agreements."
-          }
-        ]
-      },
-      {
         id: 'contact-us',
         title: 'Contact Us',
         blocks: [
@@ -186,29 +181,25 @@ export const ABOUT_US_CONTENT = {
           {
             type: 'kv',
             items: [
-              { label: 'Platform:', value: 'SkillConnect' },
+              { label: 'Platform Name:', value: 'SkillConnect' },
               { label: 'Application Version:', value: 'SkillConnect v1.0' },
-              { label: 'Developer / Operator:', value: 'Orion Fx / Orion Fx Services' },
+              { label: 'Developer / Operator:', value: 'Orion Fx' },
+              { label: 'Initial Service Market:', value: 'Karachi, Sindh, Pakistan' },
               {
                 label: 'Support Email:',
                 value: 'support@skillconnect.orionfx.net',
                 href: 'mailto:support@skillconnect.orionfx.net'
               },
               {
-                label: 'Website:',
+                label: 'Official Website:',
                 value: 'https://www.skillconnect.orionfx.net/',
                 href: 'https://www.skillconnect.orionfx.net/'
-              },
-              {
-                label: 'GitHub Repository:',
-                value: 'https://github.com/orionfxservis/SkillConnect',
-                href: 'https://github.com/orionfxservis/SkillConnect'
               }
             ]
           },
           {
             type: 'tagline',
-            text: 'SkillConnect – Connecting People with Skilled Professionals.'
+            text: 'SkillConnect – Find • Hire • Get It Done • Developed and operated by Orion Fx.'
           }
         ]
       }
@@ -216,28 +207,59 @@ export const ABOUT_US_CONTENT = {
   },
 
   ur: {
-    eyebrow: 'ہمارے بارے میں – SkillConnect',
+    eyebrow: 'ہمارے بارے میں – SKILLCONNECT',
     heading: 'ہنر مند پیشہ ور افراد کو لوگوں سے ملانے کا ایک مؤثر ذریعہ',
     introParagraphs: [
-      'SkillConnect ایک ڈیجیٹل سروس ڈسکوری اور رابطہ پلیٹ فارم ہے، جسے اس مقصد کے لیے تیار کیا گیا ہے کہ افراد، گھرانوں اور کاروباری اداروں کے لیے ہنر مند پیشہ ور افراد، آزادانہ طور پر کام کرنے والے ٹیکنیشنز اور مقامی سروس فراہم کرنے والوں کو تلاش کرنا اور ان سے رابطہ کرنا آسان ہو۔',
-      'چاہے آپ کو الیکٹریشن، پلمبر، اے سی ٹیکنیشن، کارپینٹر، ہوم پینٹر، ویلڈر، جنریٹر ٹیکنیشن، سولر ماہر، آئی ٹی اسپیشلسٹ، مکینک، ڈاکٹر، استاد، قانونی مشیر، وکیل، پرنٹنگ سروس یا کسی دوسرے پیشہ ور فرد کی ضرورت ہو، SkillConnect آپ کو متعلقہ سروس کیٹیگریز دیکھنے اور اپنے علاقے میں دستیاب سروس فراہم کرنے والوں کو تلاش کرنے میں مدد دیتا ہے۔',
-      'ہمارا مقصد خدمات کی تلاش کو آسان، قابلِ رسائی اور زیادہ سہل بنانا ہے، جبکہ ہنر مند افراد اور آزاد پیشہ ور افراد کو اپنی مہارت، تجربے اور خدمات متعارف کروانے اور ممکنہ صارفین سے رابطہ قائم کرنے کا موقع فراہم کرنا بھی ہے۔'
+      'SkillConnect ایک ڈیجیٹل سروس ڈسکوری اور رابطہ پلیٹ فارم ہے، جسے افراد، گھرانوں اور کاروباری اداروں کو آزاد ہنر مند پیشہ ور افراد، ٹیکنیشنز اور مقامی سروس فراہم کنندگان کو تلاش کرنے اور ان سے رابطہ کرنے میں مدد دینے کے لیے تیار کیا گیا ہے۔',
+      'ابتدائی طور پر کراچی، سندھ، پاکستان پر مرکوز، SkillConnect مختلف سروس کیٹیگریز کی ایک وسیع رینج کو ایک سہل پلیٹ فارم پر یکجا کرتا ہے۔ چاہے آپ الیکٹریشن، پلمبر، اے سی ٹیکنیشن، کارپینٹر، ہوم پینٹر، ویلڈر، جنریٹر ٹیکنیشن، سولر ماہر، آئی ٹی اسپیشلسٹ، مکینک، استاد، ڈاکٹر، قانونی وکیل (Advocate)، پرنٹنگ سروس یا کسی دوسرے پیشہ ور فرد کی تلاش میں ہوں، SkillConnect آپ کو متعلقہ کیٹیگریز دیکھنے اور اپنے علاقے میں سروس فراہم کنندگان تلاش کرنے میں مدد دیتا ہے۔',
+      'ہمارا مقصد مقامی خدمات کی تلاش کو آسان، قابلِ رسائی اور زیادہ سہل بنانا ہے۔ پروفیشنل پروفائلز، سروس کی معلومات، لوکیشن پر مبنی تلاش اور بکنگ کی سہولیات کے ذریعے صارفین دستیاب فراہم کنندگان کو دیکھ سکتے ہیں اور اپنی ضروریات کے مطابق ماہرین سے رابطہ کر سکتے ہیں۔',
+      'SkillConnect آزاد ٹیکنیشنز، ہنر مند افراد، پیشہ ور ماہرین، دکانوں اور سروس کاروباروں کو بھی اپنی مہارت، تجربہ، خدمات اور دستیابی ممکنہ صارفین کے سامنے پیش کرنے کا موقع فراہم کرتا ہے۔'
     ],
     toolbarHeading: 'SkillConnect کے بارے میں',
     expandAllLabel: 'تمام حصے کھولیں',
     collapseAllLabel: 'تمام حصے بند کریں',
-    websiteLabel: 'ویب سائٹ:',
+    websiteLabel: 'آفیشل ویب سائٹ:',
     websiteUrl: 'https://www.skillconnect.orionfx.net/',
-    tagline: 'SkillConnect – لوگوں کو ہنر مند پیشہ ور افراد سے ملانے کا ایک آسان ذریعہ۔',
+    tagline: 'SkillConnect – تلاش کریں • ہائر کریں • کام مکمل کروائیں — تیار کردہ اور زیرِ انتظام: Orion Fx۔',
     sections: [
       {
-        id: 'our-mission',
-        title: 'ہمارا مشن',
+        id: 'our-platform',
+        title: 'ہمارا پلیٹ فارم',
         defaultOpen: true,
         blocks: [
           {
             type: 'p',
-            text: 'ہمارا مشن ایک آسان اور قابلِ رسائی ڈیجیٹل پلیٹ فارم کے ذریعے لوگوں کو متعلقہ سروس فراہم کرنے والوں سے منسلک کرنا، ہنر مند افراد کے لیے نئے مواقع پیدا کرنے میں مدد دینا اور مقامی خدمات و کاروبار کی ترقی میں معاونت کرنا ہے۔'
+            text: 'SkillConnect ایک ٹیکنالوجی پلیٹ فارم ہے جو صارفین اور آزاد سروس فراہم کنندگان کے درمیان رابطے کی سہولت فراہم کرتا ہے۔ سروس فراہم کنندگان، کاروبار، طبی ماہرین، اساتذہ اور وکلاء آزادانہ طور پر کام کرتے ہیں اور اپنی خدمات، پیشہ ورانہ رویے، قابلیت، نرخ اور سروس کے انتظامات کے خود ذمہ دار ہوتے ہیں۔ SkillConnect ان کے آجر کے طور پر کام نہیں کرتا اور نہ ہی کسی مخصوص سروس کے نتیجے کی ضمانت دیتا ہے۔'
+          }
+        ]
+      },
+      {
+        id: 'platform-information',
+        title: 'پلیٹ فارم کی معلومات',
+        defaultOpen: true,
+        blocks: [
+          {
+            type: 'kv',
+            items: [
+              { label: 'پلیٹ فارم کا نام:', value: 'SkillConnect' },
+              { label: 'ایپلی کیشن ورژن:', value: 'SkillConnect v1.0' },
+              { label: 'ڈویلپر / آپریٹر:', value: 'Orion Fx' },
+              { label: 'ابتدائی سروس مارکیٹ:', value: 'Karachi, Sindh, Pakistan' },
+              {
+                label: 'سپورٹ ای میل:',
+                value: 'support@skillconnect.orionfx.net',
+                href: 'mailto:support@skillconnect.orionfx.net'
+              },
+              {
+                label: 'آفیشل ویب سائٹ:',
+                value: 'https://www.skillconnect.orionfx.net/',
+                href: 'https://www.skillconnect.orionfx.net/'
+              }
+            ]
+          },
+          {
+            type: 'tagline',
+            text: 'SkillConnect – Find • Hire • Get It Done • تیار کردہ اور زیرِ انتظام: Orion Fx۔'
           }
         ]
       },
@@ -300,7 +322,7 @@ export const ABOUT_US_CONTENT = {
         blocks: [
           {
             type: 'p',
-            text: 'SkillConnect ٹیکنیشنز، ہنر مند کارکنوں، آزاد پیشہ ور افراد اور اہل سروس کاروباروں کو اپنی خدمات متعارف کروانے اور ممکنہ صارفین سے رابطہ قائم کرنے کا موقع فراہم کرتا ہے۔'
+            text: 'SkillConnect ٹیکنیشنز، ہنر مند کارکنوں، آزاد پیشہ ور افراد، دکانوں اور اہل سروس کاروباروں کو اپنی مہارت، تجربہ، خدمات اور دستیابی ممکنہ صارفین کے سامنے پیش کرنے کا موقع فراہم کرتا ہے۔'
           },
           {
             type: 'p',
@@ -309,28 +331,6 @@ export const ABOUT_US_CONTENT = {
           {
             type: 'p',
             text: 'صرف رجسٹریشن کروانے سے ملازمت، کام، بکنگ، صارفین یا آمدنی کی کسی مخصوص مقدار کی ضمانت نہیں ملتی۔'
-          }
-        ]
-      },
-      {
-        id: 'platform-role',
-        title: 'پلیٹ فارم کا کردار اور ذمہ داریاں',
-        blocks: [
-          {
-            type: 'p',
-            text: 'SkillConnect ایک ڈیجیٹل سروس ڈسکوری اور رابطہ پلیٹ فارم کے طور پر کام کرتا ہے۔ کسی علیحدہ تحریری معاہدے میں واضح طور پر کچھ اور طے نہ کیا گیا ہو تو SkillConnect رجسٹرڈ سروس فراہم کرنے والوں کو براہِ راست ملازمت فراہم نہیں کرتا اور نہ ہی خود ان کی جانب سے پیش کی جانے والی خدمات انجام دیتا ہے۔'
-          },
-          {
-            type: 'p',
-            text: 'سروس فراہم کرنے والے عمومی طور پر آزاد حیثیت سے کام کرتے ہیں اور اپنی خدمات، پیشہ ورانہ رویے، قابلیت، لائسنس، قیمتوں، کام کے انتظامات اور متعلقہ قوانین کی پابندی کے خود ذمہ دار ہوتے ہیں۔'
-          },
-          {
-            type: 'p',
-            text: 'صارفین کی ذمہ داری ہے کہ وہ کسی سروس فراہم کرنے والے کا انتخاب کرتے وقت اس کی موزونیت کا جائزہ لیں اور کام شروع ہونے سے پہلے سروس کی نوعیت، قیمت، وقت اور دیگر شرائط باہمی رضامندی سے طے کریں۔'
-          },
-          {
-            type: 'p',
-            text: 'SkillConnect پلیٹ فارم پر رجسٹریشن، پروفائل لسٹنگ، بکنگ، رابطے، ریویوز، شکایات اور اکاؤنٹ مینجمنٹ جیسی سہولیات فراہم کرتا ہے۔ SkillConnect صارفین یا ٹیکنیکل / سروس فراہم کرنے والے افراد کا ذمہ دار نہیں ہے اور نہ ہی کسی سروس فراہم کرنے والے کی شناخت، قابلیت، کارکردگی یا موزونیت کی تصدیق یا ضمانت دیتا ہے۔'
           }
         ]
       },
@@ -374,20 +374,6 @@ export const ABOUT_US_CONTENT = {
         ]
       },
       {
-        id: 'important-information',
-        title: 'اہم معلومات',
-        blocks: [
-          {
-            type: 'p',
-            text: 'SkillConnect صارفین اور آزاد سروس فراہم کرنے والوں کے درمیان رابطہ قائم کرنے میں سہولت فراہم کرتا ہے۔ اصل سروس معاہدہ، کام کے انتظامات، قیمتیں، ادائیگی اور خدمات کی انجام دہی صارف اور متعلقہ سروس فراہم کرنے والے کے درمیان طے پانے والے معاملات اور پلیٹ فارم کی قابلِ اطلاق شرائط و پالیسیوں کے تابع ہوں گے۔'
-          },
-          {
-            type: 'p',
-            text: 'SkillConnect کسی بھی سروس کی دستیابی، معیار، تکمیل یا مطلوبہ نتائج کی ضمانت نہیں دیتا۔ پلیٹ فارم کا کردار اور اس کی جانب سے قبول کردہ ذمہ داریاں اس کی شائع شدہ شرائط و ضوابط، سروس کی شرائط، پرائیویسی پالیسی اور دیگر قابلِ اطلاق معاہدوں کے مطابق ہوں گی۔'
-          }
-        ]
-      },
-      {
         id: 'contact-us',
         title: 'ہم سے رابطہ کریں',
         blocks: [
@@ -398,16 +384,17 @@ export const ABOUT_US_CONTENT = {
           {
             type: 'kv',
             items: [
-              { label: 'پلیٹ فارم:', value: 'SkillConnect' },
+              { label: 'پلیٹ فارم کا نام:', value: 'SkillConnect' },
               { label: 'ایپلی کیشن ورژن:', value: 'SkillConnect v1.0' },
-              { label: 'ڈویلپر / آپریٹر:', value: 'Orion Fx / Orion Fx Services' },
+              { label: 'ڈویلپر / آپریٹر:', value: 'Orion Fx' },
+              { label: 'ابتدائی سروس مارکیٹ:', value: 'Karachi, Sindh, Pakistan' },
               {
                 label: 'سپورٹ ای میل:',
                 value: 'support@skillconnect.orionfx.net',
                 href: 'mailto:support@skillconnect.orionfx.net'
               },
               {
-                label: 'ویب سائٹ:',
+                label: 'آفیشل ویب سائٹ:',
                 value: 'https://www.skillconnect.orionfx.net/',
                 href: 'https://www.skillconnect.orionfx.net/'
               }
@@ -415,7 +402,7 @@ export const ABOUT_US_CONTENT = {
           },
           {
             type: 'tagline',
-            text: 'SkillConnect – لوگوں کو ہنر مند پیشہ ور افراد سے ملانے کا ایک آسان ذریعہ۔'
+            text: 'SkillConnect – Find • Hire • Get It Done • تیار کردہ اور زیرِ انتظام: Orion Fx۔'
           }
         ]
       }

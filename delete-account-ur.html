@@ -3,6 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script>
+    if (/\.github\.io$/i.test(window.location.hostname)) {
+      try { window.stop(); } catch (_) {}
+      var s = document.createElement('style');
+      s.textContent = 'body{display:none!important}';
+      document.head.appendChild(s);
+      var showDeactivated = function () {
+        document.documentElement.innerHTML =
+          '<head><meta charset="UTF-8"><meta name="robots" content="noindex, nofollow"><title>Site Deactivated – SkillConnect</title>' +
+          '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a;text-align:center;padding:24px}.box{max-width:480px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px;box-shadow:0 8px 24px rgba(15,23,42,.06)}h1{margin:0 0 10px;font-size:20px}p{margin:0 0 18px;color:#475569;font-size:14px;line-height:1.6}a{display:inline-block;padding:10px 18px;border-radius:10px;background:#027245;color:#fff;text-decoration:none;font-weight:700;font-size:14px}</style></head>' +
+          '<body><div class="box"><h1>Site Deactivated on GitHub Pages</h1><p>This GitHub Pages link has been inactivated. The SkillConnect website does not load on this URL.</p><a href="https://www.skillconnect.orionfx.net/" rel="noopener">Open www.skillconnect.orionfx.net</a></div></body>';
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', showDeactivated);
+      } else {
+        showDeactivated();
+      }
+    }
+  </script>
   <title>SkillConnect – اکاؤنٹ حذف کریں | Orion Fx</title>
   <meta name="description" content="اسکل کنیکٹ ایپ یا سپورٹ ای میل کے ذریعے اپنا اکاؤنٹ اور ذاتی ڈیٹا مستقل طور پر حذف کرنے کا طریقہ کار۔" />
   <meta name="robots" content="index, follow" />
@@ -354,6 +373,7 @@
       </p>
       <ul>
         <li><strong>سپورٹ ای میل:</strong> <a href="mailto:support@skillconnect.orionfx.net" dir="ltr">support@skillconnect.orionfx.net</a></li>
+        <li><strong>آفیشل ویب سائٹ:</strong> <a href="https://www.skillconnect.orionfx.net/" target="_blank" rel="noopener" dir="ltr">https://www.skillconnect.orionfx.net/</a></li>
         <li><strong>ڈویلپر / آپریٹر:</strong> <span dir="ltr">Orion Fx / Orion Fx Services</span></li>
         <li>براہِ کرم اپنا رجسٹرڈ ای میل ایڈریس اور فون نمبر شامل کریں تاکہ حذف کرنے سے پہلے اکاؤنٹ کی ملکیت کی تصدیق کی جا سکے۔</li>
       </ul>

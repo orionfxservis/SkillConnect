@@ -260,20 +260,22 @@ export const TRANSLATIONS = {
     'blogs.viewAll': 'View All Articles →',
     'blogs.readMore': 'Read Full Article →',
 
-    'about.eyebrow': 'ABOUT US – SKILLCONNECT',
+    'about.eyebrow': 'About Us – SkillConnect',
     'about.heading': 'Connecting People with Skilled Professionals',
     'about.p1':
-      'SkillConnect is a digital service-discovery and connection platform developed to make it easier for individuals, households, and businesses to discover and connect with skilled professionals, independent technicians, and local service providers.',
+      'SkillConnect is a digital service-discovery and connection platform developed to help individuals, households, and businesses discover and connect with independent skilled professionals, technicians, and local service providers.',
     'about.p2':
-      'Whether you need an electrician, plumber, AC technician, carpenter, home painter, welder, generator technician, solar expert, IT specialist, mechanic, doctor, teacher, legal advocate, printing service, or another professional, SkillConnect helps you explore relevant service categories and discover service providers in your area.',
+      'Initially focused on Karachi, Sindh, Pakistan, SkillConnect brings a wide range of service categories together in one convenient platform. Whether you are looking for an electrician, plumber, AC technician, carpenter, home painter, welder, generator technician, solar expert, IT specialist, mechanic, teacher, doctor, legal Advocate, printing service, or another professional, SkillConnect helps you explore relevant categories and discover service providers in your area.',
     'about.p3':
-      'Our goal is to make finding local services simpler, more accessible, and more convenient while giving skilled individuals and independent professionals an opportunity to showcase their skills, experience, and services to potential customers.',
-    'about.metaApp': 'Platform',
+      'Our goal is to make finding local services simpler, more accessible, and more convenient. Through professional profiles, service information, location-based discovery, and booking features, customers can explore available providers and connect with professionals who match their requirements.',
+    'about.p4':
+      'SkillConnect also provides independent technicians, skilled individuals, professionals, shops, and service businesses with an opportunity to showcase their skills, experience, services, and availability to potential customers.',
+    'about.metaApp': 'Platform Name',
     'about.metaVersion': 'Application Version',
     'about.metaDev': 'Developer / Operator',
+    'about.metaMarket': 'Initial Service Market',
     'about.metaContact': 'Support Email',
-    'about.metaWebsite': 'Website',
-    'about.metaRepo': 'GitHub Repository',
+    'about.metaWebsite': 'Official Website',
 
     'faqs.eyebrow': 'Frequently Asked Questions',
     'faqs.heading': 'Common Questions Answered',
@@ -672,20 +674,22 @@ export const TRANSLATIONS = {
     'blogs.viewAll': 'تمام مضامین دیکھیں ←',
     'blogs.readMore': 'مکمل مضمون پڑھیں ←',
 
-    'about.eyebrow': 'ہمارے بارے میں – SkillConnect',
+    'about.eyebrow': 'ہمارے بارے میں – SKILLCONNECT',
     'about.heading': 'ہنر مند پیشہ ور افراد کو لوگوں سے ملانے کا ایک مؤثر ذریعہ',
     'about.p1':
-      'SkillConnect ایک ڈیجیٹل سروس ڈسکوری اور رابطہ پلیٹ فارم ہے، جسے اس مقصد کے لیے تیار کیا گیا ہے کہ افراد، گھرانوں اور کاروباری اداروں کے لیے ہنر مند پیشہ ور افراد، آزادانہ طور پر کام کرنے والے ٹیکنیشنز اور مقامی سروس فراہم کرنے والوں کو تلاش کرنا اور ان سے رابطہ کرنا آسان ہو۔',
+      'SkillConnect ایک ڈیجیٹل سروس ڈسکوری اور رابطہ پلیٹ فارم ہے، جسے افراد، گھرانوں اور کاروباری اداروں کو آزاد ہنر مند پیشہ ور افراد، ٹیکنیشنز اور مقامی سروس فراہم کنندگان کو تلاش کرنے اور ان سے رابطہ کرنے میں مدد دینے کے لیے تیار کیا گیا ہے۔',
     'about.p2':
-      'چاہے آپ کو الیکٹریشن، پلمبر، اے سی ٹیکنیشن، کارپینٹر، ہوم پینٹر، ویلڈر، جنریٹر ٹیکنیشن، سولر ماہر، آئی ٹی اسپیشلسٹ، مکینک، ڈاکٹر، استاد، قانونی مشیر، وکیل، پرنٹنگ سروس یا کسی دوسرے پیشہ ور فرد کی ضرورت ہو، SkillConnect آپ کو متعلقہ سروس کیٹیگریز دیکھنے اور اپنے علاقے میں دستیاب سروس فراہم کرنے والوں کو تلاش کرنے میں مدد دیتا ہے۔',
+      'ابتدائی طور پر کراچی، سندھ، پاکستان پر مرکوز، SkillConnect مختلف سروس کیٹیگریز کی ایک وسیع رینج کو ایک سہل پلیٹ فارم پر یکجا کرتا ہے۔ چاہے آپ الیکٹریشن، پلمبر، اے سی ٹیکنیشن، کارپینٹر، ہوم پینٹر، ویلڈر، جنریٹر ٹیکنیشن، سولر ماہر، آئی ٹی اسپیشلسٹ، مکینک، استاد، ڈاکٹر، قانونی وکیل (Advocate)، پرنٹنگ سروس یا کسی دوسرے پیشہ ور فرد کی تلاش میں ہوں، SkillConnect آپ کو متعلقہ کیٹیگریز دیکھنے اور اپنے علاقے میں سروس فراہم کنندگان تلاش کرنے میں مدد دیتا ہے۔',
     'about.p3':
-      'ہمارا مقصد خدمات کی تلاش کو آسان، قابلِ رسائی اور زیادہ سہل بنانا ہے، جبکہ ہنر مند افراد اور آزاد پیشہ ور افراد کو اپنی مہارت، تجربے اور خدمات متعارف کروانے اور ممکنہ صارفین سے رابطہ قائم کرنے کا موقع فراہم کرنا بھی ہے۔',
-    'about.metaApp': 'پلیٹ فارم',
+      'ہمارا مقصد مقامی خدمات کی تلاش کو آسان، قابلِ رسائی اور زیادہ سہل بنانا ہے۔ پروفیشنل پروفائلز، سروس کی معلومات، لوکیشن پر مبنی تلاش اور بکنگ کی سہولیات کے ذریعے صارفین دستیاب فراہم کنندگان کو دیکھ سکتے ہیں اور اپنی ضروریات کے مطابق ماہرین سے رابطہ کر سکتے ہیں۔',
+    'about.p4':
+      'SkillConnect آزاد ٹیکنیشنز، ہنر مند افراد، پیشہ ور ماہرین، دکانوں اور سروس کاروباروں کو بھی اپنی مہارت، تجربہ، خدمات اور دستیابی ممکنہ صارفین کے سامنے پیش کرنے کا موقع فراہم کرتا ہے۔',
+    'about.metaApp': 'پلیٹ فارم کا نام',
     'about.metaVersion': 'ایپلی کیشن ورژن',
     'about.metaDev': 'ڈویلپر / آپریٹر',
+    'about.metaMarket': 'ابتدائی سروس مارکیٹ',
     'about.metaContact': 'سپورٹ ای میل',
-    'about.metaWebsite': 'ویب سائٹ',
-    'about.metaRepo': 'گٹ ہب ریپوزٹری',
+    'about.metaWebsite': 'آفیشل ویب سائٹ',
 
     'faqs.eyebrow': 'اکثر پوچھے گئے سوالات',
     'faqs.heading': 'عام سوالات کے جوابات',

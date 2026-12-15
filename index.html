@@ -3,12 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script>
+    if (/\.github\.io$/i.test(window.location.hostname)) {
+      try { window.stop(); } catch (_) {}
+      var s = document.createElement('style');
+      s.textContent = 'body{display:none!important}';
+      document.head.appendChild(s);
+      var showDeactivated = function () {
+        document.documentElement.innerHTML =
+          '<head><meta charset="UTF-8"><meta name="robots" content="noindex, nofollow"><title>Site Deactivated – SkillConnect</title>' +
+          '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a;text-align:center;padding:24px}.box{max-width:480px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px;box-shadow:0 8px 24px rgba(15,23,42,.06)}h1{margin:0 0 10px;font-size:20px}p{margin:0 0 18px;color:#475569;font-size:14px;line-height:1.6}a{display:inline-block;padding:10px 18px;border-radius:10px;background:#027245;color:#fff;text-decoration:none;font-weight:700;font-size:14px}</style></head>' +
+          '<body><div class="box"><h1>Site Deactivated on GitHub Pages</h1><p>This GitHub Pages link has been inactivated. The SkillConnect website does not load on this URL.</p><a href="https://www.skillconnect.orionfx.net/" rel="noopener">Open www.skillconnect.orionfx.net</a></div></body>';
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', showDeactivated);
+      } else {
+        showDeactivated();
+      }
+    }
+  </script>
   <title>Find Electricians, Plumbers &amp; Technicians in Karachi | SkillConnect</title>
   <meta
     name="description"
     content="Connect with electricians, plumbers, solar installers, mechanics &amp; advocates in Karachi. See visit rates upfront, track distance live. Free Android app. Expanding soon."
   />
   <link rel="canonical" href="https://www.skillconnect.orionfx.net/" />
+  <meta name="keywords" content="SkillConnect, Local Services in Karachi, Skilled Professionals in Karachi, Service Discovery Platform Pakistan" />
   <meta name="robots" content="index, follow" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SkillConnect" />
@@ -93,6 +113,31 @@
         "softwareHelp": "https://www.skillconnect.orionfx.net/help-and-support.html",
         "publisher": {
           "@id": "https://www.skillconnect.orionfx.net/#organization"
+        }
+      },
+      {
+        "@type": "WebPageElement",
+        "@id": "https://www.skillconnect.orionfx.net/#about",
+        "url": "https://www.skillconnect.orionfx.net/#about",
+        "name": "About SkillConnect – Local Services in Karachi, Pakistan",
+        "headline": "About Us – SkillConnect: Connecting People with Skilled Professionals",
+        "description": "Learn about SkillConnect, a Karachi-focused platform connecting customers with independent technicians, skilled professionals, local businesses and service providers.",
+        "keywords": [
+          "SkillConnect",
+          "Local Services in Karachi",
+          "Skilled Professionals in Karachi",
+          "Service Discovery Platform Pakistan"
+        ],
+        "isPartOf": {
+          "@id": "https://www.skillconnect.orionfx.net/#webpage"
+        },
+        "about": {
+          "@id": "https://www.skillconnect.orionfx.net/#organization"
+        },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://www.skillconnect.orionfx.net/assets/images/mobile/skillconnect_logo.png",
+          "caption": "SkillConnect – Connecting Customers with Skilled Professionals in Karachi"
         }
       },
       {
@@ -976,27 +1021,48 @@
     </section>
 
     <!-- ==================== 9. ABOUT US ==================== -->
-    <section class="section" id="about">
+    <section
+      class="section"
+      id="about"
+      aria-labelledby="aboutSectionHeading"
+      data-seo-title="About SkillConnect – Local Services in Karachi, Pakistan"
+      data-seo-description="Learn about SkillConnect, a Karachi-focused platform connecting customers with independent technicians, skilled professionals, local businesses and service providers."
+      data-focus-keyword="SkillConnect"
+      data-secondary-keywords="Local Services in Karachi, Skilled Professionals in Karachi, Service Discovery Platform Pakistan"
+    >
       <div class="container">
         <div class="about-shell">
           <div class="about-card">
-            <span class="eyebrow-pill" data-i18n="about.eyebrow">ABOUT US – SKILLCONNECT</span>
-            <h2 class="about-heading" data-i18n="about.heading">Connecting People with Skilled Professionals</h2>
+            <div class="about-header-row">
+              <h2 id="aboutSectionHeading" class="eyebrow-pill about-section-h2" data-i18n="about.eyebrow">About Us – SkillConnect</h2>
+              <img
+                src="assets/images/mobile/skillconnect_logo.png"
+                alt="SkillConnect – Connecting Customers with Skilled Professionals in Karachi"
+                class="about-brand-badge"
+                width="44"
+                height="44"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="about-heading" data-i18n="about.heading">Connecting People with Skilled Professionals</h3>
             <div class="about-intro-copy" id="aboutIntroCopy">
               <p data-i18n="about.p1">
-                SkillConnect is a digital service-discovery and connection platform developed to make it easier for individuals, households, and businesses to discover and connect with skilled professionals, independent technicians, and local service providers.
+                SkillConnect is a digital service-discovery and connection platform developed to help individuals, households, and businesses discover and connect with independent skilled professionals, technicians, and local service providers.
               </p>
               <p data-i18n="about.p2">
-                Whether you need an electrician, plumber, AC technician, carpenter, home painter, welder, generator technician, solar expert, IT specialist, mechanic, doctor, teacher, legal advocate, printing service, or another professional, SkillConnect helps you explore relevant service categories and discover service providers in your area.
+                Initially focused on Karachi, Sindh, Pakistan, SkillConnect brings a wide range of service categories together in one convenient platform. Whether you are looking for an electrician, plumber, AC technician, carpenter, home painter, welder, generator technician, solar expert, IT specialist, mechanic, teacher, doctor, legal Advocate, printing service, or another professional, SkillConnect helps you explore relevant categories and discover service providers in your area.
               </p>
               <p data-i18n="about.p3">
-                Our goal is to make finding local services simpler, more accessible, and more convenient while giving skilled individuals and independent professionals an opportunity to showcase their skills, experience, and services to potential customers.
+                Our goal is to make finding local services simpler, more accessible, and more convenient. Through professional profiles, service information, location-based discovery, and booking features, customers can explore available providers and connect with professionals who match their requirements.
+              </p>
+              <p data-i18n="about.p4">
+                SkillConnect also provides independent technicians, skilled individuals, professionals, shops, and service businesses with an opportunity to showcase their skills, experience, services, and availability to potential customers.
               </p>
             </div>
 
             <div class="about-meta-grid">
               <div class="about-meta-item">
-                <small data-i18n="about.metaApp">Platform</small>
+                <small data-i18n="about.metaApp">Platform Name</small>
                 <strong dir="ltr">SkillConnect</strong>
               </div>
               <div class="about-meta-item">
@@ -1005,19 +1071,19 @@
               </div>
               <div class="about-meta-item">
                 <small data-i18n="about.metaDev">Developer / Operator</small>
-                <strong dir="ltr">Orion Fx / Orion Fx Services</strong>
+                <strong dir="ltr">Orion Fx</strong>
+              </div>
+              <div class="about-meta-item">
+                <small data-i18n="about.metaMarket">Initial Service Market</small>
+                <strong dir="ltr">Karachi, Sindh, Pakistan</strong>
               </div>
               <div class="about-meta-item">
                 <small data-i18n="about.metaContact">Support Email</small>
                 <strong dir="ltr"><a href="mailto:support@skillconnect.orionfx.net">support@skillconnect.orionfx.net</a></strong>
               </div>
               <div class="about-meta-item">
-                <small data-i18n="about.metaWebsite">Website</small>
-                <strong dir="ltr"><a href="https://www.skillconnect.orionfx.net/" target="_blank" rel="noopener noreferrer">www.skillconnect.orionfx.net</a></strong>
-              </div>
-              <div class="about-meta-item">
-                <small data-i18n="about.metaRepo">GitHub Repository</small>
-                <strong dir="ltr"><a href="https://github.com/orionfxservis/SkillConnect" target="_blank" rel="noopener noreferrer">github.com/orionfxservis/SkillConnect</a></strong>
+                <small data-i18n="about.metaWebsite">Official Website</small>
+                <strong dir="ltr"><a href="https://www.skillconnect.orionfx.net/" target="_blank" rel="noopener noreferrer">https://www.skillconnect.orionfx.net/</a></strong>
               </div>
             </div>
           </div>
@@ -1269,7 +1335,14 @@
           <h4 data-i18n="footer.colLegal">Legal &amp; Policies</h4>
           <ul>
             <li><a href="#about" data-i18n="footer.linkAboutUs">About Us</a></li>
-            <li><a href="privacy-policy.html" data-i18n="footer.linkPrivacy">Privacy Policy</a></li>
+            <li>
+              <a
+                href="privacy-policy.html"
+                data-en-href="privacy-policy.html"
+                data-ur-href="privacy-policy-ur.html"
+                data-i18n="footer.linkPrivacy"
+              >Privacy Policy</a>
+            </li>
             <li>
               <a
                 href="terms-and-conditions.html"
@@ -1278,7 +1351,14 @@
                 data-i18n="footer.linkTerms"
               >Terms &amp; Conditions</a>
             </li>
-            <li><a href="terms-of-service.html" data-i18n="footer.linkService">Terms of Service</a></li>
+            <li>
+              <a
+                href="terms-of-service.html"
+                data-en-href="terms-of-service.html"
+                data-ur-href="terms-of-service-ur.html"
+                data-i18n="footer.linkService"
+              >Terms of Service</a>
+            </li>
             <li>
               <a
                 href="service-provider-agreement.html"
@@ -1303,7 +1383,14 @@
                 data-i18n="footer.linkHelpSupport"
               >Help &amp; Support</a>
             </li>
-            <li><a href="delete-account.html" data-i18n="footer.linkDelete">Delete Account</a></li>
+            <li>
+              <a
+                href="delete-account.html"
+                data-en-href="delete-account.html"
+                data-ur-href="delete-account-ur.html"
+                data-i18n="footer.linkDelete"
+              >Delete Account</a>
+            </li>
             <li><a href="mailto:support@skillconnect.orionfx.net" dir="ltr">support@skillconnect.orionfx.net</a></li>
           </ul>
         </div>

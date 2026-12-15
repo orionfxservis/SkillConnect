@@ -234,16 +234,16 @@ The website states that partner entries are managed through the SkillConnect Adm
 
 ## 15. About SkillConnect
 
-SkillConnect is a digital service-discovery and connection platform developed to make it easier for individuals, households and businesses to discover and connect with skilled professionals, independent technicians and local service providers.
+SkillConnect is a digital service-discovery and connection platform developed to help individuals, households, and businesses discover and connect with independent skilled professionals, technicians, and local service providers.
 
-| Item | Details |
+| Detail | Information |
 |---|---|
-| Platform | SkillConnect |
-| Application version | SkillConnect v1.0 |
-| Developer / Operator | Orion Fx / Orion Fx Services |
-| Initial service market | Karachi, Sindh, Pakistan |
-| Support email | support@skillconnect.orionfx.net |
-| Website | https://www.skillconnect.orionfx.net/ |
+| Platform Name | SkillConnect |
+| Application Version | SkillConnect v1.0 |
+| Developer / Operator | Orion Fx |
+| Initial Service Market | Karachi, Sindh, Pakistan |
+| Support Email | support@skillconnect.orionfx.net |
+| Official Website | https://www.skillconnect.orionfx.net/ |
 | GitHub | https://github.com/orionfxservis/SkillConnect |
 
 ## 16. FAQs

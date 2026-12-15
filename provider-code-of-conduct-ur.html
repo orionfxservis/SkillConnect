@@ -3,6 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script>
+    if (/\.github\.io$/i.test(window.location.hostname)) {
+      try { window.stop(); } catch (_) {}
+      var s = document.createElement('style');
+      s.textContent = 'body{display:none!important}';
+      document.head.appendChild(s);
+      var showDeactivated = function () {
+        document.documentElement.innerHTML =
+          '<head><meta charset="UTF-8"><meta name="robots" content="noindex, nofollow"><title>Site Deactivated – SkillConnect</title>' +
+          '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a;text-align:center;padding:24px}.box{max-width:480px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px;box-shadow:0 8px 24px rgba(15,23,42,.06)}h1{margin:0 0 10px;font-size:20px}p{margin:0 0 18px;color:#475569;font-size:14px;line-height:1.6}a{display:inline-block;padding:10px 18px;border-radius:10px;background:#027245;color:#fff;text-decoration:none;font-weight:700;font-size:14px}</style></head>' +
+          '<body><div class="box"><h1>Site Deactivated on GitHub Pages</h1><p>This GitHub Pages link has been inactivated. The SkillConnect website does not load on this URL.</p><a href="https://www.skillconnect.orionfx.net/" rel="noopener">Open www.skillconnect.orionfx.net</a></div></body>';
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', showDeactivated);
+      } else {
+        showDeactivated();
+      }
+    }
+  </script>
   <title>اسکل کنیکٹ – سروس فراہم کرنے والوں کے لیے ضابطۂ اخلاق (اردو) | Orion FX</title>
   <meta name="description" content="اسکل کنیکٹ پر رجسٹرڈ تمام سروس پرووائیڈرز، ٹیکنیشنز اور کاروباری اداروں کے لیے باضابطہ ضابطہ اخلاق۔" />
   <meta name="robots" content="index, follow" />
@@ -214,6 +233,14 @@
     .pcc-meta-item strong {
       font-size: 14.5px;
       color: var(--sc-text);
+      word-break: break-word;
+    }
+    .pcc-meta-item a {
+      color: var(--sc-emerald-dark);
+      text-decoration: none;
+    }
+    .pcc-meta-item a:hover {
+      text-decoration: underline;
     }
     .pcc-part-banner {
       background: var(--sc-emerald-soft);
@@ -441,6 +468,14 @@
         <span>قانونی دائرۂ اختیار</span>
         <strong>اسلامی جمہوریہ پاکستان</strong>
       </div>
+      <div class="pcc-meta-item">
+        <span>آفیشل ویب سائٹ</span>
+        <strong dir="ltr"><a href="https://www.skillconnect.orionfx.net/" target="_blank" rel="noopener">https://www.skillconnect.orionfx.net/</a></strong>
+      </div>
+      <div class="pcc-meta-item">
+        <span>سپورٹ ای میل</span>
+        <strong dir="ltr"><a href="mailto:support@skillconnect.orionfx.net">support@skillconnect.orionfx.net</a></strong>
+      </div>
     </section>
 
     <section class="pcc-part-banner" aria-label="دستاویز کا تعارف">
@@ -649,7 +684,7 @@
         <li>اکاؤنٹ تک غیر مجاز رسائی کے شبہ کی صورت میں فوری اطلاع دیں۔</li>
         <li>اسکل کنیکٹ کی تحریری منظوری اور جہاں ضروری ہو صارف کی رضامندی کے بغیر کسی دوسرے شخص کو اپنی تصدیق شدہ شناخت کے تحت کام نہ کرنے دیں۔</li>
       </ul>
-      <p>لوکیشن شیئرنگ پلیٹ فارم کی پرائیویسی سیٹنگز اور <a href="privacy-policy.html">پرائیویسی پالیسی</a> کے مطابق ہونی چاہیے۔ سروس فراہم کنندگان صارفین یا دوسرے فراہم کنندگان کے نجی مقام کی معلومات غیر مجاز افراد کو فراہم نہ کریں۔</p>
+      <p>لوکیشن شیئرنگ پلیٹ فارم کی پرائیویسی سیٹنگز اور <a href="privacy-policy-ur.html">پرائیویسی پالیسی</a> کے مطابق ہونی چاہیے۔ سروس فراہم کنندگان صارفین یا دوسرے فراہم کنندگان کے نجی مقام کی معلومات غیر مجاز افراد کو فراہم نہ کریں۔</p>
     </section>
 
     <section class="pcc-section" id="section-13">
@@ -724,7 +759,7 @@
         <li>مسائل، ہراسانی، دھمکی، فراڈ یا بدسلوکی کی اطلاع دینے کا حق۔</li>
         <li>شکایت یا تحقیقات کے دوران اپنا مؤقف اور ثبوت پیش کرنے کا حق۔</li>
         <li>دستیاب سپورٹ طریقۂ کار کے ذریعے اکاؤنٹ کی پابندی یا معطلی پر نظرثانی کی درخواست دینے کا حق۔</li>
-        <li><a href="privacy-policy.html">پرائیویسی پالیسی</a> اور نافذ العمل قانون کے مطابق اپنی ذاتی معلومات کے تحفظ کا حق۔</li>
+        <li><a href="privacy-policy-ur.html">پرائیویسی پالیسی</a> اور نافذ العمل قانون کے مطابق اپنی ذاتی معلومات کے تحفظ کا حق۔</li>
         <li>صارف کے ساتھ طے شدہ انتظامات اور قابلِ اطلاق قانون کے مطابق اپنے کام کی ادائیگی حاصل کرنے کا حق۔</li>
       </ul>
     </section>
@@ -744,7 +779,7 @@
 
     <section class="pcc-section" id="section-19">
       <h2>19۔ خلاف ورزی کی اطلاع اور مدد حاصل کرنا</h2>
-      <p>سروس فراہم کنندگان کو سنگین خلاف ورزی، غیر محفوظ حالات، فراڈ، ہراسانی، دھمکی، مشکوک سرگرمی یا پالیسی سے متعلق دیگر مسائل کی اطلاع اسکل کنیکٹ کے سرکاری ہیلپ اینڈ سپورٹ فیچر یا شائع شدہ سرکاری رابطہ ذرائع کے ذریعے دینی چاہیے۔</p>
+      <p>سروس فراہم کنندگان کو سنگین خلاف ورزی، غیر محفوظ حالات، فراڈ، ہراسانی، دھمکی، مشکوک سرگرمی یا پالیسی سے متعلق دیگر مسائل کی اطلاع اسکل کنیکٹ کے سرکاری <a href="help-and-support-ur.html">ہیلپ اینڈ سپورٹ</a> فیچر یا شائع شدہ سرکاری رابطے (<a href="mailto:support@skillconnect.orionfx.net" dir="ltr">support@skillconnect.orionfx.net</a>) کے ذریعے دینی چاہیے۔</p>
       <p>جہاں ممکن ہو، اطلاع کے ساتھ متعلقہ تفصیلات اور ثبوت بھی فراہم کیے جائیں۔ اگر کسی ہنگامی صورتِ حال میں فوری جان یا سلامتی کو خطرہ ہو تو پہلے متعلقہ مقامی ہنگامی امدادی ادارے یا قانون نافذ کرنے والے ادارے سے رابطہ کیا جائے۔</p>
     </section>
 
@@ -769,7 +804,8 @@
       </ul>
       <div class="pcc-callout">
         <strong>اسکل کنیکٹ — زیرِ انتظام Orion FX</strong><br />
-        دستاویز: سروس فراہم کرنے والوں کے لیے ضابطۂ اخلاق &bull; ورژن: 1.0 &bull; زبان: اردو
+        دستاویز: سروس فراہم کرنے والوں کے لیے ضابطۂ اخلاق &bull; ورژن: 1.0 &bull; زبان: اردو<br />
+        آفیشل ویب سائٹ: <a href="https://www.skillconnect.orionfx.net/" target="_blank" rel="noopener" dir="ltr">https://www.skillconnect.orionfx.net/</a> &bull; سپورٹ: <a href="mailto:support@skillconnect.orionfx.net" dir="ltr">support@skillconnect.orionfx.net</a>
       </div>
     </section>
 

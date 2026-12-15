@@ -9135,25 +9135,32 @@ const SKILLCONNECT_LEGAL_DOCS = {
     ]
   },
   about: {
-    title: 'About SkillConnect',
-    updated: 'Version 1.0',
-    hostedUrl: 'https://www.skillconnect.orionfx.net/',
-    hostedLabel: 'Open Official Website',
+    title: 'About Us – SkillConnect',
+    updated: 'SkillConnect v1.0',
+    hostedUrl: 'https://www.skillconnect.orionfx.net/#about',
+    hostedLabel: 'Open About Us on Website',
     banner:
-      'SkillConnect helps neighborhoods quickly find, verify, and book trusted local technicians and Advocates with transparent profiles and live availability.',
+      'SkillConnect is a digital service-discovery and connection platform developed to help individuals, households, and businesses discover and connect with independent skilled professionals, technicians, and local service providers.',
     sections: [
       {
-        heading: 'Application & Developer Details',
+        heading: 'Our Platform',
+        paragraphs: [
+          'SkillConnect is a technology platform that facilitates connections between customers and independent service providers. Service providers, businesses, healthcare professionals, teachers, and Advocates operate independently and are responsible for their own services, professional conduct, qualifications, pricing, and service arrangements. SkillConnect does not act as their employer or guarantee any particular service outcome.'
+        ]
+      },
+      {
+        heading: 'Platform Information',
         bullets: [
-          'Application: SkillConnect (Android & Web Admin Console)',
-          'App Version: 1.0',
-          'Developer: Orion Fx / Orion Fx Services',
-          'Website: https://www.skillconnect.orionfx.net/',
-          'Support Email: support@skillconnect.orionfx.net'
+          'Platform Name: SkillConnect',
+          'Application Version: SkillConnect v1.0',
+          'Developer / Operator: Orion Fx',
+          'Initial Service Market: Karachi, Sindh, Pakistan',
+          'Support Email: support@skillconnect.orionfx.net',
+          'Official Website: https://www.skillconnect.orionfx.net/'
         ]
       }
     ],
-    footer: '© 2026 SkillConnect – Orion Fx. All rights reserved.'
+    footer: 'SkillConnect – Find • Hire • Get It Done • Developed and operated by Orion Fx.'
   }
 };
 
