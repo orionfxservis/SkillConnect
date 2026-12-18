@@ -2,7 +2,6 @@ const CACHE_VERSION = 'skillconnect-pwa-v1';
 
 const APP_SHELL_ASSETS = [
   '/',
-  '/index.html',
   '/manifest.webmanifest',
   '/assets/css/landing.css',
   '/assets/js/landing.js',
@@ -83,7 +82,6 @@ self.addEventListener('fetch', (event) => {
           if (cached) return cached;
           if (isNavigation) {
             return (
-              (await caches.match('/index.html')) ||
               (await caches.match('/')) ||
               new Response(OFFLINE_HTML, {
                 status: 503,
