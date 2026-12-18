@@ -48,6 +48,13 @@
   />
   <meta name="twitter:image" content="https://www.skillconnect.orionfx.net/assets/images/mobile/skillconnect_logo.png" />
   <link rel="icon" type="image/png" href="assets/images/mobile/skillconnect_logo.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#0B3D2E" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="SkillConnect" />
+  <link rel="apple-touch-icon" href="/assets/images/mobile/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -1470,5 +1477,12 @@
   <div class="toast hidden" id="landingToast" role="status"></div>
 
   <script type="module" src="assets/js/landing.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && !/\.github\.io$/i.test(window.location.hostname)) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>

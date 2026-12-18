@@ -11,6 +11,8 @@ const ROOT_HTML_FILES = fs
 
 const INCLUDE_FILES = [
   ...ROOT_HTML_FILES,
+  'manifest.webmanifest',
+  'sw.js',
   'robots.txt',
   'sitemap.xml',
   '.htaccess'
