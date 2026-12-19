@@ -206,11 +206,27 @@ export const TRANSLATIONS = {
       'Download SkillConnect for Android (7.0 and above), or scan the QR code with your phone camera. Powered by Google Firebase for fast real-time bookings, notifications, and provider profiles.',
     'download.playLabel': 'Google Play / Android Release',
     'download.getApp': 'Get SkillConnect App',
-    'download.apkBtn': 'Download Android APK',
+    'download.installBtn': 'Install SkillConnect',
+    'download.installedBtn': 'SkillConnect Installed',
     'download.note':
       "Deleting the app doesn't delete your account. You can remove your account anytime from Settings.",
     'download.qrTitle': 'Scan QR Code',
-    'download.qrSub': 'Download SkillConnect APK',
+    'download.qrSub': 'Scan to Install SkillConnect',
+    'download.qrInstalledSub': 'Installed on this device',
+    'installGuide.eyebrow': 'Mobile App Installation',
+    'installGuide.iosTitle': 'Install SkillConnect on iPhone / iPad',
+    'installGuide.iosSubtitle': 'Follow these quick Safari steps to add SkillConnect directly to your Home Screen:',
+    'installGuide.iosStep1': 'Tap the Share button (square with upward arrow) in Safari’s toolbar.',
+    'installGuide.iosStep2': 'Scroll down the Share sheet and tap “Add to Home Screen”.',
+    'installGuide.iosStep3': 'Tap “Add” in the top-right corner to install SkillConnect.',
+    'installGuide.iosInAppNote': 'If you opened this link inside WhatsApp, Facebook, or Instagram, tap the menu (⋯ / Safari icon) and choose “Open in Safari” first.',
+    'installGuide.browserTitle': 'Install SkillConnect on Your Device',
+    'installGuide.browserSubtitle': 'Your browser allows installing SkillConnect directly from the browser menu:',
+    'installGuide.browserStep1': 'Open your browser menu (⋮ or ⋯ icon in the top-right corner).',
+    'installGuide.browserStep2': 'Tap “Install app” or “Add to Home screen”.',
+    'installGuide.browserStep3': 'Confirm “Install” to add SkillConnect to your device.',
+    'installGuide.markDoneBtn': 'I Installed SkillConnect',
+    'installGuide.closeBtn': 'Close',
 
     'shot1.barLeft': 'Home Discovery',
     'shot1.barRight': '11 Groups',
@@ -416,7 +432,10 @@ export const TRANSLATIONS = {
     'toast.openingEmail': 'Opening your email client to contact Orion Fx Support...',
     'toast.langSwitched': 'Switched to English',
     'toast.downloadingApk': 'Starting SkillConnect.apk download...',
-    'toast.apkMissing': 'No APK uploaded yet. Attach your .apk under GitHub → Releases (publish as Latest Release).'
+    'toast.apkMissing': 'No APK uploaded yet. Attach your .apk under GitHub → Releases (publish as Latest Release).',
+    'toast.pwaInstalled': 'SkillConnect is installed on your device!',
+    'toast.pwaAlreadyInstalled': 'SkillConnect is already installed on this device.',
+    'toast.pwaInstallStarted': 'Confirm the prompt to install SkillConnect on your device.'
   },
 
   ur: {
@@ -620,11 +639,27 @@ export const TRANSLATIONS = {
       'اینڈرائیڈ (7.0 اور اس سے جدید) کے لیے اسکل کنیکٹ ڈاؤن لوڈ کریں، یا اپنے فون کے کیمرے سے QR کوڈ اسکین کریں۔ تیز رئیل ٹائم بکنگز، نوٹیفکیشنز اور پرووائیڈر پروفائلز کے لیے گوگل فائر بیس سے منسلک۔',
     'download.playLabel': 'گوگل پلے / اینڈرائیڈ ریلیز',
     'download.getApp': 'اسکل کنیکٹ ایپ حاصل کریں',
-    'download.apkBtn': 'اینڈرائیڈ APK ڈاؤن لوڈ کریں',
+    'download.installBtn': 'اسکل کنیکٹ انسٹال کریں',
+    'download.installedBtn': 'اسکل کنیکٹ انسٹال ہے',
     'download.note':
       'ایپ حذف کرنے سے آپ کا اکاؤنٹ حذف نہیں ہوتا۔ آپ کسی بھی وقت Settings سے اپنا اکاؤنٹ ختم کر سکتے ہیں۔',
     'download.qrTitle': 'QR کوڈ اسکین کریں',
-    'download.qrSub': 'اسکل کنیکٹ APK ڈاؤن لوڈ کریں',
+    'download.qrSub': 'انسٹال کرنے کے لیے اسکین کریں',
+    'download.qrInstalledSub': 'اس ڈیوائس پر انسٹال ہے',
+    'installGuide.eyebrow': 'موبائل ایپ انسٹالیشن',
+    'installGuide.iosTitle': 'iPhone / iPad پر اسکل کنیکٹ انسٹال کریں',
+    'installGuide.iosSubtitle': 'اپنی ہوم اسکرین پر اسکل کنیکٹ انسٹال کرنے کے لیے Safari میں یہ آسان مراحل دیکھیں:',
+    'installGuide.iosStep1': 'Safari کے نیچے یا اوپر Share بٹن (اوپر تیر والا باکس) پر ٹیپ کریں۔',
+    'installGuide.iosStep2': 'مینو میں نیچے اسکرول کر کے “Add to Home Screen” پر ٹیپ کریں۔',
+    'installGuide.iosStep3': 'اوپر دائیں جانب “Add” پر ٹیپ کریں—ایپ فوراً انسٹال ہو جائے گی۔',
+    'installGuide.iosInAppNote': 'اگر آپ نے یہ لنک WhatsApp، Facebook یا Instagram کے اندر کھولا ہے تو پہلے مینو (⋯ / Safari آئیکن) سے “Open in Safari” منتخب کریں۔',
+    'installGuide.browserTitle': 'اپنی ڈیوائس پر اسکل کنیکٹ انسٹال کریں',
+    'installGuide.browserSubtitle': 'آپ براؤزر مینو کے ذریعے اسکل کنیکٹ براہِ راست انسٹال کر سکتے ہیں:',
+    'installGuide.browserStep1': 'براؤزر کے اوپر دائیں جانب مینو (⋮ یا ⋯) کھولیں۔',
+    'installGuide.browserStep2': '“Install app” یا “Add to Home screen” پر ٹیپ کریں۔',
+    'installGuide.browserStep3': 'تصدیق کے لیے “Install” پر ٹیپ کریں۔',
+    'installGuide.markDoneBtn': 'میں نے انسٹال کر لیا ہے',
+    'installGuide.closeBtn': 'بند کریں',
 
     'shot1.barLeft': 'ہوم ڈسکوری',
     'shot1.barRight': '11 گروپس',
@@ -830,7 +865,10 @@ export const TRANSLATIONS = {
     'toast.openingEmail': 'Orion Fx سپورٹ سے رابطے کے لیے آپ کی ای میل کھل رہی ہے...',
     'toast.langSwitched': 'زبان اردو میں تبدیل ہو گئی',
     'toast.downloadingApk': 'SkillConnect.apk ڈاؤن لوڈ شروع ہو رہی ہے...',
-    'toast.apkMissing': 'ابھی کوئی APK اپلوڈ نہیں ہوئی۔ GitHub میں Releases کے تحت اپنی .apk فائل اپلوڈ اور پبلش کریں۔'
+    'toast.apkMissing': 'ابھی کوئی APK اپلوڈ نہیں ہوئی۔ GitHub میں Releases کے تحت اپنی .apk فائل اپلوڈ اور پبلش کریں۔',
+    'toast.pwaInstalled': 'اسکل کنیکٹ آپ کی ڈیوائس پر انسٹال ہو گیا ہے!',
+    'toast.pwaAlreadyInstalled': 'اسکل کنیکٹ پہلے سے آپ کی ڈیوائس پر انسٹال ہے۔',
+    'toast.pwaInstallStarted': 'اسکل کنیکٹ انسٹال کرنے کے لیے اسکرین پر دی گئی تصدیق مکمل کریں۔'
   }
 };
 

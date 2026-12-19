@@ -45,6 +45,116 @@ const DIRECT_RELEASE_APK_URL =
 const GITHUB_RELEASES_API = 'https://api.github.com/repos/orionfxservis/SkillConnect/releases?per_page=8';
 const SUPPORT_EMAIL = 'support@skillconnect.orionfx.net';
 const FIRESTORE_DATABASE_ID = 'ai-studio-android-fixnear-1e2833ef-438f-432a-bea1-b8878edb9181';
+const PWA_INSTALLED_STORAGE_KEY = 'sc_pwa_installed_v1';
+const LIVE_PWA_INSTALL_URL = 'https://www.skillconnect.orionfx.net/?install=1#download';
+
+let deferredInstallPrompt = null;
+let isPwaInstalled = false;
+
+function isStandalonePwa() {
+  return Boolean(
+    window.matchMedia?.('(display-mode: standalone)')?.matches ||
+      window.navigator.standalone === true ||
+      document.referrer.startsWith('android-app://')
+  );
+}
+
+function isIosDevice() {
+  const ua = window.navigator.userAgent || '';
+  return (
+    /iPhone|iPad|iPod/i.test(ua) ||
+    (window.navigator.platform === 'MacIntel' && Number(window.navigator.maxTouchPoints || 0) > 1)
+  );
+}
+
+function readStoredPwaInstalled() {
+  try {
+    return window.localStorage.getItem(PWA_INSTALLED_STORAGE_KEY) === '1';
+  } catch (_) {
+    return false;
+  }
+}
+
+function writeStoredPwaInstalled(installed) {
+  try {
+    if (installed) {
+      window.localStorage.setItem(PWA_INSTALLED_STORAGE_KEY, '1');
+    } else {
+      window.localStorage.removeItem(PWA_INSTALLED_STORAGE_KEY);
+    }
+  } catch (_) {}
+}
+
+function syncPwaInstallUi() {
+  const installBtn = document.getElementById('installPwaBtn');
+  const qrCard = document.getElementById('downloadQrCard');
+  const qrBox = document.getElementById('downloadQrBox');
+  const qrSub = document.getElementById('downloadQrSub');
+
+  if (installBtn) {
+    installBtn.disabled = isPwaInstalled;
+    installBtn.setAttribute('aria-disabled', String(isPwaInstalled));
+    installBtn.classList.toggle('is-installed-disabled', isPwaInstalled);
+    installBtn.textContent = isPwaInstalled
+      ? t('download.installedBtn')
+      : t('download.installBtn');
+  }
+
+  if (qrCard) {
+    qrCard.classList.toggle('is-installed-disabled', isPwaInstalled);
+    qrCard.setAttribute('aria-disabled', String(isPwaInstalled));
+  }
+
+  if (qrBox) {
+    qrBox.setAttribute('aria-disabled', String(isPwaInstalled));
+    qrBox.setAttribute('tabindex', isPwaInstalled ? '-1' : '0');
+    qrBox.setAttribute(
+      'aria-label',
+      isPwaInstalled ? t('download.qrInstalledSub') : t('download.qrSub')
+    );
+  }
+
+  if (qrSub) {
+    qrSub.textContent = isPwaInstalled
+      ? t('download.qrInstalledSub')
+      : t('download.qrSub');
+  }
+}
+
+function markPwaInstalled(announce = false) {
+  isPwaInstalled = true;
+  deferredInstallPrompt = null;
+  writeStoredPwaInstalled(true);
+  syncPwaInstallUi();
+  if (announce) {
+    showToast(t('toast.pwaInstalled'));
+  }
+}
+
+isPwaInstalled = isStandalonePwa() || readStoredPwaInstalled();
+if (isStandalonePwa()) {
+  writeStoredPwaInstalled(true);
+}
+
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  isPwaInstalled = false;
+  writeStoredPwaInstalled(false);
+  syncPwaInstallUi();
+});
+
+window.addEventListener('appinstalled', () => {
+  markPwaInstalled(true);
+});
+
+try {
+  window.matchMedia?.('(display-mode: standalone)')?.addEventListener('change', (ev) => {
+    if (ev.matches) {
+      markPwaInstalled(false);
+    }
+  });
+} catch (_) {}
 
 const FIREBASE_CONFIG = {
   apiKey: ['AIzaSyA3zNX52L', 'BpQet-dUO44PWUa9J5rDjRM9g'].join(''),
@@ -555,6 +665,7 @@ function applyLanguage(lang, announce = false) {
 
   updatePhoneAuthButton();
   updateFirebaseSyncBadge();
+  syncPwaInstallUi();
   renderPriorityServices();
   renderServiceGroups(document.getElementById('serviceSearchInput')?.value || '');
   renderHowItWorks(currentHowRole);
@@ -1891,41 +2002,147 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Resolve live APK URL:
-  // 1) assets/Android_APK/SkillConnect.apk (if pushed via Git / GitHub Desktop)
-  // 2) Any .apk asset attached to GitHub Releases (supports latest releases AND pre-releases, any filename)
-  // 3) Graceful toast notice if no APK has been uploaded yet (prevents 404 navigation)
+  // Resolve live APK URL for the Android APK badge (#getSkillConnectAppBtn)
+  // while keeping the Install SkillConnect button & QR Barcode focused on direct mobile installation
   const qrBox = document.getElementById('downloadQrBox');
   const host = String(window.location.hostname || '').toLowerCase();
   const isLocalOrFile =
     window.location.protocol === 'file:' || host === 'localhost' || host === '127.0.0.1';
-  const folderQrUrl = isLocalOrFile
-    ? LIVE_PUBLIC_APK_URL
-    : new URL(APK_RELATIVE_PATH, window.location.href).href;
+  const installQrUrl = isLocalOrFile
+    ? LIVE_PWA_INSTALL_URL
+    : new URL('?install=1#download', window.location.origin).href;
 
   let resolvedApkHref = DIRECT_RELEASE_APK_URL;
-  let resolvedQrUrl = DIRECT_RELEASE_APK_URL;
   let apkStatus = 'checking'; // 'checking' | 'found' | 'missing' | 'unknown'
 
-  const updateApkTargets = (hrefUrl, qrUrl, status = 'found') => {
+  const updateApkTargets = (hrefUrl, status = 'found') => {
     resolvedApkHref = hrefUrl;
-    resolvedQrUrl = qrUrl;
     apkStatus = status;
     document.querySelectorAll('.apk-direct-download').forEach((btn) => {
       btn.setAttribute('href', hrefUrl || '#download');
       btn.setAttribute('download', 'SkillConnect.apk');
     });
-    if (qrBox && qrUrl) {
-      qrBox.innerHTML = renderQrSvg(qrUrl, '#000000');
-    }
   };
 
-  // Show immediate high-contrast QR code while verifying live APK source
   if (qrBox) {
-    qrBox.innerHTML = renderQrSvg(DIRECT_RELEASE_APK_URL, '#000000');
+    qrBox.innerHTML = renderQrSvg(installQrUrl, '#000000');
     qrBox.setAttribute('role', 'button');
-    qrBox.setAttribute('tabindex', '0');
-    qrBox.setAttribute('aria-label', t('download.apkBtn'));
+    qrBox.setAttribute('tabindex', isPwaInstalled ? '-1' : '0');
+  }
+
+  const refreshPwaInstalledStatus = async () => {
+    if (isStandalonePwa()) {
+      markPwaInstalled(false);
+      return;
+    }
+    if (typeof navigator.getInstalledRelatedApps === 'function') {
+      try {
+        const relatedApps = await navigator.getInstalledRelatedApps();
+        if (Array.isArray(relatedApps) && relatedApps.length > 0) {
+          markPwaInstalled(false);
+          return;
+        }
+      } catch (_) {}
+    }
+    isPwaInstalled = readStoredPwaInstalled();
+    syncPwaInstallUi();
+  };
+
+  const openInstallGuideModal = (iosMode) => {
+    const backdrop = document.getElementById('serviceModalBackdrop');
+    const body = document.getElementById('serviceModalBody');
+    if (!backdrop || !body) return;
+
+    const title = iosMode ? t('installGuide.iosTitle') : t('installGuide.browserTitle');
+    const subtitle = iosMode ? t('installGuide.iosSubtitle') : t('installGuide.browserSubtitle');
+    const step1 = iosMode ? t('installGuide.iosStep1') : t('installGuide.browserStep1');
+    const step2 = iosMode ? t('installGuide.iosStep2') : t('installGuide.browserStep2');
+    const step3 = iosMode ? t('installGuide.iosStep3') : t('installGuide.browserStep3');
+
+    body.innerHTML = `
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow-pill" style="margin-bottom:8px;">${esc(t('installGuide.eyebrow'))}</span>
+          <h3>${esc(title)}</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeInstallGuideBtn" aria-label="${esc(t('installGuide.closeBtn'))}">&times;</button>
+      </div>
+      <p style="margin:0;color:#475569;font-size:14px;">${esc(subtitle)}</p>
+      <div class="install-guide-steps">
+        <div class="install-guide-step"><span class="install-guide-num">1</span><span>${esc(step1)}</span></div>
+        <div class="install-guide-step"><span class="install-guide-num">2</span><span>${esc(step2)}</span></div>
+        <div class="install-guide-step"><span class="install-guide-num">3</span><span>${esc(step3)}</span></div>
+      </div>
+      ${iosMode ? `<p class="install-guide-note">${esc(t('installGuide.iosInAppNote'))}</p>` : ''}
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;border-top:1px solid #e2e8f0;padding-top:14px;">
+        <button type="button" class="btn btn-outline btn-sm" id="dismissInstallGuideBtn">${esc(t('installGuide.closeBtn'))}</button>
+        <button type="button" class="btn btn-primary btn-sm" id="confirmManualInstallBtn">${esc(t('installGuide.markDoneBtn'))}</button>
+      </div>
+    `;
+
+    backdrop.classList.remove('hidden');
+    const closeGuide = () => backdrop.classList.add('hidden');
+    document.getElementById('closeInstallGuideBtn')?.addEventListener('click', closeGuide);
+    document.getElementById('dismissInstallGuideBtn')?.addEventListener('click', closeGuide);
+    document.getElementById('confirmManualInstallBtn')?.addEventListener('click', () => {
+      markPwaInstalled(true);
+      closeGuide();
+    });
+  };
+
+  const triggerPwaInstall = async () => {
+    if (isPwaInstalled || isStandalonePwa()) {
+      markPwaInstalled(false);
+      showToast(t('toast.pwaAlreadyInstalled'));
+      return;
+    }
+
+    if (deferredInstallPrompt) {
+      try {
+        await deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        if (choice?.outcome === 'accepted') {
+          markPwaInstalled(true);
+        } else {
+          showToast(t('toast.pwaInstallStarted'));
+        }
+        return;
+      } catch (_) {
+        deferredInstallPrompt = null;
+      }
+    }
+
+    openInstallGuideModal(isIosDevice());
+  };
+
+  syncPwaInstallUi();
+  refreshPwaInstalledStatus();
+
+  if (new URLSearchParams(window.location.search).get('install') === '1' && !isPwaInstalled) {
+    setTimeout(() => {
+      document.getElementById('download')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 250);
+  }
+
+  document.getElementById('installPwaBtn')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    triggerPwaInstall();
+  });
+
+  if (qrBox) {
+    qrBox.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (isPwaInstalled) return;
+      triggerPwaInstall();
+    });
+    qrBox.addEventListener('keydown', (e) => {
+      if (isPwaInstalled) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerPwaInstall();
+      }
+    });
   }
 
   const pickBestApkAsset = (releases) => {
@@ -1950,7 +2167,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const headRes = await fetch(APK_RELATIVE_PATH, { method: 'HEAD', cache: 'no-store' });
       const ct = String(headRes.headers.get('content-type') || '').toLowerCase();
       if (headRes.ok && !ct.includes('text/html')) {
-        updateApkTargets(APK_RELATIVE_PATH, folderQrUrl, 'found');
+        updateApkTargets(APK_RELATIVE_PATH, 'found');
         return;
       }
     } catch (_) {
@@ -1966,22 +2183,22 @@ document.addEventListener('DOMContentLoaded', () => {
         const releases = await apiRes.json();
         const apkAsset = pickBestApkAsset(releases);
         if (apkAsset?.browser_download_url) {
-          updateApkTargets(apkAsset.browser_download_url, apkAsset.browser_download_url, 'found');
+          updateApkTargets(apkAsset.browser_download_url, 'found');
           return;
         }
         // GitHub API returned 200 with zero .apk releases attached yet
-        updateApkTargets(DIRECT_RELEASE_APK_URL, DIRECT_RELEASE_APK_URL, 'missing');
+        updateApkTargets(DIRECT_RELEASE_APK_URL, 'missing');
         return;
       }
       if (apiRes.status === 404) {
-        updateApkTargets(DIRECT_RELEASE_APK_URL, DIRECT_RELEASE_APK_URL, 'missing');
+        updateApkTargets(DIRECT_RELEASE_APK_URL, 'missing');
         return;
       }
     } catch (_) {
       // Offline / blocked API fallback
     }
 
-    updateApkTargets(DIRECT_RELEASE_APK_URL, DIRECT_RELEASE_APK_URL, 'unknown');
+    updateApkTargets(DIRECT_RELEASE_APK_URL, 'unknown');
   })();
 
   const executeApkDownload = () => {
@@ -2018,19 +2235,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     executeApkDownload();
   };
-
-  if (qrBox) {
-    qrBox.addEventListener('click', (e) => {
-      e.preventDefault();
-      triggerDirectApkDownload();
-    });
-    qrBox.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        triggerDirectApkDownload();
-      }
-    });
-  }
 
   document.querySelectorAll('.apk-direct-download').forEach((btn) => {
     btn.addEventListener('click', (e) => {
