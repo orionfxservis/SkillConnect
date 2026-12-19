@@ -1484,9 +1484,7 @@
   <script type="module" src="assets/js/landing.js"></script>
   <script>
     if ('serviceWorker' in navigator && !/\.github\.io$/i.test(window.location.hostname)) {
-      window.addEventListener('load', function () {
-        navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
-      });
+      navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
     }
   </script>
 </body>
