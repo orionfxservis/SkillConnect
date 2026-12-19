@@ -36,9 +36,10 @@ AddDefaultCharset UTF-8
   </IfModule>
 </FilesMatch>
 
-# Serve Web App Manifest with standard MIME type
+# Serve Web App Manifest and Android APK with standard MIME types
 <IfModule mod_mime.c>
   AddType application/manifest+json .webmanifest
+  AddType application/vnd.android.package-archive .apk
 </IfModule>
 
 # Security headers & Service Worker freshness
