@@ -1506,6 +1506,6 @@ class FixNearViewModel(
 
   private companion object {
     const val TAG = "FixNearVM"
-    const val SUPER_ADMIN_EMAIL = "admin-skillconnect@orionfx.net"
+    const val SUPER_ADMIN_EMAIL = "admin@orionfx.net"
   }
 }

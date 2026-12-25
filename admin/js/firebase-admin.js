@@ -39,7 +39,7 @@ import {
   getDownloadURL
 } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js';
 
-export const ADMIN_EMAIL = 'admin-skillconnect@orionfx.net';
+export const ADMIN_EMAIL = 'admin@orionfx.net';
 export const FIRESTORE_DATABASE_ID = 'ai-studio-android-fixnear-1e2833ef-438f-432a-bea1-b8878edb9181';
 
 const FIREBASE_CONFIG = {

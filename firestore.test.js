@@ -212,7 +212,7 @@ test("Users cannot self-assign ADMIN role, can save favorite technicians, and em
 
   // Spoofed admin email with email_verified = false must fail admin-only category write
   const spoofAdminDb = testEnv.authenticatedContext("spoof_uid", {
-    email: "admin-skillconnect@orionfx.net",
+    email: "admin@orionfx.net",
     email_verified: false,
   }).firestore();
   const ts = pastDate(2000);
@@ -254,7 +254,7 @@ test("Provider enrollment blocks self-approval, isolates CNIC & certificate PII,
   const techDb = testEnv.authenticatedContext(TECH_UID).firestore();
   const clientDb = testEnv.authenticatedContext(CLIENT_UID).firestore();
   const adminDb = testEnv.authenticatedContext(ADMIN_UID, {
-    email: "admin-skillconnect@orionfx.net",
+    email: "admin@orionfx.net",
     email_verified: true,
   }).firestore();
 
@@ -322,7 +322,7 @@ test("Booking, private chat, atomic review, and Super Admin complaint moderation
   const techDb = testEnv.authenticatedContext(TECH_UID).firestore();
   const otherDb = testEnv.authenticatedContext(OTHER_UID).firestore();
   const adminDb = testEnv.authenticatedContext(ADMIN_UID, {
-    email: "admin-skillconnect@orionfx.net",
+    email: "admin@orionfx.net",
     email_verified: true,
   }).firestore();
 
@@ -397,7 +397,7 @@ test("Admin manages Home/Category banners, verifies Skill Person payments, and a
   const techDb = testEnv.authenticatedContext(TECH_UID).firestore();
   const otherDb = testEnv.authenticatedContext(OTHER_UID).firestore();
   const adminDb = testEnv.authenticatedContext(ADMIN_UID, {
-    email: "admin-skillconnect@orionfx.net",
+    email: "admin@orionfx.net",
     email_verified: true,
   }).firestore();
   const ts = pastDate(2000);
@@ -507,7 +507,7 @@ test("Admin manages Home/Category banners, verifies Skill Person payments, and a
     adminDb.collection("payments").doc("pay_001").update({
       status: "APPROVED",
       adminRemarks: "Verified JazzCash receipt",
-      reviewedBy: "admin-skillconnect@orionfx.net",
+      reviewedBy: "admin@orionfx.net",
       updatedAt: pastDate(1000),
     })
   );
@@ -548,17 +548,22 @@ test("Admin manages Home/Category banners, verifies Skill Person payments, and a
   );
 });
 
-test("Verified admin-skillconnect@orionfx.net can list all 8 Admin Console collections while non-admin cannot list users", async () => {
+test("Verified admin@orionfx.net can list all 8 Admin Console collections while non-admin cannot list users", async () => {
   const adminDb = testEnv.authenticatedContext(ADMIN_UID, {
-    email: "admin-skillconnect@orionfx.net",
+    email: "admin@orionfx.net",
     email_verified: true,
   }).firestore();
   const nonAdminDb = testEnv.authenticatedContext(CLIENT_UID, {
     email: "orionfxservis@gmail.com",
     email_verified: true,
   }).firestore();
+  const oldAdminDb = testEnv.authenticatedContext("old_admin_uid", {
+    email: "admin-skillconnect@orionfx.net",
+    email_verified: true,
+  }).firestore();
 
   await assertFails(nonAdminDb.collection("users").get());
+  await assertFails(oldAdminDb.collection("users").get());
   await assertSucceeds(adminDb.collection("users").get());
   await assertSucceeds(adminDb.collection("technicians").get());
   await assertSucceeds(adminDb.collection("categories").get());
@@ -815,7 +820,7 @@ test("In-App Help & Support isolates user tickets, blocks senderRole/assignedAdm
 test("Admin manages Accounts expense heads and monthly expenses while non-admins are blocked", async () => {
   const clientDb = testEnv.authenticatedContext(CLIENT_UID).firestore();
   const adminDb = testEnv.authenticatedContext(ADMIN_UID, {
-    email: "admin-skillconnect@orionfx.net",
+    email: "admin@orionfx.net",
     email_verified: true,
   }).firestore();
   const ts = pastDate(2000);
@@ -854,7 +859,7 @@ test("Admin manages Accounts expense heads and monthly expenses while non-admins
       monthKey: "2026-11",
       expenseDate: "2026-11-05",
       paymentMethod: "Bank Transfer",
-      createdBy: "admin-skillconnect@orionfx.net",
+      createdBy: "admin@orionfx.net",
       createdAt: ts,
       updatedAt: ts,
     })
@@ -870,7 +875,7 @@ test("Admin manages Accounts expense heads and monthly expenses while non-admins
       monthKey: "2026-11",
       expenseDate: "2026-11-05",
       paymentMethod: "Bank Transfer",
-      createdBy: "admin-skillconnect@orionfx.net",
+      createdBy: "admin@orionfx.net",
       createdAt: ts,
       updatedAt: ts,
     })
@@ -884,7 +889,7 @@ test("Public reads active business_partners while only Super Admin can create, u
   const unauthDb = testEnv.unauthenticatedContext().firestore();
   const clientDb = testEnv.authenticatedContext(CLIENT_UID).firestore();
   const adminDb = testEnv.authenticatedContext(ADMIN_UID, {
-    email: "admin-skillconnect@orionfx.net",
+    email: "admin@orionfx.net",
     email_verified: true,
   }).firestore();
   const ts = pastDate(2000);
@@ -953,7 +958,7 @@ test("Public reads active promo_videos while only Super Admin can create, update
   const unauthDb = testEnv.unauthenticatedContext().firestore();
   const clientDb = testEnv.authenticatedContext(CLIENT_UID).firestore();
   const adminDb = testEnv.authenticatedContext(ADMIN_UID, {
-    email: "admin-skillconnect@orionfx.net",
+    email: "admin@orionfx.net",
     email_verified: true,
   }).firestore();
   const ts = pastDate(2000);
@@ -1031,7 +1036,7 @@ test("Providers record immutable agreement_acceptances per document with SHA-256
   const techDb = testEnv.authenticatedContext(TECH_UID).firestore();
   const otherDb = testEnv.authenticatedContext(OTHER_UID).firestore();
   const adminDb = testEnv.authenticatedContext(ADMIN_UID, {
-    email: "admin-skillconnect@orionfx.net",
+    email: "admin@orionfx.net",
     email_verified: true,
   }).firestore();
   const ts = pastDate(2000);
@@ -1142,7 +1147,7 @@ test("Public reads active team_members while only Super Admin can create, update
   const unauthDb = testEnv.unauthenticatedContext().firestore();
   const clientDb = testEnv.authenticatedContext(CLIENT_UID).firestore();
   const adminDb = testEnv.authenticatedContext(ADMIN_UID, {
-    email: "admin-skillconnect@orionfx.net",
+    email: "admin@orionfx.net",
     email_verified: true,
   }).firestore();
   const ts = pastDate(2000);
@@ -1223,7 +1228,7 @@ test("Public reads active team_members while only Super Admin can create, update
 test("Public site_visits counter allows atomic +1 daily increments and 7-day queries while blocking inflation, tampering, and deletes", async () => {
   const unauthDb = testEnv.unauthenticatedContext().firestore();
   const adminDb = testEnv.authenticatedContext(ADMIN_UID, {
-    email: "admin-skillconnect@orionfx.net",
+    email: "admin@orionfx.net",
     email_verified: true,
   }).firestore();
   const ts = pastDate(2000);
@@ -1322,7 +1327,7 @@ test("Public reads PUBLISHED blogs while only verified Super Admin can create, u
     email_verified: true,
   }).firestore();
   const adminDb = testEnv.authenticatedContext(ADMIN_UID, {
-    email: "admin-skillconnect@orionfx.net",
+    email: "admin@orionfx.net",
     email_verified: true,
   }).firestore();
   const ts = pastDate(2000);

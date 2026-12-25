@@ -1680,7 +1680,7 @@ function startAdminListeners() {
           startAdminListeners();
           showToast('Admin session refreshed');
         } else {
-          showToast('Please verify email or re-sign in with admin-skillconnect@orionfx.net');
+          showToast('Please verify email or re-sign in with admin@orionfx.net');
         }
       });
     }
@@ -2617,7 +2617,7 @@ function openBlogEditorModal(existingBlog = null) {
         state.isLiveAdmin
           ? ''
           : `<div style="background:#fffbeb;border:1px solid #fde68a;color:#78350f;padding:10px 12px;border-radius:10px;font-size:12px;font-weight:600;">
-              Preview Mode active: New blogs will save to your browser preview only until you sign in with <strong>admin-skillconnect@orionfx.net</strong>.
+              Preview Mode active: New blogs will save to your browser preview only until you sign in with <strong>admin@orionfx.net</strong>.
             </div>`
       }
       <!-- A. CORE BLOG FIELDS (ENGLISH + URDU) -->

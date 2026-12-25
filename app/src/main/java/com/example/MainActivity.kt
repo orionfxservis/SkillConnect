@@ -964,7 +964,7 @@ private fun MainFixNearShell(
                 activeSupportConversation = adminActiveSupportConversation,
                 supportMessagesState = adminSupportMessagesState,
                 supportUnreadCount = adminTotalSupportUnreadCount,
-                currentAdminEmail = firebaseUser?.email ?: "admin-skillconnect@orionfx.net",
+                currentAdminEmail = firebaseUser?.email ?: "admin@orionfx.net",
                 onSelectSupportConversation = viewModel::openAdminSupportConversation,
                 onSendSupportAdminReply = { conv, text, type, bytes, name, mime ->
                   viewModel.sendAdminSupportReply(conv, text, type, bytes, name, mime)
